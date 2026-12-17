@@ -1,0 +1,21 @@
+dd6573832d8fba5f424c5762746c8d595acde783
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+fcc24d9786f70a873492439e1a1c23f26d012237196fea90fd99f7191a029499  experiments/vitriol/thermal.py
+2a0a5f7441762e471898db6e00d132a9017bce89dc741c9c60924d5ff12a193f  experiments/sandbox_foundation/tests/test_vii_thermal.py
+da85d49f9ab6b088699cac1dcf6065cd4478eca0c322f31b6ee4eb601f68d5d4  experiments/sandbox_foundation/twocell.py
+5a34911ed4637a5b251e86c97b80f4ad57590e49272ddcd4fdc1f04a65d3c6fd  experiments/sandbox_foundation/reactive_grid_xxv.py
+f094c50f1e0a10d4604146c13d7617c598f3b93c205399dc5a233416b82f804c  experiments/vitriol/field.py
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] Linux-6.18.64-x86_64-with-glibc2.41
+NumPy 2.5.5 SciPy 1.18.1 pytest 9.2.0
+python -m pytest -q -s -rs -p no:cacheprovider experiments/sandbox_foundation/tests/test_vii_thermal.py experiments/sandbox_foundation/tests/test_probe_b_thermal.py
+...DOP853 discrepancies K 3.979039320256561e-13 J 6.519229600598919e-13 closed mutant K 0.3556048248553907
+.36-cell 24-contact record bytes 305612 max cell residual J 2.7355895326763857e-13
+....................................................
+56 passed in 5.62s
+3.10.22 (main, Oct  9 2026, 15:21:30) [Clang 22.1.3 ] Linux-6.18.64-x86_64-with-glibc2.41
+NumPy 2.2.6 SciPy 1.15.3 pytest 9.2.0
+python -m pytest -q -s -rs -p no:cacheprovider experiments/sandbox_foundation/tests/test_vii_thermal.py experiments/sandbox_foundation/tests/test_probe_b_thermal.py
+...DOP853 discrepancies K 3.979039320256561e-13 J 6.519229600598919e-13 closed mutant K 0.3556048248553907
+.36-cell 24-contact record bytes 305423 max cell residual J 1.8474111129762605e-13
+....................................................
+56 passed in 5.08s

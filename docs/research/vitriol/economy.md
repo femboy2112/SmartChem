@@ -124,3 +124,21 @@ Before timing, fix two cases at 2 and 9840 attempts. Require exact digests, no d
 independent verifier success. Measure the first call and nine further calls in a separate
 Linux process per case and mode, including registry construction each time. Sample RSS
 before running the checker. Reproduce with `python -m experiments.principia_marked_benchmark`.
+
+[Native run](economy-marked-benchmark.json) at
+`ae0e9b8706f964cbcdea59e4a099b0008fac4c15` on the same shared Linux worker
+found identical result digests and successful independent replay in each pair.
+At 9,840 attempts, both exhausted the depth-eight space with 463 ordered witnesses.
+Repeated-call median was 731.3 ms direct and 21.6 ms indexed. First calls were
+756.7 and 46.4 ms, peak RSS 21,624 and 17,400 KiB. At two attempts both correctly
+reported INCOMPLETE with zero witnesses. CPU contention and separate processes limit
+timing comparisons, especially for these tiny prefixes. Direct execution remains
+the default. Next test a broader, separately audited provider under the same caps
+before generalizing reuse.
+
+The [combined V1/V4 focused run](economy-marked-tests.txt) at the same pin passed
+74 tests with zero skips, including the earlier 60. Ruff passed on all V4 Python files.
+
+```bash
+PY=/workspace/venv/bin/python scripts/run_suite.sh tests/test_principia_{carrier,history,history_interface,history_capsule,event_rank,observation}.py tests/test_vitriol_{marked,marked_index,index}.py
+```

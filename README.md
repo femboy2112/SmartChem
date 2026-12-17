@@ -1,3 +1,24 @@
+## Try the virtual lab
+
+This branch combines the **VITRIOL research preview** and the 1.6.1 recognition candidate. It is an unreleased source snapshot. Review individual changes through the [execution ledger](docs/research/vitriol/STATUS.md). The badges below refer to the repository and its published releases.
+
+From this checkout with CPython 3.12, run the following commands.
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+python -m experiments.vitriol serve
+```
+
+Open **http://127.0.0.1:8765/**. Start with **Carbonate exchange**. Save a run, fork it, change Davies to Ideal and compare the pH traces. In **Compiler**, take the water out of stock and check which of two formal paths remains. The laboratory offers three bounded computer experiments. Parameters include assumptions and the independent measured validation gate remains open.
+
+[Lab guide and CLI](experiments/vitriol/README.md) · [Sample run and verification](docs/research/vitriol/checks/joint/README.md) · [Compiler view](docs/research/vitriol/checks/joint/graph.png)
+
+![Local laboratory showing the simulated inventory and concentration traces](docs/research/vitriol/checks/joint/workbench.png)
+
+---
+
 <div align="center">
 
 # SmartChem

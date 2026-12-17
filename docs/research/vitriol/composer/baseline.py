@@ -5,7 +5,6 @@ from threading import Thread
 
 from experiments.vitriol.server import LabServer
 
-
 with LabServer(0) as server:
     thread = Thread(target=server.serve_forever)
     thread.start()

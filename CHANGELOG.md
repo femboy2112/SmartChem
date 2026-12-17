@@ -9,7 +9,9 @@ This file summarises the finite chemical-compiler release arc. The exhaustive pe
 
 ---
 
-## Unreleased — recognition corrections
+## [1.6.1] — 2026-12-17
+
+### Recognition corrections
 
 On the bounded explicit-stock fixtures, 1.6.0 could promote acetal formation as
 etherification and could credit mixed acyl phosphates or reversed scission caps as
@@ -32,6 +34,12 @@ are unchanged. See
 `tests/test_principia_reach_xxvi.py`, `tests/test_oxoacid_orientation.py`
 and `tests/test_oxoacid_coordination.py` for positive, negative, truncation
 and replay controls. No process claim follows.
+
+The five versioned CLI fixtures change only in `compilation_ir.tool_version`
+and the corresponding `result_digest`. The environment diagnostic
+`smartchem doctor` and internal producer registry already on main are
+included. The default coproduct grammar is unchanged. See the
+[maintenance evidence](docs/research/vitriol/V0_1_6_1.md).
 
 ## [1.6.0] — 2026-11-06
 

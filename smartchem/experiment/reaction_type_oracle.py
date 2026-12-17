@@ -1791,7 +1791,7 @@ def _valence_upper_bound_sane(mol) -> bool:
     maximum closed-shell valence for its element, and the element must be known. Capped scission is valence-
     PRESERVING, not valence-SANE (it checks only relative valence; :class:`Molecule` carries no absolute valence),
     so a hypervalent fiction (a carbon at bond-order-sum 5) is preserved, not refused. This upper-bound check
-    rejects that fiction while ACCEPTING the charge-separated nitrate (N at degree 5 = max{3,5}), which the
+    rejects that fiction while ACCEPTING the charge-separated nitrate (N at bond sum 4), which the
     stricter exact-valence :func:`is_closed_shell_neutral` wrongly rejects (its terminal [O-] reads degree 1).
     (dalembert kill: a vouched valence-insane 'nitrate ester' walked through the dropped #132 gate.)"""
     from ..diels_alder import _CLOSED_SHELL_VALENCES
@@ -1804,6 +1804,34 @@ def _valence_upper_bound_sane(mol) -> bool:
         if allowed is None or degree.get(idx, 0) > max(allowed):
             return False
     return True
+
+
+def _oxoacid_valence_sane(mol) -> bool:
+    """Check explicit-H precursor and product graphs for supported valences.
+
+    The neutral V1 carrier can encode a nitro/nitrate N at bond sum four
+    paired with one terminal O at one. Accept only that local exception,
+    including at spectator sites. This cannot determine individual charges,
+    unpaired electrons or the physical state of a valence-normal molecule.
+    """
+    from ..diels_alder import _CLOSED_SHELL_VALENCES
+
+    if mol.charge != 0 or not _valence_upper_bound_sane(mol):
+        return False
+    adjacency = _acyl_adjacency(mol)
+    degrees = [sum(order for _, order in adjacency.get(i, ())) for i in range(len(mol.atoms))]
+    exceptions = {i for i, atom in enumerate(mol.atoms) if degrees[i] not in _CLOSED_SHELL_VALENCES[atom]}
+    for i, atom in enumerate(mol.atoms):
+        if atom != "N" or degrees[i] != 4:
+            continue
+        neighbors = adjacency[i]
+        if len(neighbors) != 3 or not any(mol.atoms[j] == "O" and order == 2 for j, order in neighbors):
+            return False
+        terminals = [j for j, _ in neighbors if mol.atoms[j] == "O" and degrees[j] == 1]
+        if len(terminals) != 1:
+            return False
+        exceptions.difference_update((i, terminals[0]))
+    return not exceptions
 
 
 def _oxoacid_ester_loci(mol) -> tuple:
@@ -1874,8 +1902,8 @@ def _oxoacid_ester(step) -> bool:
     The cut is local to a nitrate or orthophosphate-type centre and an alkyl O, as checked by
     :func:`_oxoacid_ester_loci`. Phosphonates, mixed acyl phosphates and aryl O are outside this class.
     A nitrate's charge-separated representation is net neutral with a terminal O of degree 1. The
-    whole-carrier upper-bound gate accepts it and refuses hypervalent atoms, while the cut-local
-    gate requires full valence at the reacting carbon. Capped scission preserves those valences.
+    whole-carrier gate admits the paired N/O exception and requires supported valences elsewhere.
+    Capped scission preserves those valences.
     A positive match requires an admissible cut and precursor identity match. If enumeration
     ends before a matching witness is found, the recognizer abstains.
     """
@@ -1890,7 +1918,7 @@ def _oxoacid_ester(step) -> bool:
         return False
     ester = non_water_products[0]
     # Capped scission preserves the supplied valence, even for an invalid graph.
-    if not all(_valence_upper_bound_sane(m) for m in (*reactants, ester)):
+    if not all(_oxoacid_valence_sane(m) for m in (*reactants, ester)):
         return False
     loci = _oxoacid_ester_loci(ester)
     if not loci:

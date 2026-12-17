@@ -1,0 +1,54 @@
+[
+  {
+    "id": 154470865699,
+    "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+    "extract": [
+      "warnings summary ===============================",
+      "2026-12-17T16:32:30.2139114Z experiments/sandbox_foundation/tests/test_sim_api_v2alpha.py::test_law_b_split_on_unchanged_grid_costs_only_roundoff",
+      "2026-12-17T16:32:30.2140407Z   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/integrate/_ivp/bdf.py:421: RuntimeWarning: invalid value encountered in subtract",
+      "2026-12-17T16:32:30.2141361Z     D[order + 2] = d - D[order + 1]",
+      "2026-12-17T16:32:30.2141545Z ",
+      "2026-12-17T16:32:30.2141873Z experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales",
+      "2026-12-17T16:32:30.2145034Z   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:357: RuntimeWarning: overflow encountered in multiply",
+      "2026-12-17T16:32:30.2146041Z     h_new = (y[ind] + new_factor * y_scale[ind]) - y[ind]",
+      "2026-12-17T16:32:30.2146263Z ",
+      "2026-12-17T16:32:30.2146599Z experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales",
+      "2026-12-17T16:32:30.2147429Z   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:326: RuntimeWarning: overflow encountered in multiply",
+      "2026-12-17T16:32:30.2148030Z     h = (y + factor * y_scale) - y",
+      "2026-12-17T16:32:30.2148196Z ",
+      "2026-12-17T16:32:30.2148498Z experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales",
+      "2026-12-17T16:32:30.2149339Z   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:356: RuntimeWarning: overflow encountered in multiply",
+      "2026-12-17T16:32:30.2149974Z     new_factor = NUM_JAC_FACTOR_INCREASE * factor[ind]",
+      "2026-12-17T16:32:30.2150178Z ",
+      "2026-12-17T16:32:30.2150481Z experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales",
+      "2026-12-17T16:32:30.2151287Z   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:378: RuntimeWarning: overflow encountered in multiply",
+      "2026-12-17T16:32:30.2151962Z     factor[max_diff < NUM_JAC_DIFF_SMALL * scale] *= NUM_JAC_FACTOR_INCREASE",
+      "2026-12-17T16:32:30.2152221Z ",
+      "2026-12-17T16:32:30.2152438Z"
+    ]
+  },
+  {
+    "id": 154470865701,
+    "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+    "extract": [
+      "warnings summary ===============================",
+      "2026-12-17T16:34:08.4137978Z experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales",
+      "2026-12-17T16:34:08.4139507Z   /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/scipy/integrate/_ivp/common.py:357: RuntimeWarning: overflow encountered in multiply",
+      "2026-12-17T16:34:08.4140716Z     h_new = (y[ind] + new_factor * y_scale[ind]) - y[ind]",
+      "2026-12-17T16:34:08.4141076Z ",
+      "2026-12-17T16:34:08.4141632Z experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales",
+      "2026-12-17T16:34:08.4143618Z   /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/scipy/integrate/_ivp/common.py:326: RuntimeWarning: overflow encountered in multiply",
+      "2026-12-17T16:34:08.4144760Z     h = (y + factor * y_scale) - y",
+      "2026-12-17T16:34:08.4145039Z ",
+      "2026-12-17T16:34:08.4145615Z experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales",
+      "2026-12-17T16:34:08.4147338Z   /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/scipy/integrate/_ivp/common.py:356: RuntimeWarning: overflow encountered in multiply",
+      "2026-12-17T16:34:08.4148479Z     new_factor = NUM_JAC_FACTOR_INCREASE * factor[ind]",
+      "2026-12-17T16:34:08.4148819Z ",
+      "2026-12-17T16:34:08.4149388Z experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales",
+      "2026-12-17T16:34:08.4150888Z   /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/scipy/integrate/_ivp/common.py:378: RuntimeWarning: overflow encountered in multiply",
+      "2026-12-17T16:34:08.4152107Z     factor[max_diff < NUM_JAC_DIFF_SMALL * scale] *= NUM_JAC_FACTOR_INCREASE",
+      "2026-12-17T16:34:08.4152560Z ",
+      "2026-12-17T16:34:08.4152895Z"
+    ]
+  }
+]

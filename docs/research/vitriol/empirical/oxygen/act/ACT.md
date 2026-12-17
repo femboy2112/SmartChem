@@ -1,7 +1,7 @@
 # Freshwater oxygen follow-up
 
 **EMP remains UNVERIFIED.** This is a methods and metadata screen for
-the USGS Benson–Krause formulation in [the air scope](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/air/SCOPE.md).
+the USGS Benson–Krause formulation in [the air scope](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/docs/research/vitriol/air/SCOPE.md).
 No experimental outputs were scored or transcribed. I did not inspect the
 candidate measurement tables, compute predictions or fit a model. Helm
 Table 8 remains exposed from the earlier screen. Public reports were

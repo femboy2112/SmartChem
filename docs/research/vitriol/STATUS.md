@@ -5,14 +5,17 @@
 [Stable contract](../../../COMPATIBILITY.md) ·
 [Earlier runs and donor coordinates](EARLY_RUNS.md)
 
-**1.6.1 is on main.** Publication is pending exact merged CI.
+**[SmartChem 1.6.1](https://github.com/femboy2112/SmartChem/releases/tag/v1.6.1) is published.**
+All nine merged CI jobs and the separate science workflow passed. The
+[release receipt](checks/versioned/README.md#published-161) records installed
+replay, skips, warnings, the draft upload retry and download verification.
 **2.0-alpha is blocked.** No qualifying independent measurement.
 The lab is an experimental source checkout. The 1.x releases exclude it.
 
 ## Run the lab
 
 [Get the research preview](https://github.com/femboy2112/SmartChem/tree/vitriol/research-preview)
-and follow the [lab guide](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/experiments/vitriol/README.md). A source
+and follow the [lab guide](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/experiments/vitriol/README.md). A source
 checkout, Python 3.12 and the two runtime dependencies suffice.
 From an environment with that checkout installed, run
 `python -m experiments.vitriol serve` and visit http://127.0.0.1:8765/.
@@ -24,7 +27,7 @@ water from stock, then compare with a search stopped after three attempts.
 [Desktop comparison](checks/lab161/comparison.png) ·
 [Mobile](checks/lab161/comparison-mobile.png) ·
 [Formal relay](checks/lab161/graph.png) ·
-[Series restart](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/ensemble.md) · [Compatibility draft](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/simulation-compatibility.md)
+[Series restart](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/docs/research/vitriol/ensemble.md) · [Compatibility draft](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/docs/research/vitriol/simulation-compatibility.md)
 
 ## V0 · Maintenance
 
@@ -58,7 +61,7 @@ passes, production compatibility unevaluated in this lane and measured
 validation unverified.
 
 - **V1.** [#187](https://github.com/femboy2112/SmartChem/pull/187) at
-  `3ebadfad54e08bdef875c85d69c2283e0e2dbf80` isolates the [marked carrier](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/marked.md)
+  `3ebadfad54e08bdef875c85d69c2283e0e2dbf80` isolates the [marked carrier](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/docs/research/vitriol/marked.md)
   from #184. One closed proton-transfer provider retains maps, reciprocal
   stock histories and explicit loss in legacy projection. [Independent
   review](checks/marked161/README.md) compared 50 prefixes, 45 reverse
@@ -67,23 +70,23 @@ validation unverified.
 - **V2 and V5.** [#191](https://github.com/femboy2112/SmartChem/pull/191)
   at `e9ea6703d9f0abd0c429a7121671bd32687d1e2a` shares a laboratory
   record across Python, CLI and browser. Three presets use two audited
-  worlds. [Browser tests](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/lab/fork-controls/README.md) cover boundary labels,
+  worlds. [Browser tests](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/docs/research/vitriol/lab/fork-controls/README.md) cover boundary labels,
   draft retention, transfer of both records, a tampered second record and
-  mobile overflow. [Decimal reference](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/lab/liquid-control.md) checked both
+  mobile overflow. [Decimal reference](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/docs/research/vitriol/lab/liquid-control.md) checked both
   pH definitions on 156 sampled liquid states with the recorded totals.
   The doubled-step state error remains an estimate. Parameter uncertainty
   is unknown. The engine cannot infer rates from the formal graph.
 - **V3 and V4.** [#188](https://github.com/femboy2112/SmartChem/pull/188)
   at `196f9bbddc705418de44e55d4f57291b501e47fa` adds
-  [Green and Schur checks](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/green.md) and a bounded neutral affine endpoint
+  [Green and Schur checks](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/docs/research/vitriol/green.md) and a bounded neutral affine endpoint
   calculation. Those bounds do not extend to the nonlinear lab demos.
   [#193](https://github.com/femboy2112/SmartChem/pull/193) at
   `421a6ce88d7d523088526472744672675ddeadfa` supplies the stand-alone
-  [freshwater oxygen interval calculation](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/air/README.md). The 315
+  [freshwater oxygen interval calculation](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/docs/research/vitriol/air/README.md). The 315
   synthetic rectangles check arithmetic, without measured validation.
 - **V3 evidence.** [#189](https://github.com/femboy2112/SmartChem/pull/189)
   at `6ab81638f36d5425f3b1e90d91b8727f98bb58df` hardens the
-  [study registry](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/science-guard/README.md). [Calcite screen](empirical/README.md)
+  [study registry](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/docs/research/vitriol/science-guard/README.md). [Calcite screen](empirical/README.md)
   · [Oxygen](empirical/oxygen/OXYGEN.md) · [ACT methods and seven source pins](empirical/oxygen/act/ACT.md).
   No new held-out values were scored. The Guidone comparison remains tier W.
   Helm lacks sufficient independent gas and processing records. The ACT
@@ -94,7 +97,7 @@ validation unverified.
   controls, thresholds and independent groups before scoring.
 - **V4 search.** [#190](https://github.com/femboy2112/SmartChem/pull/190)
   at `ca6cba6859f2ec2bcf4bac90f41dfe3f80122442` adds
-  [bounded reuse and observation](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/economy.md). On b9220b5 the
+  [bounded reuse and observation](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/docs/research/vitriol/economy.md). On b9220b5 the
   [joint batch](checks/lab161/marked.txt) passed [108 cases](checks/lab161/marked.xml)
   with zero skips. The [timed comparison](checks/lab161/marked-index.json)
   preserved the result hash and all 463 witnesses at 9,840 attempts. Median
@@ -108,9 +111,15 @@ validation unverified.
   at `182c961cc979992a065f91bf3877f7ccfb06c484` carries portable restart at
   whole-member boundaries. [The ZIP rerun](checks/lab161/roundtrip.txt)
   used the b9220b5 archive with the corrected diagnostic script from
-  a1fa40f. The [branch tests](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/ensemble.md) passed 82 cases per interpreter
+  a1fa40f. The [branch tests](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/docs/research/vitriol/ensemble.md) passed 82 cases per interpreter
   on 3.10 and 3.12. The single-writer, private-directory assumption remains.
-  This is portable local execution. There is no cloud dispatcher.
+  [PR science](checks/series161/pr-science.json) and
+  [direct science](checks/series161/direct-science.json) both passed. The
+  [test merge](checks/series161/test-merge.txt) had the branch tree.
+  [PR counts](checks/series161/pr-science-logs.json) and
+  [direct counts](checks/series161/direct-science-logs.json) agree on
+  1,644 sandbox passes and 79 overlapping designated passes, zero skips
+  and four warnings per run. There is no cloud dispatcher.
 
 ## Integration order
 

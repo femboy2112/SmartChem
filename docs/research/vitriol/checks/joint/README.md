@@ -34,7 +34,7 @@ create a new record under the current versions.
 [Browser pins](joint-browser.json) · [Run log](joint-browser.txt) ·
 [Workbench](workbench.png) · [Compiler](graph.png) · [Mobile](mobile.png).
 The 422 entry is the expected forged-record refusal. Reproduce with the
-[browser instructions](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/experiments/vitriol/README.md).
+[browser instructions](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/experiments/vitriol/README.md).
 
 The earlier preview at `b2ba5cf36f1711a6f6d8cc8d8863a793b43f5da9` used
 the same example before the component-label and reservoir checks. The

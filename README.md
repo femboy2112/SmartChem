@@ -259,12 +259,13 @@ SmartChem 1.6.1 recognizes **25 reaction classes** (17 at 1.0.0, 20 at 1.1.0, 24
 "alcohols" and an independent structural witness that cross-checks it). Every coverage step since
 1.0 kept the **stable 1.x machine semantics** — wire schema ids, `semantic_digest`, verdict
 vocabulary and route digests are byte-invariant; only the version-bound `result_digest` /
-`tool_version` / implementation digest move. The exact release gate — merged-`main` SHA, hosted CI
-run, full-suite counts and artifact SHA-256 — is recorded in
-[`V1_6_RELEASE_GATE.md`](docs/research/V1_6_RELEASE_GATE.md) (earlier releases:
-[`V1_1_RELEASE_GATE.md`](docs/research/V1_1_RELEASE_GATE.md),
-[`V1_5_RELEASE_PROGRAM.md`](docs/research/V1_5_RELEASE_PROGRAM.md)); the hosted CI runs seven
-required jobs:
+`tool_version` / implementation digest move. The [1.6.1 release receipt](docs/research/vitriol/checks/versioned/README.md#published-161)
+records the merged commit, hosted results, artifacts, installation and historical
+replay limits. [V1_6_RELEASE_GATE.md](docs/research/V1_6_RELEASE_GATE.md)
+documents 1.6.0. Earlier gates include
+[V1_1_RELEASE_GATE.md](docs/research/V1_1_RELEASE_GATE.md) and
+[V1_5_RELEASE_PROGRAM.md](docs/research/V1_5_RELEASE_PROGRAM.md).
+Seven hosted jobs are required on main.
 
 - `test (3.10)` and `test (3.12)` run the OOM-safe suite via `scripts/run_suite.sh` with the
   optional RDKit and PySCF backends **absent**;
@@ -272,8 +273,7 @@ required jobs:
   it byte-identical to source;
 - a PySCF smoke job runs with PySCF 2.14.0 **present**.
 
-The full-suite and PySCF-smoke counts for this release are recorded in
-[`V1_6_RELEASE_GATE.md`](docs/research/V1_6_RELEASE_GATE.md).
+See the [core and PySCF counts for 1.6.1](docs/research/vitriol/checks/versioned/merged-ci-logs.json).
 
 There are **no xfails** — the last strict xfail (parallel interchange) was discharged by
 PR #79. Skips are environment-honest and never reported as passed: RDKit-gated CIP checks

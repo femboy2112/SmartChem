@@ -93,3 +93,42 @@ archive. [Four hosted builds](merged-build-jobs.json) reproduced the
 [clean matrix](merged-install.json) agreed in eight wheel and sdist
 installs. The [isolated wheel consumer](merged-wheel.txt) confirmed
 the six cases described above.
+
+## Published 1.6.1
+
+[GitHub release](https://github.com/femboy2112/SmartChem/releases/tag/v1.6.1)
+· [Notes](notes-161.md) · [Annotated tag and peeled commit](remote-tag161.txt)
+· [Public asset digests](published161.json). The tag points to
+`14dfec86a3f03237e134d2152019f32fb39e3f79`. No PyPI publication.
+
+The [nine merged CI jobs](merged-ci.json) passed. [Counts](merged-ci-logs.json)
+are 8,284 passes and 88 skips per core interpreter, 8,325 passes and 51
+skips in the PySCF environment. The standard sandbox jobs had 1,516 passes
+and 11 skips each. [SciPy warnings](merged-sandbox-warnings.json) numbered
+four on 3.10 and five on 3.12. The extra invalid subtraction was in BDF for
+the schedule-split control. The dedicated [science workflow](merged-science.json)
+ran the reference solver and history guards without skips. The separate
+sandbox is excluded from both maintenance packages.
+
+A third build using `--ref v1.6.1` matched the two post-merge exports.
+The first GitHub CLI upload returned HTTP 401 on the asset host and
+left no release. A subsequent upload of SHA256SUMS to the empty draft
+returned the same error. The [one-time Actions job](attach161.json) on a
+[separate release branch](https://github.com/femboy2112/SmartChem/blob/2f1cff932ad3b67618c940e74b3e87927912d37b/.github/workflows/attach-1.6.1.yml)
+rebuilt from that pinned main commit, checked the tag object, peeled
+commit, draft ID, empty asset list and four hashes before upload.
+This job did not publish. No workflow change went into the release or
+main. The draft was downloaded and matched locally before publication.
+
+After publication all four [downloaded files](downloaded161.txt) again
+matched the verified exports, including the manifest. The independent
+member comparison passed. A [clean 3.12 install from the public URL](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/docs/research/vitriol/checks/versioned/public161-url.log)
+and [isolated run](public161.txt) confirmed the version, 25 recognizers,
+absence of experimental modules, dependencies and all six replay probes.
+
+```bash
+out=$(mktemp -d)
+gh release download v1.6.1 --dir "$out" --repo femboy2112/SmartChem
+(cd "$out" && sha256sum -c SHA256SUMS)
+python docs/research/vitriol/checks/versioned/exports.py "$out" 14dfec86a3f03237e134d2152019f32fb39e3f79
+```

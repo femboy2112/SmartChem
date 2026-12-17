@@ -47,8 +47,8 @@ also passed all nine CI jobs. Their branches require a base update.
 for the integrated workbench. It adds a runnable example to the tested scientific
 source at `59b833f120f117bed30810d45875c5044d798572`. The preview is an
 integration target only. Merge code into main through individual PRs.
-[Verified exchange](checks/series/README.md) · [Lab guide](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/experiments/vitriol/README.md)
-· [Portable series](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/ensemble.md) · [Oxygen calculator](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/air/README.md).
+[Verified exchange](checks/series/README.md) · [Lab guide](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/experiments/vitriol/README.md)
+· [Portable series](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/docs/research/vitriol/ensemble.md) · [Oxygen calculator](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/docs/research/vitriol/air/README.md).
 The distribution on this branch still has the 1.6.0 development stamp.
 The public release is the separate tagged commit below.
 
@@ -86,17 +86,17 @@ The public release is the separate tagged commit below.
   passes with zero skips and four warnings per overlapping run.
 - **V1, V2, V4 and V5.** [#194](https://github.com/femboy2112/SmartChem/pull/194)
   at `9cf8361bd8d5eeddbc41bdc7bfd3d568440b8dec` is stacked on #191.
-  [Series controls](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/ensemble.md) cover interruption at a member or checkpoint,
+  [Series controls](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/docs/research/vitriol/ensemble.md) cover interruption at a member or checkpoint,
   a substituted tail, a forged and redigested trajectory, wrong runtime,
   duplicate members and copied checkpoints. Loaded notebook and formal
   provider code now refuse mismatched source files after import. See the
-  [compatibility draft](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/simulation-compatibility.md). It applies only to
+  [compatibility draft](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/docs/research/vitriol/simulation-compatibility.md). It applies only to
   experimental source. Replay previous examples at their original revisions.
   No remote compute service, user study or supported beta is claimed.
 - **V3.** [#193](https://github.com/femboy2112/SmartChem/pull/193)
   at `421a6ce88d7d523088526472744672675ddeadfa` bounds the published wet-air
   oxygen equation over a temperature and pressure box. A second implementation
-  checked [315 synthetic rectangles](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/air/challenge.json) from 30 points.
+  checked [315 synthetic rectangles](https://github.com/femboy2112/SmartChem/blob/72486323756be573601c8df9d82e23e17f853493/docs/research/vitriol/air/challenge.json) from 30 points.
   Five adversarial cases exposed a stale import and ambiguous CLI inputs.
   After repair 68 cases passed on each of 3.10 and 3.12. The separate
   [eight-source screen](empirical/oxygen/OXYGEN.md) located a repeated

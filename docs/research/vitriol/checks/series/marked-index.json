@@ -1,0 +1,109 @@
+{
+  "samples": [
+    {
+      "checked": {
+        "result_digest": "b4868c0d05b72c35223422cead45e9bd447fa13fe3206655281b6e9f63ba24ee",
+        "routes": 0,
+        "status": "INCOMPLETE",
+        "work": 2
+      },
+      "first_ns": 71399419,
+      "mode": "direct",
+      "peak_rss_KiB": 17408,
+      "repeated": {
+        "median_ns": 56914893,
+        "p95_ns": 71331500,
+        "raw_ns": [
+          44929040,
+          57082215,
+          43861202,
+          71331500,
+          68771541,
+          43524405,
+          66896726,
+          49285971,
+          56914893
+        ]
+      }
+    },
+    {
+      "checked": {
+        "result_digest": "b4868c0d05b72c35223422cead45e9bd447fa13fe3206655281b6e9f63ba24ee",
+        "routes": 0,
+        "status": "INCOMPLETE",
+        "work": 2
+      },
+      "first_ns": 47928988,
+      "mode": "indexed",
+      "peak_rss_KiB": 17280,
+      "repeated": {
+        "median_ns": 56385408,
+        "p95_ns": 72161687,
+        "raw_ns": [
+          56385408,
+          45004917,
+          72161687,
+          42232374,
+          64945411,
+          35529236,
+          63209755,
+          63762713,
+          45466000
+        ]
+      }
+    },
+    {
+      "checked": {
+        "result_digest": "2d3e08c99037ec93946f49940fdf7122da4af03ca2a7b66629a088031c8690a7",
+        "routes": 463,
+        "status": "EXHAUSTED",
+        "work": 9840
+      },
+      "first_ns": 861382716,
+      "mode": "direct",
+      "peak_rss_KiB": 21760,
+      "repeated": {
+        "median_ns": 832347373,
+        "p95_ns": 1068980094,
+        "raw_ns": [
+          841829461,
+          961691588,
+          1068980094,
+          914710603,
+          775085322,
+          751634363,
+          832347373,
+          720191317,
+          793056717
+        ]
+      }
+    },
+    {
+      "checked": {
+        "result_digest": "2d3e08c99037ec93946f49940fdf7122da4af03ca2a7b66629a088031c8690a7",
+        "routes": 463,
+        "status": "EXHAUSTED",
+        "work": 9840
+      },
+      "first_ns": 89738455,
+      "mode": "indexed",
+      "peak_rss_KiB": 17408,
+      "repeated": {
+        "median_ns": 81693512,
+        "p95_ns": 94602167,
+        "raw_ns": [
+          81693512,
+          94602167,
+          57414674,
+          72438920,
+          82772935,
+          83575894,
+          87208597,
+          56822408,
+          80004224
+        ]
+      }
+    }
+  ],
+  "source": "59b833f120f117bed30810d45875c5044d798572"
+}

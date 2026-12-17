@@ -12,3 +12,13 @@ vitriol/green 50044663342 665b7a0df5b37696d3da3f8d0a051f996a675c5f superseded by
 ✓ Request to cancel workflow 50044663342 submitted.
 vitriol/science-guard 50044788961 c521e519f4a9a7250e865c438eec35e257d54830 superseded by 50051251064 6ab81638f36d5425f3b1e90d91b8727f98bb58df
 ✓ Request to cancel workflow 50044788961 submitted.
+vitriol/charter-ledger 50051991637 6ed5c060df281f6232ec19642fff379d73b0af9d superseded by 50052115514 d5b3b91865a80b22e1e2506a234685e226f3889b
+✓ Request to cancel workflow 50051991637 submitted.
+vitriol/charter-ledger 50049243370 9af8883d419728fcff311d79543c1a31cbc29fa1 superseded by 50052115514 d5b3b91865a80b22e1e2506a234685e226f3889b
+✓ Request to cancel workflow 50049243370 submitted.
+vitriol/v0-oracle 50048312682 e53a3e4c7c01f2d900f6646f562d17fd9e1e36c6 superseded by 50052106158 f0ee7163ee69c28acb1a1696d673ba2191963ecc
+✓ Request to cancel workflow 50048312682 submitted.
+vitriol/air 50053726752 82db0560d9f48d2f94193011a4ea4b3a4122eeee superseded by 50055637460 421a6ce88d7d523088526472744672675ddeadfa
+✓ Request to cancel workflow 50053726752 submitted.
+vitriol/air 50053726530 82db0560d9f48d2f94193011a4ea4b3a4122eeee superseded by 50055637458 421a6ce88d7d523088526472744672675ddeadfa
+✓ Request to cancel workflow 50053726530 submitted.

@@ -6,7 +6,96 @@ is asserted here. [Current charter](../OPERATION_VITRIOL_2_0.md) ·
 [Launch instructions](../OPERATION_VITRIOL_ASTRA_LAUNCH.md) ·
 [Compatibility](../../../COMPATIBILITY.md).
 
-## Current integration
+## Current delivery
+
+**Source preview.** [Use this checkout](https://github.com/femboy2112/SmartChem/tree/46131e8ce7b23c524103eac9415359954d7ff151)
+for the integrated workbench. It adds a runnable example to the tested scientific
+source at `59b833f120f117bed30810d45875c5044d798572`. The preview is an
+integration target only. Merge code into main through individual PRs.
+[Verified exchange](checks/series/README.md) · [Lab guide](../../../experiments/vitriol/README.md)
+· [Portable series](ensemble.md) · [Oxygen calculator](air/README.md).
+The distribution on this branch still has the 1.6.0 development stamp.
+The public release is the separate tagged commit below.
+
+- **V0.** [#186](https://github.com/femboy2112/SmartChem/pull/186) at
+  `f0ee7163ee69c28acb1a1696d673ba2191963ecc` includes the charter merge.
+  Against the previous reviewed head e53a3e4 only the two charter files
+  differ. The three public wrong recognitions fulfill XXVI's reachability
+  discriminator. The [200 cases](checks/align/focused.txt) passed with zero
+  skips on the aligned head. Run the final batched command in the
+  [recognition dossier](v0/README.md). All 13 commands matched in all eight
+  [wheel and source installations](checks/align/install_matrix.json) across
+  CPython 3.10–3.13. [Isolated wheel replay](checks/align/wheel.txt) preserved
+  both released controls, reproduced all six fresh answers and rejected four
+  stale claims. The [trial hashes](checks/align/trial-SHA256SUMS) matched
+  across two clean builds. [Archive members](checks/align/contents.json)
+  agreed with e53a3e4 despite different build timestamps. These trial builds
+  must never be distributed as the release. [PR science](checks/align/pr-science.json)
+  and [direct science](checks/align/direct-science.json) passed. See the
+  [job logs](checks/third-review.json) for 79 designated and 1,562 sandbox
+  passes with zero skips and four warnings per overlapping run.
+- **V1, V2, V4 and V5.** [#194](https://github.com/femboy2112/SmartChem/pull/194)
+  at `9cf8361bd8d5eeddbc41bdc7bfd3d568440b8dec` is stacked on #191.
+  [Series controls](ensemble.md) cover interruption at a member or checkpoint,
+  a substituted tail, a forged and redigested trajectory, wrong runtime,
+  duplicate members and copied checkpoints. Loaded notebook and formal
+  provider code now refuse mismatched source files after import. See the
+  [compatibility draft](simulation-compatibility.md). It applies only to
+  experimental source. Replay previous examples at their original revisions.
+  No remote compute service, user study or supported beta is claimed.
+- **V3.** [#193](https://github.com/femboy2112/SmartChem/pull/193)
+  at `421a6ce88d7d523088526472744672675ddeadfa` bounds the published wet-air
+  oxygen equation over a temperature and pressure box. A second implementation
+  checked [315 synthetic rectangles](air/challenge.json) from 30 points.
+  Five adversarial cases exposed a stale import and ambiguous CLI inputs.
+  After repair 68 cases passed on each of 3.10 and 3.12. The separate
+  [eight-source screen](empirical/oxygen/OXYGEN.md) located a repeated
+  published freshwater series. Its exposed values, gas conditions, model
+  dependence, source rights and lack of raw worksheets leave it unqualified.
+  No model runs on those measured points. **EMP remains UNVERIFIED.**
+- **Combined evidence.** The [ten-file batched suite](checks/series/marked.txt)
+  at 59b833f passed [108 checks](checks/series/marked.xml) with zero skips.
+  [Restored, uninterrupted and replayed series](checks/series/roundtrip.txt)
+  gave byte-identical member files and checkpoints. The new
+  [timings](checks/series/marked-index.json) on this shared CPU measured
+  medians of 832.35 ms direct and 81.69 ms indexed on 9,840 attempts.
+  Peak RSS was 21,760 and 17,408 KiB respectively. Both returned all 463
+  ordered witnesses and the same output digest. At two attempts the same
+  incomplete result cost 56.91 and 56.39 ms. Previous slower small runs
+  remain in evidence. Leave direct evaluation as default.
+- **Release order.** [Main protection](checks/align/main-protection.json)
+  names seven required jobs. Start with the maintenance change alone.
+  Recheck every job, review and branch state before merging. Explicitly
+  verify the resulting main tree, push CI and dispatched science. Review
+  versioned artifacts and migration separately. Advance #187–189, #193
+  and the ledger on the updated base. Retarget #190 and #191 only after
+  #187 lands and #194 only after #191 lands. Run new checks after each
+  base change. Preserve the donor branches and the #116 deferral.
+
+### Repeat on the integrated revision
+
+Use an isolated 3.12 development environment. The series script creates a
+private temporary directory. Browser testing additionally needs Playwright
+and Chromium as described in the lab guide.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+PY="$(command -v python)" scripts/run_suite.sh tests/test_{principia_*,vitriol_*}.py
+python -m experiments.principia_marked_benchmark
+bash docs/research/vitriol/series/reproduce.sh
+python -m experiments.vitriol.e2e --out "$(mktemp -d)/screens"
+```
+
+### Earlier integrations
+
+The observations below retain their original commit coordinates.
+[Whole sandbox at 51deb42](checks/preview/science-receipt.json) passed
+1,691 cases and the overlapping 79 designated cases with no skips.
+[Install at 926d0cb](checks/oxygen/install.txt) passed the verified CLI
+example and the then-current oxygen query. [Browser](checks/oxygen/browser.json)
+gave no JavaScript errors. The [121 controls](checks/joint/integrated-air.txt)
+preceded the last source and unit guards. Do not reuse these older
+observations for current qualification.
 
 - **Charter merged.** [#185](https://github.com/femboy2112/SmartChem/pull/185)
   passed [nine CI jobs](checks/charter-ci.json). Main commit
@@ -16,7 +105,7 @@ is asserted here. [Current charter](../OPERATION_VITRIOL_2_0.md) ·
   carries this ledger and the roadmap update.
 - **Combined research snapshot.** Use
   [51deb42](https://github.com/femboy2112/SmartChem/tree/51deb42b6c23bfaecd5c7ef5ca560c11377fef41)
-  for the latest reviewed integration of #186–191. This separate source preview
+  for that integration of #186–191. This separate source preview
   preserves the test histories. Never merge that branch wholesale into main.
   [Pinned example, CLI checks and screenshots](https://github.com/femboy2112/SmartChem/blob/51deb42b6c23bfaecd5c7ef5ca560c11377fef41/docs/research/vitriol/checks/joint/README.md).
   The retained 1.6.0 stamp comes from the release line. Research checkouts are
@@ -153,7 +242,7 @@ before each run and retain every new failure.
 | ID | PARTIAL | #187. Preserve source and withheld-mark controls. Expand independent configuration cases before admitting a second provider. |
 | MAP | PARTIAL | #187. Check additional isotope, edit, and stereocenter permutations on independent incoming and outgoing maps. |
 | HISTORY | PARTIAL | #187, #190. Compare repeated and competing witnesses under multi-compartment joint stock. |
-| COMPAT | PARTIAL | #186. Repeat release-to-wheel verification after every source or version change. Write the simulation compatibility and migration contract. |
+| COMPAT | PARTIAL | #186. Repeat release-to-wheel verification after every source or version change. Test the draft migration policy on independent installations. |
 | SEARCH | PARTIAL | #187, #190. Check full route order, truncation prefix and work for a second audited provider. |
 | MODEL | PARTIAL | #191. Exercise schedule boundaries across every supported regime, including valid and out-of-domain alternatives. |
 | NUM | PARTIAL | #188, #191. Freeze intermediate times on a changing topology. The lab's doubled-step estimate supplies no enclosure. |
@@ -161,7 +250,7 @@ before each run and retain every new failure.
 | EMP | UNVERIFIED | #189. Guidone 2025 remains tier W. No new measured evaluation. Require independent pressure, uncertainty, replicates, provenance, frozen runner, controls and committed preregistration before evaluation. |
 | EVID | PARTIAL | #189, #191. Audit independence and recompute the verdict. A content digest alone cannot authenticate authorship. |
 | WORK | PARTIAL | #190. Retain slower cases. Check interrupted checkpoint restoration and memory on target hardware. No cloud dispatcher qualification. |
-| UI | PARTIAL | #191. Add full scenario coverage, pause and portable restart, a user study and distribution testing before beta. |
+| UI | PARTIAL | #191. Check interactive pause, cross-host restart, user studies and distribution before beta. |
 | RELEASE | BLOCKED | V0 and V6. Run complete batched core, optional backend, fresh matrix and science on the final candidate and merged main. Confirm reproducibility again at versioned source. |
 | REVIEW | PARTIAL | Recheck all adversarial controls on the final combination. Independent implementations here often share declarations and parsers. |
 

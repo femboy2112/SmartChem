@@ -1,19 +1,18 @@
 # SmartChem — current state
 
 > A one-page entry point to what works **today**, what is still research, and where to look next.
-> Released line: **v1.6.0**. Last reviewed for 1.6.0. For the stability contract see
+> Maintenance line **1.6.1**. Check [GitHub releases](https://github.com/femboy2112/SmartChem/releases) for published builds. For the stability contract see
 > [COMPATIBILITY.md](COMPATIBILITY.md); for the stage map see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Work in progress
+## Explore the virtual laboratory
 
-[OPERATION VITRIOL](docs/research/OPERATION_VITRIOL_2_0.md) defines the
-nonspatial 2.0 laboratory. The [execution ledger](docs/research/vitriol/STATUS.md)
-separates research branches from installed features. Public bounded requests
-on v1.6.0 reproduced false recognition of acetal formation and some
-oxoacid transformations. See the [V0 evidence](docs/research/vitriol/v0/README.md)
-before relying on affected readiness claims.
+The [research preview](https://github.com/femboy2112/SmartChem/tree/vitriol/research-preview)
+runs from source in a local browser. Start with carbonate exchange, change the activity
+model and compare the pH traces. The [VITRIOL execution ledger](docs/research/vitriol/STATUS.md)
+records source revisions, limitations, checks and the remaining gates. The 1.x package
+excludes these experiments. Independent physical validation remains unverified.
 
-## What works today (shipped in 1.6.0)
+## What works in the 1.6 line
 
 SmartChem is a bidirectional **chemical compiler** with an honest verifier:
 
@@ -34,9 +33,11 @@ SmartChem is a bidirectional **chemical compiler** with an honest verifier:
 CLI verbs (`smartchem` == `python -m smartchem`): `plan`, `decompile`, `recompile` (canonical),
 `compile` / `synthesize` (deprecated aliases of `recompile`), `audit`, `graph`.
 
-## What's released
+## Maintenance status
 
-**v1.6.0** — release commit `ac8bdde03893da8522efba04929da3fe29aa62a1`, `__version__ = "1.6.0"`.
+**1.6.1** corrects false recognition of masked carbonyls, oxoacid esters
+and malformed condensation witnesses. [Recheck affected records](docs/research/vitriol/V0_1_6_1.md).
+The previous release was v1.6.0 at `ac8bdde03893da8522efba04929da3fe29aa62a1`.
 Python 3.10–3.13, MIT. Distributed as **GitHub source + a release wheel/sdist** (with `SHA256SUMS`
 and a reproducibility manifest); **not** published to PyPI. Coverage line: 17 classes at 1.0.0 →
 20 at 1.1.0 → 24 at 1.5.0 → 25 at 1.6.0, all under the unchanged 1.x machine contract.
@@ -122,7 +123,7 @@ transport → verification**, each owning one authority, the digest it stamps, h
 
 ## Detailed records
 
-- [docs/research/OPERATION_XXV_HANDOFF.md](docs/research/OPERATION_XXV_HANDOFF.md) — the current research handoff (2.0-alpha status, tier-W holdout, open controls).
+- [docs/research/OPERATION_XXV_HANDOFF.md](docs/research/OPERATION_XXV_HANDOFF.md) — the XXV handoff (2.0-alpha status, tier-W holdout, open controls).
 - [docs/research/V1_7_DEHYDRATION_DEFER.md](docs/research/V1_7_DEHYDRATION_DEFER.md) — why 1.7.0 dehydration is deferred.
 - [docs/research/POST_3_0_LIBGIBSON_SYNTHESIS_EXPLORER_ROADMAP.md](docs/research/POST_3_0_LIBGIBSON_SYNTHESIS_EXPLORER_ROADMAP.md) — the planned post-3.0 explorer.
 - [ROADMAP.md](ROADMAP.md) — ranked next steps (see the **QUEUE** section).

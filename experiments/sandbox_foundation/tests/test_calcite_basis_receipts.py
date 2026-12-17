@@ -117,3 +117,31 @@ def test_one_conflicting_or_unlabelled_constant_blocks_a_consistency_claim():
         label = adm.source_domain_label([("cell", r) for r in reactions], 298.15)
         assert not label.startswith("SUPPORTED")
         assert "MIXED_OR_INCOMPLETE_BASIS" in label
+
+
+def test_builder_substitution_cannot_relabel_legacy_constants(monkeypatch):
+    real_builder = h.build_calcite_world
+
+    def substituted(*args, **kwargs):
+        return real_builder(*args, **dict(kwargs, standard_state_basis=LEGACY))
+
+    monkeypatch.setattr(h, "build_calcite_world", substituted)
+    with pytest.raises(api.SimulationSpecError, match="SOURCE_DOMAIN"):
+        api._BUILDERS["calcite_closed_dissolution"].claim_rungs(api.CalciteParams())
+
+
+def test_temperature_only_and_undeclared_bases_cannot_buy_a_verdict():
+    world, *_ = h.build_calcite_world()
+    r = world.compartments[0].system.reactions[0]
+    k = replace(r.rate_law.ksp, units="dimensionless", source="converted_to_molar")
+    law = replace(r.rate_law, ksp=k)
+    report = adm.source_domain([("cell", replace(r, rate_law=law))], 298.15)
+    assert report.verdict is None and report.basis is None
+    assert "temperature only" in report.label
+    assert "formula-domain" not in report.label
+    assert not adm.source_domain_label([("cell", r)], 310.0).startswith("SUPPORTED")
+    for basis in (None, [MOLAR], "molar"):
+        with pytest.raises(ValueError, match="standard_state_basis"):
+            h.build_calcite_world(standard_state_basis=basis)
+        with pytest.raises(api.SimulationSpecError, match="standard_state_basis"):
+            api.standard_state_verdict(api.CalciteParams(standard_state_basis=basis))

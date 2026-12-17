@@ -2,6 +2,9 @@
 
 **Research charter and audit · 2026-12-16 · not a release or promotion.**
 
+The [execution ledger](EXECUTION.md) records the implemented work, measured results, verification
+commands and remaining research obligations. This charter retains the original audit coordinates.
+
 ## Coordinates and evidentiary boundary
 
 | Source | Pinned state |

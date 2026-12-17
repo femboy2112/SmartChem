@@ -1,0 +1,14 @@
+{
+  "command": "python experiments/v0_9_5_baseline_freeze.py --check --quick --dump OUTPUT",
+  "dossier_commit": "68d35dc0f7a13a70a46516d94a8260123aa41f17",
+  "execution_code_commit": "76cad15",
+  "historical_drift_lines_per_checkout": 115,
+  "human_renders": 12,
+  "identical_historical_drift_lines": true,
+  "legacy_fixtures": 15,
+  "new_drift_keys": 0,
+  "normalized_sha256_both": "3919bd48067d489468080e860750c17f24a2ff718c1bb522a6ec9ed5508cdcde",
+  "refusal_cases": 15,
+  "schema": "smartchem.research.compatibility-comparison.v1",
+  "service_cases": 15
+}

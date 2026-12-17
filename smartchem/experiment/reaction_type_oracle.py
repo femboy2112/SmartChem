@@ -263,6 +263,17 @@ def _water():
     return _WATER_CACHE[0]
 
 
+def _is_condensation_water(molecule) -> bool:
+    """Require the actual neutral H–O–H graph used by the inverse witness.
+
+    The feasibility census only asks about formula and charge. An H–H–O
+    path passes that census but cannot witness a water-expelling reaction.
+    Check connectivity before stripping water from the recognition key.
+    """
+    from .feasibility import _is_water
+    return _is_water(molecule) and molecule.canonical() == _water().canonical()
+
+
 def _condensation_rederives(step, nucleophiles) -> bool:
     """INDEPENDENTLY re-derive an elementary dehydrative condensation from the step's OWN molecules (ISSUE-126 PhII).
 
@@ -293,9 +304,14 @@ def _condensation_rederives(step, nucleophiles) -> bool:
     ([[a-whole-set-count-classifier-is-fooled-by-non-locality]] [[a-verifier-that-cannot-verify-must-fail-closed]])
     """
     from ..smiles import resonance_identity
-    from .feasibility import _is_water
-    non_water_products = [m for m in getattr(step, "products", ()) if not _is_water(m)]
-    non_water_reactants = [m for m in getattr(step, "reactants", ()) if not _is_water(m)]
+    products = getattr(step, "products", ())
+    reactants = getattr(step, "reactants", ())
+    # With two non-water inputs and one non-water output, equal arity
+    # requires one net water while allowing unchanged spectator water.
+    if len(products) != len(reactants):
+        return False
+    non_water_products = [m for m in products if not _is_condensation_water(m)]
+    non_water_reactants = [m for m in reactants if not _is_condensation_water(m)]
     if len(non_water_products) != 1 or len(non_water_reactants) != 2:
         return False
     target = non_water_products[0]
@@ -1494,7 +1510,6 @@ def _imine_condensation(step) -> bool:
     mint nor block a vouch, and any error at any layer returns ``False`` -- honest demotion, never a spurious vouch.
     """
     from ..smiles import resonance_identity
-    from .feasibility import _is_water
     from ..imine_condensation import ImineCondensationEdge, IMINE_CONDENSATION_SCHEMA
     from ..diels_alder import is_closed_shell_neutral
 
@@ -1502,8 +1517,8 @@ def _imine_condensation(step) -> bool:
     products = tuple(getattr(step, "products", ()) or ())
     if len(reactants) != 2 or len(products) != 2:
         return False  # the elementary intermolecular condensation shape only
-    non_water_products = [m for m in products if not _is_water(m)]
-    non_water_reactants = [m for m in reactants if not _is_water(m)]
+    non_water_products = [m for m in products if not _is_condensation_water(m)]
+    non_water_reactants = [m for m in reactants if not _is_condensation_water(m)]
     # exactly one water EXPELLED (a product), none consumed (no water reactant), one imine product, two precursors
     if len(non_water_products) != 1 or len(non_water_reactants) != 2:
         return False
@@ -1776,7 +1791,7 @@ def _valence_upper_bound_sane(mol) -> bool:
     maximum closed-shell valence for its element, and the element must be known. Capped scission is valence-
     PRESERVING, not valence-SANE (it checks only relative valence; :class:`Molecule` carries no absolute valence),
     so a hypervalent fiction (a carbon at bond-order-sum 5) is preserved, not refused. This upper-bound check
-    rejects that fiction while ACCEPTING the charge-separated nitrate (N at degree 5 = max{3,5}), which the
+    rejects that fiction while ACCEPTING the charge-separated nitrate (N at bond sum 4), which the
     stricter exact-valence :func:`is_closed_shell_neutral` wrongly rejects (its terminal [O-] reads degree 1).
     (dalembert kill: a vouched valence-insane 'nitrate ester' walked through the dropped #132 gate.)"""
     from ..diels_alder import _CLOSED_SHELL_VALENCES
@@ -1791,45 +1806,115 @@ def _valence_upper_bound_sane(mol) -> bool:
     return True
 
 
-def _oxoacid_center(mol, z: int) -> bool:
-    """Is atom ``z`` (an N or P) a neutral-representation OXOACID centre -- bonded to >= 2 oxygens with at
-    least one oxo (=O) bond? Separates a genuine nitrate/phosphate (N/P with oxo) from a hydroxylamine
-    O-ether (N, no oxo) or a phosphite (P(III), no oxo)."""
-    o_count, has_oxo = 0, False
-    for b in getattr(mol, "bonds", ()):
-        other = b.j if b.i == z else (b.i if b.j == z else None)
-        if other is None:
+def _oxoacid_valence_sane(mol) -> bool:
+    """Check explicit-H precursor and product graphs for supported valences.
+
+    The neutral V1 carrier can encode a nitro/nitrate N at bond sum four
+    paired with one terminal O at one, or the neutral drawing with two
+    terminal oxo groups. Require these patterns also at spectator sites.
+    A bond sum of five alone admits a nitrogen with five single bonds.
+    This cannot determine individual charges, unpaired electrons or the
+    physical state of a valence-normal molecule.
+    """
+    from ..diels_alder import _CLOSED_SHELL_VALENCES
+
+    if mol.charge != 0 or not _valence_upper_bound_sane(mol):
+        return False
+    adjacency = _acyl_adjacency(mol)
+    degrees = [sum(order for _, order in adjacency.get(i, ())) for i in range(len(mol.atoms))]
+    exceptions = {i for i, atom in enumerate(mol.atoms) if degrees[i] not in _CLOSED_SHELL_VALENCES[atom]}
+    for i, atom in enumerate(mol.atoms):
+        if atom != "N" or degrees[i] not in (4, 5):
             continue
-        if mol.atoms[other] == "O":
-            o_count += 1
-            if getattr(b, "order", 1) >= 2:
-                has_oxo = True
-    return o_count >= 2 and has_oxo
+        neighbors = adjacency[i]
+        oxos = sum(mol.atoms[j] == "O" and order == 2 and degrees[j] == 2 for j, order in neighbors)
+        if len(neighbors) != 3 or oxos != degrees[i] - 3:
+            return False
+        if degrees[i] == 5:
+            continue
+        terminals = [j for j, _ in neighbors if mol.atoms[j] == "O" and degrees[j] == 1]
+        if len(terminals) != 1:
+            return False
+        exceptions.difference_update((i, terminals[0]))
+    return not exceptions
+
+
+def _orthophosphate_ligands(center, neighbors, atoms, adjacency) -> bool:
+    """A terminal oxo and three O–H or O–C arms at this phosphorus.
+
+    The first shell alone also describes peroxy acids and anhydrides.
+    Exclude a directly attached acyl-like carbon, including C=S and C=N.
+    A pre-existing aryl ester or a carbonyl farther down a chain is fine.
+    The newly formed ester still needs its own alkyl-carbon witness.
+    """
+    for oxygen, order in neighbors:
+        outside = [(n, o) for n, o in adjacency[oxygen] if n != center]
+        if order == 2:
+            if outside:
+                return False
+            continue
+        if len(outside) != 1 or outside[0][1] != 1:
+            return False
+        anchor = outside[0][0]
+        if atoms[anchor] == "H":
+            continue
+        if atoms[anchor] != "C" or any(o > 1 and atoms[n] != "C" for n, o in adjacency[anchor]):
+            return False
+    return True
 
 
 def _oxoacid_ester_loci(mol) -> tuple:
-    """The order-1 O-Z ester bonds of ``mol`` where Z in {N, P} is an oxoacid centre and the O is an ALKYL
-    ester oxygen (also bonded to a carbon) -- the single condensation locus a nitrate / phosphate ester forms.
-    Sulfur is EXCLUDED: the #111 sulfonate recognizer owns C-S oxoacid esters, so keeping Z in {N, P} here
-    makes the two recognizers provably disjoint (no cross-poach)."""
-    centers = {"N", "P"}
-    out = []
-    for b in getattr(mol, "bonds", ()):
-        if getattr(b, "order", 1) != 1:
+    """Candidate O–N/O–P cuts at a nitrate or orthophosphate-type alkyl ester.
+
+    The centre has only oxygen neighbours. The bridging oxygen connects it to
+    a saturated tetravalent carbon whose other neighbours are H or C. Checking
+    this at the cut excludes mixed acyl phosphates and masked carbonyls even
+    when a genuine ester elsewhere could satisfy a whole-molecule census.
+    """
+    from .feasibility import _carbon_bears_other_heteroatom, _is_sp3_nonaromatic_carbon
+
+    atoms = mol.atoms
+    adjacency = _acyl_adjacency(mol)
+    # The constitution carrier accepts both explicit nitrate charge separation
+    # and its valence-five drawing. Preserve both input representations.
+    center_orders = {"N": {(1, 1, 2), (1, 2, 2)}, "P": {(1, 1, 1, 2)}}
+    loci = []
+    for bond in sorted(mol.bonds):
+        i, j = bond.i, bond.j
+        if bond.order != 1 or "O" not in (atoms[i], atoms[j]):
             continue
-        ai, aj = mol.atoms[b.i], mol.atoms[b.j]
-        if "O" not in (ai, aj) or not ({ai, aj} & centers):
+        oxygen, center = (i, j) if atoms[i] == "O" else (j, i)
+        allowed_orders = center_orders.get(atoms[center])
+        if allowed_orders is None:
             continue
-        o_idx = b.i if ai == "O" else b.j
-        z_idx = b.j if o_idx == b.i else b.i
-        o_has_c = any(
-            mol.atoms[(bb.j if bb.i == o_idx else bb.i)] == "C"
-            for bb in mol.bonds
-            if (bb.i == o_idx or bb.j == o_idx) and (bb.j if bb.i == o_idx else bb.i) != z_idx
-        )
-        if o_has_c and _oxoacid_center(mol, z_idx):
-            out.append(b)
-    return tuple(out)
+        neighbors = adjacency[center]
+        if any(atoms[n] != "O" for n, _ in neighbors):
+            continue
+        if tuple(sorted(order for _, order in neighbors)) not in allowed_orders:
+            continue
+        if atoms[center] == "N" and any(len(adjacency[n]) != 1 for n, _ in neighbors if n != oxygen):
+            continue
+        if atoms[center] == "P" and not _orthophosphate_ligands(center, neighbors, atoms, adjacency):
+            continue
+        other_neighbors = [(n, order) for n, order in adjacency[oxygen] if n != center]
+        if len(other_neighbors) != 1 or other_neighbors[0][1] != 1:
+            continue
+        carbon = other_neighbors[0][0]
+        if len(adjacency[carbon]) != 4 or not _is_sp3_nonaromatic_carbon(carbon, atoms, adjacency):
+            continue
+        if not _carbon_bears_other_heteroatom(carbon, oxygen, atoms, adjacency):
+            loci.append(bond)
+    return tuple(loci)
+
+
+def _alcohol_acid_caps(scission) -> bool:
+    """Check the freshly reconstructed span, never a step's supplied centre.
+
+    The cut removes O-Z and O-H. Only O-H and O-Z caps restore the alcohol
+    and acid. The opposite pairing (O-O, Z-H) also conserves every valence.
+    """
+    center = scission.reaction_center()
+    return center.n_components == 1 and len(center.formed) == 2 and center.broken == center.formed
 
 
 def _oxoacid_ester(step) -> bool:
@@ -1845,33 +1930,32 @@ def _oxoacid_ester(step) -> bool:
 
     SCOPE / FAIL-CLOSED. Z in {N, P} ONLY (sulfur oxoacid esters are the #111 sulfonate recognizer's; sulfate
     esters are a separate deferred extension -- the disjoint scope is what keeps the two from cross-poaching).
-    The oxoacid-centre gate separates a genuine nitrate/phosphate from a hydroxylamine O-ether (N, no oxo) or a
-    phosphite (P(III), no oxo), which abstain. A nitrate's nitro group carries internal formal +/- yet is NET
-    neutral, which capped scission accepts; so -- unlike the C-X condensations -- this does NOT gate on the exact
-    ``is_closed_shell_neutral`` (its terminal [O-] reads degree 1 and would reject a genuine nitrate). Capped
-    scission is valence-PRESERVING, not valence-SANE, so soundness instead rests on an explicit UPPER-BOUND valence
-    gate (:func:`_valence_upper_bound_sane` -- rejects a hypervalent fiction, accepts the nitrate) PLUS the exact-
-    identity re-derivation match PLUS the oxoacid-centre gate. No matching cut, a budget-truncated enumeration, a
-    valence-insane species, or a non-canonicalising one all return False (honest coverage loss).
+    The cut is local to a nitrate or orthophosphate-type centre and an alkyl O, as checked by
+    :func:`_oxoacid_ester_loci`. Phosphonates, mixed acyl phosphates and aryl O are outside this class.
+    A nitrate's charge-separated representation is net neutral with a terminal O of degree 1. The
+    whole-carrier gate admits the paired N/O exception and requires supported valences elsewhere.
+    Capped scission preserves those valences.
+    A positive match requires an admissible cut and precursor identity match. If enumeration
+    ends before a matching witness is found, the recognizer abstains.
     """
     from ..smiles import resonance_identity
     from ..structure_descent import ScissionError, single_cut_capped_scissions
-    from .feasibility import _is_water
-    non_water_products = [m for m in getattr(step, "products", ()) if not _is_water(m)]
-    non_water_reactants = [m for m in getattr(step, "reactants", ()) if not _is_water(m)]
-    water_products = [m for m in getattr(step, "products", ()) if _is_water(m)]
-    if len(non_water_products) != 1 or len(non_water_reactants) != 2 or not water_products:
+    reactants = tuple(getattr(step, "reactants", ()))
+    products = tuple(getattr(step, "products", ()))
+    if len(reactants) != 2 or len(products) != 2 or any(_is_condensation_water(m) for m in reactants):
+        return False
+    non_water_products = [m for m in products if not _is_condensation_water(m)]
+    if len(non_water_products) != 1:
         return False
     ester = non_water_products[0]
-    # ABSOLUTE-valence sanity (dalembert kill): capped scission PRESERVES but never CHECKS valence, so a
-    # hypervalent fiction (a carbon at bond-order-sum 5) would otherwise re-derive and false-vouch.
-    if not (_valence_upper_bound_sane(ester) and all(_valence_upper_bound_sane(r) for r in non_water_reactants)):
+    # Capped scission preserves the supplied valence, even for an invalid graph.
+    if not all(_oxoacid_valence_sane(m) for m in (*reactants, ester)):
         return False
     loci = _oxoacid_ester_loci(ester)
     if not loci:
         return False
     try:
-        want = tuple(sorted(resonance_identity(r) for r in non_water_reactants))
+        want = tuple(sorted(resonance_identity(r) for r in reactants))
     except (NotImplementedError, TypeError, ValueError):
         return False
     try:
@@ -1880,7 +1964,7 @@ def _oxoacid_ester(step) -> bool:
         return False
     for cs in scissions:
         try:
-            if tuple(sorted(resonance_identity(p) for p in cs.products)) == want:
+            if _alcohol_acid_caps(cs) and tuple(sorted(resonance_identity(p) for p in cs.products)) == want:
                 return True  # the ester provably single-cut-disconnects into exactly the declared alcohol + oxoacid
         except Exception:
             continue
@@ -1917,7 +2001,6 @@ def _intramolecular_lactonization(step) -> bool:
     fault demotes -- an internal error can only make a step LESS recognized, never spuriously vouched."""
     from ..diels_alder import is_closed_shell_neutral
     from ..intramolecular_condensation import _lactonizes_to
-    from .feasibility import _is_water
     reactants = getattr(step, "reactants", ())
     if len(reactants) != 1:
         return False                                   # a lactonization has ONE precursor (it EXPELS water, never consumes it)
@@ -1926,7 +2009,7 @@ def _intramolecular_lactonization(step) -> bool:
     if target is None:
         return False
     byproducts = step.byproducts                       # the RHS minus one target instance (canonical-identity based)
-    if len(byproducts) != 1 or not _is_water(byproducts[0]):
+    if len(byproducts) != 1 or not _is_condensation_water(byproducts[0]):
         return False                                   # exactly one WATER coproduct -- a non-water coproduct (retro-DA) abstains
     if len(precursor.atoms) <= len(target.atoms):
         return False                                   # the precursor carries the lost water -> strictly LARGER (rank-increasing)

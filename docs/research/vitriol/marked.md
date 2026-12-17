@@ -87,3 +87,18 @@ PY=/workspace/venv/bin/python scripts/run_suite.sh tests/test_principia_{carrier
 # On an integration tree containing the V4 files pinned in the receipt
 PY=/workspace/venv/bin/python scripts/run_suite.sh tests/test_principia_{event_rank,history_capsule,observation}.py tests/test_vitriol_{index,marked_index}.py
 ```
+
+## Review on the 1.6.1 production base
+
+Source `ebf807bc77bc71260221dd302758aeb73775b543` includes the
+loaded-file drift control from #194 on top of
+`14dfec86a3f03237e134d2152019f32fb39e3f79`. If provider files change
+after import, generating a new implementation-bound receipt now fails.
+Restart from a clean checkout before issuing fresh receipts.
+
+The same [focused suite](marked161.txt) passed 116 tests without skips.
+The [RDKit check](marked161-reference.json) retained the same six cohorts
+and 1,273 within-cohort pair comparisons. Only the source digest changed.
+[History results](marked161-history.txt) use modeled events.
+These structural controls establish no physical rates or feasibility.
+The released package and its wire format are unchanged by this branch.

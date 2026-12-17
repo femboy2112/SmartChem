@@ -17,6 +17,10 @@ qualitative trends were visible during screening. Treat these families
 as previously encountered, including their supplements and reprints.
 No blinded cohort was opened. No comparison against SmartChem was made.
 
+A [separate ThermoML audit](THERMOML.md) screens 11,923 paired
+publication records, checks evaluator provenance and identifies two
+additional primary-method leads for review.
+
 ## Strongest unresolved transport lead
 
 [Bangert, Browncross and Omar (2026)](https://doi.org/10.1016/j.ohx.2026.e00776),
@@ -28,6 +32,8 @@ qualitatively. The archive [landing page](https://data.mendeley.com/datasets/z24
 and [file index](https://data.mendeley.com/public-api/datasets/z24ggxmg5f/files?folder_id=root&version=3)
 both returned HTTP 403 here. The DataCite record is accessible. Raw
 file contents, independent trial counts and per-run budgets are unknown.
+The university's [software tree](https://github.com/University-of-Sheffield-MEE/Modular-Open-Source-Stirred-Tank-Reactor/tree/15a0531035935a25fea1933e6cbb161a348f63ce)
+had no trial archive in its 56-entry recursive inventory.
 
 **Next discriminator.** Retrieve the v3 file inventory, then inspect
 only headers and protocol under `Test Data/Experiments`. Require linked
@@ -63,7 +69,9 @@ an independent, traceable parameter source and validity range.
   3–4 neon samples per experiment and measured Ne by isotope dilution.
   Room air and a preservative complicate a pure-water comparison.
   I could not establish a measured run-linked dry Ne fraction and
-  wet-gas correction with uncertainty. Isotope ratios alone do not
+  wet-gas correction with uncertainty. Section 2 uses Glueckauf (1951)
+  for the air standard. The authors discuss its shared uncertainty.
+  Isotope ratios alone do not
   determine elemental partial pressure. Separate direct Ne from the
   pressure-normalized form. The N₂ and Ar concentrations computed via
   O₂ ratios and García–Gordon oxygen solubility inherit that model.

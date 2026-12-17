@@ -1,0 +1,146 @@
+"""Optional browser qualification. Run from the source checkout with Playwright installed."""
+
+import argparse
+import json
+import shutil
+import tempfile
+from pathlib import Path
+from threading import Thread
+
+from playwright.sync_api import expect, sync_playwright
+
+from . import core
+from .server import LabServer
+
+
+def exercise(page, out):
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(75000)
+    expect.set_options(timeout=75000)
+    loc = page.locator
+
+    def download(name):
+        with page.expect_download() as result:
+            loc("#export").click()
+        path = out / name
+        result.value.save_as(path)
+        return path.read_bytes()
+
+    def run():
+        with page.expect_response("**/api/run") as response:
+            loc("#run").click()
+        expect(loc("#run")).to_be_enabled()
+        assert response.value.status == 200, response.value.text()
+        expect(loc("#failure")).to_be_hidden()
+
+    expect(loc("#plot svg")).to_be_visible()
+    first = download("davies.json")
+    checked = core.replay(core.decode(first))
+    assert checked["spec"] == core.demos()[0]["spec"]
+    original = loc("#record-id").inner_text()
+    assert checked["verification"]["record_sha256"][:12] in original
+    page.screenshot(path=out / "workbench.png", full_page=True)
+    for tab in ("phases", "balance", "evidence", "history"):
+        loc(f'[data-tab="{tab}"]').click()
+        expect(loc("#" + tab)).to_be_visible()
+    loc("#save").click()
+    loc("#fork").click()
+    loc("#model").select_option("ideal")
+    loc("#vessels input").first.fill("1.2")
+    run()
+    fork = core.decode(download("fork.json"))
+    assert fork["spec"]["volumes_L"]["A"] == 1.2
+    assert fork["spec"]["model"] == "ideal"
+    assert original in loc("#compared").inner_text()
+    loc("#clear").click()
+    loc("#notebook").click()
+    page.get_by_role("button", name="Compare", exact=True).click()
+    expect(loc("#comparison")).to_be_visible()
+    assert original in loc("#compared").inner_text()
+    loc("#replay").click()
+    expect(loc("#notice")).to_contain_text("Replay matched")
+    loc("#import").set_input_files(out / "davies.json")
+    expect(loc("#record-id")).to_have_text(original)
+    assert download("replayed.json") == first
+    fake = core.decode(first)
+    fake["verification"]["empirical"] = "PASS"
+    with page.expect_response("**/api/replay") as refused:
+        loc("#import").set_input_files(
+            {
+                "name": "fake.json",
+                "mimeType": "application/json",
+                "buffer": core.encode(fake),
+            }
+        )
+    assert refused.value.status == 422
+    expect(loc("#failure")).to_contain_text("replay mismatch")
+    assert download("preserved.json") == first
+    loc("#compiler").click()
+    expect(loc("#graph button").first).to_be_visible()
+    loc("#graph .arrow").first.click()
+    expect(loc("#graph-detail")).to_contain_text("Input atom")
+    page.screenshot(path=out / "graph.png", full_page=True)
+    assert loc("#route option").count() == 2
+    loc("#budget").select_option("3")
+    expect(loc("#search-status")).to_contain_text("INCOMPLETE")
+    assert loc("#route option").count() == 1
+    loc("#stock").select_option("no")
+    loc("#budget").select_option("12")
+    expect(loc("#search-status")).to_contain_text("EXHAUSTED")
+    assert loc("#route option").count() == 1
+    loc("#workbench").click()
+    loc("#preset").select_option("Closed calcite")
+    with page.expect_request("**/api/run"):
+        loc("#run").click()
+    loc("#cancel").click()
+    expect(loc("#notice")).to_contain_text("Canceled")
+    assert download("preserved-after-cancel.json") == first
+    for demo in core.demos()[1:]:
+        loc("#preset").select_option(demo["title"])
+        run()
+        record = core.decode(download(demo["title"] + ".json"))
+        assert record["spec"] == demo["spec"]
+    page.set_viewport_size({"width": 390, "height": 844})
+    expect(loc("#plot svg")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    page.screenshot(path=out / "mobile.png", full_page=True)
+    assert not errors, errors
+    return {
+        "initial": checked["verification"]["record_sha256"],
+        "fork": fork["verification"]["record_sha256"],
+        "screens": ["workbench.png", "graph.png", "mobile.png"],
+        "javascript_errors": errors,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--out", type=Path, help="retain outputs in a new directory")
+    args = ap.parse_args()
+    with (
+        tempfile.TemporaryDirectory() as tmp,
+        LabServer(0) as http,
+        sync_playwright() as pw,
+    ):
+        out = args.out or Path(tmp)
+        if args.out:
+            out.mkdir(parents=True)
+        thread = Thread(target=http.serve_forever)
+        thread.start()
+        try:
+            browser = pw.chromium.launch(
+                executable_path=shutil.which("chromium"), headless=True
+            )
+            page = browser.new_page(viewport={"width": 1390, "height": 1000})
+            page.goto(f"http://127.0.0.1:{http.server_port}/")
+            evidence = exercise(page, out)
+            print(json.dumps({"browser": browser.version, **evidence}, indent=2))
+            browser.close()
+        finally:
+            http.shutdown()
+            thread.join()
+
+
+if __name__ == "__main__":
+    main()

@@ -81,6 +81,14 @@ def exercise(page, out):
     loc("#graph .arrow").first.click()
     expect(loc("#graph-detail")).to_contain_text("Input atom")
     page.screenshot(path=out / "graph.png", full_page=True)
+    assert loc("#route option").count() == 2
+    loc("#budget").select_option("3")
+    expect(loc("#search-status")).to_contain_text("INCOMPLETE")
+    assert loc("#route option").count() == 1
+    loc("#stock").select_option("no")
+    loc("#budget").select_option("12")
+    expect(loc("#search-status")).to_contain_text("EXHAUSTED")
+    assert loc("#route option").count() == 1
     loc("#workbench").click()
     loc("#preset").select_option("Closed calcite")
     with page.expect_request("**/api/run"):

@@ -572,12 +572,29 @@ function renderResults() {
 }
 
 function workspace(formal) {
+  if (formal) message("failure", "");
   $("formal").hidden = !formal;
   $("lab").hidden = formal;
   $("compiler").setAttribute("aria-pressed", String(formal));
   $("workbench").setAttribute("aria-pressed", String(!formal));
 }
-function renderGraph(graph) {
+function renderSearch(sets) {
+  function choose() {
+    const item = sets.find(s => s.water === ($("stock").value === "yes")
+      && s.search.work_limit === Number($("budget").value));
+    const {search, routes} = item;
+    const menu = $("route");
+    menu.replaceChildren(...routes.map((r, i) => new Option(r.edges.map(e => e.label).join(" → "), i)));
+    menu.value = String(routes.length - 1);
+    $("search-status").textContent = search.status + " · " + search.work + " attempts · depth " + search.depth
+      + (search.status === "INCOMPLETE" ? " · More routes may exist." : " · Within this registry only.");
+    menu.onchange = () => renderGraph(routes[Number(menu.value)], search);
+    menu.onchange();
+  }
+  $("stock").onchange = $("budget").onchange = choose;
+  choose();
+}
+function renderGraph(graph, search) {
   const nodes = new Map(graph.nodes.map(n => [n.id, n]));
   const panel = $("graph"), inspector = $("graph-detail");
   $("graph-title").textContent = graph.title;
@@ -619,6 +636,8 @@ function renderGraph(graph) {
   });
   panel.append(make("h3", "Round trip · " + (graph.round_trip ? "Exact" : "Unresolved")),
     table(["Identity", "Initial count", "Final count"], graph.nodes.map(n => [n.label, graph.initial[n.id] ?? 0, graph.final[n.id] ?? 0])),
+    details("Minimum joint stock", graph.required),
+    details("Bounded search receipt", search),
     details("Complete formal record", graph));
   panel.querySelector("button").click();
 }
@@ -628,7 +647,7 @@ $("compiler").onclick = async () => {
   $("graph").textContent = "Checking the marked history…";
   setBusy(true);
   try {
-    renderGraph(JSON.parse(await fetchText("graph")));
+    renderSearch(JSON.parse(await fetchText("graph")));
   } catch {
     $("graph").textContent = "The marked demonstration is unavailable in this source tree.";
   } finally { setBusy(false); }

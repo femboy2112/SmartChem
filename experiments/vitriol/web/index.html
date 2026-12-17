@@ -120,6 +120,12 @@
         </div>
       </div>
       <p id="scope"></p>
+      <div class="graph-controls">
+        <label>Water in stock<select id="stock"><option value="yes">1 molecule</option><option value="no">None</option></select></label>
+        <label>Work limit<select id="budget"><option>12</option><option>3</option></select></label>
+        <label>Candidate history<select id="route"></select></label>
+        <span id="search-status" role="status"></span>
+      </div>
       <div class="graph-layout">
         <section id="graph" class="panel"></section>
         <section id="graph-detail" class="panel" aria-label="Selected identity or event" aria-live="polite"></section>

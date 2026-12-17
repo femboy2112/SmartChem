@@ -4,6 +4,34 @@ import json
 import sys
 
 
+def graphs():
+    """Controlled comparison of stock and budget on the same formal demand."""
+    from dataclasses import asdict
+
+    from experiments import vitriol_marked as compiler
+
+    variants = []
+    for water in (True, False):
+        start = {"acid": 1, "bicarbonate": 1}
+        end = {"lactate": 1, "carbonic": 1}
+        if water:
+            start["water"] = end["water"] = 1
+        for cap in (12, 3):
+            result = compiler.search(start, end, depth=2, work=cap)
+            if not compiler.verify_search(result, start, end, depth=2, work=cap):
+                raise ValueError("unverified formal search")
+            routes = []
+            for word in result.routes:
+                record = compiler.decompile(end, word)
+                if not compiler.verify(record, initial=start, marks=word):
+                    raise ValueError("unverified formal history")
+                routes.append(record)
+            variants.append(
+                {"water": water, "search": asdict(result), "routes": routes}
+            )
+    return variants
+
+
 def main():
     if sys.platform == "linux":
         import resource
@@ -17,9 +45,7 @@ def main():
 
     operation = sys.argv[1]
     if operation == "graph":
-        from experiments.vitriol_marked import demo
-
-        result = demo()
+        result = graphs()
     elif operation == "demos":
         result = core.demos()
     else:

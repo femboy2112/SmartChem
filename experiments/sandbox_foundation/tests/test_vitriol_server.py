@@ -75,3 +75,20 @@ def test_cancel_and_timeout_do_not_issue_records(monkeypatch):
     monkeypatch.setattr(server, "TIMEOUT", 0)
     with pytest.raises(TimeoutError):
         server.execute("run", b"{}")
+
+
+def test_interactive_graph_preserves_actual_work_and_incompleteness(monkeypatch):
+    from experiments import vitriol_marked
+    from experiments.vitriol import worker
+
+    variants = worker.graphs()
+    with_water, capped, dry, dry_capped = variants
+    assert [len(v["routes"]) for v in variants] == [2, 1, 1, 1]
+    assert with_water["search"]["work"] == 9
+    assert capped["search"]["status"] == "INCOMPLETE"
+    assert dry["search"]["status"] == "EXHAUSTED"
+    assert dry_capped["search"]["status"] == "INCOMPLETE"
+    assert with_water["routes"][0]["required"] != with_water["routes"][1]["required"]
+    monkeypatch.setattr(vitriol_marked, "verify_search", lambda *_args, **_kw: False)
+    with pytest.raises(ValueError, match="search"):
+        worker.graphs()

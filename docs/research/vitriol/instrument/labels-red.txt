@@ -4,14 +4,14 @@ ________________ test_liquid_reports_its_own_law[acetate-ideal] ________________
 experiments/sandbox_foundation/tests/test_vii_instrument.py:169: in test_liquid_reports_its_own_law
     assert v["boundary"]=="sealed"
 E   AssertionError: assert 'constant inl...erwise sealed' == 'sealed'
-E     
+E
 E     - sealed
 E     + constant inlet and first-order outlet of A, otherwise sealed
 _______________ test_liquid_reports_its_own_law[acetate-davies] ________________
 experiments/sandbox_foundation/tests/test_vii_instrument.py:169: in test_liquid_reports_its_own_law
     assert v["boundary"]=="sealed"
 E   AssertionError: assert 'constant inl...erwise sealed' == 'sealed'
-E     
+E
 E     - sealed
 E     + constant inlet and first-order outlet of A, otherwise sealed
 =========================== short test summary info ============================

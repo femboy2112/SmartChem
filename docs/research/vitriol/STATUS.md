@@ -12,7 +12,25 @@ replay, skips, warnings, the draft upload retry and download verification.
 **2.0-alpha is blocked.** No qualifying independent measurement.
 The lab is an experimental source checkout. The 1.x releases exclude it.
 
-[Latest integration checkpoint and exact outstanding checks](checks/queue/RESUME.md)
+## VITRIOL II · Current checkpoint
+
+[Continuation charter](../OPERATION_VITRIOL_II_2_STABLE_3_BETA.md) ·
+[Integration checks](checks/ii/README.md) · [Machine-readable gates](checks/ii/gates.json) ·
+[Older VITRIOL I queue](checks/queue/RESUME.md)
+
+Main includes #191 at af3590cf013ec903324f9d5c9a84cf851390fae4.
+The following new tools are **source-preview research**. Reproduce the first
+combined checkpoint at [a889031](https://github.com/femboy2112/SmartChem/tree/a889031826f91b390bdf511bd9c5aed910e20d41).
+Full integrated qualification remains pending. The [donor differential](provider/DONORS.md)
+preserves outstanding work on #183 and #184. No wholesale research merge.
+
+| Capability | Reproduction and limit |
+|---|---|
+| Formal identity and inventory | [Second provider](provider/README.md) and [#199](https://github.com/femboy2112/SmartChem/pull/199). Two locations and exact marked inverse witnesses. Unknown phase, feasibility, rate and map uniqueness. |
+| Spatial experiments | [Switched fields](field/README.md), [scene editor](scene/README.md), [closed aqueous projection](instrument/README.md). Build a grid and inspect each sampled cell and oriented face. Isothermal. |
+| Accuracy | [Piecewise-affine proof](trajectory/README.md) and [sampled tracer bounds](trajectory/field.md). No continuum, empirical or pH guarantee. |
+| Restart | [Private Linux journal](recovery/README.md) for complete vitriol/1 members. No mid-step restart. |
+| Empirical | [New source-family checks](empirical/ii/README.md). No eligible holdout, no scoring. |
 
 ## Run the lab
 
@@ -48,7 +66,7 @@ historical replay. All six new answers verified with exact replay. The
 changes and no unexplained changes on its corpus. The older historical
 check still reports 115 differences. No historical data was reset.
 
-## Integrated research
+## VITRIOL I · Historical integrated research
 
 Scientific source [cbc995a](https://github.com/femboy2112/SmartChem/tree/cbc995a3e120566e9a55b12b6c0416cd7931b204)
 has the production package of 14dfec8. Reproduce the [browser trial](checks/combined161/README.md)
@@ -144,18 +162,16 @@ validation unverified.
   changed receipt fields](checks/combined161/transition.json). Neither
   #165 nor #166 may be closed on the strength of branch-only results.
 
-## Integration order
+## Pending convergence
 
-Check [protection](checks/align/main-protection.json) and current main
-before merging. Check the new workbench and #190 against the merged
-compiler. #190 is at `ef00f43e03b213bf1a5f33b248667a45da0a82b7`.
-The [updated measurement](v4-aligned.json) preserved all 463 witnesses.
-Refresh #188, #189, #193, #196, #197 and [documentation #192](https://github.com/femboy2112/SmartChem/pull/192)
-as needed. Every base change needs renewed
-checks. The [first successful PR runs](checks/first-greens.json) apply
-only to their own commits. Keep the [superseded runs](checks/superseded.txt)
-out of the success counts. Preserve #183 and #184 for the remaining research.
-Keep #116 deferred.
+- Review #189 and the combined #196 on af3590c. Both science lanes passed.
+  Check protected CI, test-merge trees, freshness and main again before merging.
+- #197 and #188 share a tested kernel. #188 includes #197. Keep the joint
+  [comparison](checks/ii/compare.txt) and repeat after the base changes.
+- #193, #190 and #198 are refreshed on the same lab base. Use #192 for
+  the consolidated ledger. Confirm every required job before integration.
+- Preserve #116 and the 115-difference historical record. No 2.0 release,
+  3.0 designation or public package compatibility guarantee follows here.
 
 ## Stable acceptance matrix
 
@@ -165,18 +181,18 @@ before each run and retain every new failure.
 
 | Gate | State | Evidence above and next discriminator |
 |---|---|---|
-| ID | PARTIAL | #187. Preserve source and withheld-mark controls. Expand independent configuration cases before admitting a second provider. |
-| MAP | PARTIAL | #187. Check additional isotope, edit, and stereocenter permutations on independent incoming and outgoing maps. |
-| HISTORY | PARTIAL | #187, #190. Compare repeated and competing witnesses under multi-compartment joint stock. |
+| ID | PARTIAL | #187, #199. Extend independent controls beyond the two vetted families. |
+| MAP | PARTIAL | Label, chirality and role checks for both directions. Test residual symmetric alternatives. |
+| HISTORY | PARTIAL | Joint prefix controls in two locations. Extend to additional typed boundaries. |
 | COMPAT | PARTIAL | #186. Repeat release-to-wheel verification after every source or version change. Test the draft migration policy on independent installations. |
-| SEARCH | PARTIAL | #187, #190. Check full route order, truncation prefix and work for a second audited provider. |
+| SEARCH | PARTIAL | Direct enumeration and truncation parity on two sources. Verify combined distribution. |
 | MODEL | PARTIAL | #191. Exercise schedule boundaries across every supported regime, including valid and out-of-domain alternatives. |
-| NUM | PARTIAL | #188, #191. Freeze intermediate times on a changing topology. The lab's doubled-step estimate supplies no enclosure. |
+| NUM | PARTIAL | Switched sampled affine bounds. Require nonlinear and spatial controls for wider regimes. |
 | BAL | PARTIAL | #188, #191. Separate ledgered species, inferred solvent, charge approximations, projection and numerical corrections. |
-| EMP | UNVERIFIED | #189. Guidone 2025 remains tier W. No new measured evaluation. Require independent pressure, uncertainty, replicates, provenance, frozen runner, controls and committed preregistration before evaluation. |
+| EMP | UNVERIFIED | Independent eligibility remains unresolved. Preserve the weak calcite verdict and screen new primary records before preregistration. |
 | EVID | PARTIAL | #189, #191. Audit independence and recompute the verdict. A content digest alone cannot authenticate authorship. |
 | WORK | PARTIAL | #190. Retain slower cases. Check interrupted checkpoint restoration and memory on target hardware. No cloud dispatcher qualification. |
-| UI | PARTIAL | #191. Check interactive pause, cross-host restart, user studies and distribution before beta. |
+| UI | PARTIAL | Workbench, spatial and compiler workflows in Chromium. Cross-host restart and independent user reproduction pending. |
 | RELEASE | BLOCKED | V6 requires its own evidence. Run complete batched core, optional backend, fresh matrix and science on the final candidate and merged main. Confirm reproducibility again at versioned source. |
 | REVIEW | PARTIAL | Recheck all adversarial controls on the final combination. Independent implementations here often share declarations and parsers. |
 
@@ -191,3 +207,18 @@ failures. Only a qualified maintenance change can proceed to the version,
 golden-file, changelog and reproducible release review. Never reuse trial
 artifacts stamped 1.6.0. Stable 2.0 additionally requires the full charter
 matrix and genuine independent measurements in the claimed regimes.
+
+
+## Spatial beta acceptance matrix
+
+| Gate | State | Next discriminator |
+|---|---|---|
+| S-BASE | BLOCKED | Require qualified stable 2.0 and compatibility replay. |
+| S-GEOM | PARTIAL | Check dimensional geometry end to end with rendering, units, topology and event sides. |
+| S-MASS | PARTIAL | Extend the exact solid and reference cycle controls to independently audited per-step actual face ledgers. |
+| S-NUM | PARTIAL | Switched tracer enclosures, refinement and noncommutation tested. Qualify nonlinear projection scope. |
+| S-PHYS | PARTIAL | Independent review of bulk mixing and local speciation. No empirical spatial or thermal qualification. |
+| S-UI | PARTIAL | Verify joint source, rendering, signed traces and portable checkpoint restoration. |
+| S-WORK | PARTIAL | Measure full interactive budget, cancellation and restart with independent workload controls. |
+| S-EVID | PARTIAL | Review full provenance and untrusted input across every surface. |
+| S-RELEASE | BLOCKED | All preceding gates plus fresh installations, regressions and exact candidate checks required. |

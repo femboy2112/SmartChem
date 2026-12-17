@@ -2,6 +2,22 @@
 
 This source-only research workbench runs on your own computer. The 1.x package excludes it. The examples are synthetic scenarios under the repository's MIT licence. They use model constants and provenance from the [sandbox](../sandbox_foundation/README.md). No remote chemistry service, physical instrument or external rendering library is involved.
 
+## New in the VITRIOL II source preview
+
+After starting the server, choose **Spatial** for a [grid and valve experiment](../../docs/research/vitriol/scene/README.md).
+Try the closed [aqueous experiment](../../docs/research/vitriol/instrument/README.md),
+switch between ideal and Davies, then inspect both definitions of pH.
+The tracer demonstration uses declared illustrative rates. For its
+[sampled error bound](../../docs/research/vitriol/trajectory/field.md), run
+`python -m experiments.vitriol field-bound tracer-record.json` on the exported tracer record.
+
+In **Compiler**, select **Fumarate and water**. Change the oxygen label,
+handedness, source location and operation. Try removing water or setting
+the search budget to zero. Export the verified formal record and use
+**Replay file** in the same panel. This [formal provider](../../docs/research/vitriol/provider/README.md)
+makes no feasibility or physical prediction. The [Linux recovery guide](../../docs/research/vitriol/recovery/README.md)
+covers pinned multi-experiment plans and journal migration.
+
 ## First run
 
 From a checkout containing this directory, use CPython 3.12 and a fresh environment.

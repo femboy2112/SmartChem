@@ -5,17 +5,17 @@ _____________________ test_cross_schema_and_formal_worker ______________________
     def test_cross_schema_and_formal_worker():
         from experiments.vitriol.server import execute
         from experiments import vitriol_provider as vp
-    
+
         data = vp.encode(vp.example())
 >       record = execute("formal-run", data)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-experiments/sandbox_foundation/tests/test_vii_instrument.py:84: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/sandbox_foundation/tests/test_vii_instrument.py:84:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 experiments/vitriol/server.py:45: in execute
     return _supervise(cmd, stream, env, deadline, cancelled)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 cmd = ['/workspace/venv/bin/python', '-m', 'experiments.vitriol.worker', 'formal-run']
 stream = <_io.BufferedRandom name=11>

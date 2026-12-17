@@ -1,0 +1,66 @@
+3f863480153e3e1a473d3cb868f68c93374ed976
+Python 3.12.14
+ruff 0.17.7
+All checks passed!
+........................................................................ [ 64%]
+........................................                                 [100%]
+112 passed in 27.00s
+{
+  "fixture": "modeled-events-only",
+  "queries": {
+    "first_edge": {
+      "marks": [
+        "join"
+      ],
+      "retained_states": 2,
+      "status": "LIFTED",
+      "verification": "VALID",
+      "work": 3
+    },
+    "lawful": {
+      "marks": [
+        "join",
+        "reduce-six"
+      ],
+      "retained_states": 3,
+      "status": "LIFTED",
+      "verification": "VALID",
+      "work": 5
+    },
+    "second_edge": {
+      "marks": [
+        "reduce-five"
+      ],
+      "retained_states": 2,
+      "status": "LIFTED",
+      "verification": "VALID",
+      "work": 4
+    },
+    "spurious": {
+      "retained_states": 2,
+      "status": "IMPOSSIBLE",
+      "support_sizes": [
+        1,
+        1,
+        0
+      ],
+      "verification": "VALID",
+      "work": 5
+    }
+  },
+  "recognized_classes": [
+    "Diels-Alder [4+2] cycloaddition (all-carbon diene + alkene dienophile -> cyclohexene adduct)",
+    "hydrogenation (partial bond-order edit, precursor + H2 -> saturated; one unsaturation reduced)",
+    "hydrogenation (partial bond-order edit, precursor + H2 -> saturated; one unsaturation reduced)"
+  ],
+  "schema": "smartchem.research/history-receipt-v1",
+  "source_digest": "48b65a5eddfc5b68f0610f171e8fe61641d9bbeaa15f9162d68cfaf1bb841f79"
+}
+PYTHONHASHSEED 0
+dc14ac8574a02f01c0fa640c7f169cdde68dcb651ff7cde1dd2432622ada1e2d 1377b6545cf5597b2f651ea11b791e27f5653f2fb51d30a61781208d64866ae0
+SearchResult(status='EXHAUSTED', work=12, routes=(('direct',), ('donate', 'accept')), request_digest='64b60a02daa74fa0806cabfa7d0edee89716bb14855d48fbb68fbf7ef0c2c9cc', work_limit=100, depth=3, source_digest='dc14ac8574a02f01c0fa640c7f169cdde68dcb651ff7cde1dd2432622ada1e2d')
+verify_search True
+PYTHONHASHSEED 912
+dc14ac8574a02f01c0fa640c7f169cdde68dcb651ff7cde1dd2432622ada1e2d 1377b6545cf5597b2f651ea11b791e27f5653f2fb51d30a61781208d64866ae0
+SearchResult(status='EXHAUSTED', work=12, routes=(('direct',), ('donate', 'accept')), request_digest='64b60a02daa74fa0806cabfa7d0edee89716bb14855d48fbb68fbf7ef0c2c9cc', work_limit=100, depth=3, source_digest='dc14ac8574a02f01c0fa640c7f169cdde68dcb651ff7cde1dd2432622ada1e2d')
+verify_search True

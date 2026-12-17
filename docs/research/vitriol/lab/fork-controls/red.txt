@@ -1,0 +1,23 @@
+127.0.0.1 - - [17/Dec/2026 16:31:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:31:33] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:31:33] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:31:33] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:31:33] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:31:34] "GET /api/demos HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:31:37] "POST /api/run HTTP/1.1" 200 -
+original {'notice': None, 'comparison': None, 'record-id': 'davies · 00bed828938b', 'description': 'Compare acid and bicarbonate speciation across two liquid cells with a shared headspace.', 'model': 'davies', 'title': 'Carbonate exchange', 'failure': None}
+127.0.0.1 - - [17/Dec/2026 16:31:39] "POST /api/run HTTP/1.1" 200 -
+after fork {'notice': None, 'comparison': 'Current ideal · 91b7f37cd81c vs baseline davies · 00bed828938b · dashed\nClear comparison', 'record-id': 'ideal · 91b7f37cd81c', 'description': 'Compare acid and bicarbonate speciation across two liquid cells with a shared headspace.', 'model': 'ideal', 'title': 'Carbonate exchange', 'failure': None}
+export keys dict_keys(['result', 'spec', 'verification']) dict_keys(['disposition', 'empirical', 'endpoint_differences_mol', 'observation', 'record_sha256', 'reference_scope', 'refined_run_digest', 'runtime', 'schema', 'solver', 'source_sha256', 'spec_sha256', 'state_error_estimate_mol', 'state_error_method', 'uncertainty'])
+unsaved edit {'notice': 'Draft changed. Plots and record tools still refer to ideal · 91b7f37cd81c.', 'comparison': 'Current ideal · 91b7f37cd81c vs baseline davies · 00bed828938b · dashed\nClear comparison', 'record-id': 'ideal · 91b7f37cd81c', 'description': 'Compare acid and bicarbonate speciation across two liquid cells with a shared headspace.', 'model': 'davies', 'title': 'Carbonate exchange', 'failure': None}
+127.0.0.1 - - [17/Dec/2026 16:31:43] "POST /api/replay HTTP/1.1" 200 -
+after replay {'notice': 'Replay matched ideal · 91b7f37cd81c.', 'comparison': None, 'record-id': 'ideal · 91b7f37cd81c', 'description': 'Compare acid and bicarbonate speciation across two liquid cells with a shared headspace.', 'model': 'ideal', 'title': 'Carbonate exchange', 'failure': None}
+127.0.0.1 - - [17/Dec/2026 16:31:46] "POST /api/run HTTP/1.1" 200 -
+after deleting membrane phase {'notice': None, 'comparison': None, 'record-id': 'ideal · 5cfd12d6dad9', 'description': 'Isolate the liquids, then enable selective exchange and gas export.', 'model': 'ideal', 'title': 'Membrane switch', 'failure': None}
+schedule [{'duration_s': 3, 'n_steps': 5, 'name': 'Isolated', 'transport_mode': 'closed', 'vented': False}]
+{'comparison_export': False, 'baseline_survives': False, 'dirty_edit_survives': False, 'omitted_membrane_absent': False}
+Traceback (most recent call last):
+  File "/workspace/scratch/frontend/red-fork.py", line 47, in <module>
+    assert all(controls.values())
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

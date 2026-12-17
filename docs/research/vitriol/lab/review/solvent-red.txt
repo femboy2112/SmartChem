@@ -1,0 +1,47 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_____________ test_vented_solvent_change_does_not_count_gas_twice ______________
+
+    def test_vented_solvent_change_does_not_count_gas_twice():
+        s = small()
+        s["schedule"][0]["vented"] = True
+        phase = core.run(s)["result"]["receipts"][0]
+        flux = phase["external_flux"]
+        raw = phase["raw_material_change"]
+        assert flux["O"] < -1e-6
+        assert flux["O"] == pytest.approx(2 * flux["C"], abs=1e-15)
+        assert phase["reservoir_exchange"]["O"] == raw["O"]  # inclusive legacy field
+>       water = phase["implicit_water"]["inferred_after_start_mol"]
+                ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'implicit_water'
+
+experiments/sandbox_foundation/tests/test_vitriol_lab.py:203: KeyError
+____________ test_solvent_projection_precedes_first_frame_only_once ____________
+
+    def test_solvent_projection_precedes_first_frame_only_once():
+        s = small()
+        for entry in s["initial"]:
+            entry["amount_mol"] = 0.0
+        s["schedule"].append(dict(s["schedule"][0], name="Second"))
+        result = core.run(s)["result"]
+        first, second = result["receipts"]
+>       projection = first["implicit_water"]["start_projection_mol"]
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'implicit_water'
+
+experiments/sandbox_foundation/tests/test_vitriol_lab.py:216: KeyError
+_________________ test_explicit_water_has_no_inferred_exchange _________________
+
+    def test_explicit_water_has_no_inferred_exchange():
+        s = core.demos()[2]["spec"]
+        s["schedule"][0]["n_steps"] = 2
+>       assert core.run(s)["result"]["receipts"][0]["implicit_water"] is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'implicit_water'
+
+experiments/sandbox_foundation/tests/test_vitriol_lab.py:228: KeyError
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vitriol_lab.py::test_vented_solvent_change_does_not_count_gas_twice
+FAILED experiments/sandbox_foundation/tests/test_vitriol_lab.py::test_solvent_projection_precedes_first_frame_only_once
+FAILED experiments/sandbox_foundation/tests/test_vitriol_lab.py::test_explicit_water_has_no_inferred_exchange
+3 failed, 45 deselected in 4.45s

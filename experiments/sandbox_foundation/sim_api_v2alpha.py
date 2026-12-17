@@ -609,6 +609,9 @@ class PhaseReceipt:
     declared_kinetic_tier: str
     material_balance_closed: bool
     positivity_held: bool
+    positivity_verdict: str
+    positivity_resolution_limited: bool
+    negative_minima: MappingProxyType
     min_inventory: float
     component_resolution: MappingProxyType
     component_max_residual: MappingProxyType
@@ -804,7 +807,10 @@ def compute_validation_ladder(spec: SimulationSpec, structural, receipts, frames
     rc = tuple(receipts)
     structural_holds = bool(structural is not None and structural["holds"] is True)
     certified = bool(rc) and all(r.execution_identity_certified for r in rc)
-    closed = bool(rc) and all(r.material_balance_closed and r.positivity_held for r in rc)
+    closed = bool(rc) and all(r.material_balance_closed and r.positivity_held
+                              and not r.positivity_resolution_limited
+                              and r.admitted_tier not in ("REFUSED", "OUT_OF_DOMAIN")
+                              and r.structural_tier == "STRUCTURALLY_CONSERVING" for r in rc)
     unresolved = sorted({c for r in rc for c in r.numerically_unresolved_components})
     frames_ck = frames_conservation_check(spec, rc, frames)
     exe_ok = structural_holds and certified and closed and not unresolved and frames_ck["holds"]
@@ -844,6 +850,9 @@ def _phase_receipt(name: str, traj) -> PhaseReceipt:
         phase=name, admitted_tier=rc.admitted_tier, structural_tier=rc.structural_tier,
         declared_kinetic_tier=rc.declared_kinetic_tier, material_balance_closed=bool(rc.material_balance_closed),
         positivity_held=bool(rc.positivity_held), min_inventory=float(rc.min_inventory),
+        positivity_verdict=rc.positivity_verdict,
+        positivity_resolution_limited=bool(rc.positivity_resolution_limited),
+        negative_minima=_freeze_map(dict(rc.negative_minima)),
         component_resolution=_freeze_map(dict(rc.component_resolution)),
         component_max_residual=_freeze_map({k: float(v) for k, v in rc.component_max_residual.items()}),
         component_tolerance=_freeze_map({k: float(v) for k, v in rc.component_tolerance.items()}),

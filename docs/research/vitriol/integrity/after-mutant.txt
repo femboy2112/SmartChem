@@ -1,0 +1,22 @@
+verify_hashes: FAIL -- pinned bytes or the pinned solver distribution do not match
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/PREREGISTRATION.md
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/PREREGISTRATION_FACTORIAL.md
+FAIL experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/S6B_FACTORIAL_VERDICT.md  [SHA256_MISMATCH]
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/S6_NA_PAIR_ABLATION_NOTES.md
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_---.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_--C.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-BC.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A--.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A-C.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_AB-.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_ABC.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.nopairs.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/result_s6_na_pair_ablation.json
+FAIL experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/result_s6b_factorial.json  [MISSING]
+OK   experiments/sandbox_foundation/benchmarks/measured_buffers_xxiii/CONVENTION_BRIDGE_VERDICT.md
+OK   experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/db/pitzer.dat
+FAIL experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/result_pitzer_anomaly_xxiv.json  [SHA256_MISMATCH]
+OK   experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/phreeqc.dat
+OK   experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/wateq4f_PWN.dat

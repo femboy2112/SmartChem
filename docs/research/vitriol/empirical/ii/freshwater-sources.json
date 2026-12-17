@@ -1,0 +1,30 @@
+{
+  "labasque.pdf": {
+    "sha256": "30df944d803b1aaf655b66446f67008fd91e98f3ea93f34d2e37c0038235c390",
+    "url": "https://archimer.ifremer.fr/doc/2004/publication-1694.pdf"
+  },
+  "minke.pdf": {
+    "sha256": "f08c579766c2976ce77014cbc771e4cc596e1aa9dc702cc0c09f82f85a287fec",
+    "url": "https://repository.oceanbestpractices.org/server9/api/core/bitstreams/9d3f3f0f-13c3-49c0-950b-461b71356cf6/content"
+  },
+  "oregon.json": {
+    "sha256": "d81a19ad5f53767cc94037288c8015f7c87f39d4108e5de1c5dd4131ba98945f",
+    "url": "https://api.datacite.org/dois/10.5066/p1e6gbrs"
+  },
+  "pai.xml": {
+    "sha256": "ac73405abcc4ce60d8e57db142f1cf3853a867b0be6d3d323d5aea0e85312616",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11603272.1/PMC11603272.1.xml"
+  },
+  "pensieri.xml": {
+    "sha256": "c40a478591c29392d2a8474001f430977731249651daeb0fbfd0a7712869a5ac",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4883393.1/PMC4883393.1.xml"
+  },
+  "salvetat.pdf": {
+    "sha256": "a88e640465195bc946c104709d89df07eb9f83b4770d61e6a98234d0e2a70635",
+    "url": "https://archimer.ifremer.fr/doc/00479/59094/61732.pdf"
+  },
+  "usgs.pdf": {
+    "sha256": "5945ef22b6b1a708f84f52041253086a0b1437d5a4aebe4b5d72b9f52a21ff5e",
+    "url": "https://water.usgs.gov/water-resources/memos/documents/WQ.2011.03.pdf"
+  }
+}

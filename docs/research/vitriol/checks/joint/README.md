@@ -1,7 +1,7 @@
 # Reproduce the preview
 
 [Exchange record](exchange.json) is the unedited output from the CLI at
-`1ead836cf65ee010212900aea7740fb70acf451d`. The research preview adds
+`09521c18e7c5fa250b98f6027ac9d2f338bc770b`. The research preview adds
 documentation without changing the scientific source stamp. The record
 uses assumed parameters. All calculations are synthetic. Empirical validation
 is UNVERIFIED. This file was produced on Linux x86-64 using CPython 3.12.14,
@@ -16,13 +16,13 @@ t=$(mktemp -d)
 python -m experiments.vitriol demo 1 > "$t/input.json"
 python -m experiments.vitriol run "$t/input.json" > "$t/output.json"
 python -m experiments.vitriol replay "$d/exchange.json" \
-  --pin 5fdc32d937663b27236ea2ad7a1b52b6c3698a65f0ebb8e54d684ce43965e97c > "$t/replay.json"
+  --pin 9ce1ec4e69e8f5653e14162bd022221580baa239f56c79c46bdecb4970f2ec85 > "$t/replay.json"
 cmp "$d/exchange.json" "$t/output.json"
 cmp "$d/exchange.json" "$t/replay.json"
 ```
 
 The byte hash of the CLI file including its newline is
-`eced5ecd4fe527d65b30f12eedb4fea3b5a13d932ad36dbc0196d11edc2a2085`.
+`47f6b66e175a1baaf9037de39a4cd9695723569f7c64eff722385724817dab5c`.
 The pin passed to replay identifies the content excluding the record digest
 field. These are different checks. Neither authenticates the file's author.
 The browser and CLI produced the same record pin. Cross-platform numerical
@@ -33,3 +33,10 @@ create a new record under the current versions.
 [Workbench](workbench.png) · [Compiler](graph.png) · [Mobile](mobile.png).
 The 422 entry is the expected forged-record refusal. Reproduce with the
 [browser instructions](../../../../../experiments/vitriol/README.md).
+
+The earlier preview at `b2ba5cf36f1711a6f6d8cc8d8863a793b43f5da9` used
+the same example before the component-label and reservoir checks. The
+specification and full modeled output compared equal. Only the source and
+record digests changed. Keep records with their matching source. The
+[earlier CLI file hashes](cli-files.txt) and [archive verification](initial-archive.json)
+refer to that earlier code.

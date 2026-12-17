@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="/favicon.ico">
+  <title>SmartChem · Virtual laboratory</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand">
+        <img alt="" src="/favicon.ico" width="34" height="38">
+        SmartChem
+      </div>
+      <nav aria-label="Laboratory">
+        <button id="workbench" aria-pressed="true" data-icon="lab">Workbench</button>
+        <button id="compiler" aria-pressed="false" data-icon="network">Compiler</button>
+      </nav>
+      <div class="actions">
+        <button id="open" data-icon="import">Import</button>
+        <input id="import" type="file" accept="application/json,.json" hidden>
+        <button id="notebook" data-icon="book">Notebook</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <noscript>This workbench requires local JavaScript. The Python and command-line interfaces are also available.</noscript>
+    <div id="failure" role="alert" hidden></div>
+    <div id="lab">
+      <div class="heading">
+        <div>
+          <div class="kicker">Virtual experiment <span class="tag">Research</span></div>
+          <h1 id="title">Loading laboratory…</h1>
+        </div>
+        <div class="actions" id="tools">
+          <button id="jump" class="primary">Setup</button>
+          <button id="fork" data-icon="fork" disabled>Fork</button>
+          <button id="replay" data-icon="replay" disabled>Replay</button>
+          <button id="save" data-icon="save" disabled>Save</button>
+          <button id="export" data-icon="export" disabled>Export</button>
+        </div>
+      </div>
+      <div class="layout">
+        <aside class="panel">
+          <form id="editor">
+            <fieldset id="inputs" disabled>
+              <div class="row">
+                <h2>Experiment setup</h2>
+                <button type="button" id="reset" class="link" data-icon="reset">Reset</button>
+              </div>
+              <label>System
+                <select id="preset"></select>
+              </label>
+              <p id="description"></p>
+              <div class="pair">
+                <label>Model<select id="model"></select></label>
+                <label>Integrator<select id="scheme">
+                  <option value="strang">Strang</option><option value="lie">Lie</option>
+                </select></label>
+              </div>
+              <div id="vessels"></div>
+              <div id="schedule"></div>
+            </fieldset>
+            <div class="run-actions">
+              <button type="submit" id="run" class="primary" data-icon="play" disabled>Run experiment</button>
+              <button type="button" id="cancel" data-icon="stop" hidden>Cancel</button>
+            </div>
+          </form>
+        </aside>
+        <section aria-label="Observations" id="observations" tabindex="-1">
+          <p id="notice" role="status" aria-live="polite">Connecting to the local solver…</p>
+          <div id="results" hidden>
+            <div id="comparison" hidden>
+              <span id="compared"></span>
+              <button id="clear" class="link">Clear comparison</button>
+            </div>
+            <div class="panel">
+              <div class="tabs" role="group" aria-label="Result views">
+                <button data-tab="history" data-icon="plot" aria-pressed="true">Time series</button>
+                <button data-tab="phases" data-icon="layers" aria-pressed="false">Phases</button>
+                <button data-tab="balance" data-icon="balance" aria-pressed="false">Conservation</button>
+                <button data-tab="evidence" data-icon="page" aria-pressed="false">Evidence</button>
+              </div>
+              <section id="history" class="view">
+                <div class="row">
+                  <select id="metric" aria-label="Observable"></select>
+                  <button id="series" data-icon="settings">Traces</button>
+                </div>
+                <div id="plot"></div>
+                <div class="row frame">
+                  <label for="frame">Frame <span id="index"></span></label>
+                  <input type="range" id="frame" min="0" step="1">
+                  <output id="time" for="frame"></output>
+                </div>
+                <div id="legend"></div>
+                <p id="sample-note"></p>
+              </section>
+              <section id="phases" class="view" hidden></section>
+              <section id="balance" class="view" hidden></section>
+              <section id="evidence" class="view" hidden></section>
+            </div>
+            <div class="panel" id="diagnostics"></div>
+            <div class="row footnote">
+              <span>Modeled output · No empirical qualification</span>
+              <span id="record-id"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <section id="formal" hidden>
+      <div class="heading">
+        <div>
+          <div class="kicker">Formal candidate <span class="tag">Research</span></div>
+          <h1 id="graph-title">Marked history</h1>
+        </div>
+      </div>
+      <p id="scope"></p>
+      <div class="graph-layout">
+        <section id="graph" class="panel"></section>
+        <section id="graph-detail" class="panel" aria-label="Selected identity or event" aria-live="polite"></section>
+      </div>
+    </section>
+    <footer>SmartChem · Local research workbench · Simulation only · No equipment connection</footer>
+  </main>
+
+  <dialog id="library" aria-labelledby="library-title">
+    <div class="row">
+      <h2 id="library-title">Notebook</h2>
+      <form method="dialog"><button>Close</button></form>
+    </div>
+    <p>Saved in this browser for this local address. Export a record to keep a portable copy. Opening and comparing both rerun verification.</p>
+    <div id="saved"></div>
+  </dialog>
+  <dialog id="picker" aria-labelledby="picker-title">
+    <div class="row">
+      <h2 id="picker-title">Choose traces</h2>
+      <form method="dialog"><button class="primary">Done</button></form>
+    </div>
+    <p>Show one to six traces. Changing this view leaves the full record intact.</p>
+    <div id="choices"></div>
+  </dialog>
+</body>
+</html>

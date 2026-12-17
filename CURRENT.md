@@ -1,10 +1,10 @@
 # SmartChem — current state
 
 > A one-page entry point to what works **today**, what is still research, and where to look next.
-> Released line: **v1.6.0**. Last reviewed for 1.6.0. For the stability contract see
+> Maintenance line **1.6.1**. Check [GitHub releases](https://github.com/femboy2112/SmartChem/releases) for published builds. For the stability contract see
 > [COMPATIBILITY.md](COMPATIBILITY.md); for the stage map see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## What works today (shipped in 1.6.0)
+## What works in the 1.6 line
 
 SmartChem is a bidirectional **chemical compiler** with an honest verifier:
 
@@ -25,9 +25,11 @@ SmartChem is a bidirectional **chemical compiler** with an honest verifier:
 CLI verbs (`smartchem` == `python -m smartchem`): `plan`, `decompile`, `recompile` (canonical),
 `compile` / `synthesize` (deprecated aliases of `recompile`), `audit`, `graph`.
 
-## What's released
+## Maintenance status
 
-**v1.6.0** — release commit `ac8bdde03893da8522efba04929da3fe29aa62a1`, `__version__ = "1.6.0"`.
+**1.6.1** corrects false recognition of masked carbonyls, oxoacid esters
+and malformed condensation witnesses. [Recheck affected records](docs/research/vitriol/V0_1_6_1.md).
+The previous release was v1.6.0 at `ac8bdde03893da8522efba04929da3fe29aa62a1`.
 Python 3.10–3.13, MIT. Distributed as **GitHub source + a release wheel/sdist** (with `SHA256SUMS`
 and a reproducibility manifest); **not** published to PyPI. Coverage line: 17 classes at 1.0.0 →
 20 at 1.1.0 → 24 at 1.5.0 → 25 at 1.6.0, all under the unchanged 1.x machine contract.

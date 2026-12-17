@@ -54,3 +54,20 @@ On the first workbench version the conservation table put total implicit-reservo
 Another control put 5 × 10⁻³²⁴ mol HAc in 2 L while compartment B contained bulk carbon. At t = 0 both A/HAc and A/Ac⁻ were zero. [Four red input cases](review/solvent-trace-red.txt) now fail closed. The input screen refuses a positive amount at or below twice the solver's absolute tolerance in mol. The earlier positivity test still reaches the physical kernel by constructing its simulation spec directly. Chromium can turn the input 1e-999 into zero before transmission, so the browser also checks the typed mantissa.
 
 Commit `17976c714efafeb038b03b473e371946cf9554d4` passed the [58 workbench tests](review/solvent-final.txt) on Python 3.12 with zero skips. Reproduce with `python -m pytest -q experiments/sandbox_foundation/tests/test_vitriol_*.py`. The [browser rerun](review/e2e-review.json) from the isolated checkout at `d055b1f6fc339bc5bf6f6c93c3d361b7905a48b0` includes the updated marked carrier. It used the same editable development environment as the earlier fresh install. The probe now checks the solvent disclosure and confirms that 1e-999 blocks submission while explicit zero remains valid. [HTTP log](review/e2e-review.txt) · [Workbench](review/workbench.png) · [Formal graph](review/graph.png) · [Mobile](review/mobile.png).
+
+## Restart on source changes
+
+At `8bdb708` the [mutation](lab161-drift-red.txt) simulated editing an already
+imported file in a running notebook. The unchanged process issued a new
+record under the changed source digest. The check from #194 now runs
+before integration in this branch too. The [affected suite](lab161-impact.txt)
+used the command above with the seven test globs on CPython 3.12.
+All 213 passed without skips. Use a fresh process on a trusted checkout.
+The check starts when the workbench module imports. It cannot authenticate
+a preloaded dependency, stale bytecode, a writer restoring the previous
+bytes between checks or code changed in memory.
+
+[Four liquid projections with an independent decimal calculation](liquid-control.md)
+exercise both pH conventions, volumes and stage boundaries.
+[Browser comparison controls](fork-controls/README.md) cover a second profile,
+failed imports, drafts, customized schedules and resizing.

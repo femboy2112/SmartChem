@@ -78,6 +78,8 @@ const isCalcite = spec => spec.world === "calcite_closed_dissolution";
 const short = digest => digest.slice(0, 12);
 const digest = record => record.verification.record_sha256;
 const label = record => record.spec.model + " · " + short(digest(record));
+const pairSchema = "vitriol-comparison/1";
+const maxFileSize = 1024 * 1024;
 const presets = [];
 let draft, current, rawRecord, baseline, request, dirty = false;
 
@@ -87,7 +89,7 @@ function setBusy(busy) {
   $("run").hidden = busy;
   $("cancel").hidden = !busy;
   for (const e of all("#tools button:not(#jump)")) e.disabled = busy || !current;
-  for (const id of ["open", "notebook", "clear", "compiler"]) $(id).disabled = busy;
+  for (const id of ["open", "notebook", "clear", "compiler", "export-pair"]) $(id).disabled = busy;
 }
 function updateStatus(status) {
   const note = dirty && current ? "Draft changed. Plots and record tools still refer to " + label(current) + "." : "";
@@ -103,29 +105,65 @@ async function fetchText(path, data, signal) {
   if (!response.ok) throw new Error(JSON.parse(text).error || "Request refused");
   return text;
 }
-async function execute(raw, compare = false, pin = null) {
+async function getRecord(raw, pin = null) {
+  const bytes = await fetchText(raw == null ? "run" : "replay", raw ?? JSON.stringify(draft), request.signal);
+  const record = JSON.parse(bytes);
+  if (pin !== null && digest(record) !== pin) throw new Error("Saved record identifier mismatch.");
+  return {record, bytes};
+}
+
+// A fixed tuple avoids ambiguous object keys in the browser envelope. Keep
+// each nested record as text so the server checks its original JSON numbers,
+// duplicate keys and entire scientific result. Pins identify content only.
+async function importFile(file) {
+  if (file.size > maxFileSize) throw new Error("File exceeds 1 MiB.");
+  const text = new TextDecoder("utf-8", {fatal: true}).decode(await file.arrayBuffer());
+  if (!text.trimStart().startsWith("[")) return [await getRecord(file), null];
+  const pair = JSON.parse(text);
+  const valid = (entry, role) => Array.isArray(entry) && entry.length === 3 &&
+    entry[0] === role && typeof entry[1] === "string" && /^[a-f0-9]{64}$/.test(entry[1]) &&
+    typeof entry[2] === "string";
+  if (pair.length !== 3 || pair[0] !== pairSchema || !valid(pair[1], "current") || !valid(pair[2], "baseline")) {
+    throw new Error("Invalid comparison format.");
+  }
+  // One local worker at a time. No UI state changes between the two replays.
+  const next = await getRecord(pair[1][2], pair[1][1]);
+  const reference = await getRecord(pair[2][2], pair[2][1]);
+  if (next.record.spec.world !== reference.record.spec.world ||
+      next.record.verification.source_sha256 !== reference.record.verification.source_sha256) {
+    throw new Error("Comparison requires the same system and source.");
+  }
+  return [next, reference];
+}
+async function execute(operation = "run", raw = null, pin = null) {
   if (request) return;
   message("failure", "");
   request = new AbortController();
   setBusy(true);
   updateStatus(raw == null ? "Running local simulation and resolution check…" : "Replaying record against local sources…");
   try {
-    const bytes = await fetchText(raw == null ? "run" : "replay", raw ?? JSON.stringify(draft), request.signal);
-    const record = JSON.parse(bytes);
-    if (pin !== null && digest(record) !== pin) throw new Error("Saved record identifier mismatch.");
-    if (compare) {
+    const [next, reference] = operation === "import"
+      ? await importFile(raw) : [await getRecord(raw, pin), null];
+    const {record, bytes} = next;
+    if (operation === "replay") {
+      // Verification of the current run is read-only. Keep the user's
+      // draft, plot selection and comparison even if the setup has changed.
+      updateStatus("Replay matched " + label(record) + ".");
+      return;
+    }
+    if (operation === "compare") {
       if (record.spec.world !== current.spec.world) throw new Error("Compare records from the same system.");
-      baseline = record;
+      baseline = next;
     } else {
       current = record;
       rawRecord = bytes;
-      if (raw != null) baseline = null;
+      if (operation !== "run") baseline = reference;
       edit(record.spec);
       dirty = false;
     }
     workspace(false);
     renderResults();
-    updateStatus(raw == null ? "" : "Replay matched " + label(record) + ".");
+    updateStatus(reference ? "Both records replayed." : raw == null ? "" : "Replay matched " + label(record) + ".");
     if (matchMedia("(max-width: 800px)").matches && window.scrollY > $("observations").offsetTop) {
       $("observations").scrollIntoView();
     }
@@ -144,16 +182,28 @@ async function execute(raw, compare = false, pin = null) {
 
 // Editable copies never mutate the current experiment or its baseline.
 function presetFor(spec) {
-  return presets.find(p => p.spec.world === spec.world && p.spec.schedule[0].name === spec.schedule[0].name)
-    || presets.find(p => p.spec.world === spec.world);
+  return presets.find(p => JSON.stringify(p.spec) === JSON.stringify(spec));
+}
+function titleFor(spec) {
+  return presetFor(spec)?.title || (isCalcite(spec) ? "Custom calcite cell" : "Custom carbonate system");
+}
+function describeDraft() {
+  const preset = presetFor(draft);
+  $("description").textContent = preset ? preset.description : draft.schedule.map((stage, i) => {
+    if (isCalcite(draft)) return "Stage " + (i + 1) + " · sealed cell";
+    const transport = stage.transport_mode === "closed" ? "isolated cells" : stage.transport_mode + " exchange";
+    return "Stage " + (i + 1) + " · " + transport + ", " + (stage.vented ? "vented" : "sealed");
+  }).join(" / ");
 }
 function edit(spec) {
   draft = structuredClone(spec);
   const fixed = isCalcite(draft);
-  const preset = presetFor(draft);
-  $("preset").value = preset.title;
-  if (!current || spec === current.spec) $("title").textContent = preset.title;
-  $("description").textContent = preset.description;
+  // A template is a starting point for Reset, never a claim about the run.
+  const template = presets.find(p => p.spec.world === spec.world && p.spec.schedule[0].name === spec.schedule[0].name)
+    || presets.find(p => p.spec.world === spec.world);
+  $("preset").value = template.title;
+  if (!current || spec === current.spec) $("title").textContent = titleFor(spec);
+  describeDraft();
   const models = fixed ? [["nominal", "Nominal"], ["phreeqc_effective", "PHREEQC effective"]]
     : [["ideal", "Ideal"], ["davies", "Davies"]];
   $("model").replaceChildren(...models.map(([key, text]) => new Option(text, key)));
@@ -195,6 +245,7 @@ function editSchedule() {
       draft.schedule.push({...draft.schedule.at(-1), name: "Stage " + n});
     } else draft.schedule.pop();
     editSchedule();
+    describeDraft();
     dirty = true;
     updateStatus("");
   }
@@ -253,15 +304,16 @@ function loadPreset() {
   updateStatus("");
 }
 $("jump").onclick = () => $("preset").focus();
-$("editor").oninput = () => { dirty = true; updateStatus(""); };
+$("editor").oninput = () => { dirty = true; describeDraft(); updateStatus(""); };
+$("editor").onchange = describeDraft;
 $("editor").onsubmit = event => { event.preventDefault(); execute(); };
 $("cancel").onclick = () => request?.abort();
 $("reset").onclick = $("preset").onchange = loadPreset;
 $("model").onchange = e => { draft.model = e.target.value; };
 $("scheme").onchange = e => { draft.scheme = e.target.value; };
-$("replay").onclick = () => execute(rawRecord);
+$("replay").onclick = () => execute("replay", rawRecord, digest(current));
 $("fork").onclick = () => {
-  baseline = current;
+  baseline = {record: current, bytes: rawRecord};
   edit(current.spec);
   dirty = false;
   updateStatus("Fork ready. Edit the setup and run to compare with " + label(current) + ".");
@@ -269,22 +321,29 @@ $("fork").onclick = () => {
   $("model").focus();
 };
 $("clear").onclick = () => { baseline = null; updateStatus(""); renderResults(); };
-$("export").onclick = () => {
+function download(name, text) {
+  const blob = new Blob([text], {type: "application/json"});
+  if (blob.size > maxFileSize) {
+    message("failure", "Comparison exceeds 1 MiB. Export the records individually.");
+    return;
+  }
   const link = make("a");
-  link.href = URL.createObjectURL(new Blob([rawRecord], {type: "application/json"}));
-  link.download = "smartchem-" + short(digest(current)) + ".json";
+  link.href = URL.createObjectURL(blob);
+  link.download = name + ".json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+$("export").onclick = () => download("smartchem-" + short(digest(current)), rawRecord);
+$("export-pair").onclick = () => {
+  download("comparison-" + short(digest(current)) + "-" + short(digest(baseline.record)), JSON.stringify([
+    pairSchema, ["current", digest(current), rawRecord], ["baseline", digest(baseline.record), baseline.bytes],
+  ]));
 };
 $("open").onclick = () => $("import").click();
 $("import").onchange = async event => {
   const file = event.target.files[0];
   event.target.value = "";
-  if (!file) return;
-  try {
-    if (file.size > 1024 * 1024) throw new Error("File exceeds 1 MiB.");
-    await execute(file);
-  } catch (e) { message("failure", e.message); }
+  if (file) await execute("import", file);
 };
 
 // Saved records are untrusted inputs. Neither metadata nor simulated observations
@@ -312,7 +371,7 @@ function library() {
             if (confirm("Remove this local copy?")) { localStorage.removeItem(key); library(); }
           } else {
             $("library").close();
-            execute(bytes, name === "Compare", key.slice(prefix.length));
+            execute(name === "Compare" ? "compare" : "open", bytes, key.slice(prefix.length));
           }
         };
         controls.append(button);
@@ -320,7 +379,7 @@ function library() {
       let title;
       try {
         const spec = JSON.parse(bytes).spec;
-        title = presetFor(spec).title + " · " + spec.model;
+        title = titleFor(spec) + " · " + spec.model;
       } catch { title = "Unreadable record"; }
       article.append(make("h3", title), make("p", short(key.slice(prefix.length)) + " · Awaiting replay"), controls);
       saved.append(article);
@@ -381,8 +440,12 @@ function draw() {
   const width = container.clientWidth, height = container.clientHeight;
   if (!width || !current || !traces.length) return;
   const frames = current.result.frames;
-  const reference = baseline && baseline.spec.world === current.spec.world ? baseline.result.frames : [];
-  const plot = svg("svg", {width, height, role: "img", "aria-label": $("metric").selectedOptions[0].text + " over time in seconds"});
+  const reference = baseline?.record.spec.world === current.spec.world ? baseline.record.result.frames : [];
+  // Fit the prior frame while ResizeObserver is scheduling a fresh axis layout.
+  const plot = svg("svg", {
+    width, height, viewBox: [0, 0, width, height].join(" "), role: "img",
+    "aria-label": $("metric").selectedOptions[0].text + " over time in seconds",
+  });
   const points = [...frames, ...reference].flatMap(f => traces.map(t => values(f)[t])).filter(Number.isFinite);
   const min = Math.min(0, ...points), max = Math.max(0, ...points);
   const span = max - min || 1;
@@ -543,9 +606,10 @@ function renderResults() {
   $("results").hidden = false;
   $("comparison").hidden = !baseline;
   if (baseline) {
-    const shared = baseline.spec.world === spec.world;
+    const shared = baseline.record.spec.world === spec.world;
+    $("export-pair").hidden = !shared;
     $("compared").textContent = shared
-      ? "Current " + label(current) + " vs baseline " + label(baseline) + " · dashed"
+      ? "Current " + label(current) + " vs baseline " + label(baseline.record) + " · dashed"
       : "Different systems. Select a record from the same system to compare.";
   }
   $("record-id").textContent = label(current);

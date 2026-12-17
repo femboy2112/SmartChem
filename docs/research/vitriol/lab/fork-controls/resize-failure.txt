@@ -1,0 +1,41 @@
+127.0.0.1 - - [17/Dec/2026 16:34:34] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:34:34] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:34:34] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:34:34] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:34:34] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:34:35] "GET /api/demos HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:34:38] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:34:43] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:34:43] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:34:43] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:34:43] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:34:43] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:34:43] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:34:44] "GET /api/demos HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:34:46] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:34:49] "POST /api/replay HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:34:51] "POST /api/replay HTTP/1.1" 422 -
+127.0.0.1 - - [17/Dec/2026 16:34:54] "POST /api/replay HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:34:56] "POST /api/replay HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:34:59] "POST /api/replay HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:02] "POST /api/replay HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:04] "POST /api/replay HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:06] "POST /api/replay HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:09] "POST /api/replay HTTP/1.1" 422 -
+127.0.0.1 - - [17/Dec/2026 16:35:11] "GET /api/graph HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:13] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:15] "POST /api/replay HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:17] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:21] "POST /api/run HTTP/1.1" 200 -
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/lab/experiments/vitriol/e2e.py", line 259, in <module>
+    main()
+  File "/workspace/lab/experiments/vitriol/e2e.py", line 250, in main
+    evidence = exercise(page, out)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/experiments/vitriol/e2e.py", line 213, in exercise
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

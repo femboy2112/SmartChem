@@ -1,0 +1,38 @@
+9f570497b1c040ae45005d37a9c6a464ed43152d
+x86_64
+OPENBLAS_NUM_THREADS=1
+OMP_NUM_THREADS=1
+ruff 0.17.7
+All checks passed!
+Python 3.12.14 NumPy 2.5.5 SciPy 1.18.1 pytest 9.2.0
+OOM-safe suite runner
+  interpreter : /workspace/venv/bin/python
+  files       : 3 (0 heavy solo, 3 chunked @ 10)
+  logs + xml  : /tmp/smartchem_suite.EoHoC5
+
+[batch   1] test_vii_affine_trajectory.py +2 more    ok    93 passed in 55.31s
+
+=== aggregate (from junit xml) ===
+  collected : 93
+  passed    : 93
+  failed    : 0
+  errors    : 0
+  skipped   : 0
+
+SUITE GREEN. logs in /tmp/smartchem_suite.EoHoC5
+Python 3.10.22 NumPy 2.2.6 SciPy 1.15.3 pytest 9.2.0
+OOM-safe suite runner
+  interpreter : /workspace/scratch/green/check310/bin/python
+  files       : 3 (0 heavy solo, 3 chunked @ 10)
+  logs + xml  : /tmp/smartchem_suite.Wi9Rfg
+
+[batch   1] test_vii_affine_trajectory.py +2 more    ok    93 passed in 52.97s
+
+=== aggregate (from junit xml) ===
+  collected : 93
+  passed    : 93
+  failed    : 0
+  errors    : 0
+  skipped   : 0
+
+SUITE GREEN. logs in /tmp/smartchem_suite.Wi9Rfg

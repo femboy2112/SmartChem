@@ -2,7 +2,7 @@
 
 import hashlib
 import json
-from decimal import Decimal, ROUND_FLOOR, localcontext
+from decimal import ROUND_FLOOR, localcontext
 from fractions import Fraction as F
 from pathlib import Path
 
@@ -139,3 +139,36 @@ def test_pressure_and_temperature_order():
     assert du < F("0.006")
     assert F("0.1") * (du / (1 - umax) ** 2 + F("0.000015") / F("0.99")) < F("0.001")
     assert 1 - 2 * F("1.1") * F("0.001") > 0
+
+
+def test_cli_uses_the_same_pressure_and_temperature_request(monkeypatch, capsys):
+    from experiments.sandbox_foundation.air_saturation.__main__ import main
+
+    args = ["air", "--temperature-C", "1.15", "11.7", "--pressure-atm", "0.5", "1.062"]
+    monkeypatch.setattr("sys.argv", args)
+    main()
+    assert verify(
+        spec(["1.15", "11.7"], ["0.5", "1.062"]), json.loads(capsys.readouterr().out)
+    )
+    args[-1] = "760"
+    with pytest.raises(SystemExit) as failure:
+        main()
+    assert failure.value.code == 2
+    assert not capsys.readouterr().out
+
+
+def test_virial_only_mutant_omitting_vapor_pressure_discriminates():
+    for ts in T:
+        t = F(ts)
+        th = F(".000975") - F(".00001426") * t + F(".00000006436") * t * t
+        unit_min, unit_max = bounds(evaluate(spec([ts], ["1"])))
+        for ps in P:
+            p = F(ps)
+            lo, hi = bounds(evaluate(spec([ts], [ps])))
+            dry = p * (1 - th * p) / (1 - th)
+            if p < 1:
+                assert dry * unit_min > hi
+            elif p > 1:
+                assert dry * unit_max < lo
+            else:
+                assert dry == 1 and (unit_min, unit_max) == (lo, hi)

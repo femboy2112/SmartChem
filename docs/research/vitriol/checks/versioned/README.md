@@ -75,3 +75,21 @@ used the [same tree](test-merge.txt). The [test merge](pr-science-logs.json)
 and [direct checkout](direct-science-logs.json) each passed 79 designated tests
 and 1,562 sandbox tests with zero skips. The two groups overlap and include
 four SciPy warnings each. No physical validation is inferred.
+
+## Merged source
+
+[PR CI](pr-ci.json) and [job extracts](pr-ci-logs.json) passed before
+merging #195. The [merge](merged-tree.txt) at
+`14dfec86a3f03237e134d2152019f32fb39e3f79` preserved the test tree.
+[Focused cases](merged-focus.txt) passed 243/243. The
+[merged science receipt](merged-science.json) and [log extracts](merged-science-logs.json)
+record 79 designated passes and 1,562 overlapping sandbox passes, zero skips
+and four SciPy warnings in each run.
+
+[Two fresh builds](merged-builds.txt) agreed on all four files. The
+[member check](merged-exports.json) matched 197 package files in each
+archive. [Four hosted builds](merged-build-jobs.json) reproduced the
+[local hashes](merged-SHA256SUMS). All 13 probes in the
+[clean matrix](merged-install.json) agreed in eight wheel and sdist
+installs. The [isolated wheel consumer](merged-wheel.txt) confirmed
+the six cases described above.

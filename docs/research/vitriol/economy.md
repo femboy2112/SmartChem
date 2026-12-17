@@ -99,3 +99,28 @@ python -m experiments.principia_benchmark
 [Focused runner output](economy-tests.txt) records 60 passes with no skips. During
 development, cancelling a resumed all-null interval incorrectly exhausted that interval.
 The dedicated test now checks cancellation before charging the remaining interval.
+
+## Marked proton-transfer compiler
+
+`experiments.principia.marked_index.search` is an opt-in acceleration of the V1 marked
+compiler's actual breadth-first search. It returns the original `SearchResult`.
+In this model only the joint inventory affects enabled events. For a fixed provider,
+registry order, target and starting stock, each suffix depends on the entire current
+stock, distance to this BFS layer and remaining attempt budget. Count attempts only
+on the last edges of that layer, including failures. Earlier layers have already run.
+Concatenating each literal event prefix with its ordered child words reproduces the
+BFS layer by induction. At most arity raised to the remaining distance attempts exist
+under any one row, allowing budgets above that bound to share a key. A truncated child
+stops the parent immediately. The 1,024-entry transition and suffix caches are local
+to one call and cleared before returning. This is valid only while the provider is
+closed, stock determines transitions, and no additional visit rule depends on history.
+
+Acceptance requires exact dataclass equality with `vitriol_marked.search` and passage of
+`vitriol_marked.verify_search`, including every prefix on small stocks and the depth-eight
+convergent control at cuts 0, 14, 1092, 3278, 6721, 9839 and 9840. Six net direct transfers
+can result from six direct steps, one relay and five direct steps in 42 orders, or two
+relays and four direct steps in 420 orders with sufficient stock. Expect 463 witnesses.
+Before timing, fix two cases at 2 and 9840 attempts. Require exact digests, no drift and
+independent verifier success. Measure the first call and nine further calls in a separate
+Linux process per case and mode, including registry construction each time. Sample RSS
+before running the checker. Reproduce with `python -m experiments.principia_marked_benchmark`.

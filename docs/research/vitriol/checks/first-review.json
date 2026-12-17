@@ -1,0 +1,639 @@
+{
+  "captured": "2026-12-17 12:01:16 UTC",
+  "repository": "femboy2112/SmartChem",
+  "heads": [
+    {
+      "pr": 185,
+      "sha": "2dc92a849aada783fc09d9bc04a373dd0c9d3e4c",
+      "base": "main",
+      "state": "open",
+      "draft": false,
+      "mergeable": true,
+      "merged": false,
+      "runs": [
+        {
+          "run": 50040972847,
+          "name": "CI",
+          "status": "in_progress",
+          "conclusion": null,
+          "jobs": [
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+              "id": 154262731918,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.10)",
+              "id": 154262732320,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+              "id": 154262732390,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.10)",
+              "id": 154262732419,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.12)",
+              "id": 154262732439,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Optional PySCF backend (smoke)",
+              "id": 154262732495,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.12)",
+              "id": 154262732502,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.11)",
+              "id": 154262732519,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.13)",
+              "id": 154262732587,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 186,
+      "sha": "b15fc1c69b86effa4ccdf31ecce37e07f3515996",
+      "base": "main",
+      "state": "open",
+      "draft": false,
+      "mergeable": true,
+      "merged": false,
+      "runs": [
+        {
+          "run": 50044615469,
+          "name": "CI",
+          "status": "queued",
+          "conclusion": null,
+          "jobs": [
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+              "id": 154275304619,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+              "id": 154275305032,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.10)",
+              "id": 154275305058,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.13)",
+              "id": 154275305112,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.10)",
+              "id": 154275305140,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.11)",
+              "id": 154275305177,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Optional PySCF backend (smoke)",
+              "id": 154275305247,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "test (3.12)",
+              "id": 154275305347,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.12)",
+              "id": 154275305369,
+              "status": "queued",
+              "conclusion": null
+            }
+          ]
+        },
+        {
+          "run": 50044615505,
+          "name": "Science reproduction",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "Live reference solver + history guards (CPython 3.12)",
+              "id": 154275305091,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "log_extract": [
+            "2026-12-17T11:42:53.2027642Z 59d0c8b69083fce18158ff26fc81f2880e83cf00",
+            "2026-12-17T11:43:09.3331302Z control OK: the pin check went red on the mutated copy",
+            "2026-12-17T11:43:09.4367051Z     \"skipped\": 0",
+            "2026-12-17T11:43:09.4753136Z     \"skipped\": 1",
+            "2026-12-17T11:43:09.4795675Z control OK: check_junit went red on the synthetic skip",
+            "2026-12-17T11:43:45.4617548Z 79 passed, 4 warnings in 35.61s",
+            "2026-12-17T11:43:45.6545036Z     \"skipped\": 0",
+            "2026-12-17T11:53:10.8021265Z 1562 passed, 4 warnings in 564.79s (0:09:24)",
+            "2026-12-17T11:53:11.2296865Z     \"skipped\": 0",
+            "2026-12-17T11:53:12.0829734Z   \"production_compat\": \"NOT_EVALUATED\",",
+            "2026-12-17T11:53:12.0830062Z   \"sandbox_numerical\": \"PASS\",",
+            "2026-12-17T11:53:12.0830336Z   \"live_reference_solver\": \"PASS\",",
+            "2026-12-17T11:53:12.0830634Z   \"measured_validation\": \"UNVERIFIED\""
+          ],
+          "artifacts": [
+            {
+              "id": 17110149321,
+              "name": "science-receipt-50044615505-1",
+              "digest": "sha256:4d916dd83541f7bc2139631a2c3b420afddcfe9a09bceca6112bfda349957c93"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 187,
+      "sha": "34b9ce187df862457a31cbfc7104e5d0b1a81b7d",
+      "base": "main",
+      "state": "open",
+      "draft": false,
+      "mergeable": true,
+      "merged": false,
+      "runs": [
+        {
+          "run": 50044632008,
+          "name": "CI",
+          "status": "queued",
+          "conclusion": null,
+          "jobs": [
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+              "id": 154275363629,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Optional PySCF backend (smoke)",
+              "id": 154275363945,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+              "id": 154275363981,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "test (3.10)",
+              "id": 154275363985,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "test (3.12)",
+              "id": 154275363986,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.10)",
+              "id": 154275364045,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.11)",
+              "id": 154275364070,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.13)",
+              "id": 154275364206,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.12)",
+              "id": 154275364336,
+              "status": "queued",
+              "conclusion": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 188,
+      "sha": "665b7a0df5b37696d3da3f8d0a051f996a675c5f",
+      "base": "main",
+      "state": "open",
+      "draft": false,
+      "mergeable": true,
+      "merged": false,
+      "runs": [
+        {
+          "run": 50044663342,
+          "name": "CI",
+          "status": "queued",
+          "conclusion": null,
+          "jobs": [
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+              "id": 154275472527,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.12)",
+              "id": 154275472756,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Optional PySCF backend (smoke)",
+              "id": 154275473062,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.13)",
+              "id": 154275473084,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.10)",
+              "id": 154275473145,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.12)",
+              "id": 154275473170,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+              "id": 154275473208,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.11)",
+              "id": 154275473270,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "test (3.10)",
+              "id": 154275473312,
+              "status": "queued",
+              "conclusion": null
+            }
+          ]
+        },
+        {
+          "run": 50044663351,
+          "name": "Science reproduction",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "Live reference solver + history guards (CPython 3.12)",
+              "id": 154275472329,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "log_extract": [
+            "2026-12-17T11:43:31.8104900Z bb7305540c9db20a5be384491cdcab9905e80159",
+            "2026-12-17T11:43:45.9010311Z control OK: the pin check went red on the mutated copy",
+            "2026-12-17T11:43:45.9815183Z     \"skipped\": 0",
+            "2026-12-17T11:43:46.0140677Z     \"skipped\": 1",
+            "2026-12-17T11:43:46.0178195Z control OK: check_junit went red on the synthetic skip",
+            "2026-12-17T11:44:10.8933884Z 79 passed, 4 warnings in 24.61s",
+            "2026-12-17T11:44:11.0617912Z     \"skipped\": 0",
+            "2026-12-17T11:50:10.8390356Z 1593 passed, 4 warnings in 359.49s (0:05:59)",
+            "2026-12-17T11:50:11.1911900Z     \"skipped\": 0",
+            "2026-12-17T11:50:11.9549243Z   \"production_compat\": \"NOT_EVALUATED\",",
+            "2026-12-17T11:50:11.9549610Z   \"sandbox_numerical\": \"PASS\",",
+            "2026-12-17T11:50:11.9550132Z   \"live_reference_solver\": \"PASS\",",
+            "2026-12-17T11:50:11.9550552Z   \"measured_validation\": \"UNVERIFIED\""
+          ],
+          "artifacts": [
+            {
+              "id": 17110997681,
+              "name": "science-receipt-50044663351-1",
+              "digest": "sha256:b054877e42dda0206a1f52bf012e8a52fe569b3b56bf23f3ea7f0d35a41d9c09"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 189,
+      "sha": "c521e519f4a9a7250e865c438eec35e257d54830",
+      "base": "main",
+      "state": "open",
+      "draft": false,
+      "mergeable": true,
+      "merged": false,
+      "runs": [
+        {
+          "run": 50044788961,
+          "name": "CI",
+          "status": "queued",
+          "conclusion": null,
+          "jobs": [
+            {
+              "name": "test (3.12)",
+              "id": 154275903707,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.12)",
+              "id": 154275904102,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+              "id": 154275904171,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.13)",
+              "id": 154275904195,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Optional PySCF backend (smoke)",
+              "id": 154275904224,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.11)",
+              "id": 154275904329,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+              "id": 154275904341,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.10)",
+              "id": 154275904425,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "test (3.10)",
+              "id": 154275904451,
+              "status": "queued",
+              "conclusion": null
+            }
+          ]
+        },
+        {
+          "run": 50044788959,
+          "name": "Science reproduction",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "Live reference solver + history guards (CPython 3.12)",
+              "id": 154275904304,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "log_extract": [
+            "2026-12-17T11:46:16.9302582Z a839bafc7aee8b0ad9e1aba525c13f6209de6749",
+            "2026-12-17T11:46:34.2743949Z control OK: the pin check went red on the mutated copy",
+            "2026-12-17T11:46:34.3794996Z     \"skipped\": 0",
+            "2026-12-17T11:46:34.4235546Z     \"skipped\": 1",
+            "2026-12-17T11:46:34.4285616Z control OK: check_junit went red on the synthetic skip",
+            "2026-12-17T11:47:06.0997782Z 79 passed, 4 warnings in 31.29s",
+            "2026-12-17T11:47:06.3979425Z     \"skipped\": 0",
+            "2026-12-17T11:54:44.8304645Z 1566 passed, 4 warnings in 458.04s (0:07:38)",
+            "2026-12-17T11:54:45.3648335Z     \"skipped\": 0",
+            "2026-12-17T11:54:46.2941511Z   \"production_compat\": \"NOT_EVALUATED\",",
+            "2026-12-17T11:54:46.2941993Z   \"sandbox_numerical\": \"PASS\",",
+            "2026-12-17T11:54:46.2942299Z   \"live_reference_solver\": \"PASS\",",
+            "2026-12-17T11:54:46.2942602Z   \"measured_validation\": \"UNVERIFIED\""
+          ],
+          "artifacts": [
+            {
+              "id": 17111053314,
+              "name": "science-receipt-50044788959-1",
+              "digest": "sha256:cecf12822f6fd7e0c27cccc023c8d25f579a761a7910bbadbf0589af4ca60780"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 190,
+      "sha": "b786a0a4573056947da2b590b7694fd28ab762b3",
+      "base": "vitriol/marked",
+      "state": "open",
+      "draft": true,
+      "mergeable": true,
+      "merged": false,
+      "runs": [
+        {
+          "run": 50045064443,
+          "name": "CI",
+          "status": "queued",
+          "conclusion": null,
+          "jobs": [
+            {
+              "name": "test (3.10)",
+              "id": 154276849499,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+              "id": 154276849996,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+              "id": 154276850045,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Optional PySCF backend (smoke)",
+              "id": 154276850102,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.10)",
+              "id": 154276850110,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.12)",
+              "id": 154276850129,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.12)",
+              "id": 154276850166,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.11)",
+              "id": 154276850227,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.13)",
+              "id": 154276850266,
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 191,
+      "sha": "45b3a9b28a641859ae5ab6b78f7e73966a9619c1",
+      "base": "vitriol/marked",
+      "state": "open",
+      "draft": true,
+      "mergeable": true,
+      "merged": false,
+      "runs": [
+        {
+          "run": 50046790909,
+          "name": "Science reproduction",
+          "status": "queued",
+          "conclusion": null,
+          "jobs": [
+            {
+              "name": "Live reference solver + history guards (CPython 3.12)",
+              "id": 154282771114,
+              "status": "queued",
+              "conclusion": null
+            }
+          ]
+        },
+        {
+          "run": 50046790887,
+          "name": "CI",
+          "status": "queued",
+          "conclusion": null,
+          "jobs": [
+            {
+              "name": "test (3.12)",
+              "id": 154282770643,
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.11)",
+              "id": 154282771206,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+              "id": 154282771333,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.13)",
+              "id": 154282771363,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Optional PySCF backend (smoke)",
+              "id": 154282771366,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+              "id": 154282771487,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "test (3.10)",
+              "id": 154282771664,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.12)",
+              "id": 154282771873,
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "name": "Wheel install matrix (3.10)",
+              "id": 154282772201,
+              "status": "queued",
+              "conclusion": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

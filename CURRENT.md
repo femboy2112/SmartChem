@@ -4,6 +4,15 @@
 > Released line: **v1.6.0**. Last reviewed for 1.6.0. For the stability contract see
 > [COMPATIBILITY.md](COMPATIBILITY.md); for the stage map see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## Work in progress
+
+[OPERATION VITRIOL](docs/research/OPERATION_VITRIOL_2_0.md) defines the
+nonspatial 2.0 laboratory. The [execution ledger](docs/research/vitriol/STATUS.md)
+separates research branches from installed features. Public bounded requests
+on v1.6.0 reproduced false recognition of acetal formation and some
+oxoacid transformations. See the [V0 evidence](docs/research/vitriol/v0/README.md)
+before relying on affected readiness claims.
+
 ## What works today (shipped in 1.6.0)
 
 SmartChem is a bidirectional **chemical compiler** with an honest verifier:

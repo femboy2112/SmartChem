@@ -80,3 +80,37 @@ uv pip install --python "$scratch/consumer/bin/python" "$scratch/trial/"*.whl
   "$scratch/trial" "$scratch/release.wire" "$scratch/combined.wire" > "$scratch/wheel.txt"
 diff -u "$evidence/wheel.txt" "$scratch/wheel.txt"
 ```
+
+## Reproducible packaging rehearsal
+
+On `b15fc1c69b86effa4ccdf31ecce37e07f3515996`, both clean exports agreed on the wheel, canonical source archive, SHA manifest and per-file release manifest. The [install matrix](trial-install-matrix.json) reproduced the source behavior in fresh environments on 3.10, 3.11, 3.12 and 3.13 for both package formats. These [trial checksums](trial-SHA256SUMS) describe unreleased builds carrying the unchanged 1.6.0 version. They must never be confused with the published tag or reused for 1.6.1.
+
+With `uv` and the four interpreters available, run this in a checkout of that head.
+
+```bash
+set -eu
+t=$(mktemp -d)
+python scripts/build_release.py --out "$t/one"
+python scripts/build_release.py --out "$t/two"
+diff -rq "$t/one" "$t/two"
+(cd "$t/one" && sha256sum -c SHA256SUMS)
+python experiments/v0_9_5_install_matrix.py --wheel "$t"/one/*.whl \
+  --sdist "$t"/one/*.tar.gz --source-tree "$PWD" --source-python "$(command -v python)" \
+  --out "$t/matrix" --work "$t/venvs"
+```
+
+[Live drift comparison](fingerprint.json) records identical output after the harness exclusions. Both [baseline](fingerprint-base.txt) and [corrected](fingerprint-oracle.txt) archival comparisons failed on exactly the same 115 keys. The baseline receipt remains unchanged.
+
+## Intermediate water regression
+
+[The water change](water.txt) passed 175/175 without skips on the source committed as `3afcc44b93fa1d68f04e37c68671ea5894c87fe4`, including R57 and R63. This run preceded the explicit-valence correction. From a checkout at that intermediate revision, run the following command.
+
+```bash
+PY="$PY" CHUNK_SIZE=4 scripts/run_suite.sh \
+  tests/test_condensation_water.py tests/test_oxoacid_orientation.py \
+  tests/test_lactonization_recognizer_xiv.py tests/test_imine_condensation_119.py \
+  tests/test_poor_man_etherification_recognizer.py tests/test_poor_man_n_alkylation_recognizer.py \
+  tests/test_etherification_acetal_false_vouch_xxvi.py tests/test_oxoacid_ester_111.py \
+  tests/test_issue_126_forged_center.py tests/test_principia_reach_xxvi.py \
+  tests/test_kinetics_identity_audit.py
+```

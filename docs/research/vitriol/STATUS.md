@@ -5,7 +5,10 @@
 [Stable contract](../../../COMPATIBILITY.md) ·
 [Earlier runs and donor coordinates](EARLY_RUNS.md)
 
-**1.6.1 is on main.** Publication is pending exact merged CI.
+**[SmartChem 1.6.1](https://github.com/femboy2112/SmartChem/releases/tag/v1.6.1) is published.**
+All nine merged CI jobs and the separate science workflow passed. The
+[release receipt](checks/versioned/README.md#published-161) records installed
+replay, skips, warnings, the draft upload retry and download verification.
 **2.0-alpha is blocked.** No qualifying independent measurement.
 The lab is an experimental source checkout. The 1.x releases exclude it.
 
@@ -110,7 +113,13 @@ validation unverified.
   used the b9220b5 archive with the corrected diagnostic script from
   a1fa40f. The [branch tests](ensemble.md) passed 82 cases per interpreter
   on 3.10 and 3.12. The single-writer, private-directory assumption remains.
-  This is portable local execution. There is no cloud dispatcher.
+  [PR science](checks/series161/pr-science.json) and
+  [direct science](checks/series161/direct-science.json) both passed. The
+  [test merge](checks/series161/test-merge.txt) had the branch tree.
+  [PR counts](checks/series161/pr-science-logs.json) and
+  [direct counts](checks/series161/direct-science-logs.json) agree on
+  1,644 sandbox passes and 79 overlapping designated passes, zero skips
+  and four warnings per run. There is no cloud dispatcher.
 
 ## Integration order
 

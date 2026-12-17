@@ -1,0 +1,128 @@
+{
+  "baseline": "f598aa2a00d73a617be53a7c6d0b7832510924ad",
+  "blas_threads": 1,
+  "contracts": {
+    "both": {
+      "canonical_work": 10975033,
+      "complete": false,
+      "literal": "c33f3b20a817889dd9cf7c3b3a18fa132601c530350781704a036073a049ede8",
+      "ordered_routes": [
+        "cc87b2854f472f5e1c5bdc96f5ea4801e94ab73326f73095a2f4af496f732306",
+        "fe7e7768d3a830fb45a892597ad4b2ee324cf7006a3592b1ff022b38697b57a3"
+      ],
+      "receipt": {
+        "candidates_emitted": 3,
+        "coproduct_events_considered": 0,
+        "coproduct_events_truncated": 0,
+        "coproduct_match_budget": 10000,
+        "coproduct_match_truncated": 0,
+        "cut_budget": 20000,
+        "depth_truncated": 9,
+        "expansions_attempted": 1,
+        "incomplete_expansions": 0,
+        "lateral_events_considered": 0,
+        "lateral_hops": 1,
+        "lateral_hops_truncated": 0,
+        "lateral_match_budget": 100000,
+        "lateral_match_truncated": 0,
+        "max_coproduct_events": 1,
+        "max_depth": 1,
+        "max_routes": 100,
+        "nodes_visited": 1,
+        "result_limit_saturated": false,
+        "results_returned": 2,
+        "schema_version": "smartchem.experiment.event-route-search-receipt/v2",
+        "scission_events_considered": 68,
+        "target_identity_digest": "9d900e9c83a2cc16b362186a3fa46e298530881e59a821798ff57b31806b3faa",
+        "terminal_policy_digest": "24f01cf3abb1b9f4dd34fe596889dc92b14871ac1da5898bc59b722eef26175a",
+        "transform_grammar_digest": "d9f572035fe91f54e7e5b71947313a8803db8b3567ee846c33731645d6be2e35"
+      },
+      "recognition": "c4f0bb34bd29b6978b7e46bdab3c23fb69b6b71859c346538350e643ba42569b",
+      "work": "1469211ea234bbed869139fa35951d3c11034aeb8779cfc1acdafe320d8e692f"
+    },
+    "first": {
+      "canonical_work": 10846871,
+      "complete": false,
+      "literal": "5138d91d4e078585b54407271a7c978cfb9ace515a5e17a895b9cbaadbc614ec",
+      "ordered_routes": [
+        "cc87b2854f472f5e1c5bdc96f5ea4801e94ab73326f73095a2f4af496f732306"
+      ],
+      "receipt": {
+        "candidates_emitted": 2,
+        "coproduct_events_considered": 0,
+        "coproduct_events_truncated": 0,
+        "coproduct_match_budget": 10000,
+        "coproduct_match_truncated": 0,
+        "cut_budget": 20000,
+        "depth_truncated": 7,
+        "expansions_attempted": 1,
+        "incomplete_expansions": 0,
+        "lateral_events_considered": 0,
+        "lateral_hops": 1,
+        "lateral_hops_truncated": 0,
+        "lateral_match_budget": 100000,
+        "lateral_match_truncated": 0,
+        "max_coproduct_events": 1,
+        "max_depth": 1,
+        "max_routes": 1,
+        "nodes_visited": 1,
+        "result_limit_saturated": true,
+        "results_returned": 1,
+        "schema_version": "smartchem.experiment.event-route-search-receipt/v2",
+        "scission_events_considered": 52,
+        "target_identity_digest": "9d900e9c83a2cc16b362186a3fa46e298530881e59a821798ff57b31806b3faa",
+        "terminal_policy_digest": "24f01cf3abb1b9f4dd34fe596889dc92b14871ac1da5898bc59b722eef26175a",
+        "transform_grammar_digest": "d9f572035fe91f54e7e5b71947313a8803db8b3567ee846c33731645d6be2e35"
+      },
+      "recognition": "8d97e228e5296a6a4ba87bd6de9bef44fca29f0bc2fabeeb7c89552c80074896",
+      "work": "f136dbb7f817274378511848001eef98b2500da8db9004792e3b2e856be829ed"
+    },
+    "restore": {
+      "canonical_work": 10975033,
+      "complete": false,
+      "literal": "c33f3b20a817889dd9cf7c3b3a18fa132601c530350781704a036073a049ede8",
+      "ordered_routes": [
+        "cc87b2854f472f5e1c5bdc96f5ea4801e94ab73326f73095a2f4af496f732306",
+        "fe7e7768d3a830fb45a892597ad4b2ee324cf7006a3592b1ff022b38697b57a3"
+      ],
+      "receipt": {
+        "candidates_emitted": 3,
+        "coproduct_events_considered": 0,
+        "coproduct_events_truncated": 0,
+        "coproduct_match_budget": 10000,
+        "coproduct_match_truncated": 0,
+        "cut_budget": 20000,
+        "depth_truncated": 9,
+        "expansions_attempted": 1,
+        "incomplete_expansions": 0,
+        "lateral_events_considered": 0,
+        "lateral_hops": 1,
+        "lateral_hops_truncated": 0,
+        "lateral_match_budget": 100000,
+        "lateral_match_truncated": 0,
+        "max_coproduct_events": 1,
+        "max_depth": 1,
+        "max_routes": 100,
+        "nodes_visited": 1,
+        "result_limit_saturated": false,
+        "results_returned": 2,
+        "schema_version": "smartchem.experiment.event-route-search-receipt/v2",
+        "scission_events_considered": 68,
+        "target_identity_digest": "9d900e9c83a2cc16b362186a3fa46e298530881e59a821798ff57b31806b3faa",
+        "terminal_policy_digest": "24f01cf3abb1b9f4dd34fe596889dc92b14871ac1da5898bc59b722eef26175a",
+        "transform_grammar_digest": "d9f572035fe91f54e7e5b71947313a8803db8b3567ee846c33731645d6be2e35"
+      },
+      "recognition": "c4f0bb34bd29b6978b7e46bdab3c23fb69b6b71859c346538350e643ba42569b",
+      "work": "1469211ea234bbed869139fa35951d3c11034aeb8779cfc1acdafe320d8e692f"
+    }
+  },
+  "donor": "a3cdb09b9f83c7cf1529879c00e2a466428a2030",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "projection": {
+    "smartchem/experiment/event_cache.py": "8afa304cee7a03eb2523f180552d407e10a1fc3a3e594a4566a03cedbc678200",
+    "smartchem/experiment/event_search.py": "31546db40605757f1141220119893471b4f9607624e39c94ff131d7a03ea7c99",
+    "smartchem/verification.py": "6654d953d4e317bea4340451c59c777e1503f8a97f97db59b65da2ce4ecbf660"
+  },
+  "python": "3.12.14",
+  "samples": {}
+}

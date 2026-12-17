@@ -52,3 +52,13 @@ at one, and require actual overflow, ordered-prefix identity, complete
 evidence and canonical charge parity before and after restoring the cap.
 Keep all seven timing rows as originally measured. This extra probe is
 untimed and explicitly uses known donor literature in the repository.
+
+## Untimed capacity extension
+
+At the same baseline and candidate projection, compare the two paths on
+the ring with match budgets 1 through 12 and then repeat budget 1. Expect
+the 32-entry bound to engage and the repeated request to incur a miss
+after eviction. After clearing, require zero retained entries and counters.
+A separate synthetic material state with a 1,025-character label must bypass
+retention. Check identical literal result and exact work in every case.
+These probes exercise local capacity behavior and make no workload speed claim.

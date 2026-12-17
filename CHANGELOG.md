@@ -14,8 +14,12 @@ This file summarises the finite chemical-compiler release arc. The exhaustive pe
 On the bounded explicit-stock fixtures, 1.6.0 could promote acetal formation as
 etherification and could credit mixed acyl phosphates or reversed scission caps as
 alkyl oxoacid esterification. These routes now remain `FORMAL_CANDIDATE` instead of
-`REACTION_VOUCHED`. The oxoacid check requires a water coproduct graph. Affected
-stale positive claims fail verified loading and should be recompiled. The request
+`REACTION_VOUCHED`. An under-coordinated phosphate oxygen also loses the
+positive verdict. The oxoacid check now requires supported explicit valences,
+including a paired nitrogen/oxygen exception for nitro and nitrate drawings.
+Other unsupported charge patterns may lose recognition. The 1.x carrier
+cannot determine local charges or spin. Condensation witnesses check the
+water coproduct graph and net count. Affected stale positive claims fail verified loading and should be recompiled. The request
 schema, candidate identity and verdict definitions are unchanged. See
 `tests/test_principia_reach_xxvi.py` and `tests/test_oxoacid_orientation.py` for
 positive, negative, truncation and replay controls. No process claim follows.

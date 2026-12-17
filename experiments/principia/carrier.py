@@ -6,12 +6,18 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from enum import Enum
 
-from smartchem.category import Bond, Molecule, _CanonicalMeter, _canonical_by_individualisation, _wl_colours
+from smartchem.category import (
+    Bond,
+    Molecule,
+    _canonical_by_individualisation,
+    _CanonicalMeter,
+    _wl_colours,
+)
 from smartchem.contracts import canonical_digest
 from smartchem.identity import MatchLayer
 from smartchem.smiles import (
-    SmilesError,
     _AROMATIC,
+    SmilesError,
     _aromatic_matchings,
     _cip_ring_edges,
     _fill_hydrogens,
@@ -21,8 +27,7 @@ from smartchem.smiles import (
     resonance_identity,
 )
 
-
-IDENTITY_SCHEMA = "smartchem.research/marked-identity-v2alpha1"
+IDENTITY_SCHEMA = "smartchem.research/marked-identity-v2alpha2"
 CARRIER_SCHEMA = "smartchem.research/chemical-carrier-v1alpha1"
 _AROMATIC_ORDER = 4  # Research bond label. It is never passed to the V1 molecule.
 _MAX_SMILES_LENGTH = 16_384
@@ -205,6 +210,13 @@ def _stereo_resolution(
             missing.append(f"atom {i}: unsupported carbon configuration")
         elif atom.element == "N" and len(orders) >= 3 and not identical_terminal_ports(i, list(adjacent[i])):
             missing.append(f"atom {i}: nitrogen configuration or an achirality witness")
+        elif (atom.element == "O" and atom.charge == 1 and orders == [1, 1, 1]
+              and all(molecule.atoms[j].element == "H" and not molecule.atoms[j].charge
+                      and len(adjacent[j]) == 1 for j in adjacent[i])
+              and identical_terminal_ports(i, list(adjacent[i]))):
+            # Hydronium with two exchangeable identical H leaves. No such
+            # witness follows for three distinguishable isotope declarations.
+            continue
         elif atom.element not in {"C", "N", "O", "H", "F", "Cl", "Br", "I"} or (
             atom.element == "O" and (len(orders) > 2 or sum(orders) > 2)
         ) or (

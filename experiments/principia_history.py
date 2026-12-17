@@ -1,16 +1,11 @@
 """Reproduce the recognized chemical history lift and cut with a marked carrier."""
 from __future__ import annotations
 
+import json
 from collections import Counter
 from hashlib import sha256
-import json
 from pathlib import Path
 
-from smartchem import category, diels_alder, smiles
-from smartchem.contracts import canonical_digest
-from smartchem.experiment import reaction_type_oracle
-from smartchem.experiment.step import ExperimentStep
-from smartchem.identity import MatchLayer
 from experiments.principia.carrier import ResearchIdentityPolicy, parse_marked_smiles
 from experiments.principia.history import (
     HistoryRequest,
@@ -22,6 +17,11 @@ from experiments.principia.history import (
     modeled_step_event,
     verify_history,
 )
+from smartchem import category, diels_alder, smiles
+from smartchem.contracts import canonical_digest
+from smartchem.experiment import reaction_type_oracle
+from smartchem.experiment.step import ExperimentStep
+from smartchem.identity import MatchLayer
 
 
 def audited_routes():

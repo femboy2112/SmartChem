@@ -3,9 +3,14 @@ from itertools import product
 
 import pytest
 
-from experiments.principia.history import EventKind, Material, ReactionEvent, SourceRelation, inventory
+from experiments.principia.history import (
+    EventKind,
+    Material,
+    ReactionEvent,
+    SourceRelation,
+    inventory,
+)
 from experiments.principia.history_interface import compile_inventory_interface
-
 
 A = Material("A", "liquid", "vessel")
 B = Material("B", "liquid", "vessel")

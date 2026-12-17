@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from enum import Enum
+from itertools import pairwise
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
@@ -43,7 +44,7 @@ def _canonical_multiset(value: tuple, key_type: type) -> bool:
             and type(item[1]) is int and item[1] > 0
             for item in value
         )
-        and all(left[0] < right[0] for left, right in zip(value, value[1:]))
+        and all(left[0] < right[0] for left, right in pairwise(value))
     )
 
 
@@ -410,7 +411,9 @@ def modeled_step_event(
     ``material_for`` supplies the caller's material coordinates for each legacy molecule.
     The source relation must pin that assignment and the recognizer's rule version.
     """
-    from smartchem.experiment.reaction_type_oracle import recognize_reaction_type_outcome
+    from smartchem.experiment.reaction_type_oracle import (
+        recognize_reaction_type_outcome,
+    )
     from smartchem.experiment.step import ExperimentStep
 
     if type(step) is not ExperimentStep:

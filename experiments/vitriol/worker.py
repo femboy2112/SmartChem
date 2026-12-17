@@ -55,7 +55,22 @@ def main():
         )
         sys.stdout.buffer.write(provider.encode(result))
         return
-    if operation.startswith("world-"):
+    if operation.startswith("thermal-"):
+        from . import thermal
+
+        if operation == "thermal-example":
+            result = thermal.example()
+        else:
+            obj = core.decode(sys.stdin.buffer.read(core.LIMIT + 1))
+            if operation == "thermal-run":
+                result = thermal.run(obj)
+            elif operation == "thermal-replay":
+                result = thermal.replay(
+                    obj, expected_sha256=sys.argv[2] if len(sys.argv) == 3 else None
+                )
+            else:
+                raise ValueError("unknown thermal operation")
+    elif operation.startswith("world-"):
         from . import world
 
         if operation == "world-catalog":
@@ -89,10 +104,15 @@ def main():
             spec = obj if operation == "field-run" else obj.get("spec")
             if type(spec) is not dict or spec.get("schema") != field.SCHEMA:
                 raise ValueError("expected a field experiment")
-        if operation == "field-bound":
-            from . import field_bound
+        if operation in ("field-bound", "field-acidity"):
+            from . import field_bound, aqueous_certificate
 
-            result = field_bound.certificate(spec, obj)
+            certificate = (
+                field_bound.certificate
+                if operation == "field-bound"
+                else aqueous_certificate.certificate
+            )
+            result = certificate(spec, obj)
             if len(sys.argv) == 3 and sys.argv[2] != result["record_sha256"]:
                 raise ValueError("external record pin mismatch")
         elif operation in ("run", "field-run"):

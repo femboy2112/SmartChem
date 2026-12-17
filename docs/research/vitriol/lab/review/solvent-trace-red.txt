@@ -1,0 +1,68 @@
+FFFF.                                                                    [100%]
+=================================== FAILURES ===================================
+_________ test_input_trace_cannot_disappear_under_bulk_carbon[5e-324] __________
+
+value = 5e-324
+
+    @pytest.mark.parametrize("value", [5e-324, 1.5e-323, 1e-16, 2e-14])
+    def test_input_trace_cannot_disappear_under_bulk_carbon(value):
+        s = small()
+        s["volumes_L"]["A"] = 2
+        s["initial"][0]["amount_mol"] = value
+        s["schedule"][0].update(n_steps=1, duration_s=0.1, transport_mode="closed")
+>       with pytest.raises(ValueError, match="resolution"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+experiments/sandbox_foundation/tests/test_vitriol_lab.py:237: Failed
+________ test_input_trace_cannot_disappear_under_bulk_carbon[1.5e-323] _________
+
+value = 1.5e-323
+
+    @pytest.mark.parametrize("value", [5e-324, 1.5e-323, 1e-16, 2e-14])
+    def test_input_trace_cannot_disappear_under_bulk_carbon(value):
+        s = small()
+        s["volumes_L"]["A"] = 2
+        s["initial"][0]["amount_mol"] = value
+        s["schedule"][0].update(n_steps=1, duration_s=0.1, transport_mode="closed")
+>       with pytest.raises(ValueError, match="resolution"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+experiments/sandbox_foundation/tests/test_vitriol_lab.py:237: Failed
+__________ test_input_trace_cannot_disappear_under_bulk_carbon[1e-16] __________
+
+value = 1e-16
+
+    @pytest.mark.parametrize("value", [5e-324, 1.5e-323, 1e-16, 2e-14])
+    def test_input_trace_cannot_disappear_under_bulk_carbon(value):
+        s = small()
+        s["volumes_L"]["A"] = 2
+        s["initial"][0]["amount_mol"] = value
+        s["schedule"][0].update(n_steps=1, duration_s=0.1, transport_mode="closed")
+>       with pytest.raises(ValueError, match="resolution"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+experiments/sandbox_foundation/tests/test_vitriol_lab.py:237: Failed
+__________ test_input_trace_cannot_disappear_under_bulk_carbon[2e-14] __________
+
+value = 2e-14
+
+    @pytest.mark.parametrize("value", [5e-324, 1.5e-323, 1e-16, 2e-14])
+    def test_input_trace_cannot_disappear_under_bulk_carbon(value):
+        s = small()
+        s["volumes_L"]["A"] = 2
+        s["initial"][0]["amount_mol"] = value
+        s["schedule"][0].update(n_steps=1, duration_s=0.1, transport_mode="closed")
+>       with pytest.raises(ValueError, match="resolution"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+experiments/sandbox_foundation/tests/test_vitriol_lab.py:237: Failed
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vitriol_lab.py::test_input_trace_cannot_disappear_under_bulk_carbon[5e-324]
+FAILED experiments/sandbox_foundation/tests/test_vitriol_lab.py::test_input_trace_cannot_disappear_under_bulk_carbon[1.5e-323]
+FAILED experiments/sandbox_foundation/tests/test_vitriol_lab.py::test_input_trace_cannot_disappear_under_bulk_carbon[1e-16]
+FAILED experiments/sandbox_foundation/tests/test_vitriol_lab.py::test_input_trace_cannot_disappear_under_bulk_carbon[2e-14]
+4 failed, 1 passed, 48 deselected in 3.70s

@@ -15,12 +15,13 @@ unearned answer.
 
 </div>
 
-> **Current release: [v1.6.0 — 25-Class Reaction Coverage](https://github.com/femboy2112/SmartChem/releases/tag/v1.6.0)**
-> (2026-11-06): the 25th reaction class (intramolecular lactonization) plus an independent
-> structural witness, under the unchanged 1.x machine contract. Python 3.10–3.13, MIT.
-> Distributed as **GitHub source + a release wheel/sdist** (with `SHA256SUMS` and a
-> reproducibility manifest) — it is **not** published to PyPI. See the
-> [changelog](CHANGELOG.md) and [install](#install) below.
+> **SmartChem 1.6.1** · [GitHub releases](https://github.com/femboy2112/SmartChem/releases)
+> · [Recognition corrections and verification](docs/research/vitriol/V0_1_6_1.md)
+>
+> This maintenance version tightens recognition of condensation reactions and
+> preserves 25 reaction classes. Recompile affected records before relying on
+> their readiness tier. Python 3.10–3.13, MIT.
+> [Changelog](CHANGELOG.md) · [Install](#install)
 >
 > The 2.0 physical-simulation research under [`experiments/sandbox_foundation/`](experiments/sandbox_foundation)
 > is on `main` as **experimental source only**: it is excluded from the wheel and sdist, has no
@@ -92,15 +93,15 @@ positive-frequency passive-RLC interpretations.
 
 ## Install
 
-SmartChem is not on PyPI. Install the released wheel directly from GitHub:
+Use the wheel from [GitHub releases](https://github.com/femboy2112/SmartChem/releases). Once the 1.6.1 assets are available, install with the following command.
 
 ```bash
-pip install https://github.com/femboy2112/SmartChem/releases/download/v1.6.0/smartchem-1.6.0-py3-none-any.whl
+pip install https://github.com/femboy2112/SmartChem/releases/download/v1.6.1/smartchem-1.6.1-py3-none-any.whl
 ```
 
 To check the artifact first, download it next to the release's `SHA256SUMS` and verify
 (`sha256sum --check --ignore-missing SHA256SUMS`); `release_manifest.json` lists the source
-commit and the per-file hashes of both artifacts, and `scripts/build_release.py --ref v1.6.0`
+commit and the per-file hashes of both artifacts, and `scripts/build_release.py --ref v1.6.1`
 rebuilds them from that commit.
 
 Or from a clone (editable, with the dev extras):
@@ -118,7 +119,7 @@ The core needs only `numpy` and `scipy`. The PySCF quantum-chemistry backend is 
 ## Quickstart
 
 ```bash
-smartchem --version                       # smartchem 1.6.0
+smartchem --version                       # smartchem 1.6.1
 
 # Resolve an identity and plan from a name / formula / SMILES:
 python -m smartchem plan 'smiles:CO'
@@ -236,6 +237,7 @@ treating each newly discovered frontier as the next release boundary:
 1.1.0 chemical-graph + 20 classes stable release
 1.5.0 24 reaction classes         stable release
 1.6.0 25 reaction classes         stable release
+1.6.1 recognition corrections     maintenance
 ```
 
 The **stopping rule is explicit**: the 1.0 line freezes the public machine semantics —
@@ -252,7 +254,7 @@ the ranked next-steps, deliberate non-goals, and tracked debt live in
 
 ## Status & verification
 
-SmartChem 1.6.0 recognizes **25 reaction classes** (17 at 1.0.0, 20 at 1.1.0, 24 at 1.5.0; the
+SmartChem 1.6.1 recognizes **25 reaction classes** (17 at 1.0.0, 20 at 1.1.0, 24 at 1.5.0; the
 25th is intramolecular lactonization, with a carbinol guard that refuses masked-carbonyl
 "alcohols" and an independent structural witness that cross-checks it). Every coverage step since
 1.0 kept the **stable 1.x machine semantics** — wire schema ids, `semantic_digest`, verdict
@@ -279,7 +281,7 @@ run only when the RDKit identity oracle is present, and the PySCF integration te
 when that stack is present. On a memory-constrained box the monolithic `pytest` run is
 OOM-killed, so `scripts/run_suite.sh` (short-lived batched processes) is the maintained
 full-suite runner. The official artifacts rebuild exactly via
-`scripts/build_release.py --ref v1.6.0`.
+`scripts/build_release.py --ref v1.6.1`.
 
 Reproduce locally:
 

@@ -1,0 +1,12 @@
+FFFFFFFFF                                                                [100%]
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_calcite_basis_receipts.py::test_legacy_temperature_match_does_not_confer_formula_validity[as_tabulated_molal]
+FAILED experiments/sandbox_foundation/tests/test_calcite_basis_receipts.py::test_api_phase_and_wire_bind_the_raw_verdict[as_tabulated_molal]
+FAILED experiments/sandbox_foundation/tests/test_calcite_basis_receipts.py::test_api_rejects_receipt_basis_swap_or_unsupported_label[as_tabulated_molal]
+FAILED experiments/sandbox_foundation/tests/test_calcite_basis_receipts.py::test_legacy_temperature_match_does_not_confer_formula_validity[converted_to_molar]
+FAILED experiments/sandbox_foundation/tests/test_calcite_basis_receipts.py::test_api_phase_and_wire_bind_the_raw_verdict[converted_to_molar]
+FAILED experiments/sandbox_foundation/tests/test_calcite_basis_receipts.py::test_api_rejects_receipt_basis_swap_or_unsupported_label[converted_to_molar]
+FAILED experiments/sandbox_foundation/tests/test_calcite_basis_receipts.py::test_all_seven_operating_constants_name_their_actual_standard_state[nominal]
+FAILED experiments/sandbox_foundation/tests/test_calcite_basis_receipts.py::test_all_seven_operating_constants_name_their_actual_standard_state[phreeqc_effective]
+FAILED experiments/sandbox_foundation/tests/test_calcite_basis_receipts.py::test_one_conflicting_or_unlabelled_constant_blocks_a_consistency_claim
+9 failed in 1.63s

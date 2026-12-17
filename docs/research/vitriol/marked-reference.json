@@ -1,0 +1,52 @@
+{
+  "cohorts": {
+    "alkene": {
+      "classes": 2,
+      "pairs": 6,
+      "spellings": 4
+    },
+    "charge": {
+      "classes": 2,
+      "pairs": 3,
+      "spellings": 3
+    },
+    "joint": {
+      "classes": 7,
+      "pairs": 120,
+      "spellings": 16
+    },
+    "labels": {
+      "classes": 4,
+      "pairs": 10,
+      "spellings": 5
+    },
+    "localized": {
+      "classes": 4,
+      "pairs": 6,
+      "spellings": 4
+    },
+    "ports": {
+      "classes": 2,
+      "pairs": 1128,
+      "spellings": 48
+    }
+  },
+  "corpus_digest": "12f5c10af9081a25f351bcad128fc260ac07bc8c8c307de8211a4c0c880e4a16",
+  "omissions": [
+    "FC=CCl",
+    "CC(O)C(=O)O",
+    "[13CH3]C(O)C(=O)O"
+  ],
+  "reference": "RDKit",
+  "registry_graphs": [
+    "acid",
+    "water",
+    "lactate",
+    "hydronium",
+    "bicarbonate",
+    "carbonic"
+  ],
+  "scope": "structural comparisons only",
+  "source_digest": "dc14ac8574a02f01c0fa640c7f169cdde68dcb651ff7cde1dd2432622ada1e2d",
+  "version": "2026.09.3"
+}

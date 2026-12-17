@@ -154,6 +154,15 @@ class _Provider:
         return {k: amounts[m] for k, m in self.materials.items() if m in amounts}
 
 
+def _file_digests() -> tuple[str, ...]:
+    modules = (carrier, history, history_interface, category, contracts, smiles)
+    files = [__file__, *(m.__file__ for m in modules)]
+    return tuple(sha256(Path(f).read_bytes()).hexdigest() for f in files)
+
+
+_IMPORTED_DIGESTS = _file_digests()
+
+
 def _provider() -> _Provider:
     molecules = {key: parse_marked_smiles(s) for key, _, s in _SPECIES}
     materials = {}
@@ -170,8 +179,9 @@ def _provider() -> _Provider:
 
     # The local implementation is the pin. No user-provided digest, callback,
     # reaction registration or proposed graph can confer provider authority.
-    files = [__file__, *(m.__file__ for m in (carrier, history, history_interface, category, contracts, smiles))]
-    version = canonical_digest((SCHEMA, _SPECIES, RULES, [sha256(Path(f).read_bytes()).hexdigest() for f in files]))
+    if _file_digests() != _IMPORTED_DIGESTS:
+        raise ValueError("provider source changed after import, restart the Python process")
+    version = canonical_digest((SCHEMA, _SPECIES, RULES, list(_IMPORTED_DIGESTS)))
     maps, events = {}, {}
     for rule in RULES:
         before = tuple(molecules[k] for k in rule.inputs)

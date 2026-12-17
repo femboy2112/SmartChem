@@ -374,7 +374,11 @@ function color(button, ratio) {
   const i = Math.min(Math.floor(position), palette.length - 2);
   const mix = palette[i].map((v, c) => Math.round(v + (palette[i+1][c] - v) * (position-i)));
   button.style.backgroundColor = rgb(mix);
-  button.style.color = ratio > .58 ? 'white' : '#082536';
+  // Select text by sRGB luminance. The larger black/white contrast
+  // ratio is always at least sqrt(21), including mid-tone cells.
+  const [r, g, b] = mix.map(v => v <= 10 ? v/3294.6 : ((v/255 + .055)/1.055)**2.4);
+  const L = .2126*r + .7152*g + .0722*b;
+  button.style.color = (L + .05)/.05 > 1.05/(L + .05) ? 'black' : 'white';
 }
 
 function drawGrid(q, values) {

@@ -100,6 +100,7 @@ def compose(page, directory):
         loc(f"#cell-{i}").click()
     loc("[data-tool=react]").click()
     loc("#cell-1").press("Enter")
+    expect(loc("#cell-1")).to_be_focused()
     loc("[data-tool=wall]").click()
     loc("#edge-3-4").click()
     loc("[data-tool=valve]").click()
@@ -305,6 +306,11 @@ def sweep(page, record, key, values):
     page.locator("#frame").evaluate(
         """(el, expected) => {
           const start = el.value;
+          const luminance = rgb => {
+            const channels = rgb.match(/[0-9]+/g).map(x => Number(x)/255);
+            return channels.reduce((sum, x, i) => sum + [0.2126,0.7152,0.0722][i] *
+              (x < 0.04045 ? x/12.92 : Math.pow((x+0.055)/1.055,2.4)), 0);
+          };
           const choose = i => {
             el.value = i;
             el.dispatchEvent(new Event('input'));
@@ -319,6 +325,11 @@ def sweep(page, record, key, values):
             cells.forEach((value, n) => {
               const cell = document.getElementById('cell-' + n);
               const shown = Number(cell.firstChild.nodeValue);
+              const style = getComputedStyle(cell);
+              const a = luminance(style.color), b = luminance(style.backgroundColor);
+              if ((Math.max(a,b)+0.05)/(Math.min(a,b)+0.05) < 4.5) {
+                throw Error('Insufficient text contrast');
+              }
               if (shown !== Number(value.toPrecision(3)) ||
                   !cell.title.includes(' ' + value + ' ')) throw Error('Stale cell');
             });

@@ -83,6 +83,14 @@ The public release is the separate tagged commit below.
   and the hosted PySCF result. The first two local core runs had 87 skips
   each. These general suites use different requirements from the zero-skip
   designated science tests.
+- **Hosted progress.** [Compiler CI](checks/marked-ci.json),
+  [search CI](checks/economy-ci.json) and [workbench CI](checks/lab-ci.json)
+  each passed all nine jobs on the specified PR heads. The file filters
+  omit the compiler and search changes from automatic science selection.
+  Direct dispatch passed on [#187](checks/marked-science.json) and
+  [#190](checks/economy-science.json). #187 was behind main and #190
+  and #191 targeted the compiler branch. Refresh a changed base before
+  using these results in a merge decision.
 - **Release order.** [Main protection](checks/align/main-protection.json)
   names seven required jobs. Start with the maintenance change alone.
   Recheck every job, review and branch state before merging. Explicitly

@@ -40,3 +40,35 @@ absolute directory containing this file and run the following from f0ee716.
 ```bash
 PY="$(command -v python)" LOGDIR="$(mktemp -d)" scripts/run_suite.sh $(cat "$EVIDENCE/rdkit-files.txt")
 ```
+
+### PySCF and the extra skip
+
+The [full optional run](coord.txt) on the code and tests at e53a3e4 gave
+8,326 passes, 50 skips, zero failures and zero errors. [Environment](qc-versions.txt)
+and [batch manifest](coord.json). Only the two charter documents differ
+from f0ee716. The 50 skips cover 35 RDKit, 14 slow and one scratch payload
+case. The [small quantum benchmark](qc-bench.txt) ran with the same
+coverage exclusions as the PR.
+
+```bash
+python -m pip install -e '.[dev,qc]'
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY="$(command -v python)" LOGDIR="$(mktemp -d)" scripts/run_suite.sh
+python -m smartchem.bench --split test --quiet --oracle heuristic --oracle ccsdt-tz
+```
+
+Batch 19 was the only count difference between hosted and local PySCF runs.
+On f0ee716 the [same ten files](batch19-files.txt) reproduced the local
+count with [Graphviz available](batch19-full.txt), then the hosted count with
+[a restricted PATH](batch19-path.txt). The latter skipped the optional
+`tests/test_graph_projection.py:357` case. This explains how the observed
+difference can arise. The hosted green job provides aggregate counts,
+without a per-case XML artifact to prove which individual case skipped.
+Set EVIDENCE as above. The second command assumes an isolated virtual
+environment with no Graphviz executable in its bin directory.
+
+```bash
+PY="$(command -v python)"
+"$PY" -m pytest -p no:cacheprovider -q -rs $(cat "$EVIDENCE/batch19-files.txt")
+PATH="$(dirname "$PY")" "$PY" -m pytest -p no:cacheprovider -q -rs $(cat "$EVIDENCE/batch19-files.txt")
+```

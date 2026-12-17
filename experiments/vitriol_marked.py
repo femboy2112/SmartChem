@@ -21,7 +21,6 @@ from .principia.carrier import (
     GraphTransport,
     MarkedMolecule,
     ResearchIdentityPolicy,
-    check_graph_transport,
     parse_marked_smiles,
     project_legacy,
 )
@@ -105,7 +104,9 @@ def _valid_transfer(before: Pair, after: Pair, witness: GraphTransport) -> bool:
            for m in before + after):
         return False
     old, new = _join(before), _join(after)
-    if not check_graph_transport(old, new, witness) or len(witness.bond_edits) != 2:
+    # IDENTITY.key above re-parsed all four source declarations. The disjoint
+    # unions are internal graphs, outside the single-molecule input grammar.
+    if not carrier._check_edits(old, new, witness) or len(witness.bond_edits) != 2:
         return False
     (donor, h, *loss), (h2, acceptor, *gain) = witness.bond_edits
     if (loss != [1, 0] or gain != [0, 1] or h != h2 or h != len(before[0].atoms) - 1

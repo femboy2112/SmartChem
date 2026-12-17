@@ -55,3 +55,26 @@ state accuracy from mass closure. Retain failed controls, observed timings,
 peak memory and exact revisions. A numerical discrepancy or a refusal
 does not permit post hoc adjustment of a threshold to pass the original
 test.
+
+## Additional cycle discriminator after the initial numerical controls
+
+Freeze relative to `a8dbf2666492dda626db02a38aa72af23f680071` before
+running this new scene. For the present homogeneous species conductance
+and common cell volume, signed integrated reference transfers on the
+open subgraph are gradients of integrated stock times k/V. Their sum
+on each oriented cycle vanishes in exact arithmetic. A node ledger
+alone cannot check this.
+
+Isolate cell 4 in a 3×3 world by four walls. Place a valve between
+cells 3 and 6. Start with 0.01 mol of A in cell 0 and no other material.
+Set k(A) = k(B) = 0.25 L/s, V = 1 L, no reactions, inlet or drain, and
+run monolithic with two 0.25 s steps open and two such steps closed.
+Independently expect the eight perimeter edges then a cut perimeter,
+with one and zero independent cycles respectively. Test incidence and
+cycle sums in exact rational arithmetic over the serialized binary64
+fluxes. Require per-species net closure and absolute cycle defect ≤ 1e-12
+mol on this fixture. Require zero through closed faces. A fresh mutant
+adds a directed circulation of 2⁻²⁰ mol B to each ring edge when open.
+This must leave every cell balance exactly unchanged yet trigger a cycle
+defect of 8 × 2⁻²⁰ mol. A true discrepancy remains an observed failure.
+This is an offline check on the separately identified affine reference.

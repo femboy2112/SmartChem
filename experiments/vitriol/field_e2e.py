@@ -9,7 +9,7 @@ from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
 
-from . import core, instrument
+from . import core, field_bound, instrument
 from .server import LabServer
 
 
@@ -173,6 +173,84 @@ def inspect(page, record, directory):
     assert float(loc("#reading").get_attribute("title")) == frames[i]["grains"][5]
 
 
+def check_bound(page, record, example, directory):
+    """A bound is optional, tied to one record and indexed by sample side."""
+    loc = page.locator
+    route = "**/api/field-bound"
+    with page.expect_request(route) as sent:
+        loc("#bound-check").click()
+    assert sent.value.post_data_buffer == core.encode(record)
+    loc("#bound-cancel").click()
+    expect(loc("#notice")).to_contain_text("Cancelled")
+    expect(loc("#bound-report")).to_be_hidden()
+
+    # Simulate a stale response with a real certificate for another run.
+    other = field_bound.certificate(example["spec"], example)
+    page.route(
+        route,
+        lambda r: r.fulfill(content_type="application/json", body=core.encode(other)),
+        times=1,
+    )
+    loc("#bound-check").click()
+    expect(loc("#failure")).to_contain_text("identity mismatch")
+    expect(loc("#bound-report")).to_be_hidden()
+    assert export(page) == core.encode(record)
+
+    # Use the real kernel with a deliberately exhausted work limit for this
+    # presentation control only. The live server keeps its production limits.
+    from unittest.mock import patch
+
+    with patch.object(field_bound, "_LIMIT", 1):
+        incomplete = field_bound.certificate(record["spec"], record)
+    assert incomplete["status"] == "INCOMPLETE_REFERENCE"
+    page.route(
+        route,
+        lambda r: r.fulfill(
+            content_type="application/json", body=core.encode(incomplete)
+        ),
+        times=1,
+    )
+    loc("#bound-check").click()
+    expect(loc("#bound-status")).to_contain_text("No bound available")
+    expect(loc("#sample-bound")).to_be_hidden()
+    expect(loc("#bound-status")).not_to_contain_text("Maximum upper bound")
+
+    with page.expect_response(route) as response:
+        loc("#bound-check").click()
+    assert response.value.ok
+    expect(loc("#bound-status")).to_contain_text("ENCLOSED")
+    with page.expect_download() as download:
+        loc("#bound-download").click()
+    raw = download.value.path().read_bytes()
+    assert raw == response.value.body()
+    certificate = field_bound.certificate(record["spec"], record)
+    assert core.encode(certificate) == raw
+    assert certificate["record_sha256"] == record["verification"]["record_sha256"]
+    expect(loc("#bound-scope")).to_contain_text(certificate["scope"])
+    value = loc("#bound-status").inner_text().split("bound ")[1].split()[0]
+    assert float(value) == certificate["max_state_error_upper_mol"]
+    for row in certificate["frames"]:
+        scrub(page, row["index"])
+        expect(loc("#event")).to_contain_text(row["side"])
+        expect(loc("#sample-bound")).to_contain_text(f"Sample {row['index']} ·")
+        assert (
+            float(loc("#sample-bound").inner_text().split()[-2])
+            == row["state_error_upper_mol"]
+        )
+        assert (
+            loc("#sample-bound").get_attribute("title")
+            == row["state_error_upper_exact_mol"] + " mol"
+        )
+    print("bound", certificate["certificate_sha256"], len(raw), "bytes", flush=True)
+    page.screenshot(path=directory / "bound.png", full_page=True)
+    assert export(page) == core.encode(record)
+    loc("#draft").click()
+    expect(loc("#bound")).to_be_hidden()
+    loc("#record").click()
+    expect(loc("#bound-report")).to_be_hidden()
+    expect(loc("#sample-bound")).to_be_hidden()
+
+
 def fork_and_restore(page, record):
     loc = page.locator
     scrub(page, 5)
@@ -262,10 +340,12 @@ def aqueous(page, directory):
     loc("#amount").fill(".012")
     loc("#cell-0").click()
     ideal = run(page)
+    expect(loc("#bound")).to_be_hidden()
     assert ideal["spec"]["initial_mol"]["A"][0] == 0.012
     loc("#fork").click()
     loc("#model").select_option("acetate-davies")
     davies = run(page)
+    expect(loc("#bound-check")).to_be_hidden()
     assert davies["spec"] == {**ideal["spec"], "model": "acetate-davies"}
     sweep(page, davies, "pH", lambda f: f["aqueous"]["pH_activity"])
     loc("#cell-6").click()
@@ -388,6 +468,7 @@ def exercise(browser, url, out):
     sweep(page, custom, "B", lambda f: f["concentrations_mol_L"]["B"])
     sweep(page, custom, "A", lambda f: f["concentrations_mol_L"]["A"])
     inspect(page, custom, out)
+    check_bound(page, custom, core.decode(example), out)
     fork = fork_and_restore(page, custom)
     hostile(page, core.encode(custom), fork)
     solution = aqueous(page, out)

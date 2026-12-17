@@ -159,6 +159,7 @@
           <output id="time" for="frame"></output>
         </div>
         <p id="event"></p>
+        <p id="sample-bound" hidden></p>
       </div>
       <div class="row bottom">
         <p id="caption"></p>
@@ -184,6 +185,25 @@
       </div>
       <p id="scope-note"></p>
       <div id="checks"></div>
+      <section id="bound" aria-label="Optional tracer error check" hidden>
+        <div class="row">
+          <h3>Inventory error bound</h3>
+          <div class="actions">
+            <button id="bound-check">Check error bound</button>
+            <button id="bound-cancel" hidden>Cancel check</button>
+            <button id="bound-download" hidden>Export certificate</button>
+          </div>
+        </div>
+        <p>Replay the tracer and bound the largest absolute amount error across cells and species at each sample. This check assumes the same grid and declared inputs. It gives no bound on flux, error between frames, spatial truncation or physical prediction.</p>
+        <div id="bound-report" hidden>
+          <p id="bound-status" role="status"></p>
+          <p id="bound-scope"></p>
+          <details>
+            <summary>Certificate &amp; exact sample bounds</summary>
+            <pre id="bound-receipt"></pre>
+          </details>
+        </div>
+      </section>
       <details>
         <summary>Stage balances &amp; model scope</summary>
         <p id="model-domain"></p>

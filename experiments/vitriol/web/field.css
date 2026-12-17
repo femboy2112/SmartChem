@@ -162,3 +162,8 @@ fieldset { padding-inline: 16px }
   .cell small { left: 4px }
   #history svg { margin: auto }
 }
+#bound { padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px }
+#bound > * + *, #bound-report > * + * { margin-top: 8px }
+#bound-status, #sample-bound { color: var(--dark); font-weight: 580; overflow-wrap: anywhere }
+#bound-status.caution { color: #864615 }
+#sample-bound { margin-top: 5px; font-size: 12px }

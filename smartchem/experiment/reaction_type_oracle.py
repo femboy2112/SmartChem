@@ -263,6 +263,17 @@ def _water():
     return _WATER_CACHE[0]
 
 
+def _is_condensation_water(molecule) -> bool:
+    """Require the actual neutral H–O–H graph used by the inverse witness.
+
+    The feasibility census only asks about formula and charge. An H–H–O
+    path passes that census but cannot witness a water-expelling reaction.
+    Check connectivity before stripping water from the recognition key.
+    """
+    from .feasibility import _is_water
+    return _is_water(molecule) and molecule.canonical() == _water().canonical()
+
+
 def _condensation_rederives(step, nucleophiles) -> bool:
     """INDEPENDENTLY re-derive an elementary dehydrative condensation from the step's OWN molecules (ISSUE-126 PhII).
 
@@ -293,9 +304,14 @@ def _condensation_rederives(step, nucleophiles) -> bool:
     ([[a-whole-set-count-classifier-is-fooled-by-non-locality]] [[a-verifier-that-cannot-verify-must-fail-closed]])
     """
     from ..smiles import resonance_identity
-    from .feasibility import _is_water
-    non_water_products = [m for m in getattr(step, "products", ()) if not _is_water(m)]
-    non_water_reactants = [m for m in getattr(step, "reactants", ()) if not _is_water(m)]
+    products = getattr(step, "products", ())
+    reactants = getattr(step, "reactants", ())
+    # With two non-water inputs and one non-water output, equal arity
+    # requires one net water while allowing unchanged spectator water.
+    if len(products) != len(reactants):
+        return False
+    non_water_products = [m for m in products if not _is_condensation_water(m)]
+    non_water_reactants = [m for m in reactants if not _is_condensation_water(m)]
     if len(non_water_products) != 1 or len(non_water_reactants) != 2:
         return False
     target = non_water_products[0]
@@ -1494,7 +1510,6 @@ def _imine_condensation(step) -> bool:
     mint nor block a vouch, and any error at any layer returns ``False`` -- honest demotion, never a spurious vouch.
     """
     from ..smiles import resonance_identity
-    from .feasibility import _is_water
     from ..imine_condensation import ImineCondensationEdge, IMINE_CONDENSATION_SCHEMA
     from ..diels_alder import is_closed_shell_neutral
 
@@ -1502,8 +1517,8 @@ def _imine_condensation(step) -> bool:
     products = tuple(getattr(step, "products", ()) or ())
     if len(reactants) != 2 or len(products) != 2:
         return False  # the elementary intermolecular condensation shape only
-    non_water_products = [m for m in products if not _is_water(m)]
-    non_water_reactants = [m for m in reactants if not _is_water(m)]
+    non_water_products = [m for m in products if not _is_condensation_water(m)]
+    non_water_reactants = [m for m in reactants if not _is_condensation_water(m)]
     # exactly one water EXPELLED (a product), none consumed (no water reactant), one imine product, two precursors
     if len(non_water_products) != 1 or len(non_water_reactants) != 2:
         return False
@@ -1866,15 +1881,14 @@ def _oxoacid_ester(step) -> bool:
     """
     from ..smiles import resonance_identity
     from ..structure_descent import ScissionError, single_cut_capped_scissions
-    from .feasibility import _is_water
     reactants = tuple(getattr(step, "reactants", ()))
     products = tuple(getattr(step, "products", ()))
-    if len(reactants) != 2 or len(products) != 2 or any(_is_water(m) for m in reactants):
+    if len(reactants) != 2 or len(products) != 2 or any(_is_condensation_water(m) for m in reactants):
         return False
-    waters = [m for m in products if _is_water(m)]
-    if len(waters) != 1:
+    non_water_products = [m for m in products if not _is_condensation_water(m)]
+    if len(non_water_products) != 1:
         return False
-    ester = next(m for m in products if not _is_water(m))
+    ester = non_water_products[0]
     # Capped scission preserves the supplied valence, even for an invalid graph.
     if not all(_valence_upper_bound_sane(m) for m in (*reactants, ester)):
         return False
@@ -1882,9 +1896,6 @@ def _oxoacid_ester(step) -> bool:
     if not loci:
         return False
     try:
-        # The formula-only water predicate cannot certify the coproduct graph.
-        if waters[0].canonical() != _water().canonical():
-            return False
         want = tuple(sorted(resonance_identity(r) for r in reactants))
     except (NotImplementedError, TypeError, ValueError):
         return False
@@ -1931,7 +1942,6 @@ def _intramolecular_lactonization(step) -> bool:
     fault demotes -- an internal error can only make a step LESS recognized, never spuriously vouched."""
     from ..diels_alder import is_closed_shell_neutral
     from ..intramolecular_condensation import _lactonizes_to
-    from .feasibility import _is_water
     reactants = getattr(step, "reactants", ())
     if len(reactants) != 1:
         return False                                   # a lactonization has ONE precursor (it EXPELS water, never consumes it)
@@ -1940,7 +1950,7 @@ def _intramolecular_lactonization(step) -> bool:
     if target is None:
         return False
     byproducts = step.byproducts                       # the RHS minus one target instance (canonical-identity based)
-    if len(byproducts) != 1 or not _is_water(byproducts[0]):
+    if len(byproducts) != 1 or not _is_condensation_water(byproducts[0]):
         return False                                   # exactly one WATER coproduct -- a non-water coproduct (retro-DA) abstains
     if len(precursor.atoms) <= len(target.atoms):
         return False                                   # the precursor carries the lost water -> strictly LARGER (rank-increasing)

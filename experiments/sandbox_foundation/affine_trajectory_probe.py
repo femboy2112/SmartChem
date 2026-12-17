@@ -9,8 +9,18 @@ from pathlib import Path
 import numpy as np
 import scipy
 
-from .affine_trajectory import Stage, TrajectoryContract, resolve_trajectory, verify_trajectory
-from .general_coupled import Compartment, CoupledWorld, ExternalBoundary, InterfaceTransfer
+from .affine_trajectory import (
+    Stage,
+    TrajectoryContract,
+    resolve_trajectory,
+    verify_trajectory,
+)
+from .general_coupled import (
+    Compartment,
+    CoupledWorld,
+    ExternalBoundary,
+    InterfaceTransfer,
+)
 from .general_kernel import ChemicalSystem, MassActionIrreversible, Reaction, Species
 
 

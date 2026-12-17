@@ -8,13 +8,13 @@ import json
 from dataclasses import dataclass
 from fractions import Fraction as F
 from hashlib import sha256
+from math import ceil
 from pathlib import Path
 
 from .general_coupled import CoupledWorld
 from .green_coupled import _affine_reference, _check_budget, _coordinates
 from .green_endpoint import (
     Attempt,
-    Enclosure,
     EndpointContract,
     _attempt,
     _enclose,
@@ -130,7 +130,13 @@ def _pins(stages, initial, radii, contract):
     pins = []
     for index, stage in enumerate(stages):
         stage.world._verify_world_certificate()
-        pins.append(_digest(("vitriol-affine-stage-v1", _BUILD, index, stage.world._world_certificate,
+        # Evidence labels and whether an effective law is declared elementary
+        # are deliberately outside the kernel's execution identity.
+        labels = [sp.data_status for _, sp in stage.world._slots]
+        flags = [r.elementary for c in stage.world.compartments for r in c.system.reactions]
+        if any(type(flag) is not bool for flag in flags):
+            raise ValueError("elementary must be a boolean declaration")
+        pins.append(_digest(("vitriol-affine-stage-v1", _BUILD, index, stage.world._world_certificate, labels, flags,
                              [float(t).hex() for t in stage.intervals_s], float(stage.operator_error_per_s).hex(),
                              float(stage.source_error_atom_mol_per_s).hex())))
     numbers = [float(v).hex() for v in (*initial, *radii, contract.atol_mol, contract.rtol)]
@@ -150,6 +156,8 @@ def _pack(world, mapping):
 def _check_contraction(matrix, weights):
     """Prove L=1 is an upper bound for differences in this fixed weighted norm."""
     n = len(weights)
+    if len(matrix) != n + 1 or any(len(row) != n + 1 for row in matrix):
+        raise ValueError("generator dimension mismatch")
     if not n or min(weights) <= 0 or any(matrix[-1]):
         raise ValueError("positive weights and constant augmented coordinate required")
     for i, row in enumerate(matrix[:-1]):
@@ -168,10 +176,16 @@ def _basis(world):
 def _prepare(stages, initial, radii, contract):
     if type(contract) is not TrajectoryContract:
         raise ValueError("expected a TrajectoryContract")
-    if (type(stages) is not tuple or not 1 <= len(stages) <= 16
-            or any(type(s) is not Stage for s in stages)
-            or sum(len(s.intervals_s) for s in stages) > 16):
-        raise ValueError("expected a tuple of stages with at most 16 gaps in total")
+    contract.__post_init__()
+    if type(stages) is not tuple or not 1 <= len(stages) <= 16 or any(type(s) is not Stage for s in stages):
+        raise ValueError("expected a tuple of 1..16 stages")
+    for stage in stages:
+        stage.__post_init__()
+        if not 1 <= stage.world.n_slots <= 16:
+            raise ValueError("the trajectory requires 1..16 neutral slots")
+        stage.world._verify_world_certificate()
+    if sum(len(s.intervals_s) for s in stages) > 16:
+        raise ValueError("at most 16 gaps in total")
     first = stages[0].world
     initial = _pack(first, initial)
     radii = _pack(first, {} if radii is None else radii)
@@ -193,13 +207,13 @@ def _prepare(stages, initial, radii, contract):
 
 
 def _norm(vector, weights):
-    return sum((w * abs(F(x)) for w, x in zip(weights, vector)), F(0))
+    return sum((w * abs(F(x)) for w, x in zip(weights, vector, strict=True)), F(0))
 
 
 def _up(value):
     """Round nonnegative bounds up to multiples of 2^-256 to limit denominator growth."""
     q = 1 << 256
-    return F(-((-value.numerator * q) // value.denominator), q)
+    return F(ceil(value * q), q)
 
 
 @dataclass(frozen=True)
@@ -274,8 +288,7 @@ def _trial(stages, pins, initial, refs, contract, steps):
             t += F(dt)
             ref = refs[len(gaps) + 1]
             # This is a global unsplit reference, not a local solve from y.
-            box = Enclosure(ref.center_mol, ref.radius_mol, sum(ref.degrees))
-            gap = _attempt(stage.world, stage.world._unpack(y), contract.endpoint(dt), box, steps)
+            gap = _attempt(stage.world, stage.world._unpack(y), contract.endpoint(dt), ref, steps)
             gaps.append(gap)
             ratio = gap.max_ratio_upper
             y = gap.ledger.subflows[-1].after_mol

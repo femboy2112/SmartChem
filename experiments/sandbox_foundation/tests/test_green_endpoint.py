@@ -15,9 +15,11 @@ from experiments.sandbox_foundation.general_coupled import (
 )
 from experiments.sandbox_foundation.general_kernel import (
     ChemicalSystem,
+    KernelError,
     MassActionIrreversible,
     Reaction,
     Species,
+    StaleCertificateError,
 )
 from experiments.sandbox_foundation.green_coupled import (
     LedgerContract,
@@ -178,3 +180,74 @@ def test_guard_small_inventory_charge_and_typed_amounts():
 def test_malformed_budgets_are_refused(change):
     with pytest.raises(ValueError):
         _resolve(*_six_cells(), **change)
+
+
+@pytest.mark.parametrize("composition", [(), (("charge", 1),), (("X", 1), ("charge", 2))])
+def test_component_basis_cannot_lose_empty_or_shadowed_species(composition):
+    # Every species needs an element row. "charge" names the signed charge row.
+    with pytest.raises(KernelError):
+        Species("A", composition, 0, A.phase)
+    with pytest.raises(KernelError):
+        Species.of("A", dict(composition))
+
+
+def test_component_basis_rejects_reordered_labels_even_when_kernel_digest_matches():
+    species = Species.of("A", {"X": 1, "Y": 2})
+    system = ChemicalSystem([species], [])
+    system.component_labels = ("Y", "X", "charge")
+    assert system._compute_certificate() == system._model_certificate
+    with pytest.raises(StaleCertificateError, match="component basis"):
+        system._verify_certificate()
+
+
+@pytest.mark.parametrize("target", ["system", "world"])
+def test_component_basis_rederived_before_trusting_resolution(target):
+    system = ChemicalSystem([A], [])
+    world = CoupledWorld([Compartment("v", system)])
+    (system if target == "system" else world).component_labels = ("charge",)
+    with pytest.raises(ValueError, match="component basis"):
+        _resolve(world, {"v": {A: 1e-18}})
+
+
+def test_component_basis_preserves_distinct_synthetic_labels_and_molar_units():
+    from experiments.sandbox_foundation.green_endpoint import verify_endpoint
+
+    species = Species.of("charge", {"Charge": 1, "charge2": 2})
+    world = CoupledWorld([Compartment("v", ChemicalSystem([species], []))])
+    initial = {"v": {species: 0.5}}
+    contract, result = _resolve(world, initial)
+    assert result.endpoint_mol == (0.5,)
+    trial, = result.trials
+    assert dict(trial.component_resolution) == {
+        k: "VERIFIED_WITHIN_RESOLUTION" for k in ("Charge", "charge2", "charge")
+    }
+    ledger = replace(trial.ledger, unit="mmol")
+    assert not verify_endpoint(world, initial, contract, replace(result, trials=(replace(trial, ledger=ledger),)))
+    with pytest.raises(ValueError, match="binary64"):
+        _resolve(world, {"v": {species: "500 mmol"}})
+
+
+@pytest.mark.parametrize("cache", ["labels", "matrix", "reservoir", "conserved", "slots"])
+def test_coupled_component_basis_gates_the_original_integrator(cache):
+    world = CoupledWorld([Compartment("v", ChemicalSystem([A], []))])
+    initial = {"v": {A: 1e-18}}
+
+    def run():
+        return world.integrate(initial, duration=1.0, n_steps=1, require_certified_execution=True).receipt
+
+    raw = run()
+    assert raw.execution_identity_certified and not raw.material_balance_closed
+    assert raw.component_resolution["X"] == "NUMERICALLY_UNRESOLVED_AT_REQUESTED_SCALE"
+    if cache == "labels":
+        world.component_labels = ("charge",)
+    elif cache == "matrix":
+        world._Eg[0, 0] = 0
+    elif cache == "reservoir":
+        world.reservoir_components = frozenset({"X"})
+    elif cache == "conserved":
+        world.conserved_components = ("charge",)
+    else:
+        world._slot["v", A] = 3
+    assert world._compute_world_certificate() == world._world_certificate
+    with pytest.raises(StaleCertificateError, match="component basis|slot map"):
+        run()

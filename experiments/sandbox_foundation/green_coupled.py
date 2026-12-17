@@ -66,11 +66,6 @@ def _coordinates(world) -> _Coordinates:
     if type(world) is not CoupledWorld:
         raise ValueError("the ledger requires the sandbox's concrete CoupledWorld")
     world._verify_world_certificate()
-    slots = [(c.name, sp) for c in world.compartments for sp in c.system.species]
-    if (world.n_slots != len(slots) or world._slots != slots
-            or world._slot != {key: i for i, key in enumerate(slots)}
-            or world._comp != {c.name: c for c in world.compartments}):
-        raise ValueError("coupled ledger slot map disagrees with the source declaration")
     if world._has_equilibrium or any(c.equilibrium is not None for c in world.compartments) or world.bulk_exchanges:
         raise ValueError("the coupled ledger requires no equilibrium projection or bulk exchange")
     nz = world.n_slots

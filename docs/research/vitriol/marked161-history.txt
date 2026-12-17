@@ -1,0 +1,51 @@
+{
+  "fixture": "modeled-events-only",
+  "queries": {
+    "first_edge": {
+      "marks": [
+        "join"
+      ],
+      "retained_states": 2,
+      "status": "LIFTED",
+      "verification": "VALID",
+      "work": 3
+    },
+    "lawful": {
+      "marks": [
+        "join",
+        "reduce-six"
+      ],
+      "retained_states": 3,
+      "status": "LIFTED",
+      "verification": "VALID",
+      "work": 5
+    },
+    "second_edge": {
+      "marks": [
+        "reduce-five"
+      ],
+      "retained_states": 2,
+      "status": "LIFTED",
+      "verification": "VALID",
+      "work": 4
+    },
+    "spurious": {
+      "retained_states": 2,
+      "status": "IMPOSSIBLE",
+      "support_sizes": [
+        1,
+        1,
+        0
+      ],
+      "verification": "VALID",
+      "work": 5
+    }
+  },
+  "recognized_classes": [
+    "Diels-Alder [4+2] cycloaddition (all-carbon diene + alkene dienophile -> cyclohexene adduct)",
+    "hydrogenation (partial bond-order edit, precursor + H2 -> saturated; one unsaturation reduced)",
+    "hydrogenation (partial bond-order edit, precursor + H2 -> saturated; one unsaturation reduced)"
+  ],
+  "schema": "smartchem.research/history-receipt-v1",
+  "source_digest": "19cc206d0797eb8661a381d1a55b46b71923031af300662940effccf6ee05147"
+}

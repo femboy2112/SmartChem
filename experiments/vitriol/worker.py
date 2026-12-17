@@ -41,20 +41,39 @@ def main():
             limit = maximum if soft == resource.RLIM_INFINITY else min(soft, maximum)
             resource.setrlimit(kind, (limit, hard))
 
-    from . import core
+    from . import core, instrument, field
 
     operation = sys.argv[1]
-    if operation == "graph":
+    if operation in ("formal-run", "formal-replay"):
+        from experiments import vitriol_provider as provider
+
+        request = provider.decode(sys.stdin.buffer.read(core.LIMIT + 1))
+        result = (
+            provider.run(request)
+            if operation == "formal-run"
+            else provider.replay(request)
+        )
+        sys.stdout.buffer.write(provider.encode(result))
+        return
+    if operation == "field-example":
+        result = field.example()
+    elif operation == "field-aqueous":
+        result = instrument.aqueous_example()
+    elif operation == "graph":
         result = graphs()
     elif operation == "demos":
         result = core.demos()
     else:
         raw = sys.stdin.buffer.read(core.LIMIT + 1)
         obj = core.decode(raw)
-        if operation == "run":
-            result = core.run(obj)
-        elif operation == "replay":
-            result = core.replay(
+        if operation.startswith("field-"):
+            spec = obj if operation == "field-run" else obj.get("spec")
+            if type(spec) is not dict or spec.get("schema") != field.SCHEMA:
+                raise ValueError("expected a field experiment")
+        if operation in ("run", "field-run"):
+            result = instrument.run(obj)
+        elif operation in ("replay", "field-replay"):
+            result = instrument.replay(
                 obj, expected_sha256=sys.argv[2] if len(sys.argv) == 3 else None
             )
         else:

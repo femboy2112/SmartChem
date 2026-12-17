@@ -18,6 +18,9 @@ from .core import LIMIT
 
 WEB = Path(__file__).parent / "web"
 ASSETS = {
+    "/field": ("field.html", "text/html"),
+    "/field.js": ("field.js", "text/javascript"),
+    "/field.css": ("field.css", "text/css"),
     "/": ("index.html", "text/html"),
     "/favicon.ico": ("favicon.svg", "image/svg+xml"),
     "/app.js": ("app.js", "text/javascript"),
@@ -149,14 +152,26 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in ASSETS:
             name, mime = ASSETS[self.path]
             return self._reply(200, (WEB / name).read_bytes(), mime)
-        if self.path in ("/api/demos", "/api/graph"):
+        if self.path in (
+            "/api/demos",
+            "/api/graph",
+            "/api/field-example",
+            "/api/field-aqueous",
+        ):
             return self._job(self.path.split("/")[-1])
         return self._error(404, "Unknown resource.")
 
     def do_POST(self):
         if not self._allowed() or self.headers.get("X-Vitriol") != "1":
             return self._error(403, "Local application requests only.")
-        if self.path not in ("/api/run", "/api/replay"):
+        if self.path not in (
+            "/api/run",
+            "/api/replay",
+            "/api/formal-run",
+            "/api/formal-replay",
+            "/api/field-run",
+            "/api/field-replay",
+        ):
             return self._error(404, "Unknown operation.")
         if self.headers.get_content_type() != "application/json":
             return self._error(415, "JSON required.")

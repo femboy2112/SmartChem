@@ -18,10 +18,14 @@ def main():
     commands.add_parser(
         "demo", help="print a single experiment specification"
     ).add_argument("index", type=int, choices=range(1, len(core.demos()) + 1))
-    for command in ("run", "replay"):
+    commands.add_parser(
+        "field-example", help="print a switched reaction and transport scene"
+    )
+    commands.add_parser("field-aqueous", help="print a closed bulk mixing scene")
+    for command in ("run", "replay", "field-run", "field-replay"):
         sub = commands.add_parser(command)
         sub.add_argument("path", help="JSON file or - for stdin")
-        if command == "replay":
+        if command.endswith("replay"):
             sub.add_argument("--pin", help="externally retained record SHA-256")
     args = parser.parse_args()
     try:

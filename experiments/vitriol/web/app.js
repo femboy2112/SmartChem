@@ -17,6 +17,7 @@ const svg = (name, attrs, text) => {
   return e;
 };
 const icons = {
+  grid: "M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18",
   lab: "M8 3h8m-6 0v7L4 20q0 1 1 1h14q1 0 1-1l-6-10V3M8 15h8",
   network: "M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4m-7 4v-4h14v4",
   import: "M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5",
@@ -108,6 +109,7 @@ async function fetchText(path, data, signal) {
 async function getRecord(raw, pin = null) {
   const bytes = await fetchText(raw == null ? "run" : "replay", raw ?? JSON.stringify(draft), request.signal);
   const record = JSON.parse(bytes);
+  if (record.spec?.schema !== "vitriol/1") throw new Error("Use Spatial to import a field record.");
   if (pin !== null && digest(record) !== pin) throw new Error("Saved record identifier mismatch.");
   return {record, bytes};
 }
@@ -708,29 +710,143 @@ function renderGraph(graph, search) {
       make("p", "Atom indices start at zero in the displayed molecule order."),
       table(["Input atom", "Output atom", "Charge change"], edge.atom_map.map((v, i) => [i, v, edge.charge_shifts[i]])),
       make("h3", "Bond edits"), table(["Atom", "Atom", "Order before", "Order after"], edge.bond_edits),
-      make("h3", "Evidence digest"), make("code", edge.evidence));
+      make("h3", "Evidence digest"), make("code", edge.evidence),
+      details("Complete event and correspondence", edge));
     event.append(side(edge.inputs), arrow, side(edge.outputs));
     panel.append(make("h3", (index + 1) + ". " + edge.label), event);
   });
   panel.append(make("h3", "Round trip · " + (graph.round_trip ? "Exact" : "Unresolved")),
     table(["Identity", "Initial count", "Final count"], graph.nodes.map(n => [n.label, graph.initial[n.id] ?? 0, graph.final[n.id] ?? 0])),
     details("Minimum joint stock", graph.required),
-    details("Bounded search receipt", search),
+    details(search.request ? "Verified operation and receipt" : "Bounded search receipt", search),
     details("Complete formal record", graph));
-  panel.querySelector("button").click();
+  panel.querySelector("button")?.click();
+  if (!graph.edges.length) inspector.replaceChildren(make("p", "Empty history. Inventory unchanged."));
 }
-$("compiler").onclick = async () => {
-  workspace(true);
-  if ($("graph").querySelector("button")) return;
+// Formal declarations carry no phase, mechanism or kinetic parameters.
+let firstRegistry, formalBytes;
+const providerControls = ["provider", "formal-setup", "formal-read", "workbench", "spatial"];
+function clearRoute() {
+  $("graph").replaceChildren();
+  $("graph-detail").replaceChildren();
+  $("formal-output").hidden = true;
+  $("formal-status").textContent = "";
+  formalBytes = null;
+}
+function setupRequest() {
+  const op = $("formal-op").value;
+  const request = {schema: "vitriol-formal/1", operation: op};
+  const suffix = $("isotope").value, water = $("water-cell").value;
+  const product = "A/" + $("configuration").value + suffix;
+  if (op !== "decompile") {
+    request.initial = {"A/fumarate": 1};
+    if (water) request.initial[water + "/water" + suffix] = 1;
+  }
+  if (op !== "recompile") request.final = {[product]: 1};
+  if (op === "search") {
+    request.depth = 2;
+    request.work = Number($("formal-budget").value);
+  } else {
+    request.marks = water === "A" ? [product] : ["B/move" + suffix, product];
+  }
+  return request;
+}
+function formalEdit() {
+  clearRoute();
+  const op = $("formal-op").value;
+  $("water-cell").lastElementChild.disabled = op === "decompile";
+  if (op === "decompile" && !$("water-cell").value) $("water-cell").value = "B";
+  $("formal-limit").hidden = op !== "search";
+  $("graph-title").textContent = "Formal addition across a double bond";
+  $("scope").textContent = "One (E)-fumarate in A. Declare the water origin and target configuration. Phase, feasibility and mechanism are unknown.";
+  $("graph").append(make("h2", "Proposed operation"), make("pre", JSON.stringify(setupRequest(), null, 2)));
+  $("graph-detail").append(make("h2", "What the map means"),
+    make("p", "Water in B must first move to A. Each edge specifies one possible atom correspondence. Other maps may exist."));
+}
+async function formalRun(file) {
+  if (request) return;
+  clearRoute();
+  request = new AbortController();
+  setBusy(true);
+  for (const id of providerControls) $(id).disabled = true;
+  $("formal-stop").hidden = false;
+  $("formal-status").textContent = "Checking identities and joint stock…";
+  try {
+    if (file && file.size > maxFileSize) throw new Error("File exceeds 1 MiB.");
+    const bytes = await fetchText(file ? "formal-replay" : "formal-run",
+      file || JSON.stringify(setupRequest()), request.signal);
+    const record = JSON.parse(bytes);
+    const {result, request: spec} = record;
+    const search = spec.operation === "search";
+    let graph = result;
+    if (search) {
+      if (result.routes.length) {
+        const first = {schema: spec.schema, operation: "recompile", initial: spec.initial, marks: result.routes[0]};
+        graph = JSON.parse(await fetchText("formal-run", JSON.stringify(first), request.signal)).result;
+      } else {
+        graph = null;
+      }
+    }
+    $("graph-title").textContent = "Formal addition across a double bond";
+    $("scope").textContent = result.scope;
+    if (graph) renderGraph(graph, record);
+    else {
+      $("graph").append(make("h2", "No route returned"),
+        make("p", result.status === "INCOMPLETE" ? "The work limit was reached. Other paths may exist." : "No match within the declared depth and registry."));
+      $("graph-detail").append(details("Search receipt", record));
+    }
+    const status = search ? result.work + " attempts · " + result.routes.length + " routes · depth " + result.depth +
+      (graph ? " · showing first" : "") : "Exact round trip · One possible atom map";
+    $("formal-status").textContent = (file ? "Imported record replayed · " : "") + spec.operation +
+      " · " + result.status + " · " + status + " · " + short(digest(record));
+    $("formal-output").hidden = false;
+    formalBytes = bytes;
+  } catch (e) {
+    clearRoute();
+    $("formal-status").textContent = request.signal.aborted ? "Cancelled." : "No record. " + e.message;
+  } finally {
+    request = null;
+    setBusy(false);
+    for (const id of providerControls) $(id).disabled = false;
+    $("formal-stop").hidden = true;
+  }
+}
+$("formal-setup").onchange = formalEdit;
+$("formal-run").onclick = () => formalRun();
+$("formal-stop").onclick = () => request?.abort();
+$("formal-export").onclick = () => download("formal-" + short(digest(JSON.parse(formalBytes))), formalBytes);
+$("formal-read").onclick = () => $("formal-file").click();
+$("formal-file").onchange = () => {
+  const file = $("formal-file").files[0];
+  $("formal-file").value = "";
+  if (file) formalRun(file);
+};
+$("provider").onchange = async () => {
+  clearRoute();
+  const second = $("provider").value === "addition";
+  $("proton").hidden = second;
+  $("addition").hidden = !second;
+  if (second) return formalEdit();
   $("graph").textContent = "Checking the marked history…";
   setBusy(true);
+  $("provider").disabled = true;
   try {
-    renderSearch(JSON.parse(await fetchText("graph")));
+    firstRegistry ??= JSON.parse(await fetchText("graph"));
+    renderSearch(firstRegistry);
   } catch {
     $("graph").textContent = "The marked demonstration is unavailable in this source tree.";
-  } finally { setBusy(false); }
+  } finally {
+    setBusy(false);
+    $("provider").disabled = false;
+  }
+};
+$("compiler").onclick = async () => {
+  workspace(true);
+  if (!$("graph").childElementCount && !$("formal-status").textContent) await $("provider").onchange();
 };
 $("workbench").onclick = () => workspace(false);
+
+$("spatial").onclick = () => location.assign("/field");
 
 async function start() {
   setBusy(true);
@@ -739,6 +855,7 @@ async function start() {
     for (const demo of presets) $("preset").add(new Option(demo.title, demo.title));
     edit(presets[0].spec);
     await execute();
+    if (location.hash === "#compiler") await $("compiler").onclick();
   } catch (error) {
     setBusy(false);
     message("notice", "");

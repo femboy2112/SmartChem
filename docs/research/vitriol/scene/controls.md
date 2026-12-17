@@ -27,3 +27,33 @@ The Linux x86-64 environment used CPython 3.12.14, NumPy 2.5.5, SciPy 1.18.1, Pl
 * Three slider passes over fourteen tracer frames gave nearest-rank median and 95th percentile of 13.9 and 41.0 ms initially, 16.5 and 42.7 ms with persistent cell buttons, and 4.8 and 9.8 ms on the final contrast pass. Other jobs ran concurrently. The slower sample and substantial process variability preclude a speedup claim. Native grid focus and stable element identity motivate keeping the buttons. These timings stop at forced synchronous layout and exclude the solve and display compositor.
 
 Next discriminators include recovery from process interruption before the trajectory completes and a second independently installed browser environment. No scientific or release gate is closed by these UI checks alone.
+
+## Optional bound and replay
+
+The [bound registration](bound-controls.md) at `6a375d4` preceded the UI change. The [combined browser run](bound-run.txt) used the four changed editor and test files from `a7eaa8a5f5625c4bba3cb9f54c20c64b46d3dd25` in a detached worktree of `2e6a4f4d123bde5688c895db3a6e7b1c5fdfb4cd`. Reproduce there with the same environment as above.
+
+```bash
+git restore --source=a7eaa8a5f5625c4bba3cb9f54c20c64b46d3dd25 --worktree -- experiments/vitriol/field_e2e.py experiments/vitriol/web/field.{js,css,html}
+OPENBLAS_NUM_THREADS=1 python -u -m experiments.vitriol.field_e2e --screenshots /tmp/scene5
+```
+
+The live worker check used the six-cell switched tracer. The browser exported a separate 5,862-byte certificate equal to the HTTP response and direct Python recomputation. Each of the nine sampled bounds matched. The largest numerical inventory upper bound was 4.59985556703137e-6 mol. No tolerance was selected. This result covers only sampled amounts for the declared finite-volume equations. Editing expires the check. Cancellation and the aqueous model exclusions are distinct controls.
+
+Two browser-only failure controls use intercepted responses. One supplies a valid certificate for the wrong experiment. Another uses a real diagnostic produced in the test process by temporarily lowering the multiplication budget to one. Neither can authorize a bound in the page. The actual worker limits stay unchanged.
+
+The [input](custom-tracer.json) independently entered through the CLI reproduced both the browser record and [certificate](custom-tracer-bound.json) identifiers. Copy the input into the pinned checkout and run
+
+```bash
+python -m experiments.vitriol field-run custom-tracer.json > record.json
+python -m experiments.vitriol field-bound record.json --pin e45b7980576f318b381fbdc997ec26d7038c289b40a9e12316199270a850db0e > bound.json
+sha256sum record.json bound.json
+```
+
+The observed file digests include the CLI newline.
+
+```text
+b200fdb7a82de2dfec08819b38711b352cb6b30209600563028ffe17b7428e09  record.json
+0fc1d7fe6ae18a447a1b9d5e9ceb15419fc4853794f9f2d46e6af41d7fe5d6da  bound.json
+```
+
+As with other research previews, changing sources may invalidate prior receipts. Re-executing the input on a different checkout creates a new experiment.

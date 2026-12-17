@@ -6,11 +6,14 @@
 
 ## Explore the virtual laboratory
 
-The [research preview](https://github.com/femboy2112/SmartChem/tree/vitriol/research-preview)
-runs from source in a local browser. Start with carbonate exchange, change the activity
-model and compare the pH traces. The [VITRIOL execution ledger](docs/research/vitriol/STATUS.md)
-records source revisions, limitations, checks and the remaining gates. The 1.x package
-excludes these experiments. Independent physical validation remains unverified.
+Run the [Workbench](experiments/vitriol/README.md) from source with
+`python -m experiments.vitriol serve`. At http://127.0.0.1:8765/
+start with carbonate exchange and compare the activity models.
+The [combined research preview](https://github.com/femboy2112/SmartChem/tree/2728f7ec8a24e4e56cb6c8edb9c669c494696346)
+also has a spatial grid editor and a second formal provider.
+The [execution ledger](docs/research/vitriol/STATUS.md) distinguishes
+the sources, their checks and limitations. The 1.x package excludes
+these experiments. Independent physical validation remains unverified.
 
 ## What works in the 1.6 line
 

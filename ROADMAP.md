@@ -13,8 +13,11 @@ Use the [execution ledger](docs/research/vitriol/STATUS.md) to distinguish
 merged software, source previews and released features. The immediate goal
 is a reproducible nonspatial laboratory. Measured qualification requires a
 preregistered independent holdout within an admitted regime. The weak
-Guidone comparison cannot qualify. The spatial reactor world and LibGibson
-explorer remain later milestones.
+Guidone comparison cannot qualify. [VITRIOL II](docs/research/OPERATION_VITRIOL_II_2_STABLE_3_BETA.md)
+also specifies an experimental spatial track. Its [bounded editor and
+verification tools](https://github.com/femboy2112/SmartChem/tree/2728f7ec8a24e4e56cb6c8edb9c669c494696346/experiments/vitriol)
+are available in a research checkout. 3.0 beta requires qualified stable 2.0
+plus its own spatial evidence. LibGibson remains optional for beta.
 
 > ## ▶ PRESENT STATE (2026-11-08) — OPERATION XXV: the general chemical universe (research)
 > This block supersedes only the research-lane status lines of the OPERATION XXIV block below. Dossier:

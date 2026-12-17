@@ -1,0 +1,851 @@
+{
+  "main": "f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+  "prs": [
+    {
+      "number": 187,
+      "title": "VITRIOL V1 \u00b7 verify a marked proton-transfer graph and reciprocal stock histories",
+      "html_url": "https://github.com/femboy2112/SmartChem/pull/187",
+      "state": "closed",
+      "merged": true,
+      "merged_at": "2026-12-17T17:39:33Z",
+      "merge_commit_sha": "f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+      "draft": false,
+      "mergeable_state": "unknown",
+      "base": "main",
+      "base_sha": "14dfec86a3f03237e134d2152019f32fb39e3f79",
+      "head": "vitriol/marked",
+      "head_sha": "3ebadfad54e08bdef875c85d69c2283e0e2dbf80"
+    },
+    {
+      "number": 188,
+      "title": "VITRIOL V3/V4 \u00b7 check signed histories and enclose neutral affine endpoints",
+      "html_url": "https://github.com/femboy2112/SmartChem/pull/188",
+      "state": "open",
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "f3c76f185b530bf0fa234c80f5351f92c5e1b8c2",
+      "draft": false,
+      "mergeable_state": "behind",
+      "base": "main",
+      "base_sha": "b4209dd4e2e71fa907e9037be2da56263d3ff11c",
+      "head": "vitriol/green",
+      "head_sha": "196f9bbddc705418de44e55d4f57291b501e47fa"
+    },
+    {
+      "number": 189,
+      "title": "VITRIOL V3 \u00b7 bind the measured lane to committed inputs and control outcomes",
+      "html_url": "https://github.com/femboy2112/SmartChem/pull/189",
+      "state": "open",
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "53d8571bf7dd3d520d8b11015033733ea888b4da",
+      "draft": false,
+      "mergeable_state": "behind",
+      "base": "main",
+      "base_sha": "b4209dd4e2e71fa907e9037be2da56263d3ff11c",
+      "head": "vitriol/science-guard",
+      "head_sha": "6ab81638f36d5425f3b1e90d91b8727f98bb58df"
+    },
+    {
+      "number": 190,
+      "title": "VITRIOL V4 \u00b7 preserve bounded search work, order and multiplicity under reuse",
+      "html_url": "https://github.com/femboy2112/SmartChem/pull/190",
+      "state": "open",
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "5cc5c956c4f3ae715a61d9e495cf771f69961c67",
+      "draft": false,
+      "mergeable_state": "blocked",
+      "base": "main",
+      "base_sha": "f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+      "head": "vitriol/economy",
+      "head_sha": "ef00f43e03b213bf1a5f33b248667a45da0a82b7"
+    },
+    {
+      "number": 191,
+      "title": "VITRIOL V2/V5 \u00b7 run a local, replayable virtual chemistry workbench",
+      "html_url": "https://github.com/femboy2112/SmartChem/pull/191",
+      "state": "open",
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "bd6b01d13a4534b12d14e4fa377b6d8e15a8c55f",
+      "draft": false,
+      "mergeable_state": "blocked",
+      "base": "main",
+      "base_sha": "f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+      "head": "vitriol/lab",
+      "head_sha": "8f4829744fd1d3546e5acf660743e48c37957d83"
+    },
+    {
+      "number": 192,
+      "title": "Adopt the VITRIOL charter in status and roadmap with a reproducible execution ledger",
+      "html_url": "https://github.com/femboy2112/SmartChem/pull/192",
+      "state": "open",
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "e684f447a4c20afdadccde892d4b1e11f4a4ba9b",
+      "draft": false,
+      "mergeable_state": "blocked",
+      "base": "main",
+      "base_sha": "f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+      "head": "vitriol/charter-ledger",
+      "head_sha": "e3e94424d5e653f67119fb5006c4d6c4af205205"
+    },
+    {
+      "number": 193,
+      "title": "VITRIOL V3 \u00b7 enclose freshwater oxygen solubility over temperature and pressure intervals",
+      "html_url": "https://github.com/femboy2112/SmartChem/pull/193",
+      "state": "open",
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "53686a1bcda7b6432483a5ea2fe128aa2c20e796",
+      "draft": false,
+      "mergeable_state": "behind",
+      "base": "main",
+      "base_sha": "3244262f2965c1fb240971c691e11ca226f75642",
+      "head": "vitriol/air",
+      "head_sha": "421a6ce88d7d523088526472744672675ddeadfa"
+    },
+    {
+      "number": 194,
+      "title": "VITRIOL V2/V4/V5 \u00b7 Resume and replay portable series of virtual experiments",
+      "html_url": "https://github.com/femboy2112/SmartChem/pull/194",
+      "state": "closed",
+      "merged": true,
+      "merged_at": "2026-12-17T17:41:07Z",
+      "merge_commit_sha": "39fb2bd9190709ebbe586be7e862b0a23c9cb18f",
+      "draft": false,
+      "mergeable_state": "unknown",
+      "base": "vitriol/lab",
+      "base_sha": "e9ea6703d9f0abd0c429a7121671bd32687d1e2a",
+      "head": "vitriol/ensemble",
+      "head_sha": "182c961cc979992a065f91bf3877f7ccfb06c484"
+    },
+    {
+      "number": 195,
+      "title": "SmartChem 1.6.1 \u00b7 maintenance version, wire checks and release evidence",
+      "html_url": "https://github.com/femboy2112/SmartChem/pull/195",
+      "state": "closed",
+      "merged": true,
+      "merged_at": "2026-12-17T16:25:10Z",
+      "merge_commit_sha": "14dfec86a3f03237e134d2152019f32fb39e3f79",
+      "draft": false,
+      "mergeable_state": "unknown",
+      "base": "main",
+      "base_sha": "779337cc65cc06e22c1f51daa4df72d40d72c51f",
+      "head": "release/1.6.1-vitriol",
+      "head_sha": "8d0cf843daaa610f743c6e99ebb96886d0d0665f"
+    },
+    {
+      "number": 196,
+      "title": "VITRIOL V3 \u00b7 require complete live reference outputs and provenance notes",
+      "html_url": "https://github.com/femboy2112/SmartChem/pull/196",
+      "state": "open",
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "ccd5572607acbe6b8d0f536e66baf5d9710b44ef",
+      "draft": false,
+      "mergeable_state": "behind",
+      "base": "main",
+      "base_sha": "14dfec86a3f03237e134d2152019f32fb39e3f79",
+      "head": "vitriol/reference-integrity",
+      "head_sha": "a0f1648b263f00b23c3f9e29287c3b7c347ed4fa"
+    },
+    {
+      "number": 197,
+      "title": "VITRIOL V3 \u00b7 derive calcite standard-state support from executed constants",
+      "html_url": "https://github.com/femboy2112/SmartChem/pull/197",
+      "state": "open",
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "faac70ab5e485b24214048e7edfa1c917b1fbb45",
+      "draft": false,
+      "mergeable_state": "behind",
+      "base": "main",
+      "base_sha": "14dfec86a3f03237e134d2152019f32fb39e3f79",
+      "head": "vitriol/basis",
+      "head_sha": "2caa31d3e270f9091504c596914eeb9810b0ed3e"
+    }
+  ],
+  "runs": [
+    {
+      "id": 50116425338,
+      "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116425338",
+      "run_attempt": 1,
+      "event": "push",
+      "name": "CI",
+      "head_branch": "main",
+      "head_sha": "f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+      "status": "in_progress",
+      "conclusion": null,
+      "jobs": [
+        {
+          "name": "test (3.12)",
+          "id": 154526747420,
+          "status": "in_progress",
+          "conclusion": null,
+          "head_sha": "f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116425338/job/154526747420"
+        },
+        {
+          "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+          "id": 154526747786,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116425338/job/154526747786"
+        },
+        {
+          "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+          "id": 154526748035,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116425338/job/154526748035"
+        },
+        {
+          "name": "Wheel install matrix (3.10)",
+          "id": 154526748046,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116425338/job/154526748046"
+        },
+        {
+          "name": "Wheel install matrix (3.13)",
+          "id": 154526748054,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116425338/job/154526748054"
+        },
+        {
+          "name": "Wheel install matrix (3.11)",
+          "id": 154526748129,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116425338/job/154526748129"
+        },
+        {
+          "name": "Wheel install matrix (3.12)",
+          "id": 154526748224,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116425338/job/154526748224"
+        },
+        {
+          "name": "test (3.10)",
+          "id": 154526748326,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116425338/job/154526748326"
+        },
+        {
+          "name": "Optional PySCF backend (smoke)",
+          "id": 154526748819,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116425338/job/154526748819"
+        }
+      ]
+    },
+    {
+      "id": 50116442501,
+      "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116442501",
+      "run_attempt": 1,
+      "event": "workflow_dispatch",
+      "name": "Science reproduction",
+      "head_branch": "main",
+      "head_sha": "f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "Live reference solver + history guards (CPython 3.12)",
+          "id": 154526818396,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116442501/job/154526818396"
+        }
+      ]
+    },
+    {
+      "id": 50116796113,
+      "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116796113",
+      "run_attempt": 1,
+      "event": "pull_request",
+      "name": "CI",
+      "head_branch": "vitriol/lab",
+      "head_sha": "8f4829744fd1d3546e5acf660743e48c37957d83",
+      "status": "in_progress",
+      "conclusion": null,
+      "jobs": [
+        {
+          "name": "Optional PySCF backend (smoke)",
+          "id": 154528054936,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "8f4829744fd1d3546e5acf660743e48c37957d83",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116796113/job/154528054936"
+        },
+        {
+          "name": "Wheel install matrix (3.10)",
+          "id": 154528055337,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "8f4829744fd1d3546e5acf660743e48c37957d83",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116796113/job/154528055337"
+        },
+        {
+          "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+          "id": 154528055519,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "8f4829744fd1d3546e5acf660743e48c37957d83",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116796113/job/154528055519"
+        },
+        {
+          "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+          "id": 154528055645,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "8f4829744fd1d3546e5acf660743e48c37957d83",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116796113/job/154528055645"
+        },
+        {
+          "name": "Wheel install matrix (3.11)",
+          "id": 154528055732,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "8f4829744fd1d3546e5acf660743e48c37957d83",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116796113/job/154528055732"
+        },
+        {
+          "name": "test (3.10)",
+          "id": 154528055849,
+          "status": "in_progress",
+          "conclusion": null,
+          "head_sha": "8f4829744fd1d3546e5acf660743e48c37957d83",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116796113/job/154528055849"
+        },
+        {
+          "name": "test (3.12)",
+          "id": 154528055876,
+          "status": "in_progress",
+          "conclusion": null,
+          "head_sha": "8f4829744fd1d3546e5acf660743e48c37957d83",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116796113/job/154528055876"
+        },
+        {
+          "name": "Wheel install matrix (3.13)",
+          "id": 154528056027,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "8f4829744fd1d3546e5acf660743e48c37957d83",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116796113/job/154528056027"
+        },
+        {
+          "name": "Wheel install matrix (3.12)",
+          "id": 154528056136,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "8f4829744fd1d3546e5acf660743e48c37957d83",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116796113/job/154528056136"
+        }
+      ]
+    },
+    {
+      "id": 50116796033,
+      "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116796033",
+      "run_attempt": 1,
+      "event": "pull_request",
+      "name": "Science reproduction",
+      "head_branch": "vitriol/lab",
+      "head_sha": "8f4829744fd1d3546e5acf660743e48c37957d83",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "Live reference solver + history guards (CPython 3.12)",
+          "id": 154528054517,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "8f4829744fd1d3546e5acf660743e48c37957d83",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116796033/job/154528054517"
+        }
+      ]
+    },
+    {
+      "id": 50116780668,
+      "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116780668",
+      "run_attempt": 1,
+      "event": "workflow_dispatch",
+      "name": "Science reproduction",
+      "head_branch": "vitriol/lab",
+      "head_sha": "8f4829744fd1d3546e5acf660743e48c37957d83",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "Live reference solver + history guards (CPython 3.12)",
+          "id": 154528013456,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "8f4829744fd1d3546e5acf660743e48c37957d83",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116780668/job/154528013456"
+        }
+      ]
+    },
+    {
+      "id": 50116910106,
+      "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116910106",
+      "run_attempt": 1,
+      "event": "pull_request",
+      "name": "CI",
+      "head_branch": "vitriol/economy",
+      "head_sha": "ef00f43e03b213bf1a5f33b248667a45da0a82b7",
+      "status": "in_progress",
+      "conclusion": null,
+      "jobs": [
+        {
+          "name": "Optional PySCF backend (smoke)",
+          "id": 154528465750,
+          "status": "in_progress",
+          "conclusion": null,
+          "head_sha": "ef00f43e03b213bf1a5f33b248667a45da0a82b7",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116910106/job/154528465750"
+        },
+        {
+          "name": "test (3.10)",
+          "id": 154528466053,
+          "status": "in_progress",
+          "conclusion": null,
+          "head_sha": "ef00f43e03b213bf1a5f33b248667a45da0a82b7",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116910106/job/154528466053"
+        },
+        {
+          "name": "test (3.12)",
+          "id": 154528466082,
+          "status": "in_progress",
+          "conclusion": null,
+          "head_sha": "ef00f43e03b213bf1a5f33b248667a45da0a82b7",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116910106/job/154528466082"
+        },
+        {
+          "name": "Wheel install matrix (3.10)",
+          "id": 154528466152,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "ef00f43e03b213bf1a5f33b248667a45da0a82b7",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116910106/job/154528466152"
+        },
+        {
+          "name": "Wheel install matrix (3.13)",
+          "id": 154528466206,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "ef00f43e03b213bf1a5f33b248667a45da0a82b7",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116910106/job/154528466206"
+        },
+        {
+          "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+          "id": 154528466215,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "ef00f43e03b213bf1a5f33b248667a45da0a82b7",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116910106/job/154528466215"
+        },
+        {
+          "name": "Wheel install matrix (3.12)",
+          "id": 154528466253,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "ef00f43e03b213bf1a5f33b248667a45da0a82b7",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116910106/job/154528466253"
+        },
+        {
+          "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+          "id": 154528466313,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "ef00f43e03b213bf1a5f33b248667a45da0a82b7",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116910106/job/154528466313"
+        },
+        {
+          "name": "Wheel install matrix (3.11)",
+          "id": 154528466488,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "ef00f43e03b213bf1a5f33b248667a45da0a82b7",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116910106/job/154528466488"
+        }
+      ]
+    },
+    {
+      "id": 50116893405,
+      "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116893405",
+      "run_attempt": 1,
+      "event": "workflow_dispatch",
+      "name": "Science reproduction",
+      "head_branch": "vitriol/economy",
+      "head_sha": "ef00f43e03b213bf1a5f33b248667a45da0a82b7",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "Live reference solver + history guards (CPython 3.12)",
+          "id": 154528442311,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "ef00f43e03b213bf1a5f33b248667a45da0a82b7",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50116893405/job/154528442311"
+        }
+      ]
+    },
+    {
+      "id": 50117815245,
+      "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50117815245",
+      "run_attempt": 1,
+      "event": "pull_request",
+      "name": "CI",
+      "head_branch": "vitriol/charter-ledger",
+      "head_sha": "e3e94424d5e653f67119fb5006c4d6c4af205205",
+      "status": "in_progress",
+      "conclusion": null,
+      "jobs": [
+        {
+          "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+          "id": 154531623910,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "e3e94424d5e653f67119fb5006c4d6c4af205205",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50117815245/job/154531623910"
+        },
+        {
+          "name": "Optional PySCF backend (smoke)",
+          "id": 154531624420,
+          "status": "in_progress",
+          "conclusion": null,
+          "head_sha": "e3e94424d5e653f67119fb5006c4d6c4af205205",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50117815245/job/154531624420"
+        },
+        {
+          "name": "Wheel install matrix (3.10)",
+          "id": 154531624526,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "e3e94424d5e653f67119fb5006c4d6c4af205205",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50117815245/job/154531624526"
+        },
+        {
+          "name": "test (3.10)",
+          "id": 154531624610,
+          "status": "in_progress",
+          "conclusion": null,
+          "head_sha": "e3e94424d5e653f67119fb5006c4d6c4af205205",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50117815245/job/154531624610"
+        },
+        {
+          "name": "Wheel install matrix (3.12)",
+          "id": 154531624627,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "e3e94424d5e653f67119fb5006c4d6c4af205205",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50117815245/job/154531624627"
+        },
+        {
+          "name": "Wheel install matrix (3.13)",
+          "id": 154531624632,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "e3e94424d5e653f67119fb5006c4d6c4af205205",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50117815245/job/154531624632"
+        },
+        {
+          "name": "Wheel install matrix (3.11)",
+          "id": 154531624674,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "e3e94424d5e653f67119fb5006c4d6c4af205205",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50117815245/job/154531624674"
+        },
+        {
+          "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+          "id": 154531624685,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "e3e94424d5e653f67119fb5006c4d6c4af205205",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50117815245/job/154531624685"
+        },
+        {
+          "name": "test (3.12)",
+          "id": 154531624704,
+          "status": "in_progress",
+          "conclusion": null,
+          "head_sha": "e3e94424d5e653f67119fb5006c4d6c4af205205",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50117815245/job/154531624704"
+        }
+      ]
+    },
+    {
+      "id": 50114105455,
+      "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50114105455",
+      "run_attempt": 1,
+      "event": "pull_request",
+      "name": "CI",
+      "head_branch": "vitriol/reference-integrity",
+      "head_sha": "a0f1648b263f00b23c3f9e29287c3b7c347ed4fa",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+          "id": 154518570963,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "a0f1648b263f00b23c3f9e29287c3b7c347ed4fa",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50114105455/job/154518570963"
+        },
+        {
+          "name": "Wheel install matrix (3.11)",
+          "id": 154518571454,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "a0f1648b263f00b23c3f9e29287c3b7c347ed4fa",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50114105455/job/154518571454"
+        },
+        {
+          "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+          "id": 154518571622,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "a0f1648b263f00b23c3f9e29287c3b7c347ed4fa",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50114105455/job/154518571622"
+        },
+        {
+          "name": "test (3.12)",
+          "id": 154518571669,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "a0f1648b263f00b23c3f9e29287c3b7c347ed4fa",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50114105455/job/154518571669"
+        },
+        {
+          "name": "Wheel install matrix (3.10)",
+          "id": 154518571727,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "a0f1648b263f00b23c3f9e29287c3b7c347ed4fa",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50114105455/job/154518571727"
+        },
+        {
+          "name": "Optional PySCF backend (smoke)",
+          "id": 154518571755,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "a0f1648b263f00b23c3f9e29287c3b7c347ed4fa",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50114105455/job/154518571755"
+        },
+        {
+          "name": "test (3.10)",
+          "id": 154518571837,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "a0f1648b263f00b23c3f9e29287c3b7c347ed4fa",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50114105455/job/154518571837"
+        },
+        {
+          "name": "Wheel install matrix (3.12)",
+          "id": 154518571931,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "a0f1648b263f00b23c3f9e29287c3b7c347ed4fa",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50114105455/job/154518571931"
+        },
+        {
+          "name": "Wheel install matrix (3.13)",
+          "id": 154518571984,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "a0f1648b263f00b23c3f9e29287c3b7c347ed4fa",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50114105455/job/154518571984"
+        }
+      ]
+    },
+    {
+      "id": 50114105669,
+      "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50114105669",
+      "run_attempt": 1,
+      "event": "pull_request",
+      "name": "Science reproduction",
+      "head_branch": "vitriol/reference-integrity",
+      "head_sha": "a0f1648b263f00b23c3f9e29287c3b7c347ed4fa",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "Live reference solver + history guards (CPython 3.12)",
+          "id": 154518565427,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "a0f1648b263f00b23c3f9e29287c3b7c347ed4fa",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50114105669/job/154518565427"
+        }
+      ]
+    },
+    {
+      "id": 50114058984,
+      "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50114058984",
+      "run_attempt": 1,
+      "event": "workflow_dispatch",
+      "name": "Science reproduction",
+      "head_branch": "vitriol/reference-integrity",
+      "head_sha": "a0f1648b263f00b23c3f9e29287c3b7c347ed4fa",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "Live reference solver + history guards (CPython 3.12)",
+          "id": 154518414183,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "a0f1648b263f00b23c3f9e29287c3b7c347ed4fa",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50114058984/job/154518414183"
+        }
+      ]
+    },
+    {
+      "id": 50115273679,
+      "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50115273679",
+      "run_attempt": 1,
+      "event": "pull_request",
+      "name": "CI",
+      "head_branch": "vitriol/basis",
+      "head_sha": "2caa31d3e270f9091504c596914eeb9810b0ed3e",
+      "status": "in_progress",
+      "conclusion": null,
+      "jobs": [
+        {
+          "name": "Optional PySCF backend (smoke)",
+          "id": 154522648045,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "2caa31d3e270f9091504c596914eeb9810b0ed3e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50115273679/job/154522648045"
+        },
+        {
+          "name": "test (3.12)",
+          "id": 154522648382,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "2caa31d3e270f9091504c596914eeb9810b0ed3e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50115273679/job/154522648382"
+        },
+        {
+          "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+          "id": 154522648483,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "2caa31d3e270f9091504c596914eeb9810b0ed3e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50115273679/job/154522648483"
+        },
+        {
+          "name": "Wheel install matrix (3.12)",
+          "id": 154522648489,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "2caa31d3e270f9091504c596914eeb9810b0ed3e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50115273679/job/154522648489"
+        },
+        {
+          "name": "Wheel install matrix (3.13)",
+          "id": 154522648524,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "2caa31d3e270f9091504c596914eeb9810b0ed3e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50115273679/job/154522648524"
+        },
+        {
+          "name": "Wheel install matrix (3.10)",
+          "id": 154522648598,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "2caa31d3e270f9091504c596914eeb9810b0ed3e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50115273679/job/154522648598"
+        },
+        {
+          "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+          "id": 154522648612,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "2caa31d3e270f9091504c596914eeb9810b0ed3e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50115273679/job/154522648612"
+        },
+        {
+          "name": "test (3.10)",
+          "id": 154522648698,
+          "status": "in_progress",
+          "conclusion": null,
+          "head_sha": "2caa31d3e270f9091504c596914eeb9810b0ed3e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50115273679/job/154522648698"
+        },
+        {
+          "name": "Wheel install matrix (3.11)",
+          "id": 154522648720,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "2caa31d3e270f9091504c596914eeb9810b0ed3e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50115273679/job/154522648720"
+        }
+      ]
+    },
+    {
+      "id": 50115273764,
+      "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50115273764",
+      "run_attempt": 1,
+      "event": "pull_request",
+      "name": "Science reproduction",
+      "head_branch": "vitriol/basis",
+      "head_sha": "2caa31d3e270f9091504c596914eeb9810b0ed3e",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "Live reference solver + history guards (CPython 3.12)",
+          "id": 154522647132,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "2caa31d3e270f9091504c596914eeb9810b0ed3e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50115273764/job/154522647132"
+        }
+      ]
+    },
+    {
+      "id": 50115206939,
+      "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50115206939",
+      "run_attempt": 1,
+      "event": "workflow_dispatch",
+      "name": "Science reproduction",
+      "head_branch": "vitriol/basis",
+      "head_sha": "2caa31d3e270f9091504c596914eeb9810b0ed3e",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "Live reference solver + history guards (CPython 3.12)",
+          "id": 154522427096,
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "2caa31d3e270f9091504c596914eeb9810b0ed3e",
+          "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50115206939/job/154522427096"
+        }
+      ]
+    }
+  ],
+  "observed_utc": "2026-12-17T18:28:10.162788+00:00"
+}

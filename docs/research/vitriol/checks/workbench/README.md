@@ -13,6 +13,6 @@ corrections in #196 and #197.
 Import [one record](exchange.json) or the [paired example](comparison.json)
 from the same source and runtime. The expected single-record pin is
 `00bed828938bdf25cc7bf86310f2f9fc0305272f0ba1f5b7a8d3c9e02e0e07bd`.
-Use [the lab guide](https://github.com/femboy2112/SmartChem/blob/c52091c1bf1a3f50e03f760b37aa73c10015f24a/experiments/vitriol/README.md) for
+Use [the lab guide](../../../../../experiments/vitriol/README.md) for
 replay commands. These source-bound records cannot be exchanged with the
 broader preview without first migrating the specification.

@@ -1,7 +1,7 @@
 # Replay the current lab preview
 
 From the [integrated branch](https://github.com/femboy2112/SmartChem/tree/vitriol/research-preview)
-use the [setup and controls](https://github.com/femboy2112/SmartChem/blob/c52091c1bf1a3f50e03f760b37aa73c10015f24a/experiments/vitriol/README.md).
+use the [setup and controls](../../../../../experiments/vitriol/README.md).
 The 1.x package excludes these modules. Physical accuracy remains unverified.
 
 [Single record](exchange.json) · [Comparison import](comparison.json)
@@ -37,7 +37,7 @@ The record field identifies canonical content excluding its own hash.
 The entire CLI file, including its final newline, has SHA-256
 `d7779e9d1abbe27de68041d6aa04ac58229b524750fdaab41bf40b518bf2f8a7`.
 Keep an independently trusted copy of each pin. For a different runtime or
-kernel use the [migration guide](https://github.com/femboy2112/SmartChem/blob/c52091c1bf1a3f50e03f760b37aa73c10015f24a/docs/research/vitriol/simulation-compatibility.md).
+kernel use the [migration guide](../../simulation-compatibility.md).
 
 ## Scope of the checks
 
@@ -46,7 +46,7 @@ kernel use the [migration guide](https://github.com/femboy2112/SmartChem/blob/c5
   and cancellation. [Three-member series](roundtrip.txt) matched continuous,
   resumed, verified and individual runs.
 - [Liquid projection](liquid-checks.json) follows the frozen
-  [four-case calculation](https://github.com/femboy2112/SmartChem/blob/c52091c1bf1a3f50e03f760b37aa73c10015f24a/docs/research/vitriol/lab/liquid-control.md). The checker
+  [four-case calculation](../../lab/liquid-control.md). The checker
   conditions on the displayed amounts. It cannot certify the rates.
 - [Science](science-receipt.json) with [full log](run.txt) passed 88
   designated and 1,769 sandbox tests, no skips. These overlap. Each run
@@ -61,8 +61,8 @@ kernel use the [migration guide](https://github.com/femboy2112/SmartChem/blob/c5
   browser fork. All sampled frames agree. The closed calcite result
   changes identity, provenance, ladder and receipt details. Each phase
   now carries the source domain, standard-state basis and verdict.
-  [Calcite evidence](https://github.com/femboy2112/SmartChem/blob/c52091c1bf1a3f50e03f760b37aa73c10015f24a/docs/research/vitriol/basis/README.md) ·
-  [Reference mutations](https://github.com/femboy2112/SmartChem/blob/c52091c1bf1a3f50e03f760b37aa73c10015f24a/docs/research/vitriol/integrity/README.md).
+  [Calcite evidence](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/basis/README.md) ·
+  [Reference mutations](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/integrity/README.md).
 
 These records concern the integrated checkout. The [narrower workbench
 branch](../workbench/README.md) has distinct source and record pins.

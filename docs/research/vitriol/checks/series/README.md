@@ -25,8 +25,8 @@ At this revision, the specification and entire result compare equal to the
 [previous example](../joint/exchange.json). The only changes in verification
 metadata are the source and record hashes after adding source checks.
 A changed installation or numerical platform may refuse exact replay.
-Use the [migration draft](https://github.com/femboy2112/SmartChem/blob/c52091c1bf1a3f50e03f760b37aa73c10015f24a/docs/research/vitriol/simulation-compatibility.md) in that case.
-Use [the series guide](https://github.com/femboy2112/SmartChem/blob/c52091c1bf1a3f50e03f760b37aa73c10015f24a/docs/research/vitriol/ensemble.md) to pause and restore a set of
+Use the [migration draft](../../simulation-compatibility.md) in that case.
+Use [the series guide](../../ensemble.md) to pause and restore a set of
 experiments. Each numbered member can be imported by the browser.
 
 ## Fresh installation

@@ -93,7 +93,7 @@ positive-frequency passive-RLC interpretations.
 
 ## Install
 
-Use the wheel from [GitHub releases](https://github.com/femboy2112/SmartChem/releases). Once the 1.6.1 assets are available, install with the following command.
+Use the wheel from [GitHub releases](https://github.com/femboy2112/SmartChem/releases). Install the 1.6.1 wheel with the following command.
 
 ```bash
 pip install https://github.com/femboy2112/SmartChem/releases/download/v1.6.1/smartchem-1.6.1-py3-none-any.whl
@@ -115,6 +115,14 @@ pip install -e '.[dev]'
 
 The core needs only `numpy` and `scipy`. The PySCF quantum-chemistry backend is an optional
 `qc` extra (`pip install -e '.[dev,qc]'`).
+
+## Virtual laboratory from source
+
+Use the [local workbench](experiments/vitriol/README.md) in an installed
+source checkout. Run `python -m experiments.vitriol serve` and open
+http://127.0.0.1:8765/. Compare model predictions and replay saved
+experiments. The [VITRIOL ledger](docs/research/vitriol/STATUS.md)
+links the separate spatial research preview and the open empirical gates.
 
 ## Quickstart
 

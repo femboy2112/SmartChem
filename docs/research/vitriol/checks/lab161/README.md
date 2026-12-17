@@ -1,7 +1,7 @@
 # Try the integrated lab
 
 Use [source b9220b5](https://github.com/femboy2112/SmartChem/tree/b9220b5141eb6281cdaf18e12190d3c3c73f43c6)
-or the same kernel and runtime. The [lab guide](https://github.com/femboy2112/SmartChem/blob/c52091c1bf1a3f50e03f760b37aa73c10015f24a/experiments/vitriol/README.md)
+or the same kernel and runtime. The [lab guide](../../../../../experiments/vitriol/README.md)
 covers setup and the controls. The research modules require that source checkout.
 Only the production compiler is in the 1.x wheel.
 
@@ -28,7 +28,7 @@ example is the unmodified output with its final newline. The browser
 export omits that newline. All JSON values and the canonical record hash
 match. Compared with the [previous example](../series/exchange.json)
 only the runtime version, source hash and record hash changed.
-Use the [migration guide](https://github.com/femboy2112/SmartChem/blob/c52091c1bf1a3f50e03f760b37aa73c10015f24a/docs/research/vitriol/simulation-compatibility.md) if moving
+Use the [migration guide](../../simulation-compatibility.md) if moving
 to a different kernel or platform. Archive the original files.
 
 ```bash
@@ -43,11 +43,11 @@ cmp "$d/exchange.json" "$t/replay.json"
 ```
 
 [Independent decimal checks](liquid-checks.json) use the [same four
-scenarios and limits](https://github.com/femboy2112/SmartChem/blob/c52091c1bf1a3f50e03f760b37aa73c10015f24a/docs/research/vitriol/lab/liquid-control.md) as #191. The conditional
+scenarios and limits](../../lab/liquid-control.md) as #191. The conditional
 liquid projection is a software check. It says nothing about the accuracy of
 the exchange rates. An empirical experiment remains unqualified.
 
-The [restart script](https://github.com/femboy2112/SmartChem/blob/c52091c1bf1a3f50e03f760b37aa73c10015f24a/docs/research/vitriol/series/reproduce.sh) originally assumed a Git
+The [restart script](../../series/reproduce.sh) originally assumed a Git
 working tree. The [completed restart](roundtrip.txt) used the corrected
 script from a1fa40f over the same b9220b5 archive. The three-member plan
 and all observations matched after copying and resuming the first member.

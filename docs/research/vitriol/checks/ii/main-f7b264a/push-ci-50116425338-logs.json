@@ -1,0 +1,101 @@
+{
+  "run": 50116425338,
+  "jobs": [
+    {
+      "name": "test (3.12)",
+      "id": 154526747420,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T17:39:44.2452407Z f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+        "2026-12-17T18:30:31.1979383Z   collected : 8403",
+        "2026-12-17T18:30:31.1979713Z   passed    : 8315",
+        "2026-12-17T18:30:31.1979968Z   failed    : 0",
+        "2026-12-17T18:30:31.1980186Z   errors    : 0",
+        "2026-12-17T18:30:31.1980410Z   skipped   : 88",
+        "2026-12-17T18:30:31.2025685Z SUITE GREEN. logs in /home/runner/work/_temp/smartchem-suite",
+        "2026-12-17T18:30:31.3570689Z   heuristic (legacy)     INCOMPLETE COVERAGE (conditional MAE only; no accuracy tier)   [declined 5/11; conditional MAE excludes them]"
+      ]
+    },
+    {
+      "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+      "id": 154526747786,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T17:39:42.9541680Z f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+        "2026-12-17T17:43:47.9831606Z 1516 passed, 11 skipped, 4 warnings in 231.68s (0:03:51)"
+      ]
+    },
+    {
+      "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+      "id": 154526748035,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T17:39:43.8996659Z f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+        "2026-12-17T17:46:27.0254331Z 1516 passed, 11 skipped, 4 warnings in 384.08s (0:06:24)"
+      ]
+    },
+    {
+      "name": "Wheel install matrix (3.10)",
+      "id": 154526748046,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T17:39:46.7525469Z f7b264a5ae30d5595d3f9f2f91961368dcb2a54e"
+      ]
+    },
+    {
+      "name": "Wheel install matrix (3.13)",
+      "id": 154526748054,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T17:39:42.4876903Z f7b264a5ae30d5595d3f9f2f91961368dcb2a54e"
+      ]
+    },
+    {
+      "name": "Wheel install matrix (3.11)",
+      "id": 154526748129,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T17:39:43.1370260Z f7b264a5ae30d5595d3f9f2f91961368dcb2a54e"
+      ]
+    },
+    {
+      "name": "Wheel install matrix (3.12)",
+      "id": 154526748224,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T17:39:42.6336648Z f7b264a5ae30d5595d3f9f2f91961368dcb2a54e"
+      ]
+    },
+    {
+      "name": "test (3.10)",
+      "id": 154526748326,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T17:39:45.5060098Z f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+        "2026-12-17T18:27:30.8722761Z   collected : 8403",
+        "2026-12-17T18:27:30.8723009Z   passed    : 8315",
+        "2026-12-17T18:27:30.8723225Z   failed    : 0",
+        "2026-12-17T18:27:30.8723447Z   errors    : 0",
+        "2026-12-17T18:27:30.8723680Z   skipped   : 88",
+        "2026-12-17T18:27:30.8755316Z SUITE GREEN. logs in /home/runner/work/_temp/smartchem-suite",
+        "2026-12-17T18:27:30.9980036Z   heuristic (legacy)     INCOMPLETE COVERAGE (conditional MAE only; no accuracy tier)   [declined 5/11; conditional MAE excludes them]"
+      ]
+    },
+    {
+      "name": "Optional PySCF backend (smoke)",
+      "id": 154526748819,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T17:39:47.6442317Z f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+        "2026-12-17T18:23:51.7283849Z   collected : 8407",
+        "2026-12-17T18:23:51.7284107Z   passed    : 8356",
+        "2026-12-17T18:23:51.7284409Z   failed    : 0",
+        "2026-12-17T18:23:51.7284664Z   errors    : 0",
+        "2026-12-17T18:23:51.7285048Z   skipped   : 51",
+        "2026-12-17T18:23:51.7316573Z SUITE GREEN. logs in /home/runner/work/_temp/smartchem-pyscf-suite",
+        "2026-12-17T18:25:05.0663144Z   CCSD(T)/cc-pVTZ        INCOMPLETE COVERAGE (conditional MAE only; no accuracy tier)   [declined 3/11; conditional MAE excludes them]",
+        "2026-12-17T18:25:05.0664063Z   heuristic (legacy)     INCOMPLETE COVERAGE (conditional MAE only; no accuracy tier)   [declined 5/11; conditional MAE excludes them]"
+      ]
+    }
+  ]
+}

@@ -47,6 +47,20 @@ Use a trusted, matching source revision and numerical environment for replay. Th
 python -m experiments.vitriol field-replay record.json --pin "$RECORD_SHA256" > checked.json
 ```
 
+## Check a sampled tracer error bound
+
+For a completed **Synthetic tracer** result, expand your investigation beyond the floating discrepancy with **Check error bound**. The worker replays the original record and computes the [switched affine enclosure](../trajectory/field.md). Use **Cancel check** to stop. No certificate is attached to an aqueous experiment.
+
+* **ENCLOSED** displays the largest absolute amount error bound over A, B and S across all cells and all reported samples. The timeline shows the bound at the current sample. These numbers are in mol even if the heat map shows concentration. No tolerance verdict follows.
+* **INCOMPLETE_REFERENCE** reports a resource or numerical limitation without a bound. A refused or cancelled request creates no receipt.
+* **Export certificate** saves the separate worker response. The displayed upper values are round-trippable binary64 numbers. The certificate includes an exact rational value at each sample. Return to the draft or load a different record to clear the check. Keep the experiment and certificate together. Use the same source and independent experiment identifier to recompute.
+
+```bash
+python -m experiments.vitriol field-bound record.json --pin "$RECORD_SHA256" > recomputed.json
+```
+
+The CLI writes a trailing newline. Compare parsed certificates using the matching environment. The enclosure concerns the same unsplit finite-volume equations at declared sample times. The measurement, continuous-time, concentration, flux and spatial discretization questions remain separate.
+
 ## Exercise the editor
 
 With Playwright and Chromium installed in the development environment, run the [frozen controls](scope.md) against a temporary loopback server. The command saves desktop and phone screenshots in a directory you choose.

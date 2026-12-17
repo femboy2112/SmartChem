@@ -7,7 +7,7 @@ const $ = id => document.getElementById(id);
 const all = selector => document.querySelectorAll(selector);
 const LIMIT = 1 << 20;
 const PREFIX = 'vitriol.field.1:';
-let draft, run, baseline, editing = true;
+let draft, run, baseline, bound, editing = true;
 let tool = 'inspect', index = 0, cell = 0, face, clock, job;
 const isTracer = spec => spec.model === 'tracer';
 const idOf = record => record.data.verification.record_sha256;
@@ -70,7 +70,7 @@ function controls() {
   $('run-label').textContent = !draft && !job ? 'Retry example' : 'Run draft';
   $('cancel').hidden = !job;
   for (const id of ['open', 'book', 'draft']) $(id).disabled = !!job || !draft;
-  for (const id of ['record', 'fork', 'replay', 'save', 'export', 'unpin']) $(id).disabled = !!job || !run;
+  for (const id of ['record', 'fork', 'replay', 'save', 'export', 'unpin', 'bound-check', 'bound-download']) $(id).disabled = !!job || !run;
   $('edit').inert = !!job;
   $('grid').inert = !!job;
   $('timeline').inert = !!job;
@@ -541,6 +541,77 @@ function inspect(q, value) {
 }
 
 
+// Treat a certificate as a separate, optional result. Only attach it to
+// the displayed experiment with the same pins and both sides of each event.
+function attachBound(response) {
+  const b = response.data, v = run.data.verification;
+  const upper = x => Number.isFinite(x) && x >= 0;
+  if (b.schema !== 'vitriol-field-bound/1' || b.record_sha256 !== v.record_sha256 ||
+      b.field_source_sha256 !== v.source_sha256 || b.spec_sha256 !== v.spec_sha256 ||
+      b.model_sha256 !== v.model_sha256) throw Error('Certificate identity mismatch.');
+  if (b.status === 'ENCLOSED') {
+    const rows = frames();
+    if (b.frames.length !== rows.length || !b.frames.every((item, i) =>
+      item.index === rows[i].index && item.stage === rows[i].stage &&
+      item.step === rows[i].step && item.side === rows[i].side &&
+      upper(item.state_error_upper_mol)) ||
+      Math.max(...b.frames.map(f => f.state_error_upper_mol)) !== b.max_state_error_upper_mol) {
+      throw Error('Certificate frames do not match this run.');
+    }
+  } else if (b.status !== 'INCOMPLETE_REFERENCE' || b.frames.length ||
+             b.max_state_error_upper_mol !== null) {
+    throw Error('Unknown certificate status or incomplete data.');
+  }
+  bound = response;
+}
+
+function sampleBound() {
+  const b = bound?.data;
+  $('sample-bound').hidden = editing || b?.status !== 'ENCLOSED';
+  if ($('sample-bound').hidden) {
+    $('sample-bound').textContent = '';
+    $('sample-bound').removeAttribute('title');
+  } else {
+    const entry = b.frames[index];
+    $('sample-bound').textContent = `Sample ${entry.index} · Inventory error upper bound ${entry.state_error_upper_mol} mol`;
+    $('sample-bound').title = entry.state_error_upper_exact_mol + ' mol';
+  }
+}
+
+function boundPanel() {
+  const b = bound?.data;
+  $('bound').hidden = editing || !isTracer(spec());
+  $('bound-download').hidden = $('bound-report').hidden = !b;
+  $('bound-receipt').textContent = bound?.raw || '';
+  if (!b) {
+    $('bound-status').textContent = '';
+    $('bound-scope').textContent = '';
+  } else {
+    const complete = b.status === 'ENCLOSED';
+    $('bound-status').classList.toggle('caution', !complete);
+    $('bound-status').textContent = complete ?
+      `${b.status} · Maximum upper bound ${b.max_state_error_upper_mol} mol · No tolerance verdict` :
+      `${b.status} · ${b.reason} · No bound available`;
+    $('bound-scope').textContent = `${b.scope} · ${b.parameter_basis} · ${b.products} products`;
+  }
+  sampleBound();
+}
+
+$('bound-check').onclick = async () => {
+  bound = null;
+  boundPanel();
+  $('bound-cancel').hidden = false;
+  $('bound-check').textContent = 'Checking…';
+  await work('Replaying the tracer and checking sampled inventories…', async () => {
+    attachBound(await request('bound', run.raw));
+    boundPanel();
+    return '';
+  });
+  $('bound-cancel').hidden = true;
+  $('bound-check').textContent = 'Check error bound';
+};
+$('bound-cancel').onclick = () => job?.abort();
+
 function draw() {
   const s = spec(), f = frame(), q = quantities()[$('metric').value];
   const values = q.values(f);
@@ -548,6 +619,7 @@ function draw() {
   $('frame-label').textContent = f ?
     `Frame ${f.index} / ${frames().length-1}` : 'Draft · Initial inventory';
   if (f) {
+    sampleBound();
     $('frame').value = index;
     $('time').value = fmt(f.time_s,7) + ' s';
     $('event').textContent = `Stage ${f.stage+1} · ${f.side} · Step ${f.step} · ${s.scheme} · ${s.dt_s} s per step`;
@@ -604,6 +676,7 @@ function show(asDraft) {
   pause();
   const previous = editing, metric = $('metric').value;
   editing = asDraft;
+  if (editing) bound = null;
   $('draft').setAttribute('aria-pressed', editing);
   $('record').setAttribute('aria-pressed', !editing);
   $('edit').hidden = !editing;
@@ -622,6 +695,7 @@ function show(asDraft) {
   const metrics = quantities();
   listOptions($('metric'), Object.fromEntries(Object.entries(metrics).map(([k,q]) =>
     [k, q.unit ? `${q.label} (${q.unit})` : q.label])), previous === editing ? metric : null);
+  boundPanel();
   if (editing) tools();
   else {
     $('frame').max = frames().length-1;
@@ -632,6 +706,7 @@ function show(asDraft) {
 
 function accept(next, position) {
   run = next;
+  bound = null;
   const rejected = baseline && !aligned(baseline);
   if (rejected) baseline = null;
   index = position ?? frames().length-1;
@@ -688,13 +763,15 @@ $('unpin').onclick = () => {
   baseline = null;
   show(editing);
 };
-$('export').onclick = () => {
+function download(raw, name) {
   const a = elem('a');
-  a.download = `spatial-${pin(run)}.json`;
-  a.href = URL.createObjectURL(new Blob([run.raw], {type:'application/json'}));
+  a.download = `${name}-${pin(run)}.json`;
+  a.href = URL.createObjectURL(new Blob([raw], {type:'application/json'}));
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-};
+}
+$('export').onclick = () => download(run.raw, 'spatial');
+$('bound-download').onclick = () => download(bound.raw, 'spatial-bound');
 $('open').onclick = () => $('file').click();
 $('file').onchange = () => {
   const file = $('file').files[0];

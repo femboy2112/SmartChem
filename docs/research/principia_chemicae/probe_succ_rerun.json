@@ -1,0 +1,45 @@
+{
+  "donor_git_blobs": {
+    "future_safe_quotient": "2c5f23e0ab53834bf3fbb25074a1affb2c3663bf",
+    "lawful_history_gluing": "ee5bd77f1126faff1a2904d8b4418583670ed0dd"
+  },
+  "gluing": {
+    "cross_model_mutations_refused": true,
+    "cut_sizes": [
+      1,
+      1,
+      0
+    ],
+    "locally_compatible": true,
+    "positive_witness": [
+      "raw",
+      "config_R",
+      "target"
+    ]
+  },
+  "python": "3.12.14",
+  "quotient": {
+    "blocks": [
+      [
+        "R_a",
+        "R_b"
+      ],
+      [
+        "S"
+      ],
+      [
+        "yes"
+      ],
+      [
+        "no"
+      ]
+    ],
+    "forged_merge_refused": true,
+    "safe_merge": true,
+    "separator": [
+      "request_R"
+    ]
+  },
+  "scope": "synthetic finite declared models; not SmartChem integration",
+  "status": "PASS"
+}

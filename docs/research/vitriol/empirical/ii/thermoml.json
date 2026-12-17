@@ -1,0 +1,144 @@
+{
+  "archive_sha256": "231161b5e443dc1ae0e5da8429d86a88474cb722016e5b790817bb31c58d7ec2",
+  "combined_uncertainty_evaluators": {
+    "Data file compiler": 305,
+    "unspecified": 3
+  },
+  "counts": {
+    "binary_blocks": 308,
+    "json_water_and_partner_key_hits": 891,
+    "json_water_key_hits": 4690,
+    "matching_json_members": 208,
+    "members_containing_nRepetitions": 0,
+    "property_slots": 6244,
+    "slots_with_combined_uncertainty": 6234
+  },
+  "declarations_by_partner": {
+    "Ar": 2,
+    "CO2": 74,
+    "CaSO4": 8,
+    "CaSO4:2H2O": 1,
+    "He": 0,
+    "Kr": 0,
+    "N2": 7,
+    "NaCl": 192,
+    "Ne": 0,
+    "O2": 1,
+    "Xe": 0,
+    "benzoic acid": 23
+  },
+  "follow_up": [
+    [
+      "10.1016/j.fluid.2015.10.038",
+      "2",
+      "1",
+      "CaSO4",
+      "Mole fraction",
+      1,
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.5b00005",
+      "9",
+      "1",
+      "CaSO4:2H2O",
+      "Molality, mol/kg",
+      7,
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.5b00454",
+      "3",
+      "1",
+      "CaSO4",
+      "Molality, mol/kg",
+      2,
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.8b00385",
+      "8",
+      "1",
+      "CaSO4",
+      "Molality, mol/kg",
+      1,
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.9b00112",
+      "1",
+      "1",
+      "CaSO4",
+      "Osmotic coefficient",
+      15,
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.9b00354",
+      "13",
+      "1",
+      "CaSO4",
+      "Molality, mol/kg",
+      1,
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.9b00354",
+      "14",
+      "1",
+      "CaSO4",
+      "Mass density, kg/m3",
+      1,
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.9b00354",
+      "15",
+      "1",
+      "CaSO4",
+      "Speed of sound, m/s",
+      1,
+      "Liquid"
+    ],
+    [
+      "10.1021/je049676q",
+      "1",
+      "1",
+      "N2",
+      "Mole fraction",
+      35,
+      "Gas"
+    ],
+    [
+      "10.1021/je049869d",
+      "1",
+      "1",
+      "N2",
+      "Mole fraction",
+      52,
+      "Liquid"
+    ],
+    [
+      "10.1021/je101012n",
+      "15",
+      "1",
+      "CaSO4",
+      "Electrical conductivity, S/m",
+      21,
+      "Liquid"
+    ]
+  ],
+  "follow_up_columns": [
+    "source",
+    "block",
+    "property",
+    "partner",
+    "name",
+    "slots",
+    "phase"
+  ],
+  "membership_sha256": "8b8bb9c2772202d9e6bc27ea77078239462f551980d3a351ade1783a458951a9",
+  "paired_json_xml_stems": 11923,
+  "paired_xml_property_declarations": 308,
+  "property_declarations": 308
+}

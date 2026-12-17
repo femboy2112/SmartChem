@@ -44,6 +44,17 @@ def main():
     from . import core, instrument, field
 
     operation = sys.argv[1]
+    if operation in ("formal-run", "formal-replay"):
+        from experiments import vitriol_provider as provider
+
+        request = provider.decode(sys.stdin.buffer.read(core.LIMIT + 1))
+        result = (
+            provider.run(request)
+            if operation == "formal-run"
+            else provider.replay(request)
+        )
+        sys.stdout.buffer.write(provider.encode(result))
+        return
     if operation == "field-example":
         result = field.example()
     elif operation == "field-aqueous":

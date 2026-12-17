@@ -161,12 +161,14 @@ def test_python_cli_and_legacy_worker():
     spec = core.demos()[0]["spec"]
     assert core.encode(core.run(spec)) == server.execute("run", core.encode(spec))
 
-@pytest.mark.parametrize("model",["acetate-ideal","acetate-davies"])
+
+@pytest.mark.parametrize("model", ["acetate-ideal", "acetate-davies"])
 def test_liquid_reports_its_own_law(model):
     from experiments.vitriol import instrument
-    rec=instrument.run(pair(model))
-    v=rec["verification"]
-    assert v["boundary"]=="sealed"
+
+    rec = instrument.run(pair(model))
+    v = rec["verification"]
+    assert v["boundary"] == "sealed"
     assert model in v["concentration"]
     assert "equilibrium" in v["conversion"]
     assert b"first-order" not in core.encode(v)

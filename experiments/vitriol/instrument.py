@@ -176,6 +176,9 @@ def _aqueous(s):
         parameters="Declared exchange and kernel equilibrium constants at 298.15 K",
         material="A and B conserved separately, Na tracks B. X is the redundant transport checksum A+B.",
         solid="S is constrained to zero",
+        boundary="sealed",
+        conversion="Instantaneous local aqueous equilibrium on the transported component totals",
+        concentration=f"well-mixed cell, mol/L, {s['model']}",
         state_error_method=verification["state_error_method"]
         + " Only transported totals, no pH or aqueous species error bound.",
     )

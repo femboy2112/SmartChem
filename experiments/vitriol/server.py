@@ -167,6 +167,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path not in (
             "/api/run",
             "/api/replay",
+            "/api/formal-run",
+            "/api/formal-replay",
             "/api/field-run",
             "/api/field-replay",
         ):

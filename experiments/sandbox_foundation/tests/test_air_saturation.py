@@ -172,3 +172,48 @@ def test_virial_only_mutant_omitting_vapor_pressure_discriminates():
                 assert dry * unit_max < lo
             else:
                 assert dry == 1 and (unit_min, unit_max) == (lo, hi)
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        "--t 1.15 11.7 --pressure-atm 0.5 1.062",
+        "--temperature-C 1.15 11.7 --p 0.5 1.062",
+        "--temperature-C 273.15 300 --temperature-C 1.15 11.7 --pressure-atm 0.5 1.062",
+        "--temperature-C 1.15 11.7 --pressure-atm 760 760 --pressure-atm 0.5 1.062",
+    ],
+)
+def test_reject_ambiguous_cli_quantities(args, monkeypatch, capsys):
+    from experiments.sandbox_foundation.air_saturation.__main__ import main
+
+    monkeypatch.setattr("sys.argv", ["air", *args.split()])
+    with pytest.raises(SystemExit) as failure:
+        main()
+    assert failure.value.code == 2
+    assert not capsys.readouterr().out
+
+
+def test_implementation_change_cannot_restamp_a_loaded_solver(tmp_path):
+    from importlib.util import module_from_spec, spec_from_file_location
+
+    from experiments.sandbox_foundation import air_saturation
+
+    original = Path(air_saturation.__file__).read_bytes()
+    copy = tmp_path / "air_copy.py"
+    copy.write_bytes(original)
+    module_spec = spec_from_file_location("air_copy", copy)
+    model = module_from_spec(module_spec)
+    module_spec.loader.exec_module(model)
+    request = spec()
+    saved = model.evaluate(request)
+    assert model.verify(request, saved)
+    # Change only a copy. A live Python process still has the old solver.
+    changed = original.replace(b"_PLACES = 36", b"_PLACES = 35\n")
+    assert changed != original
+    copy.write_bytes(changed)
+    saved["source"]["implementation_sha256"] = hashlib.sha256(changed).hexdigest()
+    assert not model.verify(request, saved)
+    with pytest.raises(ValueError, match="implementation"):
+        model.evaluate(request)
+    copy.unlink()
+    assert not model.verify(request, saved)

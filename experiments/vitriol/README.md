@@ -65,3 +65,13 @@ python -m playwright install chromium  # only needed without a local chromium ex
 python -m pytest -q experiments/sandbox_foundation/tests/test_vitriol_*.py
 python -m experiments.vitriol.e2e --out workbench-check
 ```
+
+## Pause or move a series
+
+Run `python -m experiments.vitriol.ensemble example` for an ordered plan.
+The [restart guide](../../docs/research/vitriol/ensemble.md) shows how to
+run one member, keep its checkpoint, move the directory and replay the
+complete series. Each numbered file opens in the browser.
+[Compatibility and migration](../../docs/research/vitriol/simulation-compatibility.md)
+describe replay after a change of source. Restart notebooks after editing
+the lab, kernel or compiler. A fresh, trusted import is required.

@@ -181,3 +181,15 @@ def test_out_of_contract_inputs_fail_closed():
     for depth, work in ((True, 0), (0, False), (-1, 0), (100, 1), (1, -2), (2, 10**8)):
         with pytest.raises(ValueError):
             vm.search(START, END, depth=depth, work=work)
+
+
+def test_refuse_provider_files_changed_since_import(monkeypatch):
+    original = vm.Path.read_bytes
+
+    def edited(path):
+        data = original(path)
+        return data + b"# edited carrier" if path == vm.Path(vm.carrier.__file__) else data
+
+    monkeypatch.setattr(vm.Path, "read_bytes", edited)
+    with pytest.raises(ValueError, match="source"):
+        vm.demo()

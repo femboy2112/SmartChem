@@ -8,6 +8,8 @@ instructions, time evolution or apparatus interface. The result cannot
 be used for an unspecified atmosphere, brine, or disequilibrium.
 
 Run this from a source checkout with a supported Python version.
+Give each full unit-labelled option exactly once. An abbreviation drops
+the unit and a repeated option could conceal an invalid earlier bound.
 The example's two closed intervals describe a synthetic rectangle.
 
 ```bash
@@ -26,9 +28,12 @@ The Python module exposes `evaluate(request)` and `verify(request, record)`.
 Use the example's `input` object with two decimal strings per interval, in
 ascending order, at most three whole and twelve fractional digits. Equal
 endpoints give a point query. Supply the expected inputs separately to
-verify. The source pin identifies the local implementation. The published
-PDF pin is a transcribed source coordinate, checked separately. Replay
-assumes trusted local code and cannot authenticate an author's identity.
+verify. Keep the inputs unchanged during a call. The source pin identifies
+the Python solver file at import. Evaluation rejects a different or missing
+file at the digest check. Start a new process from a clean checkout after
+editing. A trusted interpreter, clean bytecode and unmodified in-memory
+code are assumptions. The PDF pin is a transcribed source coordinate,
+checked separately. Replay cannot authenticate an author's identity.
 
 ## Why these two corners suffice
 
@@ -84,12 +89,40 @@ not import the missing implementation at this point. Code at
 `1171d087d4589ee4d76a0c25de4377ef7926bb45` includes two additional
 controls for the CLI and omitted vapor pressure. All 30 reference numbers
 lay in their point enclosures of width at most 1e-30 mg/L. The [3.12](air312.txt)
-and [3.10](air310.txt) runs each passed all 63 tests without skips, including
-the existing gas and temperature suites. Reproduce as follows.
+and [3.10](air310.txt) runs at that stage each passed all 63 tests without
+skips, including the existing gas and temperature suites.
+
+### Follow-up challenge
+
+Five [controls](challenge.json) at `c066bc1ab6e908eb76f0782bf3420c9d9788deba`
+reproduced acceptance of abbreviated or repeated options and replay under
+the digest of a changed solver file. The fixes and the
+[rational checker](rational_check.py) at
+`3fb413a0843bc9602de32e31e718f02d010a4c9a` passed all 68 tests on CPython
+3.10.22 and 3.12.14 without skips. Only the implementation digest changed
+in the example. The original grid and reference files are unchanged.
+
+For each of the 30 synthetic points, the checker bounds each exponential
+using positive Taylor terms for a = |x|. After degree k the remaining
+terms have successive ratios at most a/(k+2). Once that ratio is below
+one, the first omitted term divided by 1 − a/(k+2) bounds the tail. Use
+exact rational arithmetic and invert the bounds for negative x. The
+checker requires a tail bound below 10⁻⁶⁵ within 160 terms after degree zero.
+
+The derivative signs above identify the extremes of all 315 rectangles
+with grid endpoints, including points and lines. Each reported interval
+contained the rational corner bounds with less than 10⁻³⁶ mg/L excess on
+each side relative to those bounds. Evaluation at ambient decimal precision
+one with all traps enabled replayed under ordinary settings. Both Python
+versions produced the same digest over the ordered records. These additional
+checks assess arithmetic only and were designed after the original run.
+
+Run the following from the repository root.
 
 ```bash
 s=experiments/sandbox_foundation/tests
 python -m pytest -q -rs "$s/test_air_saturation.py" "$s/test_xxv_gas_boundary.py" "$s/test_xxv_temperature_law.py"
+python -m docs.research.vitriol.air.rational_check
 cd docs/research/vitriol/air
 python decimal_check.py
 # Only this last reference uses the optional mpmath 1.3.0.
@@ -97,7 +130,7 @@ python reference.py > /tmp/smartchem-air-reference.json
 cmp reference.json /tmp/smartchem-air-reference.json
 ```
 
-All three numerical implementations use the same physical equation.
+All numerical implementations use the same physical equation.
 [Measurement screening](../empirical/oxygen/OXYGEN.md) found an exposed
 study with repeat information. Its authors' comparison uses this source
 family. It supplies no independent verdict here. Model predictions for

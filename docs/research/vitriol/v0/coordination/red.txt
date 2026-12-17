@@ -1,0 +1,336 @@
+FF..FFFFF....FF                                                          [100%]
+=================================== FAILURES ===================================
+_______ test_oxoacid_coordination_scope[OCCN(C)(C)(C)C-OP(=O)(O)O-False] _______
+
+alcohol = 'OCCN(C)(C)(C)C', acid = 'OP(=O)(O)O', match = False
+
+    @pytest.mark.parametrize(
+        "alcohol,acid,match",
+        [
+            # All three N sites below have bond sum five. Only the nitro drawing
+            # has two terminal oxo groups and a third, single-bonded neighbour.
+            ("OCCN(C)(C)(C)C", "OP(=O)(O)O", False),
+            ("OCCN(=C)=C", "OP(=O)(O)O", False),
+            ("OCCN(=O)=O", "OP(=O)(O)O", True),
+            ("OCC[N+](=O)[O-]", "OP(=O)(O)O", True),
+            # Same newly formed O–P linkage, same first oxygen shell. The other
+            # P ligands distinguish orthophosphate from a peroxy acid or anhydride.
+            ("OCC", "OP(=O)(O)OO", False),
+            ("OCC", "OP(=O)(O)ON", False),
+            ("OCC", "OP(=O)(O)OP(=O)(O)O", False),
+            ("OCC", "OP(=O)(O)OC(C)=O", False),
+            ("OCC", "OP(=O)(O)OC(C)=S", False),
+            ("OCC", "OP(=O)(O)OC", True),
+            ("OCC", "OP(=O)(OC)OCC", True),
+            ("OCC", "OP(=O)(O)Oc1ccccc1", True),
+            # A remote carbonyl separated from the ligand oxygen by CH2 is fine.
+            ("OCC", "OP(=O)(O)OCC(C)=O", True),
+        ],
+    )
+    def test_oxoacid_coordination_scope(alcohol, acid, match):
+        # Independent fixed endpoint construction. No census or scission helper.
+        water, left, right = map(parse_smiles, ("O", alcohol, acid))
+        ester = parse_smiles("CC" + acid if alcohol == "OCC" else f"O=P(O)(O){alcohol}")
+        step = ExperimentStep.assembling(ester, (left, right), (water, ester))
+        outcome = recognize_reaction_type_outcome(step)
+        assert not outcome.faults
+>       assert outcome.is_match is match
+E       AssertionError: assert True is False
+E        +  where True = RecognitionOutcome(kind='MATCH', reaction_class='oxoacid ester condensation (alcohol + nitric/phosphoric acid -> nitrate/phosphate ester + water)', faults=()).is_match
+
+tests/test_oxoacid_coordination.py:40: AssertionError
+_________ test_oxoacid_coordination_scope[OCCN(=C)=C-OP(=O)(O)O-False] _________
+
+alcohol = 'OCCN(=C)=C', acid = 'OP(=O)(O)O', match = False
+
+    @pytest.mark.parametrize(
+        "alcohol,acid,match",
+        [
+            # All three N sites below have bond sum five. Only the nitro drawing
+            # has two terminal oxo groups and a third, single-bonded neighbour.
+            ("OCCN(C)(C)(C)C", "OP(=O)(O)O", False),
+            ("OCCN(=C)=C", "OP(=O)(O)O", False),
+            ("OCCN(=O)=O", "OP(=O)(O)O", True),
+            ("OCC[N+](=O)[O-]", "OP(=O)(O)O", True),
+            # Same newly formed O–P linkage, same first oxygen shell. The other
+            # P ligands distinguish orthophosphate from a peroxy acid or anhydride.
+            ("OCC", "OP(=O)(O)OO", False),
+            ("OCC", "OP(=O)(O)ON", False),
+            ("OCC", "OP(=O)(O)OP(=O)(O)O", False),
+            ("OCC", "OP(=O)(O)OC(C)=O", False),
+            ("OCC", "OP(=O)(O)OC(C)=S", False),
+            ("OCC", "OP(=O)(O)OC", True),
+            ("OCC", "OP(=O)(OC)OCC", True),
+            ("OCC", "OP(=O)(O)Oc1ccccc1", True),
+            # A remote carbonyl separated from the ligand oxygen by CH2 is fine.
+            ("OCC", "OP(=O)(O)OCC(C)=O", True),
+        ],
+    )
+    def test_oxoacid_coordination_scope(alcohol, acid, match):
+        # Independent fixed endpoint construction. No census or scission helper.
+        water, left, right = map(parse_smiles, ("O", alcohol, acid))
+        ester = parse_smiles("CC" + acid if alcohol == "OCC" else f"O=P(O)(O){alcohol}")
+        step = ExperimentStep.assembling(ester, (left, right), (water, ester))
+        outcome = recognize_reaction_type_outcome(step)
+        assert not outcome.faults
+>       assert outcome.is_match is match
+E       AssertionError: assert True is False
+E        +  where True = RecognitionOutcome(kind='MATCH', reaction_class='oxoacid ester condensation (alcohol + nitric/phosphoric acid -> nitrate/phosphate ester + water)', faults=()).is_match
+
+tests/test_oxoacid_coordination.py:40: AssertionError
+____________ test_oxoacid_coordination_scope[OCC-OP(=O)(O)OO-False] ____________
+
+alcohol = 'OCC', acid = 'OP(=O)(O)OO', match = False
+
+    @pytest.mark.parametrize(
+        "alcohol,acid,match",
+        [
+            # All three N sites below have bond sum five. Only the nitro drawing
+            # has two terminal oxo groups and a third, single-bonded neighbour.
+            ("OCCN(C)(C)(C)C", "OP(=O)(O)O", False),
+            ("OCCN(=C)=C", "OP(=O)(O)O", False),
+            ("OCCN(=O)=O", "OP(=O)(O)O", True),
+            ("OCC[N+](=O)[O-]", "OP(=O)(O)O", True),
+            # Same newly formed O–P linkage, same first oxygen shell. The other
+            # P ligands distinguish orthophosphate from a peroxy acid or anhydride.
+            ("OCC", "OP(=O)(O)OO", False),
+            ("OCC", "OP(=O)(O)ON", False),
+            ("OCC", "OP(=O)(O)OP(=O)(O)O", False),
+            ("OCC", "OP(=O)(O)OC(C)=O", False),
+            ("OCC", "OP(=O)(O)OC(C)=S", False),
+            ("OCC", "OP(=O)(O)OC", True),
+            ("OCC", "OP(=O)(OC)OCC", True),
+            ("OCC", "OP(=O)(O)Oc1ccccc1", True),
+            # A remote carbonyl separated from the ligand oxygen by CH2 is fine.
+            ("OCC", "OP(=O)(O)OCC(C)=O", True),
+        ],
+    )
+    def test_oxoacid_coordination_scope(alcohol, acid, match):
+        # Independent fixed endpoint construction. No census or scission helper.
+        water, left, right = map(parse_smiles, ("O", alcohol, acid))
+        ester = parse_smiles("CC" + acid if alcohol == "OCC" else f"O=P(O)(O){alcohol}")
+        step = ExperimentStep.assembling(ester, (left, right), (water, ester))
+        outcome = recognize_reaction_type_outcome(step)
+        assert not outcome.faults
+>       assert outcome.is_match is match
+E       AssertionError: assert True is False
+E        +  where True = RecognitionOutcome(kind='MATCH', reaction_class='oxoacid ester condensation (alcohol + nitric/phosphoric acid -> nitrate/phosphate ester + water)', faults=()).is_match
+
+tests/test_oxoacid_coordination.py:40: AssertionError
+____________ test_oxoacid_coordination_scope[OCC-OP(=O)(O)ON-False] ____________
+
+alcohol = 'OCC', acid = 'OP(=O)(O)ON', match = False
+
+    @pytest.mark.parametrize(
+        "alcohol,acid,match",
+        [
+            # All three N sites below have bond sum five. Only the nitro drawing
+            # has two terminal oxo groups and a third, single-bonded neighbour.
+            ("OCCN(C)(C)(C)C", "OP(=O)(O)O", False),
+            ("OCCN(=C)=C", "OP(=O)(O)O", False),
+            ("OCCN(=O)=O", "OP(=O)(O)O", True),
+            ("OCC[N+](=O)[O-]", "OP(=O)(O)O", True),
+            # Same newly formed O–P linkage, same first oxygen shell. The other
+            # P ligands distinguish orthophosphate from a peroxy acid or anhydride.
+            ("OCC", "OP(=O)(O)OO", False),
+            ("OCC", "OP(=O)(O)ON", False),
+            ("OCC", "OP(=O)(O)OP(=O)(O)O", False),
+            ("OCC", "OP(=O)(O)OC(C)=O", False),
+            ("OCC", "OP(=O)(O)OC(C)=S", False),
+            ("OCC", "OP(=O)(O)OC", True),
+            ("OCC", "OP(=O)(OC)OCC", True),
+            ("OCC", "OP(=O)(O)Oc1ccccc1", True),
+            # A remote carbonyl separated from the ligand oxygen by CH2 is fine.
+            ("OCC", "OP(=O)(O)OCC(C)=O", True),
+        ],
+    )
+    def test_oxoacid_coordination_scope(alcohol, acid, match):
+        # Independent fixed endpoint construction. No census or scission helper.
+        water, left, right = map(parse_smiles, ("O", alcohol, acid))
+        ester = parse_smiles("CC" + acid if alcohol == "OCC" else f"O=P(O)(O){alcohol}")
+        step = ExperimentStep.assembling(ester, (left, right), (water, ester))
+        outcome = recognize_reaction_type_outcome(step)
+        assert not outcome.faults
+>       assert outcome.is_match is match
+E       AssertionError: assert True is False
+E        +  where True = RecognitionOutcome(kind='MATCH', reaction_class='oxoacid ester condensation (alcohol + nitric/phosphoric acid -> nitrate/phosphate ester + water)', faults=()).is_match
+
+tests/test_oxoacid_coordination.py:40: AssertionError
+________ test_oxoacid_coordination_scope[OCC-OP(=O)(O)OP(=O)(O)O-False] ________
+
+alcohol = 'OCC', acid = 'OP(=O)(O)OP(=O)(O)O', match = False
+
+    @pytest.mark.parametrize(
+        "alcohol,acid,match",
+        [
+            # All three N sites below have bond sum five. Only the nitro drawing
+            # has two terminal oxo groups and a third, single-bonded neighbour.
+            ("OCCN(C)(C)(C)C", "OP(=O)(O)O", False),
+            ("OCCN(=C)=C", "OP(=O)(O)O", False),
+            ("OCCN(=O)=O", "OP(=O)(O)O", True),
+            ("OCC[N+](=O)[O-]", "OP(=O)(O)O", True),
+            # Same newly formed O–P linkage, same first oxygen shell. The other
+            # P ligands distinguish orthophosphate from a peroxy acid or anhydride.
+            ("OCC", "OP(=O)(O)OO", False),
+            ("OCC", "OP(=O)(O)ON", False),
+            ("OCC", "OP(=O)(O)OP(=O)(O)O", False),
+            ("OCC", "OP(=O)(O)OC(C)=O", False),
+            ("OCC", "OP(=O)(O)OC(C)=S", False),
+            ("OCC", "OP(=O)(O)OC", True),
+            ("OCC", "OP(=O)(OC)OCC", True),
+            ("OCC", "OP(=O)(O)Oc1ccccc1", True),
+            # A remote carbonyl separated from the ligand oxygen by CH2 is fine.
+            ("OCC", "OP(=O)(O)OCC(C)=O", True),
+        ],
+    )
+    def test_oxoacid_coordination_scope(alcohol, acid, match):
+        # Independent fixed endpoint construction. No census or scission helper.
+        water, left, right = map(parse_smiles, ("O", alcohol, acid))
+        ester = parse_smiles("CC" + acid if alcohol == "OCC" else f"O=P(O)(O){alcohol}")
+        step = ExperimentStep.assembling(ester, (left, right), (water, ester))
+        outcome = recognize_reaction_type_outcome(step)
+        assert not outcome.faults
+>       assert outcome.is_match is match
+E       AssertionError: assert True is False
+E        +  where True = RecognitionOutcome(kind='MATCH', reaction_class='oxoacid ester condensation (alcohol + nitric/phosphoric acid -> nitrate/phosphate ester + water)', faults=()).is_match
+
+tests/test_oxoacid_coordination.py:40: AssertionError
+_________ test_oxoacid_coordination_scope[OCC-OP(=O)(O)OC(C)=O-False] __________
+
+alcohol = 'OCC', acid = 'OP(=O)(O)OC(C)=O', match = False
+
+    @pytest.mark.parametrize(
+        "alcohol,acid,match",
+        [
+            # All three N sites below have bond sum five. Only the nitro drawing
+            # has two terminal oxo groups and a third, single-bonded neighbour.
+            ("OCCN(C)(C)(C)C", "OP(=O)(O)O", False),
+            ("OCCN(=C)=C", "OP(=O)(O)O", False),
+            ("OCCN(=O)=O", "OP(=O)(O)O", True),
+            ("OCC[N+](=O)[O-]", "OP(=O)(O)O", True),
+            # Same newly formed O–P linkage, same first oxygen shell. The other
+            # P ligands distinguish orthophosphate from a peroxy acid or anhydride.
+            ("OCC", "OP(=O)(O)OO", False),
+            ("OCC", "OP(=O)(O)ON", False),
+            ("OCC", "OP(=O)(O)OP(=O)(O)O", False),
+            ("OCC", "OP(=O)(O)OC(C)=O", False),
+            ("OCC", "OP(=O)(O)OC(C)=S", False),
+            ("OCC", "OP(=O)(O)OC", True),
+            ("OCC", "OP(=O)(OC)OCC", True),
+            ("OCC", "OP(=O)(O)Oc1ccccc1", True),
+            # A remote carbonyl separated from the ligand oxygen by CH2 is fine.
+            ("OCC", "OP(=O)(O)OCC(C)=O", True),
+        ],
+    )
+    def test_oxoacid_coordination_scope(alcohol, acid, match):
+        # Independent fixed endpoint construction. No census or scission helper.
+        water, left, right = map(parse_smiles, ("O", alcohol, acid))
+        ester = parse_smiles("CC" + acid if alcohol == "OCC" else f"O=P(O)(O){alcohol}")
+        step = ExperimentStep.assembling(ester, (left, right), (water, ester))
+        outcome = recognize_reaction_type_outcome(step)
+        assert not outcome.faults
+>       assert outcome.is_match is match
+E       AssertionError: assert True is False
+E        +  where True = RecognitionOutcome(kind='MATCH', reaction_class='oxoacid ester condensation (alcohol + nitric/phosphoric acid -> nitrate/phosphate ester + water)', faults=()).is_match
+
+tests/test_oxoacid_coordination.py:40: AssertionError
+_________ test_oxoacid_coordination_scope[OCC-OP(=O)(O)OC(C)=S-False] __________
+
+alcohol = 'OCC', acid = 'OP(=O)(O)OC(C)=S', match = False
+
+    @pytest.mark.parametrize(
+        "alcohol,acid,match",
+        [
+            # All three N sites below have bond sum five. Only the nitro drawing
+            # has two terminal oxo groups and a third, single-bonded neighbour.
+            ("OCCN(C)(C)(C)C", "OP(=O)(O)O", False),
+            ("OCCN(=C)=C", "OP(=O)(O)O", False),
+            ("OCCN(=O)=O", "OP(=O)(O)O", True),
+            ("OCC[N+](=O)[O-]", "OP(=O)(O)O", True),
+            # Same newly formed O–P linkage, same first oxygen shell. The other
+            # P ligands distinguish orthophosphate from a peroxy acid or anhydride.
+            ("OCC", "OP(=O)(O)OO", False),
+            ("OCC", "OP(=O)(O)ON", False),
+            ("OCC", "OP(=O)(O)OP(=O)(O)O", False),
+            ("OCC", "OP(=O)(O)OC(C)=O", False),
+            ("OCC", "OP(=O)(O)OC(C)=S", False),
+            ("OCC", "OP(=O)(O)OC", True),
+            ("OCC", "OP(=O)(OC)OCC", True),
+            ("OCC", "OP(=O)(O)Oc1ccccc1", True),
+            # A remote carbonyl separated from the ligand oxygen by CH2 is fine.
+            ("OCC", "OP(=O)(O)OCC(C)=O", True),
+        ],
+    )
+    def test_oxoacid_coordination_scope(alcohol, acid, match):
+        # Independent fixed endpoint construction. No census or scission helper.
+        water, left, right = map(parse_smiles, ("O", alcohol, acid))
+        ester = parse_smiles("CC" + acid if alcohol == "OCC" else f"O=P(O)(O){alcohol}")
+        step = ExperimentStep.assembling(ester, (left, right), (water, ester))
+        outcome = recognize_reaction_type_outcome(step)
+        assert not outcome.faults
+>       assert outcome.is_match is match
+E       AssertionError: assert True is False
+E        +  where True = RecognitionOutcome(kind='MATCH', reaction_class='oxoacid ester condensation (alcohol + nitric/phosphoric acid -> nitrate/phosphate ester + water)', faults=()).is_match
+
+tests/test_oxoacid_coordination.py:40: AssertionError
+_ test_released_oxoacid_lookalikes_lose_only_the_positive_verdict[O=P(O)(O)OCCN(C)(C)(C)C-stock0-fd47db0cd86522ebe13ed44c69e721078bdd911467a45935b1df7a393c52bbc6] _
+
+target = 'O=P(O)(O)OCCN(C)(C)(C)C', stock = ('OCCN(C)(C)(C)C', 'OP(=O)(O)O')
+route = 'fd47db0cd86522ebe13ed44c69e721078bdd911467a45935b1df7a393c52bbc6'
+
+    @pytest.mark.parametrize(
+        "target,stock,route",
+        [
+            ("O=P(O)(O)OCCN(C)(C)(C)C", ("OCCN(C)(C)(C)C", "OP(=O)(O)O"),
+             "fd47db0cd86522ebe13ed44c69e721078bdd911467a45935b1df7a393c52bbc6"),
+            ("CCOP(=O)(O)OO", ("CCO", "OP(=O)(O)OO"),
+             "beee443aea29ea5388f79bfababee2aa6c6d24f1f999445c80fb877d1eb083e0"),
+        ],
+    )
+    def test_released_oxoacid_lookalikes_lose_only_the_positive_verdict(target, stock, route):
+        req = build_recompile_request(
+            "smiles:" + target, stock_materials=tuple("smiles:" + s for s in stock),
+            commodities_enabled=False, max_depth=1,
+        )
+        response = run_compilation(req)
+        assert response.search_space_status == "COMPLETE_CANDIDATE_SET"
+        (dossier,) = response.ranked_route_dossiers
+        assert dossier.route_digest == route
+>       assert dossier.readiness_tier == "FORMAL_CANDIDATE"
+E       AssertionError: assert 'REACTION_VOUCHED' == 'FORMAL_CANDIDATE'
+E
+E         - FORMAL_CANDIDATE
+E         + REACTION_VOUCHED
+
+tests/test_oxoacid_coordination.py:63: AssertionError
+_ test_released_oxoacid_lookalikes_lose_only_the_positive_verdict[CCOP(=O)(O)OO-stock1-beee443aea29ea5388f79bfababee2aa6c6d24f1f999445c80fb877d1eb083e0] _
+
+target = 'CCOP(=O)(O)OO', stock = ('CCO', 'OP(=O)(O)OO')
+route = 'beee443aea29ea5388f79bfababee2aa6c6d24f1f999445c80fb877d1eb083e0'
+
+    @pytest.mark.parametrize(
+        "target,stock,route",
+        [
+            ("O=P(O)(O)OCCN(C)(C)(C)C", ("OCCN(C)(C)(C)C", "OP(=O)(O)O"),
+             "fd47db0cd86522ebe13ed44c69e721078bdd911467a45935b1df7a393c52bbc6"),
+            ("CCOP(=O)(O)OO", ("CCO", "OP(=O)(O)OO"),
+             "beee443aea29ea5388f79bfababee2aa6c6d24f1f999445c80fb877d1eb083e0"),
+        ],
+    )
+    def test_released_oxoacid_lookalikes_lose_only_the_positive_verdict(target, stock, route):
+        req = build_recompile_request(
+            "smiles:" + target, stock_materials=tuple("smiles:" + s for s in stock),
+            commodities_enabled=False, max_depth=1,
+        )
+        response = run_compilation(req)
+        assert response.search_space_status == "COMPLETE_CANDIDATE_SET"
+        (dossier,) = response.ranked_route_dossiers
+        assert dossier.route_digest == route
+>       assert dossier.readiness_tier == "FORMAL_CANDIDATE"
+E       AssertionError: assert 'REACTION_VOUCHED' == 'FORMAL_CANDIDATE'
+E
+E         - FORMAL_CANDIDATE
+E         + REACTION_VOUCHED
+
+tests/test_oxoacid_coordination.py:63: AssertionError
+9 failed, 6 passed in 18.02s

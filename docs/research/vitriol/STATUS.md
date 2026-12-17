@@ -121,3 +121,48 @@ failures. Only a qualified maintenance change can proceed to the version,
 golden-file, changelog and reproducible release review. Never reuse trial
 artifacts stamped 1.6.0. Stable 2.0 additionally requires the full charter
 matrix and genuine independent measurements in the claimed regimes.
+
+## Second review · revised branch heads
+
+On the first production candidate the [full local science rerun](checks/oracle/science-receipt.json)
+also passed the numerical and live-reference lanes. These runs predate the
+following corrections. The [superseded CI list](checks/superseded.txt)
+records cancellation requests for obsolete campaign runs after replacement
+runs existed. Do not count those old attempts as passes.
+
+- **V0 #186** `e53a3e4c7c01f2d900f6646f562d17fd9e1e36c6`.
+  [Review evidence](v0/coordination/summary.json) and [reproduction](v0/README.md).
+  Retest on exact source, then on merged main before any versioned release work.
+- **V1 #187** `c1f496beae4336589361ba13d3ebc9b55acced92`.
+  Reject a water graph bound to a methane spelling, conflicting stereo
+  declarations and mistyped maps. The patched cohort passed 115 tests.
+  The implementation pin changed. Keep old research records with their source.
+- **V4 #190** `ca6cba6859f2ec2bcf4bac90f41dfe3f80122442` includes that V1 repair.
+  The observer now rejects a one-shot iterator that otherwise gave inconsistent
+  ambiguity witnesses. Independent finite comparisons covered 1,750 snapshots
+  and 10,080 state pairs. [Integrated tests](checks/marked-index.txt) passed 78/78.
+  The [repeated benchmark](checks/marked-index.json) on this version measured
+  737.4 ms direct and 71.7 ms indexed medians on the 9,840-attempt case. Both
+  reproduced all 463 ordered witnesses and the same output hash. The timing
+  includes the new source checks and concurrent CPU load. Use the commands in
+  the linked V4 dossier.
+- **V2 and V5 #191** `96b76c70db1cabe996270cbcab87322300ba28a0`.
+  [Browser evidence](https://github.com/femboy2112/SmartChem/tree/96b76c70db1cabe996270cbcab87322300ba28a0/docs/research/vitriol/lab/review).
+  Corrected underflow at form entry, loss of sub-resolution positive input
+  before the first frame and a misleading implicit-water display that could
+  lead to counting oxygen exchange twice. The code and browser controls
+  passed on the documented revisions. Parameter uncertainty remains unknown.
+- **V3 #188 and #189** retain their original heads. The alpha decision remains
+  blocked by EMP. Stable, RC and beta remain unqualified.
+
+## Combined source check
+
+Research snapshot `1ead836cf65ee010212900aea7740fb70acf451d` has the six
+second-review heads above in its history. This is an integration test tree.
+Review and merge individual changes through their own PRs. The only file in
+`smartchem/` changed against the original main is the recognition oracle.
+The [14 files](checks/joint/joint-tests.txt) passed [144 tests](checks/joint/joint-controls.txt)
+with zero skips. Use the earlier combined test commands with this file list.
+The [designated science XML](checks/joint/science-junit.xml) records 79 passes,
+zero skips with the reference dependency present. The local whole sandbox,
+full production runs and hosted checks have separate status.

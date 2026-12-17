@@ -1,0 +1,16 @@
+OOM-safe suite runner
+  interpreter : /workspace/production/bin/python
+  files       : 12 (0 heavy solo, 12 chunked @ 10)
+  logs + xml  : /workspace/scratch/coord-focused
+
+[batch   1] test_oxoacid_coordination.py +9 more     ok    106 passed in 25.89s
+[batch   2] test_affordability_wire.py +1 more       ok    94 passed in 7.96s
+
+=== aggregate (from junit xml) ===
+  collected : 200
+  passed    : 200
+  failed    : 0
+  errors    : 0
+  skipped   : 0
+
+SUITE GREEN. logs in /workspace/scratch/coord-focused

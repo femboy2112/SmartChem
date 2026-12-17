@@ -114,3 +114,35 @@ PY="$PY" CHUNK_SIZE=4 scripts/run_suite.sh \
   tests/test_issue_126_forged_center.py tests/test_principia_reach_xxvi.py \
   tests/test_kinetics_identity_audit.py
 ```
+
+## Second review · e53a3e4
+
+[Fourteen additional public requests](coordination/summary.json) identified a five-coordinate nitrogen and an unsupported P–O–O ligand that still passed at `b15fc1c69b86effa4ccdf31ecce37e07f3515996`. These are visible in V1. Nitrogen at bond sum five must have the two terminal oxo groups of the admitted drawings. A phosphate centre must have the conventional oxo, alcohol or acid arms. The restrictions also demote some legitimate remote spectator configurations and alpha-substituted alcohols. See [scope controls](coordination/scope.txt) and the changelog at `e53a3e4c7c01f2d900f6646f562d17fd9e1e36c6`.
+
+[Red](coordination/red.txt) reproduced nine failures. [Green](coordination/green.txt) ran 91 cases at the repaired head. The overlapping [batched check](coordination/focused.txt) passed 200 cases without skips. The 14 requests preserved search status and request and route identity across all three revisions. All 42 fresh responses passed canonical verified replay. Three released positives still replay. The eleven other released responses fail readiness verification on the final head. Some of these are deliberate demotions outside the predicate's scope. These finite checks cannot establish completeness or a chemical mechanism.
+
+For reproduction, set OLD, NEW and FIXED to absolute paths of the three source trees listed in the summary, and PY to the development Python. Run the following from the ledger checkout. The two probe versions differ only in which revision verifies the older file.
+
+```bash
+set -eu
+d=$PWD/docs/research/vitriol/v0/coordination
+t=$(mktemp -d)
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+(cd "$t"
+ PYTHONPATH="$OLD" "$PY" "$d/review.py" old > old.jsonl
+ PYTHONPATH="$NEW" "$PY" "$d/review.py" new > new.jsonl
+ PYTHONPATH="$FIXED" "$PY" "$d/fixed.py" fixed > fixed.jsonl
+ for name in old new fixed
+ do
+   diff -u "$d/$name.jsonl" "$name.jsonl"
+ done)
+(cd "$FIXED"
+ PY="$PY" scripts/run_suite.sh tests/test_oxoacid_*.py tests/test_condensation_water.py \
+ tests/test_principia_reach_xxvi.py tests/test_etherification_acetal_false_vouch_xxvi.py \
+ tests/test_closed_shell_scope.py tests/test_v1_0_compatibility.py tests/test_v1_0_public_contract.py \
+ tests/test_affordability_wire.py tests/test_service.py)
+```
+
+The [archival drift lines](coordination/drift.txt) agree byte for byte with baseline. The live compact SHA-256 remains `3919bd48067d489468080e860750c17f24a2ff718c1bb522a6ec9ed5508cdcde` under the exclusions above. The [new trial builds](coordination/trial-SHA256SUMS) matched byte for byte in two independent clean exports. The first wheel replay command supplied a stale fixture set of a different size. The runner refused it before verification. After regenerating both six-case inputs with the same script, [isolated wheel replay](coordination/wheel.txt) again verified all six and rejected the four stale claims. Use the packaging commands above at the new pin.
+
+The [second install matrix](coordination/install_matrix.json) matched all 13 commands on all eight clean environments across Python 3.10 through 3.13. These trial artifacts remain unreleased.

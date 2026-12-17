@@ -228,7 +228,12 @@ function numberField(title, value, min, max, change, step = "any") {
   const wrapper = make("label", title);
   const field = make("input");
   Object.assign(field, {type: "number", value, min, max, required: true, step});
-  field.oninput = () => change(field.valueAsNumber);
+  field.oninput = () => {
+    const n = field.valueAsNumber;
+    const underflow = n === 0 && /[1-9]/.test(field.value.split(/[eE]/)[0]);
+    field.setCustomValidity(underflow ? "Amount too small to represent. Enter zero explicitly or increase the amount." : "");
+    if (!underflow) change(n);
+  };
   wrapper.append(field);
   return wrapper;
 }
@@ -497,10 +502,19 @@ function renderBalance(result) {
         Object.entries(r.component_resolution).map(([key, v]) =>
           [key, fmt(r.component_max_residual[key]), fmt(r.component_tolerance[key]), v])),
       make("p", "Signed totals in mol. Charge uses mol of elementary charge."),
-      table(["Component", "Raw change", "External flux", "Reservoir exchange"],
+      table(["Component", "Raw change", "External flux"],
         Object.keys(r.raw_material_change).map(key =>
-          [key, fmt(r.raw_material_change[key]), fmt(r.external_flux[key]), fmt(r.reservoir_exchange[key])])),
-      make("p", r.charge_balance_claim), details("Stage receipt", r));
+          [key, fmt(r.raw_material_change[key]), fmt(r.external_flux[key])])));
+    const water = r.implicit_water;
+    if (water) {
+      panel.append(make("h3", "Implicit water · inferred"),
+        make("p", "H, O and charge changes start after the initial equilibrium projection in each stage. The legacy reservoir field already includes external flux. Charge balance is approximate."),
+        table(["Element", "Start projection (mol)", "Change minus flux (mol)"],
+          ["H", "O"].map(key =>
+            [key, fmt(water.start_projection_mol[key]), fmt(water.inferred_after_start_mol[key])])),
+        make("p", water.basis + " No independent water flux measurement.", "caution"));
+    }
+    panel.append(make("p", r.charge_balance_claim), details("Stage receipt", r));
   }
 }
 function renderEvidence(record) {

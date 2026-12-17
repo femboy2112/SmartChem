@@ -145,9 +145,14 @@ def test_domain_demos(index):
 def test_refuse_unresolved_trace_at_any_observation_cadence():
     s = small()
     s["schedule"][0].update(duration_s=0.5, n_steps=1)
-    s["initial"][1]["amount_mol"] = 1e-16
+    from dataclasses import replace
+
+    # Reach the kernel independently of the lab's earlier input refusal.
+    spec = core.compile_spec(s)
+    stock = list(spec.initial)
+    stock[1] = replace(stock[1], amount_mol=1e-16)
     with pytest.raises(ValueError, match="positivity"):
-        core.run(s)
+        core._integrate(replace(spec, initial=tuple(stock)))
 
 
 def test_underflow_cannot_erase_material():
@@ -189,3 +194,57 @@ def test_larger_ordinary_dip_does_not_hide_trace_loss(samples):
     ).receipt
     assert rc.negative_minima["c/A"] < rc.negative_minima["c/B"] < 0
     assert rc.positivity_held and rc.positivity_resolution_limited
+
+
+def test_vented_solvent_change_does_not_count_gas_twice():
+    s = small()
+    s["schedule"][0]["vented"] = True
+    phase = core.run(s)["result"]["receipts"][0]
+    flux = phase["external_flux"]
+    raw = phase["raw_material_change"]
+    assert flux["O"] < -1e-6
+    assert flux["O"] == pytest.approx(2 * flux["C"], abs=1e-15)
+    assert phase["reservoir_exchange"]["O"] == raw["O"]  # inclusive legacy field
+    water = phase["implicit_water"]["inferred_after_start_mol"]
+    assert set(water) == {"H", "O"}
+    assert water["O"] + flux["O"] == pytest.approx(raw["O"], abs=1e-15)
+    assert water["H"] == pytest.approx(2 * water["O"], abs=1e-12)
+
+
+def test_solvent_projection_precedes_first_frame_only_once():
+    s = small()
+    for entry in s["initial"]:
+        entry["amount_mol"] = 0.0
+    s["schedule"].append(dict(s["schedule"][0], name="Second"))
+    result = core.run(s)["result"]
+    first, second = result["receipts"]
+    projection = first["implicit_water"]["start_projection_mol"]
+    amounts = result["frames"][0]["amounts_mol"]
+    oxygen = amounts["A/OH-"] + amounts["B/OH-"]
+    assert oxygen > 1e-8
+    assert projection == pytest.approx({"H": 2 * oxygen, "O": oxygen}, abs=1e-15)
+    assert abs(second["implicit_water"]["start_projection_mol"]["H"]) < 1e-15
+    assert first["raw_material_change"]["H"] == pytest.approx(0, abs=1e-15)
+
+
+def test_explicit_water_has_no_inferred_exchange():
+    s = core.demos()[2]["spec"]
+    s["schedule"][0]["n_steps"] = 2
+    assert core.run(s)["result"]["receipts"][0]["implicit_water"] is None
+
+
+@pytest.mark.parametrize("value", [5e-324, 1.5e-323, 1e-16, 2e-14])
+def test_input_trace_cannot_disappear_under_bulk_carbon(value):
+    s = small()
+    s["volumes_L"]["A"] = 2
+    s["initial"][0]["amount_mol"] = value
+    s["schedule"][0].update(n_steps=1, duration_s=0.1, transport_mode="closed")
+    with pytest.raises(ValueError, match="resolution"):
+        core.compile_spec(s)
+
+
+def test_zero_and_above_input_floor_are_distinct():
+    s = small()
+    for amount in [0, 2.1e-14]:
+        s["initial"][0]["amount_mol"] = amount
+        assert core.compile_spec(s).initial[0].amount_mol == amount

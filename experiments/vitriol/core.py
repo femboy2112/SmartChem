@@ -25,6 +25,7 @@ LIMIT = 1 << 20
 HERE = Path(__file__).resolve().parent
 CALCITE = "calcite_closed_dissolution"
 EXCHANGE = "unified_vinegar_bicarbonate"
+EXCHANGE_ATOL = 1e-14  # mol, applied to the integrator's amount vector
 
 # Compiler input, vessel, admissible interval in mol. A formula match checks
 # composition and charge only. The reviewed world supplies species and phase.
@@ -129,6 +130,12 @@ def _inventory(items, world):
         if item["compartment"] != compartment or type(item["phase"]) is not str:
             raise ValueError("wrong vessel or invalid phase")
         amount = _quantity(item["amount_mol"], lo, hi, "mol")
+        # Apply the kernel's half-inventory resolution principle at input
+        # too. Other slots with the same elements can hide complete loss.
+        if world == EXCHANGE and 0 < amount <= 2 * EXCHANGE_ATOL:
+            raise ValueError(
+                "inventory below input resolution, enter zero or more than 2e-14 mol"
+            )
         stock[name] = sim.SpeciesInventory(compartment, name, item["phase"], amount)
     if world == EXCHANGE and stock["Na+"].amount_mol != stock["HCO3-"].amount_mol:
         raise ValueError("dissolved sodium and bicarbonate must be equimolar")
@@ -207,7 +214,7 @@ def compile_spec(spec: dict) -> sim.SimulationSpec:
         _inventory(spec["initial"], world),
         sim.BoundarySchedule(tuple(schedule)),
         sim.SolverOptions(
-            scheme=spec["scheme"], atol=1e-18 if world == CALCITE else 1e-14
+            scheme=spec["scheme"], atol=1e-18 if world == CALCITE else EXCHANGE_ATOL
         ),
     )
 
@@ -235,6 +242,48 @@ def _integrate(compiled):
     return res
 
 
+def _solvent_account(result, compiled, catalog):
+    """Separate start projection and venting from the inclusive legacy change.
+
+    Only the exchange world uses an implicit solvent. No independent water flux
+    is integrated. These differences also include numerical residuals. Neutral
+    water cannot carry a net charge, so never assign a charge residual to it.
+    """
+    start = {
+        f"{inv.compartment}/{inv.species}": inv.amount_mol for inv in compiled.initial
+    }
+    for index, receipt in enumerate(result["receipts"]):
+        receipt["implicit_water"] = None
+        if not receipt["reservoir_exchange"]:
+            continue
+        frames = [f for f in result["frames"] if f["phase_index"] == index]
+        first, last = frames[0], frames[-1]
+        projection = {}
+        inferred = {}
+        for element in ("H", "O"):
+            projection[element] = math.fsum(
+                (n - start.get(slot, 0.0))
+                * dict(catalog[slot.split("/")[1]].composition).get(element, 0)
+                for slot, n in first["amounts_mol"].items()
+            )
+            inferred[element] = (
+                receipt["raw_material_change"][element]
+                - receipt["external_flux"][element]
+            )
+        receipt["implicit_water"] = {
+            "start_projection_mol": projection,
+            "inferred_after_start_mol": inferred,
+            "basis": "Post-projection change minus integrated external flux. Includes numerical residuals.",
+            "independently_verified": False,
+        }
+        # Reproduce the declared start of the next phase, excluding the
+        # preceding stage's separately recorded roundoff corrections.
+        start = dict(last["amounts_mol"])
+        for event in result["stitch_events"]:
+            if event["time_s"] == last["time_s"]:
+                start[f"{event['compartment']}/{event['species']}"] += event["added_mol"]
+
+
 def run(spec: dict) -> dict:
     """Run at requested resolution and twice the steps, retaining the requested output."""
     spec = decode(encode(spec))
@@ -253,6 +302,7 @@ def run(spec: dict) -> dict:
         for k, v in base.final_frame.amounts.items()
     }
     result = sim.result_to_dict(base)
+    _solvent_account(result, compiled, catalog)
     result["materials"] = materials
     result["phases"] = {
         key: catalog[key.split("/")[1]].phase.value

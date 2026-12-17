@@ -74,3 +74,89 @@ def check_equilibrium(f, i, model):
         assert abs(D(str(aq["pH_concentration"][i])) + expected["H+"].log10()) < D(
             "1e-8"
         )
+
+
+def test_cross_schema_and_formal_worker():
+    from experiments.vitriol.server import execute
+    from experiments import vitriol_provider as vp
+
+    data = vp.encode(vp.example())
+    record = execute("formal-run", data)
+    assert record == vp.encode(vp.run(vp.example()))
+    assert execute("formal-replay", record) == record
+    for method, raw in [
+        ("field-run", data),
+        ("formal-run", core.encode(pair("acetate-ideal"))),
+        ("field-replay", record),
+        ("formal-replay", data),
+        ("field-run", core.encode(core.demos()[0]["spec"])),
+        ("run", data),
+    ]:
+        with pytest.raises(ValueError):
+            execute(method, raw)
+
+
+@pytest.mark.parametrize(
+    "edit",
+    [
+        {"conductance_L_s": {"A": 0, "B": 0.01}},
+        {"forward_s": 0.001},
+        {"dissolution_s": 1},
+        {"reverse_s": 1},
+        {"reactive_cells": [1]},
+        {"initial_mol": {"A": [0, 0], "B": [0, 0], "S": [0.001, 0]}},
+        {"initial_mol": {"A": [0.013, 0], "B": [0, 0], "S": [0, 0]}},
+        {"inlet_mol_s": [0, 0.001]},
+        {"outlet_L_s": [0.5, 0]},
+        {"scheme": "execute"},
+        {"model": "acetate"},
+        {"model": []},
+        {"model": True},
+        {"nx": 2.0},
+        {"temperature_K": 310},
+        {"volume_L": 1},
+        {"walls": [[1, 0]]},
+        {"stages": [{"steps": 99, "open": []}]},
+    ],
+)
+def test_no_model_smuggling(edit):
+    from experiments.vitriol import instrument
+
+    with pytest.raises(ValueError):
+        instrument.run({**pair("acetate-ideal"), **edit})
+
+
+def test_refresh_digest_does_not_hide_mutation():
+    from experiments.vitriol import instrument
+
+    record = instrument.run(pair("acetate-davies"))
+    pin = record["verification"]["record_sha256"]
+    assert instrument.replay(record, expected_sha256=pin) == record
+    with pytest.raises(ValueError, match="pin"):
+        instrument.replay(record, expected_sha256="0" * 64)
+    record["result"]["frames"][2]["aqueous"]["pH_activity"][0] += 1
+    del record["verification"]["record_sha256"]
+    record["verification"]["record_sha256"] = core._sha(core.encode(record))
+    with pytest.raises(ValueError, match="differs"):
+        instrument.replay(record)
+
+
+def test_python_cli_and_legacy_worker():
+    import sys
+    import subprocess
+    from experiments.vitriol import instrument, server
+
+    args = [sys.executable, "-m", "experiments.vitriol"]
+    spec = pair("acetate-davies")
+    raw = core.encode(spec)
+    direct = instrument.run(spec)
+    assert server.execute("field-run", raw) == core.encode(direct)
+    cli = subprocess.check_output([*args, "run", "-"], input=raw)
+    pin = direct["verification"]["record_sha256"]
+    assert cli == core.encode(direct) + b"\n"
+    assert (
+        subprocess.check_output([*args, "field-replay", "-", "--pin", pin], input=cli)
+        == cli
+    )
+    spec = core.demos()[0]["spec"]
+    assert core.encode(core.run(spec)) == server.execute("run", core.encode(spec))

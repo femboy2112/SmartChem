@@ -485,7 +485,9 @@ class CoupledReceipt:
     positivity_verdict: str = "HELD"                             # XXIV-1B: HELD | HELD_WITHIN_PHYSICAL_FLOOR | UNRESOLVED_AT_REQUESTED_TOLERANCE | VIOLATED (caller-independent floor)
     negative_minima: dict = field(default_factory=dict)          # XXIV-1B: {"compartment/species": raw most-negative amount (mol)} -- preserved, never clipped
     charge_validity: object = None                               # XXIV-1C: admissibility.ChargeValidity (three separate charge claims)
-    source_domain: str = "NO_SOURCED_CONSTANTS"                  # XXIV-2A: SUPPORTED... | NO_SOURCED_CONSTANTS (an off-domain world is REFUSED)
+    source_domain: str = _adm.SOURCE_DOMAIN_NONE
+    standard_state_basis: str | None = None
+    standard_state_verdict: _adm.StandardStateVerdict | None = None
 
 
 @dataclass(frozen=True)
@@ -1509,6 +1511,7 @@ class CoupledWorld:
                 note += "; " + charge_balance_claim
             notes += (note,)
 
+        domain = _adm.source_domain(owned, self.temperature_K)
         receipt = CoupledReceipt(
             solver_completed=solver_completed, positivity_held=positivity_held,
             conserved_components_held=conserved_components_held, feed_ledger_closed=feed_ledger_closed,
@@ -1539,7 +1542,8 @@ class CoupledWorld:
             compartment_max_charge_separation=compartment_max_charge_separation,
             local_electroneutrality_held=local_electroneutrality_held, positivity_verdict=pos.verdict,
             negative_minima=negative_minima, charge_validity=charge_validity,
-            source_domain=_adm.source_domain_label(owned, self.temperature_K))
+            source_domain=domain.label,
+            standard_state_basis=domain.basis, standard_state_verdict=domain.verdict)
 
         amounts = {c.name: tuple({sp: float(yj[self._slot[(c.name, sp)]]) for sp in c.system.species} for yj in ys)
                    for c in self.compartments}

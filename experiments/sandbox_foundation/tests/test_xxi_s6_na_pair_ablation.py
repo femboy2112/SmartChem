@@ -9,6 +9,7 @@ model constant was touched (git diff vs e18e134 empty).  It asserts NO scientifi
 from __future__ import annotations
 
 import difflib
+import json
 import math
 import subprocess
 from pathlib import Path
@@ -60,6 +61,9 @@ def test_nopairs_db_differs_by_exactly_the_two_na_carbonate_reactions():
 
 
 def test_result_records_both_shas_and_removed_reactions(res):
+    # Match the complete main() wire in memory, without rewriting the evidence.
+    expected = (H.HERE / "result_s6_na_pair_ablation.json").read_bytes()
+    assert json.dumps(res, indent=2, allow_nan=False).encode() == expected
     d = res["databases"]
     assert d["with_pairs"]["sha256"] == ORIGINAL_SHA and d["no_pairs"]["sha256"] == NOPAIRS_SHA
     assert d["removed_reactions"] == ["Na+ + CO3-2 = NaCO3-", "Na+ + H+ + CO3-2 = NaHCO3"]

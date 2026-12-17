@@ -1,0 +1,49 @@
+name: Attach verified 1.6.1 files to the existing draft
+# One-time release branch only. Do not merge this workflow into main.
+on:
+  push:
+    branches: [release/attach-1.6.1]
+permissions: {}
+jobs:
+  attach:
+    if: github.repository_id == '1306288393' && github.event.created == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      EXPECTED: 14dfec86a3f03237e134d2152019f32fb39e3f79
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 14dfec86a3f03237e134d2152019f32fb39e3f79
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Reproduce the release from the approved commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          python -m pip install 'uv==0.13.9'
+          python scripts/build_release.py --out "$RUNNER_TEMP/release"
+      - name: Check immutable file hashes and attach to the empty draft only
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/release"
+          sha256sum -c - <<'HASHES'
+          b34b0257018c8a0fac2a9753289a6bd2d9c0791c6e172497d293b5bb5060cc92  SHA256SUMS
+          30a7a82eb184bac6c63cce08819a0b0bd82d7981c9086eb17ebeedf333ff19fa  release_manifest.json
+          e7a112bdfe03f8680f18a46aa5b07f41eed4cec764c89027b4a9c44411ee3286  smartchem-1.6.1-py3-none-any.whl
+          2f657e84e660953462ea91f502fc235f2eda30a23e3ba59ef239462ee7f3b436  smartchem-1.6.1.tar.gz
+          HASHES
+          api="repos/femboy2112/SmartChem"
+          test "$(gh api "$api/git/ref/tags/v1.6.1" --jq .object.sha)" = b40186c6c8c985255bd438f7ee8d584f7fbb7aa4
+          test "$(gh api "$api/git/tags/b40186c6c8c985255bd438f7ee8d584f7fbb7aa4" --jq .object.sha)" = "$EXPECTED"
+          gh api "$api/releases/486744218" | jq -e '.draft and .tag_name=="v1.6.1" and (.assets|length)==0'
+          gh release upload v1.6.1 --repo femboy2112/SmartChem \
+            smartchem-1.6.1-py3-none-any.whl smartchem-1.6.1.tar.gz SHA256SUMS release_manifest.json

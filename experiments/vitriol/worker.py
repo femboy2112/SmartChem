@@ -41,7 +41,7 @@ def main():
             limit = maximum if soft == resource.RLIM_INFINITY else min(soft, maximum)
             resource.setrlimit(kind, (limit, hard))
 
-    from . import core, instrument, field
+    from . import core, field, instrument, world
 
     operation = sys.argv[1]
     if operation in ("formal-run", "formal-replay"):
@@ -61,7 +61,7 @@ def main():
         if operation == "thermal-example":
             result = thermal.example()
         else:
-            obj = core.decode(sys.stdin.buffer.read(core.LIMIT + 1))
+            obj = world.decode(sys.stdin.buffer.read(core.LIMIT + 1))
             if operation == "thermal-run":
                 result = thermal.run(obj)
             elif operation == "thermal-replay":
@@ -71,12 +71,10 @@ def main():
             else:
                 raise ValueError("unknown thermal operation")
     elif operation.startswith("world-"):
-        from . import world
-
         if operation == "world-catalog":
             result = world.catalog()
         else:
-            obj = core.decode(sys.stdin.buffer.read(core.LIMIT + 1))
+            obj = world.decode(sys.stdin.buffer.read(core.LIMIT + 1))
             if operation == "world-check":
                 result = world.check(obj).report()
             elif operation == "world-run":
@@ -100,12 +98,17 @@ def main():
     else:
         raw = sys.stdin.buffer.read(core.LIMIT + 1)
         obj = core.decode(raw)
+        spec = obj if operation in ("run", "field-run") else obj.get("spec")
+        if operation.startswith("field-") or (
+            type(spec) is dict and spec.get("schema") == field.SCHEMA
+        ):
+            obj = world.decode(raw)
         if operation.startswith("field-"):
             spec = obj if operation == "field-run" else obj.get("spec")
             if type(spec) is not dict or spec.get("schema") != field.SCHEMA:
                 raise ValueError("expected a field experiment")
         if operation in ("field-bound", "field-acidity"):
-            from . import field_bound, aqueous_certificate
+            from . import aqueous_certificate, field_bound
 
             certificate = (
                 field_bound.certificate

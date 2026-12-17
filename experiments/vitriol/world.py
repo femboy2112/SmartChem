@@ -6,7 +6,9 @@ species. The formal search provider grants no physical model by implication.
 
 from __future__ import annotations
 
+import json
 from dataclasses import asdict, dataclass
+from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 from pathlib import Path
 
@@ -155,7 +157,7 @@ def example(family):
     inventory = []
 
     def add(key, at, x):
-        inventory.append(dict(material=key, at=at, amount=x, unit="mol"))
+        inventory.append({"material": key, "at": at, "amount": x, "unit": "mol"})
 
     if family in _GRID:
         native = field.example() if family == "tracer" else instrument.aqueous_example()
@@ -179,32 +181,32 @@ def example(family):
             add(key, item.compartment, amounts[item.targets[0]])
         schedule = native["schedule"]
         system = {k: native[k] for k in ("scheme", "volumes_L")}
-    return dict(
-        schema=SCHEMA,
-        family=family,
-        model=native["model"],
-        temperature_K=298.15,
-        inventory=inventory,
-        system=system,
-        schedule=schedule,
-        observe="all-samples",
-        uncertainty="unknown",
-    )
+    return {
+        "schema": SCHEMA,
+        "family": family,
+        "model": native["model"],
+        "temperature_K": 298.15,
+        "inventory": inventory,
+        "system": system,
+        "schedule": schedule,
+        "observe": "all-samples",
+        "uncertainty": "unknown",
+    }
 
 
 def catalog():
     return {
         "schema": "vitriol-world-catalog/1",
         "families": {
-            name: dict(
-                label=f.label,
-                scope=f.scope,
-                models=list(f.models),
-                materials={
+            name: {
+                "label": f.label,
+                "scope": f.scope,
+                "models": list(f.models),
+                "materials": {
                     key: item.description() for key, item in f.materials.items()
                 },
-                example=example(name),
-            )
+                "example": example(name),
+            }
             for name, f in _registry().items()
         },
     }
@@ -222,6 +224,45 @@ def _source():
 
 
 _IMPORTED = _source()
+
+
+def decode(raw: bytes) -> dict:
+    """Accept decimals whose magnitude is recovered by the native JSON writer.
+
+    In particular, the admission test may not first round an over-limit value
+    down to its boundary. Python callers supplying floats have already chosen
+    represented values. Use this entry point for untrusted text.
+    """
+    if type(raw) is not bytes or len(raw) > core.LIMIT:
+        raise ValueError("expected at most one MiB of JSON bytes")
+
+    def number(token):
+        if len(token) > 128:
+            raise ValueError("numeric token too long")
+        value = core._finite(token)
+        try:
+            if Decimal(token) != Decimal(str(value)):
+                raise ValueError("excess decimal precision for the native wire")
+        except InvalidOperation as error:
+            raise ValueError("invalid decimal value") from error
+        return value
+
+    def integer(token):
+        if len(token) > 21:
+            raise ValueError("integer token too long")
+        return int(token)
+
+    try:
+        data = json.loads(
+            raw.decode("utf-8"),
+            parse_float=number,
+            parse_int=integer,
+            parse_constant=core._finite,
+            object_pairs_hook=core._unique,
+        )
+    except RecursionError as error:
+        raise ValueError("excessive JSON nesting") from error
+    return _snapshot(data)
 
 
 def _snapshot(data):
@@ -301,6 +342,10 @@ def _identify(s):
         exact = Fraction(str(row["amount"])) / _UNITS[row["unit"]]
         if not Fraction(str(item.min_mol)) <= exact <= Fraction(str(item.max_mol)):
             raise ValueError(f"amount outside admitted molar inventory for {key}")
+        if grid and 0 < exact < Fraction(1, 100000000):
+            raise ValueError("grid inventory below 1e-8 mol")
+        if family == "exchange" and 0 < exact <= Fraction("2e-14"):
+            raise ValueError("input below exchange resolution")
         value = float(exact)
         if exact and not value:
             raise ValueError("unit projection underflow")
@@ -335,21 +380,32 @@ def _admit(s, family, stock):
         raise ValueError("only complete samples and unknown uncertainty supported")
     if s["temperature_K"] != 298.15:
         raise ValueError("requires isothermal 298.15 K")
-    base = dict(model=model, temperature_K=298.15)
+    base = {"model": model, "temperature_K": 298.15}
     if name in _WORLD:
         core._fields(sys, "scheme volumes_L")
+        if type(sys["scheme"]) is not str:
+            raise ValueError("unsupported solver scheme")
+        for stage in s["schedule"]:
+            core._fields(stage, "name duration_s n_steps transport_mode vented")
+            if (
+                type(stage["transport_mode"]) is not str
+                or type(stage["vented"]) is not bool
+            ):
+                raise ValueError(
+                    "expected a declared transport mode and a boolean vent"
+                )
         catalog = core.sim._species_catalog(_WORLD[name])
         initial = []
         for key, item in family.materials.items():
             amount = float(stock.get((key, item.compartment), 0))
             for k in item.targets:
                 initial.append(
-                    dict(
-                        compartment=item.compartment,
-                        species=k,
-                        phase=item.phase,
-                        amount_mol=amount,
-                    )
+                    {
+                        "compartment": item.compartment,
+                        "species": k,
+                        "phase": item.phase,
+                        "amount_mol": amount,
+                    }
                 )
         native = dict(
             **base,
@@ -429,12 +485,12 @@ def _plan(data):
         decisions.append(Decision(stage, "REFUSED", str(error)[:240]))
         return Admission(tuple(decisions), None), None
     projection = [
-        dict(
-            material=key,
-            at=at,
-            exact_mol=str(q),
-            binary64_error_mol=str(Fraction(float(q)) - q),
-        )
+        {
+            "material": key,
+            "at": at,
+            "exact_mol": str(q),
+            "binary64_error_mol": str(Fraction(float(q)) - q),
+        }
         for (key, at), q in sorted(stock.items())
     ]
     return Admission(tuple(decisions), native["schema"]), (
@@ -475,22 +531,22 @@ def run(data):
         raise ValueError(f"solve refused: {error}") from error
     if _source() != _IMPORTED:
         raise ValueError("world source changed while running")
-    verification = dict(
-        schema="vitriol-world-receipt/1",
-        source_sha256=_IMPORTED,
-        world_sha256=core._sha(core.encode(s)),
-        native_record_sha256=child["verification"]["record_sha256"],
-        decisions=status.report()["decisions"]
+    verification = {
+        "schema": "vitriol-world-receipt/1",
+        "source_sha256": _IMPORTED,
+        "world_sha256": core._sha(core.encode(s)),
+        "native_record_sha256": child["verification"]["record_sha256"],
+        "decisions": status.report()["decisions"]
         + [asdict(Decision("solve", "PASS", "Native record returned"))],
-        bindings=bindings,
-        amount_projection=projection,
-        geometry=metrics,
-        observation="all-samples",
-        disposition="MODELED",
-        uncertainty="UNKNOWN",
-        empirical="UNVERIFIED",
-    )
-    record = dict(world=s, record=child, verification=verification)
+        "bindings": bindings,
+        "amount_projection": projection,
+        "geometry": metrics,
+        "observation": "all-samples",
+        "disposition": "MODELED",
+        "uncertainty": "UNKNOWN",
+        "empirical": "UNVERIFIED",
+    }
+    record = {"world": s, "record": child, "verification": verification}
     verification["record_sha256"] = core._sha(core.encode(record))
     return _snapshot(record)
 

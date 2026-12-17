@@ -210,3 +210,21 @@ def test_world_worker_projection_and_round_trip():
         server.execute("world-run", b'{"uncertainty":"measured",' + raw[1:])
     with pytest.raises(ValueError, match="pin"):
         server.execute("world-open", encoded, pin="0" * 64)
+
+
+def test_wire_accepts_exact_decimal_equivalence_only():
+    from experiments.vitriol import world
+
+    equal = world.decode(b'{"x":1.00,"y":1e+0,"z":0.0100}')
+    assert equal == {"x": 1.0, "y": 1.0, "z": 0.01}
+    for value in (
+        b"100000.000000000001",
+        b"1.000000000000000001",
+        b"298.15000000000000001",
+        b"0.00999999999999999999",
+        b"1e-400",
+        b"1e309",
+        b"0." + b"0" * 140,
+    ):
+        with pytest.raises(ValueError):
+            world.decode(b'{"x":' + value + b"}")

@@ -34,3 +34,26 @@ This reference conditions on the recorded totals. It cannot validate
 transport, dissolution rates, the origin of those totals, the gas phase,
 empirical accuracy or the closed calcite scenario. Its equations and
 constants have the same source family as the production of the records.
+
+## Finite results
+
+The [frozen tests](../../../../experiments/sandbox_foundation/tests/test_vitriol_liquid_reference.py)
+at `59bc9a6` first [failed to import](liquid-red.txt) the missing reference.
+At `810262b4ea9de89e5c16eef804ff1e58b291cb89` the [Decimal implementation](../../../../experiments/vitriol/liquid_reference.py)
+checked 156 sampled cell states. All five specified mutations were detected.
+The [four observed cases](liquid-checks.json) gave a largest absolute
+activity pH difference below 5.4e-15, concentration pH difference below
+6.6e-15 and concentration difference below 1.4e-17 M. These are arithmetic
+discrepancies under common assumptions. They do not estimate predictive
+precision. The [workbench tests](liquid-tests.txt) passed 61 cases without skips.
+
+Use CPython 3.12 and the source environment in the lab guide. Record pins
+depend on the complete kernel revision, numerical platform and package version.
+The demo description follows the B-to-gas transfer in
+`experiments/sandbox_foundation/unified_chemical_world.py:237–241`.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+PYTHONPATH=. python docs/research/vitriol/lab/check_liquids.py
+python -m pytest -q -rs --tb=short experiments/sandbox_foundation/tests/test_vitriol*.py
+```

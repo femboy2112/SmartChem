@@ -66,3 +66,8 @@ All 213 passed without skips. Use a fresh process on a trusted checkout.
 The check starts when the workbench module imports. It cannot authenticate
 a preloaded dependency, stale bytecode, a writer restoring the previous
 bytes between checks or code changed in memory.
+
+[Four liquid projections with an independent decimal calculation](liquid-control.md)
+exercise both pH conventions, volumes and stage boundaries.
+[Browser comparison controls](fork-controls/README.md) cover a second profile,
+failed imports, drafts, customized schedules and resizing.

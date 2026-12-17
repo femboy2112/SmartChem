@@ -28,3 +28,15 @@ A changed installation or numerical platform may refuse exact replay.
 Use the [migration draft](../../simulation-compatibility.md) in that case.
 Use [the series guide](../../ensemble.md) to pause and restore a set of
 experiments. Each numbered member can be imported by the browser.
+
+## Fresh installation
+
+[Local ZIP installation](install.txt) used a git archive of
+`46131e8ce7b23c524103eac9415359954d7ff151` extracted outside the checkout,
+a new Python 3.12 environment and the README commands. The pinned CLI run,
+replay and oxygen output each matched their example before installing the
+browser test dependency. [Browser checks](browser.json) then passed on
+Chromium 156.0.8078.79 with zero JavaScript errors. The HTTP 422 in the
+[transcript](browser.txt) is the deliberate forged-record refusal.
+
+[Workbench](workbench.png) · [Formal history](graph.png) · [Mobile view](mobile.png)

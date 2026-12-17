@@ -17,6 +17,21 @@ integration target only. Merge code into main through individual PRs.
 The distribution on this branch still has the 1.6.0 development stamp.
 The public release is the separate tagged commit below.
 
+- **Integrated science.** [Receipt](checks/audited/science-receipt.json) and
+  [full run](checks/audited/run.txt) at 59b833f record **1,746 sandbox**
+  and **79 designated** passes, zero skips. The second group overlaps the
+  first. Database and solver bytes matched before and after. There were
+  four SciPy overflow warnings in the calcite control per run. The
+  production lane was unevaluated and measured validation unverified.
+  The [previous 926d0cb result](checks/latest/science-receipt.json) had
+  1,720 sandbox passes before 26 more controls. Hosted
+  [oxygen](checks/oxygen/pr-science.json) and [series](checks/series/pr-science.json)
+  PR science passed 1,596 and 1,641 sandbox controls respectively, each
+  with 79 designated passes. See [hosted extracts](checks/fourth-review.json)
+  for test merges, artifacts and negative controls. The
+  [fresh installation](checks/series/install.txt) on 46131e8 passed the
+  [Chromium checks](checks/series/browser.json), including replay of the
+  example with the same record hash as the CLI. [Screenshots and setup](checks/series/README.md).
 - **V0.** [#186](https://github.com/femboy2112/SmartChem/pull/186) at
   `f0ee7163ee69c28acb1a1696d673ba2191963ecc` includes the charter merge.
   Against the previous reviewed head e53a3e4 only the two charter files

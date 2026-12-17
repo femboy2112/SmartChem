@@ -90,9 +90,12 @@ one MiB combined raw input and a one-MiB canonical plan.
 
 The new `vitriol-checkpoint/2` includes the complete ordered member
 digest list, plan digest, kernel and worker sources including the journal,
-Python, NumPy, SciPy and SmartChem versions. The checkpoint pin hashes its
-canonical content excluding the pin field. The individual scientific
-records retain the existing wire. Preserve old `vitriol-checkpoint/1`
+Python, NumPy, SciPy and SmartChem versions. The checkpoint pin is the
+SHA-256 digest of canonical content excluding the pin field. To cover
+shared dispatch without importing additional modules, the journal binds
+every top-level Python file under `experiments/vitriol`. Even adding or
+editing a local helper there can invalidate a checkpoint. Individual
+scientific records retain the existing wire. Preserve old `vitriol-checkpoint/1`
 runs and verify them at their original source and runtime. Start a separate
 series from the retained plan for the new journal. Never relabel a pin.
 
@@ -111,14 +114,26 @@ pin and investigate storage errors before recovery.
 The directory admits sixteen one-MiB members, seventeen 16-KiB prefix
 files, one 16-KiB pointer and one reserved one-MiB `.pending` file at
 most. Only this reserved working name can be discarded after validation.
+If no journal marker exists yet, recovery requires this file's bytes
+to be an exact prefix of the expected initial write.
 An interrupted link can temporarily give one file both names. Other hard
 links, symlinks, unexpected entries and nonregular files are refused.
 Restart synchronizes a validated copy before appending. Stop all writers
-before copying. The trusted parent path, private directory and cooperating
-advisory locks exclude a concurrent attacker. Use a local filesystem
+before copying. Assume a trusted parent path, a private directory and
+cooperating writers. Advisory locks cannot prevent concurrent malicious
+file edits. Use a local filesystem
 supporting atomic rename, hard links, directory sync and `flock`.
 
 ## Trial and scope
+
+Tested implementation revision
+`ead2cf342c133c7586015559dbcd08ec0bc9ea17` passed all 135 affected
+checks on both [CPython 3.12.14](tests-3.12.14.txt) and
+[CPython 3.10.22](tests-3.10.22.txt), without skips. The
+[three-demo trial](series.txt) exercises a planned one-member stop,
+copy, resume, replay and uninterrupted comparison. These are local
+workbench checks. Hosted CI, target laptop and cross-host replay remain
+independent obligations.
 
 [Prior commitments](SCOPE.md) were frozen at
 `10a361b3e1c9afe8d864b29527c77901e6c0f30d` against
@@ -133,7 +148,7 @@ implementation. The first CLI implementation is
 
 The SIGKILL trials stop a separate writer just after working-file sync,
 member link, prefix link or pointer replacement. The fourth uses a
-supervised run, the first three inject a previously computed member.
+supervised run. The first three inject a previously computed member.
 Recovery executes real workers. All four final directories match the
 uninterrupted reference byte for byte. An additional filesystem model
 restores each of eight synchronized directory images with deterministic
@@ -154,20 +169,20 @@ or native libraries. Preserve the original if replay differs.
 two-step carbonate exchange under CPython 3.12.14 on shared Linux x86-64.
 All six trials produced identical files. Each used one run worker, zero
 for a complete trusted resume and one full replay. The fresh process took
-7.459 s including interpreter startup, imports and the entire sequence.
+4.731 s including interpreter startup, imports and the entire sequence.
 The second coordinator repeated the sequence five times with a new
 directory and fresh workers each time. The warm p95 is the nearest-rank
 maximum of five. File caches were uncontrolled.
 
 | Operation | First trial (s) | Warm median (s) | Warm p95 (s) |
 |---|---:|---:|---:|
-| Start | 3.281 | 2.834 | 4.656 |
-| Complete trusted resume | 0.093 | 0.091 | 0.098 |
-| Recover by replay | 3.044 | 2.002 | 3.479 |
+| Start | 2.154 | 3.618 | 3.629 |
+| Complete trusted resume | 0.062 | 0.079 | 0.123 |
+| Recover by replay | 1.627 | 3.002 | 3.976 |
 
-Peak coordinator and worker RSS reached 88,552 and 89,096 KiB respectively.
+Peak coordinator and worker RSS reached 88,424 and 89,108 KiB respectively.
 Linux `getrusage` reports cumulative peaks separately. Simultaneous
-whole-system memory was unmeasured. Files occupied 29,017 logical bytes and 40,960
+whole-system memory was unmeasured. Files occupied 30,229 logical bytes and 40,960
 allocated bytes excluding directory metadata. Samples include per-operation
 coordinator and child CPU seconds. This host was shared with other test
 jobs. Laptop, thermal, swap and cross-host performance remain unmeasured.
@@ -197,10 +212,38 @@ python -u "$d/mutations.py"
 [Raw challenge transcripts](challenges.json) include the original failures,
 commands, exit codes and SHA-256 hashes. Concatenate the strings in each
 `stdout_stderr` array without separators to recover the exact output.
-The five controls passed on intact code and failed individually when
+The six controls passed on intact code and failed individually when
 [the mutations](mutations.py) removed a directory sync, bypassed replay
 of rehashed false evidence, ignored the retained pin, disconnected worker
-cancellation or collapsed equal experiment positions.
+cancellation, collapsed equal experiment positions or discarded an
+unrelated working file.
+
+### Changes after the original controls
+
+The initial suites each passed 125 tests without skips. Commit
+`cfe033e67065a1a055accef49c3dee84db2a3c73` preserves both transcripts
+and the first timing trial, including its 7.155 s warm recovery maximum.
+The [guide trial](guide.txt) compared complete CLI and Python directories
+and recovered a missed notification at the first CLI revision.
+
+At `7653c9635b214b379059d0697b874374c3913894` an unrelated private
+directory containing only a file named `.pending` could be mistaken for
+a torn initialization. The correction at
+`d52b6b3a48a5b101d2e78ab4557be5aa80b6268b` passed five cuts of the
+actual first write and preserved unrelated contents. This supersedes
+the earlier simulation of arbitrary scratch bytes before the first marker.
+Commit `2d77b13277318b203322a68b5f89e871695bad3a` retains both 130-test
+transcripts and the repeat timing trial for that correction.
+
+At `43ec94f42fc9a0cea2dc99bcb2f377405ab9c65f` five new controls showed
+that introducing shared dispatch modules could leave the checkpoint pin
+unchanged. A worker can delegate a conventional `vitriol/1` plan through
+such a module. The final package commitment covers adding, editing and
+removing these dependencies, including `world.py` when present. The
+[projected integration trial](dispatch-overlay.txt) used a temporary
+archive of `c2f7ad54c94e103e4b80a0341604ac2b9abc6fed` with the two
+recovery modules and three test files listed by digest in the transcript.
+All eight selected tests passed. This is a local combination check only.
 
 **Remaining discriminator.** On a second independently identified Linux
 host install the exact same source and runtime, transfer a stopped run
@@ -209,26 +252,3 @@ channel, and verify locally. Resume there and compare every file with an
 uninterrupted reference. Record environment, hosts, source and digest
 coordinates and any incompatibility. Never replace a mismatching result
 or weaken byte identity to make transfer appear successful.
-
-The initial suites each passed 125 tests without skips. Commit
-`cfe033e67065a1a055accef49c3dee84db2a3c73` preserves both transcripts
-and the first timing trial, including its 7.155 s warm recovery maximum. The [guide trial](guide.txt)
-compared the complete CLI and Python directories and recovered a missed
-notification. These runs predate an additional adversarial test at
-`7653c9635b214b379059d0697b874374c3913894` which found an ambiguity
-before any marker exists. An unrelated private directory containing
-only a file named `.pending` could be mistaken for a torn initialization.
-The fix at
-`d52b6b3a48a5b101d2e78ab4557be5aa80b6268b` refuses to reclaim the
-file unless its entire contents are a byte prefix of the expected
-initial write. It passed five cuts and the unrelated-file discriminator.
-A sixth mutation removed that condition and failed the discriminator. This discriminator supersedes
-the earlier simulation of arbitrary scratch bytes at initialization.
-
-
-The integration review then exposed another omission. At
-`43ec94f42fc9a0cea2dc99bcb2f377405ab9c65f`, five controls showed that
-introducing additional shared dispatch modules could leave a preexisting
-checkpoint pin unchanged. A shared worker may delegate even a conventional
-`vitriol/1` plan through one of those modules. Keep the entire local
-Python package in the checkpoint commitment when combining worker paths.

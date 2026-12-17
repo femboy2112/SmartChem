@@ -5,7 +5,6 @@ from itertools import product
 
 import pytest
 
-from experiments.principia_history import audited_routes
 from experiments.principia.history import (
     CutCertificate,
     EventKind,
@@ -24,7 +23,7 @@ from experiments.principia.history import (
     reciprocal_incidence,
     verify_history,
 )
-
+from experiments.principia_history import audited_routes
 
 ACCEPT = VerificationStatus.VALID
 REJECT = VerificationStatus.INVALID

@@ -5,7 +5,6 @@ from itertools import permutations, product
 
 import pytest
 
-from smartchem.identity import MatchLayer
 from experiments.principia.carrier import (
     IDENTITY_SCHEMA,
     BoundaryContext,
@@ -19,11 +18,16 @@ from experiments.principia.carrier import (
     SupplyStatus,
     check_graph_transport,
     match_supply,
-    parse_marked_smiles as parse,
     project_legacy,
 )
-from smartchem.smiles import SmilesError, configuration_key, parse_smiles, resonance_identity
-
+from experiments.principia.carrier import parse_marked_smiles as parse
+from smartchem.identity import MatchLayer
+from smartchem.smiles import (
+    SmilesError,
+    configuration_key,
+    parse_smiles,
+    resonance_identity,
+)
 
 CONSTITUTION = ResearchIdentityPolicy(MatchLayer.CONSTITUTION)
 CONFIGURATION = ResearchIdentityPolicy(MatchLayer.CONFIGURATION)

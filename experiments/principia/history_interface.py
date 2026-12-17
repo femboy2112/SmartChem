@@ -6,7 +6,15 @@ from collections import Counter
 from dataclasses import dataclass
 from operator import attrgetter
 
-from .history import EventKind, Inventory, Material, SourceRelation, _canonical_multiset, _check_kinds, inventory
+from .history import (
+    EventKind,
+    Inventory,
+    Material,
+    SourceRelation,
+    _canonical_multiset,
+    _check_kinds,
+    inventory,
+)
 
 
 @dataclass(frozen=True)

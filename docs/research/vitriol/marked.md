@@ -62,3 +62,28 @@ python -m experiments.vitriol_identity_reference
 Observed 112 targeted tests passing with no skips on Python 3.12.14. Initial red controls failed on absent modules. One subsequent test wrongly required whole-result equality across different work caps. The corrected control checks equal ordered content and distinct bound request digests, with every smaller cap retained. On both hash seeds the relay digest agreed and both witnesses were found after 12 attempts at depth 3. The independent RDKit comparison matched the full pairwise equivalence partition in each of six finite cohorts, three omitted configuration sites and the six explicit-H node graphs. It shares input spellings and is solely structural corroboration.
 
 This slice leaves the 1.x identity, wire, search and artifacts untouched. The V2 policy has limited aromatic and stereochemical scope. There is no general V2 wire decoder, release-grade provider registry or broad reaction coverage. #105, #130 and #168 remain open for the released path. Next test a second independently mapped provider that changes a declared stereocentre, with held-out inversions and withheld marks, before admitting any such transformations.
+
+## Adversarial source check after initial review
+
+At `34b9ce187df862457a31cbfc7104e5d0b1a81b7d` a caller could use
+`replace(parse_marked_smiles("O"), source_smiles="C")` to satisfy a water request
+while projecting the same object to methane. Conflicting duplicate tetrahedral
+marks could also overwrite each other. These involved caller-constructed Python
+objects. The closed provider rebuilds its candidates from the local registry.
+
+At `f5b77020dc2f585c25fe3b125a3d99f12f00970d`, identity, inventory lot intake,
+migration and graph transport check the typed declaration against a fresh parse
+before normalization. Provider-built disjoint unions use the raw edit check only
+after all four individual graphs pass source checks. Configuration transport
+remains a separate provider obligation. The three new controls failed on the
+original code and passed after repair. [Focused receipts](marked-source-check.txt)
+record 115 V1 passes and a separate scratch integration with 48 V4 passes, no skips.
+The RDKit comparison above changed only its implementation-bound source digest.
+The old demonstration record now fails verification by design. Recompile from
+the expected stock and ordered marks to obtain a current research receipt.
+
+```bash
+PY=/workspace/venv/bin/python scripts/run_suite.sh tests/test_principia_{carrier,history,history_interface}.py tests/test_vitriol_marked.py tests/test_cot_identity_168_xxvi.py tests/test_stereo_search_identity_130_xxvi.py tests/test_configuration_identity.py tests/test_identity.py tests/test_resonance_identity.py
+# On an integration tree containing the V4 files pinned in the receipt
+PY=/workspace/venv/bin/python scripts/run_suite.sh tests/test_principia_{event_rank,history_capsule,observation}.py tests/test_vitriol_{index,marked_index}.py
+```

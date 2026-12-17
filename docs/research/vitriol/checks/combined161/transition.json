@@ -1,0 +1,64 @@
+{
+  "davies": {
+    "before": "b9220b5141eb6281cdaf18e12190d3c3c73f43c6",
+    "after": "cbc995a3e120566e9a55b12b6c0416cd7931b204",
+    "spec_sha256": "2f9609d48e2f2aff822df16e1a79706b7ad10d16613562dbab1e7061cb0594c0",
+    "frames_sha256": "666a81729dc77242b567b4c4419363d794a2d082d50df7b6d9d24daa84c4d8ec",
+    "n_frames": 17,
+    "old_record": "6fedb0ce56147bf65b7947cecc7da46aee07b8c4662126eba00696fe0630dbee",
+    "new_record": "36cad540765a0df9e0165313b81b2fc6491adf9b6a2c9c2149eb560c664242ed",
+    "changed_result_keys": [],
+    "changed_verification_keys": [
+      "record_sha256",
+      "source_sha256"
+    ]
+  },
+  "fork": {
+    "before": "b9220b5141eb6281cdaf18e12190d3c3c73f43c6",
+    "after": "cbc995a3e120566e9a55b12b6c0416cd7931b204",
+    "spec_sha256": "2ce4c524dd5ef06a46fded91e25aadc847ef67c83b0a558b06ab67f9832bb373",
+    "frames_sha256": "efac873b1a33f0d53f74378100a353a252dbf3cd6711b4e09192618aeadc369b",
+    "n_frames": 17,
+    "old_record": "ffdd5595dd36d51a0e8ad2b6a7e1a4f96c79a07176d61a8a5ad28839b9390fdc",
+    "new_record": "3ba74281e3100e7efee27685d9a087ddbaf5c16cebe26b5104a22ff13b31f20d",
+    "changed_result_keys": [],
+    "changed_verification_keys": [
+      "record_sha256",
+      "source_sha256"
+    ]
+  },
+  "Membrane switch": {
+    "before": "b9220b5141eb6281cdaf18e12190d3c3c73f43c6",
+    "after": "cbc995a3e120566e9a55b12b6c0416cd7931b204",
+    "spec_sha256": "43b77a4464e8ac60c2b340e338ac44a5937d4a92e7ceafb3feb9116fe5821fdc",
+    "frames_sha256": "6c991334182181e0d4a58464a7daa72e1dfeaa2083dd56220e8b37d126609967",
+    "n_frames": 22,
+    "old_record": "c79de4ff393d5e4b12bc31ea273c207ee5e4256af0f413fe09b893f0a85ed736",
+    "new_record": "b7f4f475f0b9887d7bb9671a057305c067298f69535ad6f7a27414e2b987fc74",
+    "changed_result_keys": [],
+    "changed_verification_keys": [
+      "record_sha256",
+      "source_sha256"
+    ]
+  },
+  "Closed calcite": {
+    "before": "b9220b5141eb6281cdaf18e12190d3c3c73f43c6",
+    "after": "cbc995a3e120566e9a55b12b6c0416cd7931b204",
+    "spec_sha256": "27c01ff6be8254c81f5365e67f43e43904505759e40bbcb9411887636cf982a6",
+    "frames_sha256": "02fd3b833f76e9d69202cd2307de311f0405d81f9a4af45992b39ac563609689",
+    "n_frames": 21,
+    "old_record": "f5f96a61445394184e880a3849aac449ecbff2f153907bb6b1e74d69fc38554c",
+    "new_record": "f4b1db32c068b78ab16329fb17280f755fdc9724984a7e4233a4c3f4daa9b7af",
+    "changed_result_keys": [
+      "identities",
+      "provenance",
+      "receipts",
+      "validation_ladder"
+    ],
+    "changed_verification_keys": [
+      "record_sha256",
+      "refined_run_digest",
+      "source_sha256"
+    ]
+  }
+}

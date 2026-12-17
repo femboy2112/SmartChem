@@ -23,10 +23,10 @@ Start with Carbonate exchange. Save, fork, change Davies to Ideal,
 compare both pH definitions and export the pair. In Compiler remove
 water from stock, then compare with a search stopped after three attempts.
 
-[Downloadable records and verification](checks/lab161/README.md) ·
-[Desktop comparison](checks/lab161/comparison.png) ·
-[Mobile](checks/lab161/comparison-mobile.png) ·
-[Formal relay](checks/lab161/graph.png) ·
+[Downloadable records and verification](checks/combined161/README.md) ·
+[Desktop comparison](checks/combined161/comparison.png) ·
+[Mobile](checks/combined161/comparison-mobile.png) ·
+[Formal relay](checks/combined161/graph.png) ·
 [Series restart](ensemble.md) · [Compatibility draft](simulation-compatibility.md)
 
 ## V0 · Maintenance
@@ -48,14 +48,14 @@ check still reports 115 differences. No historical data was reset.
 
 ## Integrated research
 
-Scientific source [b9220b5](https://github.com/femboy2112/SmartChem/tree/b9220b5141eb6281cdaf18e12190d3c3c73f43c6)
-has the production package of 14dfec8. Reproduce the [browser trial](checks/lab161/README.md)
+Scientific source [cbc995a](https://github.com/femboy2112/SmartChem/tree/cbc995a3e120566e9a55b12b6c0416cd7931b204)
+has the production package of 14dfec8. Reproduce the [browser trial](checks/combined161/README.md)
 from the preview for the current examples. The integration branch is a
 distribution of research for review. Land changes via the individual PRs.
 
-The [integrated science job](checks/lab161/run.txt) passed **1,749 sandbox
-tests and 79 overlapping designated checks** with zero skips. Four SciPy
-warnings in each run came from the calcite control. [The receipt](checks/lab161/science-receipt.json)
+The [integrated science job](checks/combined161/run.txt) passed **1,769 sandbox
+tests and 88 overlapping designated checks** with zero skips. Four SciPy
+warnings in each run came from the calcite control. [The receipt](checks/combined161/science-receipt.json)
 records unchanged database and solver bytes, numerical and live-reference
 passes, production compatibility unevaluated in this lane and measured
 validation unverified.
@@ -67,6 +67,10 @@ validation unverified.
   review](checks/marked161/README.md) compared 50 prefixes, 45 reverse
   words and 43 rehashed semantic mutations. The RDKit check compared
   1,273 within-cohort pairs. These are structural tests only.
+  [All nine jobs](checks/marked161/pr-ci.json) and [direct science](checks/marked161/direct-science.json)
+  passed. Main at `f7b264a5ae30d5595d3f9f2f91961368dcb2a54e` has the
+  [tested tree](checks/marked161/test-merge.txt). [CI counts](checks/marked161/pr-ci-logs.json)
+  · [Merge parents](checks/marked161/merged-tree.txt).
 - **V2 and V5.** [#191](https://github.com/femboy2112/SmartChem/pull/191)
   at `e9ea6703d9f0abd0c429a7121671bd32687d1e2a` shares a laboratory
   record across Python, CLI and browser. Three presets use two audited
@@ -76,6 +80,9 @@ validation unverified.
   pH definitions on 156 sampled liquid states with the recorded totals.
   The doubled-step state error remains an estimate. Parameter uncertainty
   is unknown. The engine cannot infer rates from the formal graph.
+  The [aligned workbench](checks/workbench/README.md) at
+  `8f4829744fd1d3546e5acf660743e48c37957d83` includes the tested
+  series from #194 and is now based on main.
 - **V3 and V4.** [#188](https://github.com/femboy2112/SmartChem/pull/188)
   at `196f9bbddc705418de44e55d4f57291b501e47fa` adds
   [Green and Schur checks](green.md) and a bounded neutral affine endpoint
@@ -119,15 +126,30 @@ validation unverified.
   [PR counts](checks/series161/pr-science-logs.json) and
   [direct counts](checks/series161/direct-science-logs.json) agree on
   1,644 sandbox passes and 79 overlapping designated passes, zero skips
-  and four warnings per run. There is no cloud dispatcher.
+  and four warnings per run. [CI](checks/series161/pr-ci.json) and
+  [logs](checks/series161/pr-ci-logs.json) show all nine jobs passed.
+  Merged into the workbench branch at `39fb2bd9190709ebbe586be7e862b0a23c9cb18f`.
+  There is no cloud dispatcher.
+- **V3 follow-up.** [#196](https://github.com/femboy2112/SmartChem/pull/196)
+  at `a0f1648b263f00b23c3f9e29287c3b7c347ed4fa` checks complete reference
+  outputs and provenance notes. [Mutation evidence](integrity/README.md)
+  · [PR check](checks/integrity161/pr-science.json) · [Direct science](checks/integrity161/direct-science-logs.json).
+  [#197](https://github.com/femboy2112/SmartChem/pull/197) at
+  `2caa31d3e270f9091504c596914eeb9810b0ed3e` propagates the actual
+  standard-state basis on calcite phase receipts. [Two-mode comparison](basis/README.md)
+  · [PR check](checks/basis161/pr-science.json) · [Direct science](checks/basis161/direct-science-logs.json).
+  The old records require their own runtime. [Matched frames and
+  changed receipt fields](checks/combined161/transition.json). Neither
+  #165 nor #166 may be closed on the strength of branch-only results.
 
 ## Integration order
 
 Check [protection](checks/align/main-protection.json) and current main
-again before any update. Refresh and verify #187 before landing the
-workbench. Retarget #191 and #190 only after #187 lands and #194 only
-after #191 lands. Update #188, #189, #193 and the documentation PR #192
-against the current base before merging. Every base change needs renewed
+before merging. Check the new workbench and #190 against the merged
+compiler. #190 is at `ef00f43e03b213bf1a5f33b248667a45da0a82b7`.
+The [updated measurement](v4-aligned.json) preserved all 463 witnesses.
+Refresh #188, #189, #193, #196, #197 and [documentation #192](https://github.com/femboy2112/SmartChem/pull/192)
+as needed. Every base change needs renewed
 checks. The [first successful PR runs](checks/first-greens.json) apply
 only to their own commits. Keep the [superseded runs](checks/superseded.txt)
 out of the success counts. Preserve #183 and #184 for the remaining research.

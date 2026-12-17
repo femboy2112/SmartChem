@@ -13,7 +13,7 @@ python -m experiments.vitriol serve
 
 Open **http://127.0.0.1:8765/**. Start with **Carbonate exchange**. Save a run, fork it, change Davies to Ideal and compare the pH traces. **Export comparison** saves both records for replay. In **Compiler**, take the water out of stock and check which of two formal paths remains. The laboratory offers three bounded computer experiments. Parameters include assumptions and the independent measured validation gate remains open.
 
-[Lab guide and CLI](experiments/vitriol/README.md) · [Sample run and verification](docs/research/vitriol/checks/lab161/README.md) · [Compiler view](docs/research/vitriol/checks/lab161/graph.png)
+[Lab guide and CLI](experiments/vitriol/README.md) · [Sample run and verification](docs/research/vitriol/checks/combined161/README.md) · [Compiler view](docs/research/vitriol/checks/combined161/graph.png)
 
 [Pause and resume a series](docs/research/vitriol/ensemble.md) · [Replay across revisions](docs/research/vitriol/simulation-compatibility.md) · [Oxygen model and assumptions](docs/research/vitriol/air/README.md)
 
@@ -24,7 +24,7 @@ python -m experiments.vitriol.ensemble example
 python -m experiments.sandbox_foundation.air_saturation --temperature-C 1.15 11.7 --pressure-atm 0.5 1.062
 ```
 
-![Local laboratory showing the simulated inventory and concentration traces](docs/research/vitriol/checks/lab161/workbench.png)
+![Local laboratory showing the simulated inventory and concentration traces](docs/research/vitriol/checks/combined161/workbench.png)
 
 ---
 

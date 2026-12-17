@@ -41,3 +41,14 @@ results.
   no output drift. Report all tail, cold and resource regressions. Estimate
   amortization from cold cost and warm savings only where observed.
   No general routing rule, installation change or release decision.
+
+## Supplemental discriminator after first run
+
+The first direct test incorrectly expected a cap of one to mark the one-route
+ring result saturated. The actual receipt at the frozen baseline reports
+complete because no second distinct route was encountered. Preserve that
+case. Add the #184 scission fixture with two routes and the same call capped
+at one, and require actual overflow, ordered-prefix identity, complete
+evidence and canonical charge parity before and after restoring the cap.
+Keep all seven timing rows as originally measured. This extra probe is
+untimed and explicitly uses known donor literature in the repository.

@@ -1,0 +1,23 @@
+d948a9afa686ed065eeced13c2cd6983ba0dad8b
+Python 3.12.14
+ruff 0.17.7
+All checks passed!
+OOM-safe suite runner
+  interpreter : /workspace/venv/bin/python
+  files       : 13 (1 heavy solo, 12 chunked @ 10)
+  logs + xml  : /workspace/vii/receipts/provider/regression
+
+[batch   1] test_resonance_identity.py [heavy/solo]  ok    10 passed in 16.54s
+[batch   2] test_principia_carrier.py +9 more        ok    154 passed in 21.52s
+[batch   3] test_vii_provider_search.py +1 more      ok    36 passed in 15.41s
+
+=== aggregate (from junit xml) ===
+  collected : 200
+  passed    : 200
+  failed    : 0
+  errors    : 0
+  skipped   : 0
+
+SUITE GREEN. logs in /workspace/vii/receipts/provider/regression
+7 46b217a66f033e7a2f528adf86f8d54b56d4d9961d6f7c68ba2d010273e6114e
+99 46b217a66f033e7a2f528adf86f8d54b56d4d9961d6f7c68ba2d010273e6114e

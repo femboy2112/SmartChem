@@ -101,3 +101,33 @@ def test_spec_first_finite_cases():
         _compare(initial, final, i % 5, [0, 1, 11, 12, 83, 4096, 216, 4096][i % 8])
     mixed = {k: 2 for k in keys}
     _compare(mixed, mixed, 5, 4096)
+
+
+def test_reuse_preserves_canonical_meter_and_just_below_budget_refusal():
+    from smartchem.verification import (
+        VerificationBudget,
+        VerificationBudgetExceeded,
+        VerificationContext,
+        VerificationPolicy,
+    )
+
+    request = {
+        "schema": vp.SCHEMA, "operation": "search",
+        "initial": {"A/water": 2, "B/water": 2}, "final": {"A/water": 2, "B/water": 2},
+        "depth": 5, "work": 4096,
+    }
+
+    def run(indexed, limit):
+        budget = VerificationBudget() if limit is None else VerificationBudget(canonical_work=limit)
+        context = VerificationContext(VerificationPolicy(budget=budget))
+        with context.activate():
+            record = vp.run(request, indexed=indexed)
+        return record, context.meter.snapshot()
+
+    direct = run(False, None)
+    work = direct[1].canonical_work
+    assert work > 0 and run(True, None) == direct
+    for mode in (False, True):
+        assert run(mode, work)[0] == direct[0]
+        with pytest.raises(VerificationBudgetExceeded, match="canonical_work"):
+            run(mode, work - 1)

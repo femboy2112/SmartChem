@@ -45,4 +45,4 @@ python -m pytest -p no:cacheprovider -q -rs --tb=short "$T" experiments/sandbox_
 
 The combined retest passed all 50 cases with no skips. The earlier failure
 log omits trailing padding from three pytest separator lines. Its original
-SHA-256 was .
+SHA-256 was `e699899afc268425c3197f7c45d6fd94a1e6fb0c991144c69a420e1cfb33baa6`.

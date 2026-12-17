@@ -70,3 +70,32 @@ process. Collect nine fresh-plan construction plus execution samples (cold), the
 executions on one retained plan (warm). Imports and fixture creation are excluded. Report
 nanoseconds, median, nearest-rank p95 (the largest of nine), process high-water RSS in KiB,
 retained spans, one cancellation and one resume time. Timings on a shared CPU are descriptive.
+
+### Observations on `97461bd53a22c209b5a6754fc66c734eef20e66f`
+
+The [raw benchmark](economy-benchmark.json) shows exact direct/indexed output parity in
+these cases, including cancellation and checkpoint recovery. The following medians
+are rounded to microseconds. RSS is peak process KiB, shared by both modes in each row.
+
+| Synthetic workload | Logical visits | Paths | Fresh direct / indexed µs | Warm direct / indexed µs | RSS KiB | Spans |
+|---|---:|---:|---:|---:|---:|---:|
+| Sparse goal | 88,573 | 1 | 166,937 / 268 | 96,034 / 28 | 13,696 | 21 |
+| No matches | 88,573 | 0 | 93,953 / 254 | 95,391 / 3 | 13,696 | 21 |
+| Duplicate outcomes | 364 | 243 | 656 / 631 | 286 / 362 | 17,652 | 6 |
+| Four visits | 4 | 0 | 199 / 249 | 6 / 4 | 13,696 | 21 |
+
+Here the index can skip large null subtrees. It lost time on warm duplicate output and
+four-visit cold searches. RSS at this granularity cannot establish a memory saving.
+The [actual observer probe](economy-observer.json) reproduced eight expanded positions
+in five stored nodes, a configuration probe cost of two, and two unresolved pairs with
+an unmarked rival. These are observations about finite declarations.
+
+```bash
+PY=/workspace/venv/bin/python scripts/run_suite.sh tests/test_principia_{carrier,history,history_interface,history_capsule,event_rank,observation}.py tests/test_vitriol_index.py
+python -m experiments.principia_observer
+python -m experiments.principia_benchmark
+```
+
+[Focused runner output](economy-tests.txt) records 60 passes with no skips. During
+development, cancelling a resumed all-null interval incorrectly exhausted that interval.
+The dedicated test now checks cancellation before charging the remaining interval.

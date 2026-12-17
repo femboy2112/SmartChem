@@ -1,0 +1,98 @@
+{
+  "capsule": {
+    "archive_digest": "77f2d27ac3e7260c575481589444717c5c28ebdfa0db12f4104783b9ab1bc010",
+    "expanded_positions": 8,
+    "ordered_routes_exact": true,
+    "retained_nodes": 5,
+    "source_digest": "48b65a5eddfc5b68f0610f171e8fe61641d9bbeaa15f9162d68cfaf1bb841f79"
+  },
+  "inventory": {
+    "machine_digest": "5bde2548f8ad9e8902751dd408e96eb1e266343fc8d57990dc84a5d247842aaa",
+    "quotient": {
+      "blocks": [
+        [
+          "inventory-0"
+        ],
+        [
+          "inventory-1"
+        ],
+        [
+          "inventory-2"
+        ],
+        [
+          "inventory-3"
+        ]
+      ],
+      "machine_digest": "5bde2548f8ad9e8902751dd408e96eb1e266343fc8d57990dc84a5d247842aaa"
+    },
+    "same_immediate_observation": [
+      "open",
+      "[[\"C6H10\",1],[\"dihydrogen\",1]]"
+    ],
+    "separator": {
+      "cost": 1,
+      "counts": [
+        0,
+        1
+      ],
+      "depth": 1,
+      "effect": [
+        "reduce-five",
+        "13c7f3c2b6f215094f64297dafedf6f42c250f1fc461628040bee94a65de7978",
+        "2ce66805f62f574964bbbaeca7eb8cf21be34e4e7fa4be9401b0e3d9cc9e551a",
+        "modeled"
+      ],
+      "observations": null,
+      "position": 0,
+      "request": "hydrogenation (partial bond-order edit, precursor + H2 -> saturated; one unsaturation reduced)",
+      "successor_block": [
+        "inventory-3"
+      ]
+    },
+    "source_digest": "b2eec023702539cea31ab643a79f769fe61c9f989e0c58028b4ae5a18d94dcc8"
+  },
+  "observer": {
+    "minimum_worst_cost": 2,
+    "missing_distinctions_with_unmarked_configuration": [
+      {
+        "common_outcomes": [
+          [
+            "constitution",
+            [
+              "smartchem.research/marked-identity-v2alpha2:CONSTITUTION:f5828a2f6b2f7f1442989c0886ce4778c735230f6730aa32f42edf3180fb8bfd"
+            ]
+          ],
+          [
+            "configuration",
+            [
+              "smartchem.research/marked-identity-v2alpha2:CONFIGURATION:a24f6ac5badd437f374a7fe31580d462aec7f053c432c0b61a317ab8fe2b4d3b"
+            ]
+          ]
+        ],
+        "left": "first declaration",
+        "right": "unmarked declaration"
+      },
+      {
+        "common_outcomes": [
+          [
+            "constitution",
+            [
+              "smartchem.research/marked-identity-v2alpha2:CONSTITUTION:f5828a2f6b2f7f1442989c0886ce4778c735230f6730aa32f42edf3180fb8bfd"
+            ]
+          ],
+          [
+            "configuration",
+            [
+              "smartchem.research/marked-identity-v2alpha2:CONFIGURATION:2757f127877e0cc6f4828c61e2f164052c07c0116e644abaa94a6d451c33eeb1"
+            ]
+          ]
+        ],
+        "left": "opposite declaration",
+        "right": "unmarked declaration"
+      }
+    ],
+    "selected_probe": "configuration",
+    "snapshot": "1d6eeb547efce496074a62bb7b11e910855248d5fa4773cd6705c0265e9ea33e"
+  },
+  "schema": "experiments.principia.observer-receipt-v1"
+}

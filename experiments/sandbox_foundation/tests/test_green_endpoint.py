@@ -178,3 +178,40 @@ def test_guard_small_inventory_charge_and_typed_amounts():
 def test_malformed_budgets_are_refused(change):
     with pytest.raises(ValueError):
         _resolve(*_six_cells(), **change)
+
+
+@pytest.mark.parametrize("composition", [(), (("charge", 1),), (("X", 1), ("charge", 2))])
+def test_component_basis_cannot_lose_empty_or_shadowed_species(composition):
+    # The direct Species constructor accepts an empty tuple. "charge" is
+    # reserved for the signed charge row of the coupled component ledger.
+    species = replace(A, composition=composition)
+    world = CoupledWorld([Compartment("v", ChemicalSystem([species], []))])
+    with pytest.raises(ValueError, match="component basis"):
+        _resolve(world, {"v": {species: 0.5}})
+
+
+@pytest.mark.parametrize("target", ["system", "world"])
+def test_component_basis_rederived_before_trusting_resolution(target):
+    system = ChemicalSystem([A], [])
+    world = CoupledWorld([Compartment("v", system)])
+    (system if target == "system" else world).component_labels = ("charge",)
+    with pytest.raises(ValueError, match="component basis"):
+        _resolve(world, {"v": {A: 1e-18}})
+
+
+def test_component_basis_preserves_distinct_synthetic_labels_and_molar_units():
+    from experiments.sandbox_foundation.green_endpoint import verify_endpoint
+
+    species = Species.of("charge", {"Charge": 1, "charge2": 2})
+    world = CoupledWorld([Compartment("v", ChemicalSystem([species], []))])
+    initial = {"v": {species: 0.5}}
+    contract, result = _resolve(world, initial)
+    assert result.endpoint_mol == (0.5,)
+    trial, = result.trials
+    assert dict(trial.component_resolution) == {
+        k: "VERIFIED_WITHIN_RESOLUTION" for k in ("Charge", "charge2", "charge")
+    }
+    ledger = replace(trial.ledger, unit="mmol")
+    assert not verify_endpoint(world, initial, contract, replace(result, trials=(replace(trial, ledger=ledger),)))
+    with pytest.raises(ValueError, match="binary64"):
+        _resolve(world, {"v": {species: "500 mmol"}})

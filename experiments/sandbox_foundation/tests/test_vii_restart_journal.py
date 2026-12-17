@@ -460,3 +460,16 @@ def test_cancel_on_progress_before_next_worker(tmp_path, fast):
     assert fast == ["run"] and set(pins) == {0, 1}
     assert e.resume(plan(), directory, pin=pins[1])["complete"]
     assert fast == ["run", "run"]
+
+
+def test_unknown_private_directory_never_discards_unrelated_data(tmp_path):
+    # Before even the first journal entry exists the working name is
+    # ambiguous. Only torn prefixes of the expected initialization bytes
+    # can be recovered automatically.
+    directory = tmp_path / "other"
+    directory.mkdir(mode=0o700)
+    (directory / ".pending").write_bytes(b"unrelated work")
+    old = snapshot(directory)
+    with pytest.raises(ValueError, match="initial"):
+        e.recover(plan(), directory, pin=e.initial_pin(plan()))
+    assert snapshot(directory) == old

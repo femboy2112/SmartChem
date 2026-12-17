@@ -13,6 +13,76 @@ from . import core
 from .server import LabServer
 
 
+def exercise_comparison(page, out, first, fork, original):
+    """Restore both exact records without local storage, or neither on error."""
+    with page.expect_download() as result:
+        page.locator("#export-pair").click()
+    path = out / "comparison.json"
+    result.value.save_as(path)
+    archive = json.loads(path.read_bytes())
+    assert archive[0] == "vitriol-comparison/1" and len(archive) == 3
+    for entry, role, raw in zip(archive[1:], ("current", "baseline"), (fork, first)):
+        pin = core.decode(raw)["verification"]["record_sha256"]
+        assert entry == [role, pin, raw.decode()]
+
+    fresh = page.context.browser.new_page(viewport={"width": 390, "height": 844})
+    errors = []
+    fresh.on("pageerror", lambda error: errors.append(str(error)))
+    loc = fresh.locator
+    try:
+        fresh.goto(page.url)
+        expect(loc("#plot svg")).to_be_visible()
+        assert fresh.evaluate("localStorage.length") == 0
+        requests = []
+        fresh.on("request", lambda r: requests.append(r.url.split("/")[-1]))
+
+        def upload(data):
+            loc("#import").set_input_files(
+                {"name": "test.json", "mimeType": "application/json", "buffer": data}
+            )
+            expect(loc("#run")).to_be_enabled()
+
+        # The current member is valid. The failed baseline must prevent the
+        # entire switch, including edits and any partially updated plots.
+        loc("#scheme").select_option("lie")
+        bad = json.loads(path.read_bytes())
+        fake = core.decode(first)
+        fake["verification"]["empirical"] = "PASS"
+        bad[2][2] = core.encode(fake).decode()
+        upload(core.encode(bad))
+        expect(loc("#failure")).to_contain_text("replay mismatch")
+        assert requests.count("replay") == 2
+        expect(loc("#comparison")).to_be_hidden()
+        expect(loc("#record-id")).to_have_text(original)
+        expect(loc("#scheme")).to_have_value("lie")
+
+        upload(path.read_bytes())
+        expect(loc("#failure")).to_be_hidden()
+        expect(loc("#comparison")).to_be_visible()
+        expect(loc("#compared")).to_have_text(page.locator("#compared").inner_text())
+        expect(loc("#legend")).to_contain_text("Baseline")
+        assert requests.count("replay") == 4
+        assert fresh.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        fresh.screenshot(path=out / "comparison-mobile.png", full_page=True)
+
+        wrong = json.loads(path.read_bytes())
+        wrong[1][1] = "0" * 64
+        upload(core.encode(wrong))
+        expect(loc("#failure")).to_contain_text("identifier mismatch")
+        for malformed in (archive + [archive[1]], [archive[0], archive[2], archive[1]]):
+            upload(core.encode(malformed))
+            expect(loc("#failure")).to_contain_text("Invalid comparison")
+        upload(b" " * (core.LIMIT + 1))
+        expect(loc("#failure")).to_contain_text("exceeds")
+        assert requests.count("replay") == 5
+        with fresh.expect_download() as result:
+            loc("#export-pair").click()
+        assert result.value.path().read_bytes() == path.read_bytes()
+        assert not errors, errors
+    finally:
+        fresh.close()
+
+
 def exercise(page, out):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -59,17 +129,27 @@ def exercise(page, out):
     loc("#model").select_option("ideal")
     loc("#vessels input").first.fill("1.2")
     run()
-    fork = core.decode(download("fork.json"))
+    fork_bytes = download("fork.json")
+    fork = core.decode(fork_bytes)
     assert fork["spec"]["volumes_L"]["A"] == 1.2
     assert fork["spec"]["model"] == "ideal"
     assert original in loc("#compared").inner_text()
+    page.screenshot(path=out / "comparison.png", full_page=True)
+    exercise_comparison(page, out, first, fork_bytes, original)
     loc("#clear").click()
     loc("#notebook").click()
     page.get_by_role("button", name="Compare", exact=True).click()
     expect(loc("#comparison")).to_be_visible()
     assert original in loc("#compared").inner_text()
-    loc("#replay").click()
+    loc("#model").select_option("davies")
+    with page.expect_response("**/api/replay"):
+        loc("#replay").click()
     expect(loc("#notice")).to_contain_text("Replay matched")
+    expect(loc("#notice")).to_contain_text("Draft changed")
+    expect(loc("#model")).to_have_value("davies")
+    expect(loc("#comparison")).to_be_visible()
+    assert original in loc("#compared").inner_text()
+    assert download("fork-replay.json") == fork_bytes
     loc("#import").set_input_files(out / "davies.json")
     expect(loc("#record-id")).to_have_text(original)
     assert download("replayed.json") == first
@@ -106,7 +186,24 @@ def exercise(page, out):
     loc("#cancel").click()
     expect(loc("#notice")).to_contain_text("Canceled")
     assert download("preserved-after-cancel.json") == first
+    loc("#preset").select_option("Membrane switch")
+    loc("#schedule select").nth(2).select_option("closed")
+    loc("#schedule select").nth(3).select_option("sealed")
+    expect(loc("#description")).not_to_contain_text("selective exchange")
+    page.get_by_role("button", name="Remove last").click()
+    run()
+    changed = core.decode(download("custom.json"))
+    assert changed["spec"]["schedule"] == core.demos()[1]["spec"]["schedule"][:1]
+    for imported in (False, True):
+        if imported:
+            with page.expect_response("**/api/replay"):
+                loc("#import").set_input_files(out / "custom.json")
+            expect(loc("#run")).to_be_enabled()
+        expect(loc("#title")).to_contain_text("Custom")
+        expect(loc("#description")).to_contain_text("sealed")
+        expect(loc("#description")).not_to_contain_text("gas export")
     for demo in core.demos()[1:]:
+        loc("#reset").click()
         loc("#preset").select_option(demo["title"])
         run()
         record = core.decode(download(demo["title"] + ".json"))
@@ -119,7 +216,13 @@ def exercise(page, out):
     return {
         "initial": checked["verification"]["record_sha256"],
         "fork": fork["verification"]["record_sha256"],
-        "screens": ["workbench.png", "graph.png", "mobile.png"],
+        "screens": [
+            "workbench.png",
+            "comparison.png",
+            "comparison-mobile.png",
+            "graph.png",
+            "mobile.png",
+        ],
         "javascript_errors": errors,
     }
 

@@ -1,0 +1,10 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_require_clean_restart_before_sourcing_a_modified_notebook ________
+experiments/sandbox_foundation/tests/test_vitriol_lab.py:266: in test_require_clean_restart_before_sourcing_a_modified_notebook
+    with pytest.raises(ValueError, match="source changed after import"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vitriol_lab.py::test_require_clean_restart_before_sourcing_a_modified_notebook
+1 failed, 53 deselected in 1.80s

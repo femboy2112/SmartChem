@@ -21,6 +21,12 @@ Open **http://127.0.0.1:8765/** in a browser. Use `--port 8766` to change the po
 4. Try **Membrane switch** to inspect a change of boundaries. In **Closed calcite**, compare nominal and PHREEQC-effective constants on a converted molar basis. The one-litre cell must stay sealed and initially CO₂-free. These are finite-time dissolution models. Do not interpret the final frame as proof of equilibrium.
 5. In **Compiler**, select a molecule, then an arrow in the [marked proton relay](../../docs/research/vitriol/marked.md). With water in stock and a work limit of 12, compare the direct and two-step paths. Remove the water molecule or lower the work limit to 3. Both leave one displayed path, but only the latter truncates this search. Inspect the losses, atom maps, bond edits and reciprocal history. This formal example is separate from the physical systems. It supplies no kinetics, mechanism or handling advice.
 
+### Carry a comparison to another browser
+
+When dashed baseline curves are visible, use **Export comparison** to keep both completed records in a single file. **Import** checks both on the local server before replacing either view. Keep the file under one MiB. Use plain **Export** for a single record that the CLI can also replay. Neither download includes unrun edits or plot choices. **Replay** checks the current run in place and keeps the draft and baseline. A record hash identifies the content. Preserve a separate, trusted copy to detect replacement of both records and their hashes.
+
+For an independent numerical check of the four documented liquid scenarios, follow the [decimal reference](../../docs/research/vitriol/lab/liquid-control.md). It uses the same chemical constants and recorded totals. It supplies no measured validation.
+
 ## Files, CLI and Python
 
 The editor, CLI and Python use the same `vitriol/1` input and `vitriol-receipt/1` verification metadata. Browser import takes a full exported record. The CLI can also start from an editable specification.

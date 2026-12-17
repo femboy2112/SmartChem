@@ -1,24 +1,20 @@
 # SmartChem roadmap
 
-## OPERATION VITRIOL • 2026-12-17
+## VITRIOL · 2026-12-17
 
-The [2.0 charter](docs/research/OPERATION_VITRIOL_2_0.md) governs the current
-delivery sequence. Follow the [execution ledger](docs/research/vitriol/STATUS.md)
-for branch, test and release evidence. Older dated sections below describe
-their own milestones.
+The [1.6.1 maintenance change](docs/research/vitriol/V0_1_6_1.md) addresses
+reachable false positive verdicts. Coverage remains at 25 classes.
+See [GitHub releases](https://github.com/femboy2112/SmartChem/releases) for
+publication status. The [2.0 charter](docs/research/OPERATION_VITRIOL_2_0.md)
+tracks the experimental program. Independent measured validation is still
+unverified and #116 remains deferred. Earlier status blocks are historical.
 
-- **Production** remains at 1.6.0. The XXVI public reachability condition has
-  been met on explicit stock. The proposed 1.6.1 corrections require a
-  separate release review. The 1.x compatibility contract still applies.
-  Dehydration #116 remains deferred.
-- **2.0 research** now targets a nonspatial, local, compartmental virtual
-  laboratory. Formal marked histories, bounded observation and experiment
-  records can advance as source-only work. The 2.0-alpha measurement gate
-  remains unchanged. Only a preregistered qualifying independent measurement
-  in an admitted regime can satisfy it. The Guidone result remains tier W.
-- **Later work** retains the spatial reactor world at 3.0 and the LibGibson
-  explorer as a subsequent milestone. Neither is a dependency of the
-  compartmental workbench.
+Use the [execution ledger](docs/research/vitriol/STATUS.md) to distinguish
+merged software, source previews and released features. The immediate goal
+is a reproducible nonspatial laboratory. Measured qualification requires a
+preregistered independent holdout within an admitted regime. The weak
+Guidone comparison cannot qualify. The spatial reactor world and LibGibson
+explorer remain later milestones.
 
 > ## ▶ PRESENT STATE (2026-11-08) — OPERATION XXV: the general chemical universe (research)
 > This block supersedes only the research-lane status lines of the OPERATION XXIV block below. Dossier:

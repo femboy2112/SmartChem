@@ -248,3 +248,20 @@ def test_zero_and_above_input_floor_are_distinct():
     for amount in [0, 2.1e-14]:
         s["initial"][0]["amount_mol"] = amount
         assert core.compile_spec(s).initial[0].amount_mol == amount
+
+
+def test_require_clean_restart_before_sourcing_a_modified_notebook(monkeypatch):
+    # VITRIOL #194. A file can be stable for the duration of execution
+    # and still be different from the code loaded by this process.
+    from pathlib import Path
+
+    original = Path.read_bytes
+    source = Path(core.__file__)
+
+    def change_on_disk(path):
+        raw = original(path)
+        return raw + b"# drift" if path == source else raw
+
+    monkeypatch.setattr(Path, "read_bytes", change_on_disk)
+    with pytest.raises(ValueError, match="source changed after import"):
+        core.run(small())

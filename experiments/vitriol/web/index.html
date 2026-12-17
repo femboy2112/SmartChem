@@ -52,7 +52,7 @@
                 <h2>Experiment setup</h2>
                 <button type="button" id="reset" class="link" data-icon="reset">Reset</button>
               </div>
-              <label>System
+              <label>Starting template
                 <select id="preset"></select>
               </label>
               <p id="description"></p>
@@ -76,7 +76,10 @@
           <div id="results" hidden>
             <div id="comparison" hidden>
               <span id="compared"></span>
-              <button id="clear" class="link">Clear comparison</button>
+              <div class="actions">
+                <button id="export-pair" data-icon="export">Export comparison</button>
+                <button id="clear" class="link">Clear comparison</button>
+              </div>
             </div>
             <div class="panel">
               <div class="tabs" role="group" aria-label="Result views">
@@ -139,7 +142,7 @@
       <h2 id="library-title">Notebook</h2>
       <form method="dialog"><button>Close</button></form>
     </div>
-    <p>Saved in this browser for this local address. Export a record to keep a portable copy. Opening and comparing both rerun verification.</p>
+    <p>Save keeps the current record in this browser for this address. Export comparison keeps both records together. Import replays both before displaying either one.</p>
     <div id="saved"></div>
   </dialog>
   <dialog id="picker" aria-labelledby="picker-title">

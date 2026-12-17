@@ -1,6 +1,6 @@
 {
   "title": "Carbonate exchange",
-  "description": "Compare acid and bicarbonate speciation across two liquid cells with a shared headspace.",
+  "description": "Compare acid and bicarbonate speciation in two liquid cells. Only B exchanges CO₂ directly with the headspace.",
   "spec": {
     "schema": "vitriol/1",
     "world": "unified_vinegar_bicarbonate",

@@ -1,0 +1,83 @@
+{
+  "sources_verified": 8,
+  "helm": {
+    "sets": 14,
+    "non_salt_dates": 12,
+    "salt_columns": [
+      1,
+      2
+    ]
+  },
+  "bok": {
+    "labels": {
+      "Adeney et al. (1919) [12]": 7,
+      "Benson et al. (1976) [6]": 21,
+      "Benson et al. (1979) [4]": 37,
+      "Bohr (1910) [25]": 1,
+      "Carpenter (1966) [5]": 26,
+      "Cosgrove et al. (1981) [15]": 8,
+      "Douglas (1964) [19]": 15,
+      "Elmore et al. (1960) [10]": 51,
+      "Elmore et al. (1960) [16]": 25,
+      "Fox (1909) [8]": 40,
+      "Geffcken (1904) [23]": 2,
+      "Kaskiala et al. (2003) [24]": 6,
+      "Klots et al. (1963) [11]": 16,
+      "Millero et al. (2002) [7]": 16,
+      "Morgan et al. (1930) [28]": 1,
+      "Morrison et al. (1952) [21]": 11,
+      "Murray et al. (1968) [22]": 3,
+      "Murray et al. (1969) [9]": 15,
+      "Novak et al. (1974) [29]": 1,
+      "Power (1968) [30]": 1,
+      "Power et al. (1970) [31]": 1,
+      "Pray et al (1953) [32]": 14,
+      "Radeev (1982) [27]": 3,
+      "Shchukarev et al. (1968) [13]": 4,
+      "Sherwood et al. (1990) [3]": 22,
+      "Steen (1958) [17]": 4,
+      "Stephan et al. (1956) [33]": 24,
+      "Timofejew (1890) [18]": 2,
+      "Tromans (1998) [14]": 35,
+      "Wise et al. (1969) [20]": 6,
+      "da Silva et al. (1980) [26]": 1
+    },
+    "labelled_cells": 419,
+    "latest_year": 2003
+  },
+  "hahn": {
+    "calibration_files": 9,
+    "winkler_mean_and_sd": [
+      "hydroflasho2-calibration_CVOO2018_201712.csv",
+      "hydroflasho2-calibration_CVOOandUW_201608.csv",
+      "hydroflasho2-calibration_HydroLOV_float_201604.csv",
+      "hydroflasho2-calibration_M133post_201709.csv",
+      "hydroflasho2-calibration_PS114wave_201806.csv",
+      "hydroflasho2-calibration_PS88b-201502.csv",
+      "hydroflasho2-calibration_optodeAGweb_201508.csv"
+    ],
+    "pressure_like_fields_in_winkler_files": [
+      "HF14_01_Oxygen_partial_pressure__hPa",
+      "HF14_03_Oxygen_partial_pressure__hPa",
+      "HF14_04_Oxygen_partial_pressure__hPa",
+      "HF14_05_Oxygen_partial_pressure__hPa",
+      "HF14_05_Oxygen_partial_pressure_internal__mbar",
+      "HF14_05_Oxygen_partial_pressure_internal_std__mbar",
+      "HF16_01_Oxygen_partial_pressure__hPa",
+      "HF16_02_Oxygen_partial_pressure__hPa",
+      "HF16_03_Oxygen_partial_pressure__hPa",
+      "HF16_04_Oxygen_partial_pressure__hPa",
+      "HF16_04_Oxygen_partial_pressure_internal__mbar",
+      "HF16_04_Oxygen_partial_pressure_internal_std__mbar",
+      "HF16_05_Oxygen_partial_pressure__hPa",
+      "HF17_01_Oxygen_partial_pressure__hPa",
+      "HF17_02_Oxygen_partial_pressure__hPa",
+      "HF17_03_Oxygen_partial_pressure__hPa",
+      "Optode_4330_1082_Oxygen_partial_pressure__hPa",
+      "Optode_4330_1277_Oxygen_partial_pressure__hPa",
+      "Optode_4330_2238_Oxygen_partial_pressure__hPa",
+      "Optode_SBE63_392_Oxygen_partial_pressure__hPa"
+    ]
+  },
+  "holdout_evaluated": false
+}

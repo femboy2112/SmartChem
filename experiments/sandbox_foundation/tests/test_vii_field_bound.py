@@ -6,7 +6,8 @@ from fractions import Fraction as F
 
 import pytest
 
-from experiments.vitriol import core, field, field_bound as fb
+from experiments.vitriol import core, field
+from experiments.vitriol import field_bound as fb
 
 
 def _pair():

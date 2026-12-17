@@ -22,10 +22,10 @@ def main():
         "field-example", help="print a switched reaction and transport scene"
     )
     commands.add_parser("field-aqueous", help="print a closed bulk mixing scene")
-    for command in ("run", "replay", "field-run", "field-replay"):
+    for command in ("run", "replay", "field-run", "field-replay", "field-bound"):
         sub = commands.add_parser(command)
         sub.add_argument("path", help="JSON file or - for stdin")
-        if command.endswith("replay"):
+        if command.endswith(("replay", "bound")):
             sub.add_argument("--pin", help="externally retained record SHA-256")
     args = parser.parse_args()
     try:

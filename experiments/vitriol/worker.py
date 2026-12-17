@@ -70,7 +70,13 @@ def main():
             spec = obj if operation == "field-run" else obj.get("spec")
             if type(spec) is not dict or spec.get("schema") != field.SCHEMA:
                 raise ValueError("expected a field experiment")
-        if operation in ("run", "field-run"):
+        if operation == "field-bound":
+            from . import field_bound
+
+            result = field_bound.certificate(spec, obj)
+            if len(sys.argv) == 3 and sys.argv[2] != result["record_sha256"]:
+                raise ValueError("external record pin mismatch")
+        elif operation in ("run", "field-run"):
             result = instrument.run(obj)
         elif operation in ("replay", "field-replay"):
             result = instrument.replay(

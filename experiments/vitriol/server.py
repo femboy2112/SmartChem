@@ -170,6 +170,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/formal-run",
             "/api/formal-replay",
             "/api/field-run",
+            "/api/field-bound",
             "/api/field-replay",
         ):
             return self._error(404, "Unknown operation.")

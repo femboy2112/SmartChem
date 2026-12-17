@@ -179,16 +179,37 @@ def history(tmp_path):
         _g(repo, "commit", "-q", "-m", msg)
         return _g(repo, "rev-parse", "HEAD")
 
-    pending = {"qualified": True, "outcome": "PENDING", "evidence": "ev/result.json"}
-    root = commit("root", {"README": "root"})
+    # Synthetic provenance controls in a disposable repository. No scientific assertion.
+    pending = {"qualified": True, "outcome": "PENDING", "evidence": "ev/result.json",
+               "preregistration_path": "rules/h1.json"}
+    control = dict(name="mutant", kind="synthetic", expected="FAIL")
+    runner, transcription = "# synthetic", '{"synthetic": 1}'
+
+    def pins(name):
+        return dict(holdout_id=name, runner_path="runner.py", runner_sha256=hashlib.sha256(runner.encode()).hexdigest(),
+                    model_identity_digest="b" * 64, controls=[control], verdict_rule={"kind": "synthetic"},
+                    measured=dict(quantity="synthetic", transcription_path="data.json",
+                                  transcription_sha256=hashlib.sha256(transcription.encode()).hexdigest()))
+
+    def result(name, verdict):
+        prereg = f"rules/{name}.json"
+        return json.dumps(dict(pins(name), verdict=verdict, controls_all_as_expected=True,
+                               controls=[dict(control, outcome="FAIL", as_expected=True)],
+                               preregistration_path=prereg,
+                               preregistration_sha256=hashlib.sha256((repo / prereg).read_bytes()).hexdigest()))
+
+    root = commit("root", {"README": "root", "runner.py": runner, "data.json": transcription})
     early = commit("a result committed BEFORE any preregistration", {"ev/early.json": '{"r": 0}'})
     pre = commit("preregister h1/h2/hearly", {REG_REL: json.dumps({"entries": [
-        dict(pending, id="h1"), dict(pending, id="h2"), dict(pending, id="hearly", evidence="ev/early.json")]})})
-    ev = commit("results", {"ev/result.json": '{"r": 1}', "ev/fail.json": '{"r": -1}'})
+        dict(pending, id="h1"), dict(pending, id="h2", evidence="ev/fail.json", preregistration_path="rules/h2.json"),
+        dict(pending, id="hearly", evidence="ev/early.json"), dict(pending, id="weak", tier="W"),
+        dict(pending, id="dup"), dict(pending, id="dup")]}),
+        "rules/h1.json": json.dumps(pins("h1")), "rules/h2.json": json.dumps(pins("h2"))})
+    ev = commit("results", {"ev/result.json": result("h1", "PASS"), "ev/fail.json": result("h2", "FAIL")})
     run = commit("the run commit", {"other": "y"})
     sha = {rel: hashlib.sha256((repo / rel).read_bytes()).hexdigest()
            for rel in ("ev/result.json", "ev/fail.json", "ev/early.json")}
-    return SimpleNamespace(repo=repo, root=root, early=early, pre=pre, ev=ev, run=run, sha=sha)
+    return SimpleNamespace(repo=repo, root=root, early=early, pre=pre, ev=ev, run=run, sha=sha, commit=commit)
 
 
 def _entry(h, **kw):
@@ -200,8 +221,12 @@ def _entry(h, **kw):
 
 def _lane(h, entries, run=None):
     reg = h.repo / REG_REL
-    reg.write_text(json.dumps({"entries": entries}))           # the registry as it stands at run time
-    return sr.measured_lane(reg, h.run if run is None else run, repo=h.repo)
+    payload = json.dumps({"entries": entries})
+    if run is None and reg.read_text() != payload:
+        h.commit("publish results registry", {REG_REL: payload})
+    elif run is not None:
+        reg.write_text(payload)
+    return sr.measured_lane(reg, run or "HEAD", repo=h.repo)
 
 
 def test_a_verified_preregistered_holdout_passes_the_control(history):
@@ -233,7 +258,7 @@ def test_evidence_must_exist_match_and_postdate_the_preregistration(history):
     (h.repo / "ev" / "later.json").write_text("{}")
     later = _entry(h, evidence="ev/later.json",
                    evidence_sha256=hashlib.sha256((h.repo / "ev" / "later.json").read_bytes()).hexdigest())
-    assert _lane(h, [later])["status"] == sr.INVALID_REGISTRY
+    assert _lane(h, [later], run=h.run)["status"] == sr.INVALID_REGISTRY
     # and a run commit that precedes the evidence cannot see it
     assert _lane(h, [_entry(h)], run=h.pre)["status"] == sr.INVALID_REGISTRY
     assert _lane(h, [_entry(h)], run="not-a-commit")["status"] == sr.INVALID_REGISTRY
@@ -249,7 +274,9 @@ def test_malformed_qualified_entries_invalidate_and_a_verified_fail_beats_a_pass
         assert _lane(h, [_entry(h, **bad)])["status"] == sr.INVALID_REGISTRY, bad
     assert _lane(h, ["not an object", _entry(h)])["status"] == sr.INVALID_REGISTRY
     assert _lane(h, [_entry(h, qualified=False)])["status"] == sr.UNVERIFIED     # not qualified: not counted
-    assert _lane(h, [_entry(h, outcome="PENDING")])["status"] == sr.UNVERIFIED
+    assert _lane(h, [_entry(h, outcome="PENDING")])["status"] == sr.INVALID_REGISTRY  # published result
+    assert _lane(h, [{"id": "new", "qualified": True, "outcome": "PENDING",
+                      "evidence": "ev/new.json"}])["status"] == sr.UNVERIFIED
     assert sr.measured_lane(h.repo / "absent.json", h.run, repo=h.repo)["status"] == sr.UNVERIFIED
 
 
@@ -270,6 +297,71 @@ def test_a_tier_W_entry_can_never_qualify(history):
 def test_a_registry_outside_the_repository_cannot_show_a_preregistration(history, tmp_path):
     lane = sr.measured_lane(_registry(tmp_path, [_entry(history)]), history.run, repo=history.repo)
     assert lane["status"] == sr.INVALID_REGISTRY
+
+
+def test_worktree_cannot_omit_a_verified_failure(history):
+    h = history
+    failure = _entry(h, id="h2", outcome="FAIL", evidence="ev/fail.json", evidence_sha256=h.sha["ev/fail.json"])
+    assert _lane(h, [_entry(h), failure])["status"] == sr.FAIL
+    publish = _g(h.repo, "rev-parse", "HEAD")
+    lane = _lane(h, [_entry(h)], run=publish)
+    assert lane["status"] == sr.INVALID_REGISTRY
+    assert "registry" in lane["reason"].lower()
+
+
+def test_cannot_relabel_or_substitute_receipts_or_reuse_a_registration(history):
+    h = history
+    for override in [dict(id="weak"), dict(id="dup"), dict(tier="W (weak)"),
+                     dict(evidence="ev/fail.json", evidence_sha256=h.sha["ev/fail.json"]),
+                     dict(outcome="FAIL")]:
+        assert _lane(h, [_entry(h, **override)])["status"] == sr.INVALID_REGISTRY, override
+    assert _lane(h, [_entry(h), _entry(h)])["status"] == sr.INVALID_REGISTRY
+
+
+def test_hashed_but_unbound_receipt_is_refused(history):
+    h = history
+    original = json.loads((h.repo / "ev/result.json").read_text())
+    mutations = [dict(holdout_id="foreign"), dict(verdict="FAIL"), dict(controls_all_as_expected=1),
+                 dict(controls=[]), dict(controls=[dict(original["controls"][0], outcome="PASS")]),
+                 dict(model_identity_digest="e" * 64), dict(runner_sha256="d" * 64),
+                 dict(preregistration_path="rules/h2.json"), dict(preregistration_sha256="0" * 64),
+                 dict(measured={}), dict(verdict_rule={"kind": "altered"}), dict(tier="W")]
+    for bad in ["{}", "garbage", '{"verdict":"FAIL",' + json.dumps(original)[1:],
+                *(json.dumps(dict(original, **m)) for m in mutations)]:
+        h.commit("replace report", {"ev/result.json": bad})
+        entry = _entry(h, evidence_sha256=hashlib.sha256(bad.encode()).hexdigest())
+        assert _lane(h, [entry])["status"] == sr.INVALID_REGISTRY, bad
+
+
+def test_preregistered_bytes_are_checked_at_the_frozen_commit(history):
+    h = history
+    path = "rules/h1.json"
+    new = json.dumps(dict(json.loads((h.repo / path).read_text()), runner_sha256="d" * 64))
+    forged = json.loads((h.repo / "ev/result.json").read_text())
+    forged.update(runner_sha256="d" * 64, preregistration_sha256=hashlib.sha256(new.encode()).hexdigest())
+    report = json.dumps(forged)
+    h.commit("change pins and outcome together", {path: new, "ev/result.json": report})
+    entry = _entry(h, evidence_sha256=hashlib.sha256(report.encode()).hexdigest())
+    assert _lane(h, [entry])["status"] == sr.INVALID_REGISTRY
+    # Matching runner/transcription hash strings in both JSONs cannot replace checking the frozen files.
+    for field in ("runner_sha256", "transcription_sha256"):
+        rules = json.loads((h.repo / path).read_text())
+        rules["runner_sha256"] = hashlib.sha256((h.repo / "runner.py").read_bytes()).hexdigest()
+        if field == "runner_sha256":
+            rules[field] = "d" * 64
+        else:
+            rules["measured"][field] = "e" * 64
+        evidence = f"ev/{field}.json"
+        pre = h.commit("wrong source bytes", {path: json.dumps(rules), REG_REL: json.dumps({"entries": [
+            dict(id="h1", outcome="PENDING", qualified=True, evidence=evidence, preregistration_path=path)]})})
+        forged.update(runner_sha256=rules["runner_sha256"], measured=rules["measured"],
+                      preregistration_sha256=hashlib.sha256((h.repo / path).read_bytes()).hexdigest())
+        h.commit("publish receipt", {evidence: json.dumps(forged)})
+        entry = _entry(h, prereg_commit=pre, evidence=evidence,
+                       evidence_sha256=hashlib.sha256((h.repo / evidence).read_bytes()).hexdigest())
+        lane = _lane(h, [entry])
+        assert lane["status"] == sr.INVALID_REGISTRY
+        assert "bytes do not match" in lane["invalid_entries"][0]["problems"][0]
 
 
 # --- finding 12: the production lane counts only a ci.yml run whose headSha IS the run commit

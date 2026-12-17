@@ -40,6 +40,11 @@ import dataclasses
 import math
 from dataclasses import dataclass
 
+from experiments.sandbox_foundation.standard_state import (
+    ActivityBasis,
+    StandardStateVerdict,
+)
+
 POS_REL_FLOOR = 1e-9            # a dip nine orders below the species' own peak inventory is not physically significant
 POSITIVITY_HELD = "HELD"
 POSITIVITY_WITHIN_FLOOR = "HELD_WITHIN_PHYSICAL_FLOOR"
@@ -133,8 +138,8 @@ def charge_validity(*, charged: bool, supplied: float, accounted: bool, ionic_sc
                           "neutral input, no net external charge, reactions conserve charge exactly")
 
 
-def law_source_temperatures(rate_law) -> tuple:
-    """((field, T_K), ...) of every SourcedConstant a dataclass rate law carries (the constants it EXECUTES)."""
+def _law_constants(rate_law) -> tuple:
+    """The SourcedConstants this dataclass rate law actually executes."""
     from experiments.sandbox_foundation.aqueous_equilibrium import SourcedConstant
     if rate_law is None or not dataclasses.is_dataclass(rate_law):
         return ()
@@ -142,8 +147,12 @@ def law_source_temperatures(rate_law) -> tuple:
     for f in dataclasses.fields(rate_law):
         v = getattr(rate_law, f.name, None)
         if type(v) is SourcedConstant and v.status != "UNKNOWN":
-            out.append((f.name, float(v.T_K)))
+            out.append((f.name, v))
     return tuple(out)
+
+
+def law_source_temperatures(rate_law) -> tuple:
+    return tuple((name, float(c.T_K)) for name, c in _law_constants(rate_law))
 
 
 def temperature_domain_violations(reactions_by_owner, temperature_K: float) -> list:
@@ -157,13 +166,50 @@ def temperature_domain_violations(reactions_by_owner, temperature_K: float) -> l
     return bad
 
 
+@dataclass(frozen=True)
+class SourceDomain:
+    """Read from executed constants. No standard-state claim unless the laws opt in."""
+    label: str
+    basis: str | None = None
+    verdict: StandardStateVerdict | None = None
+
+
+def source_domain(reactions_by_owner, temperature_K: float) -> SourceDomain:
+    """Distinguish temperature support from K compatibility with molar activities.
+
+    Use the exact unit tokens already bound by the audited descriptors. A
+    citation, reaction name or substring of a units string cannot opt in.
+    """
+    constants = [(r.rate_law, c) for _, r in reactions_by_owner for _, c in _law_constants(r.rate_law)]
+    if not constants:
+        return SourceDomain(SOURCE_DOMAIN_NONE)
+    temps = sorted({float(c.T_K) for _, c in constants})
+    detail = (f"{', '.join(f'{t:.2f}' for t in temps)} K vs world {float(temperature_K):.2f} K, "
+              f"tol {TEMPERATURE_MATCH_TOL_K} K")
+    if not all(math.isfinite(t) and abs(t - float(temperature_K)) <= TEMPERATURE_MATCH_TOL_K for t in temps):
+        return SourceDomain(f"SOURCE_DOMAIN_UNSUPPORTED: temperature ({detail})")
+    tokens = {b.units: b for b in ActivityBasis}
+    bases = {tokens.get(c.units) if type(c.units) is str else None for _, c in constants}
+    if bases == {None}:
+        return SourceDomain(f"SUPPORTED: temperature only ({detail}), standard state not assessed")
+    from experiments.sandbox_foundation.solid_equilibrium import (
+        ActivityReversibleRate,
+        ActivitySolubilityRate,
+    )
+    if len(bases) != 1 or any(type(law) not in (ActivitySolubilityRate, ActivityReversibleRate)
+                              for law, _ in constants):
+        verdict = StandardStateVerdict.MIXED_OR_INCOMPLETE_BASIS
+        return SourceDomain(f"{verdict.value}: formula domain unverified, temperature matched ({detail})",
+                            verdict=verdict)
+    basis, = bases
+    status = ("SUPPORTED: molar activity basis" if basis is ActivityBasis.MOLAR
+              else "LEGACY REPLAY ONLY: molal K on molar activities, outside formula domain")
+    return SourceDomain(f"{status} [{basis.value}, {basis.verdict.value}], temperature matched ({detail})",
+                        basis.value, basis.verdict)
+
+
 def source_domain_label(reactions_by_owner, temperature_K: float) -> str:
-    temps = sorted({t for _, rxn in reactions_by_owner for _, t in law_source_temperatures(rxn.rate_law)})
-    if not temps:
-        return SOURCE_DOMAIN_NONE
-    return (f"SUPPORTED: every sourced constant executes at its sourced temperature "
-            f"({', '.join(f'{t:.2f}' for t in temps)} K vs world {float(temperature_K):.2f} K, tol "
-            f"{TEMPERATURE_MATCH_TOL_K} K); within-formula-domain only -- NOT an empirical-validation claim")
+    return source_domain(reactions_by_owner, temperature_K).label
 
 
 # XXIV-2C: the four rungs of a physical claim -- each a DIFFERENT achievement; passing one never implies the next.

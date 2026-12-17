@@ -736,7 +736,9 @@ class VerificationReceipt:
     positivity_verdict: str = "HELD"      # XXIV-1B: HELD | HELD_WITHIN_PHYSICAL_FLOOR | UNRESOLVED_AT_REQUESTED_TOLERANCE | VIOLATED (caller-independent floor)
     negative_minima: dict = field(default_factory=dict)   # XXIV-1B: {species name: raw most-negative amount (mol)} -- preserved, never clipped
     charge_validity: object = None        # XXIV-1C: admissibility.ChargeValidity (three separate charge claims)
-    source_domain: str = "NO_SOURCED_CONSTANTS"   # XXIV-2A: SUPPORTED... | NO_SOURCED_CONSTANTS (an off-domain run is REFUSED)
+    source_domain: str = _adm.SOURCE_DOMAIN_NONE
+    standard_state_basis: str | None = None
+    standard_state_verdict: _adm.StandardStateVerdict | None = None
 
 
 @dataclass(frozen=True)
@@ -1068,13 +1070,15 @@ class ChemicalSystem:
         admitted_tier = weakest(structural_tier, declared_kinetic_tier)
         if cv.floors_admitted_tier:                                     # XXIV-1C: physically unsupported net charge
             admitted_tier = REFUSED
+        domain = _adm.source_domain(owned, temperature_K)
         receipt = VerificationReceipt(
             solver_completed=solver_completed, positivity_held=positivity_held,
             external_ledger_closed=external_ledger_closed, conservation_residual=max_drift,
             external_ledger_residual=max_ledger_residual, min_inventory=min_amount, tolerance=ledger_tol,
             structural_tier=structural_tier, declared_kinetic_tier=declared_kinetic_tier,
             admitted_tier=admitted_tier, notes=notes, positivity_verdict=pos.verdict, negative_minima=negative_minima,
-            charge_validity=cv, source_domain=_adm.source_domain_label(owned, temperature_K))
+            charge_validity=cv, source_domain=domain.label,
+            standard_state_basis=domain.basis, standard_state_verdict=domain.verdict)
 
         caveats = ()
         if not positivity_held:

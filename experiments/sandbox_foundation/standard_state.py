@@ -25,10 +25,36 @@ nature: that needs an independent measurement.
 from __future__ import annotations
 
 import math
+from enum import Enum
 
 RHO_W_25C_KG_PER_L = 0.997047          # pure water density at 25 °C (CRC/IAPWS-95: 997.047 kg m^-3 at 0.1 MPa)
 M_STANDARD = 1.0                       # mol/kg
 C_STANDARD = 1.0                       # mol/L
+
+
+class StandardStateVerdict(str, Enum):
+    """Compatibility of the declared K standard state with a molar activity law."""
+    SOURCE_CONSISTENT_MOLAR = "SOURCE_CONSISTENT_MOLAR"
+    LEGACY_REPLAY_BASIS_MISMATCH = "LEGACY_REPLAY_BASIS_MISMATCH"
+    MIXED_OR_INCOMPLETE_BASIS = "MIXED_OR_INCOMPLETE_BASIS"
+
+
+class ActivityBasis(str, Enum):
+    """XXIII/XXIV closed cell. Canonical units are bound in every audited K descriptor."""
+    LEGACY = "as_tabulated_molal"
+    MOLAR = "converted_to_molar"
+
+    @property
+    def units(self) -> str:
+        if self is ActivityBasis.LEGACY:
+            return "dimensionless (activity, 1 mol/kg water std, as tabulated)"
+        return "dimensionless (activity, 1 mol/L std, transported K)"
+
+    @property
+    def verdict(self) -> StandardStateVerdict:
+        if self is ActivityBasis.LEGACY:
+            return StandardStateVerdict.LEGACY_REPLAY_BASIS_MISMATCH
+        return StandardStateVerdict.SOURCE_CONSISTENT_MOLAR
 
 
 def aqueous_nu(stoich, unit_activity=()) -> int:

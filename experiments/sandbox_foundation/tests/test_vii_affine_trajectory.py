@@ -277,3 +277,28 @@ def test_identical_rates_different_declared_source_fail_replay():
     result = resolve_trajectory((stage("synthetic control"),), initial, MONO)
     assert result.frames
     assert not verify_trajectory((stage("different synthetic control"),), initial, MONO, result)
+
+
+def test_source_pin_includes_metadata_outside_chemical_identity():
+    def stage(status="NONE", elementary=True):
+        a = replace(A, data_status=status)
+        rx = Reaction("decay", ((a, -1), (B, 1)), MassActionIrreversible(0.5), elementary=elementary)
+        return Stage(CoupledWorld([_vessel(species=(a, B), reactions=(rx,))]), (0.5,))
+
+    initial = {"v": {A: 1.0}}
+    baseline = stage()
+    result = resolve_trajectory((baseline,), initial, MONO)
+    for other in (stage(status="PARTIAL"), stage(elementary=False)):
+        assert baseline.world._world_certificate == other.world._world_certificate
+        assert not verify_trajectory((other,), initial, MONO, result)
+
+
+def test_contract_and_stage_are_rechecked_before_executing():
+    stage = _feed(0.125)
+    object.__setattr__(stage, "source_error_atom_mol_per_s", -1.0)
+    with pytest.raises(ValueError, match="nonnegative"):
+        resolve_trajectory((stage,), {}, MONO)
+    invalid = replace(MONO)
+    object.__setattr__(invalid, "max_subdivisions", 0)
+    with pytest.raises(ValueError, match="max_subdivisions"):
+        resolve_trajectory((_feed(0.125),), {}, invalid)

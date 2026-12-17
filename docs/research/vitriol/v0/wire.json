@@ -1,0 +1,66 @@
+{
+  "cases": {
+    "acetal": {
+      "after": "FORMAL_CANDIDATE",
+      "before": "REACTION_VOUCHED",
+      "released_wire_load": "ranked route 063ba24395cd880d8dcdf645ac3e91d1a439c88a7bcee20cd51523f85ff95001 claims a readiness (tier REACTION_VOUCHED) its replayed evidence does not support (re-derives to tier FORMAL_CANDIDATE) -- a forged, stale, or evidence-stripped readiness claim; refused (v0.8 M10)",
+      "request": "e20246b1345ecb993861aaf18669303f9ed010102b61fa908f2f7332b0a065c8",
+      "route": "063ba24395cd880d8dcdf645ac3e91d1a439c88a7bcee20cd51523f85ff95001",
+      "schema": "smartchem.service/compilation-response-v1alpha18",
+      "search_status": "COMPLETE_CANDIDATE_SET"
+    },
+    "alkyl": {
+      "after": "REACTION_VOUCHED",
+      "before": "REACTION_VOUCHED",
+      "released_wire_load": "REEXECUTED",
+      "request": "64a600e1212725221267054083e8faedd521865185cd97d7454f78abc848d253",
+      "route": "1e35e9374412cb7c24930828d8348d2a879d01b319143aed3311bda2b43e037c",
+      "schema": "smartchem.service/compilation-response-v1alpha18",
+      "search_status": "COMPLETE_CANDIDATE_SET"
+    },
+    "ether": {
+      "after": "REACTION_VOUCHED",
+      "before": "REACTION_VOUCHED",
+      "released_wire_load": "REEXECUTED",
+      "request": "a476c501df69f40a713b66dc11063573a87547ef23d082e519d8df9eafea4094",
+      "route": "46d7a4bff432ba4486001b568a8dbda4b7b42424231aae259d2a819a1225942d",
+      "schema": "smartchem.service/compilation-response-v1alpha18",
+      "search_status": "PARTIAL_CANDIDATE_SET"
+    },
+    "mixed acyl": {
+      "after": "FORMAL_CANDIDATE",
+      "before": "REACTION_VOUCHED",
+      "released_wire_load": "ranked route f5ae91b43b08478dcf47924d60c358545787e9cdeef3d6ff0d4aaef3ff299513 claims a readiness (tier REACTION_VOUCHED) its replayed evidence does not support (re-derives to tier FORMAL_CANDIDATE) -- a forged, stale, or evidence-stripped readiness claim; refused (v0.8 M10)",
+      "request": "60edac2a088a90e26369a8b147995f89eee71ec08e78ef611a187d0d60af0920",
+      "route": "f5ae91b43b08478dcf47924d60c358545787e9cdeef3d6ff0d4aaef3ff299513",
+      "schema": "smartchem.service/compilation-response-v1alpha18",
+      "search_status": "COMPLETE_CANDIDATE_SET"
+    },
+    "reversed caps": {
+      "after": "FORMAL_CANDIDATE",
+      "before": "REACTION_VOUCHED",
+      "released_wire_load": "ranked route 7dad46dccbfaefa70c41c27f224cebfddd411d7e9d88fae9be4959b9785e34a1 claims a readiness (tier REACTION_VOUCHED) its replayed evidence does not support (re-derives to tier FORMAL_CANDIDATE) -- a forged, stale, or evidence-stripped readiness claim; refused (v0.8 M10)",
+      "request": "adf03cf50b5827f2272cb7ab764d4c8ae50914ec9312f1fdf089f7c9db1c8419",
+      "route": "7dad46dccbfaefa70c41c27f224cebfddd411d7e9d88fae9be4959b9785e34a1",
+      "schema": "smartchem.service/compilation-response-v1alpha18",
+      "search_status": "COMPLETE_CANDIDATE_SET"
+    },
+    "undercoordinated": {
+      "after": "FORMAL_CANDIDATE",
+      "before": "REACTION_VOUCHED",
+      "released_wire_load": "ranked route 6ab1180ba3c4b199c7813d4ee5531dc3c75755268d5a2e8baa2c2a0d24c44af9 claims a readiness (tier REACTION_VOUCHED) its replayed evidence does not support (re-derives to tier FORMAL_CANDIDATE) -- a forged, stale, or evidence-stripped readiness claim; refused (v0.8 M10)",
+      "request": "dd03852593faf993a4b26e64b5c571c1f68eabae18d71bd0a5a868eb06e3d257",
+      "route": "6ab1180ba3c4b199c7813d4ee5531dc3c75755268d5a2e8baa2c2a0d24c44af9",
+      "schema": "smartchem.service/compilation-response-v1alpha18",
+      "search_status": "COMPLETE_CANDIDATE_SET"
+    }
+  },
+  "revisions": [
+    "ac8bdde03893da8522efba04929da3fe29aa62a1",
+    "ba8a0bb30fe6025c87c815ae866c67a97e42eb36"
+  ],
+  "sha256": [
+    "bba0d081b43a18325c660b00f4568caacb85114c48530eb07b2bd529059e742b",
+    "5e0eae32cd09757de337e2b0129c62269c7f4f08b86f3f1282ae5f5998271bf5"
+  ]
+}

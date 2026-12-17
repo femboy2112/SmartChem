@@ -1,0 +1,16 @@
+OOM-safe suite runner
+  interpreter : /workspace/venv/bin/python
+  files       : 14 (0 heavy solo, 14 chunked @ 10)
+  logs + xml  : /workspace/scratch/joint-tests
+
+[batch   1] test_condensation_water.py +9 more       ok    93 passed in 30.67s
+[batch   2] test_principia_reach_xxvi.py +3 more     ok    51 passed in 27.66s
+
+=== aggregate (from junit xml) ===
+  collected : 144
+  passed    : 144
+  failed    : 0
+  errors    : 0
+  skipped   : 0
+
+SUITE GREEN. logs in /workspace/scratch/joint-tests

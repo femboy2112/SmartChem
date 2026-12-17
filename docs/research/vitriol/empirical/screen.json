@@ -1,0 +1,45 @@
+{
+  "manifest_sha256": "14cacfb7d91e47637899e6c2536809143fc41f29459bf73ef381f143deab9244",
+  "model_runs": 0,
+  "sources": {
+    "bo-2018": {
+      "byte_mutation_refused": true,
+      "gas_pressure_kPa": [
+        1000,
+        2000,
+        3000,
+        4000,
+        5000
+      ],
+      "rows": 30
+    },
+    "gledhill-2005": {
+      "byte_mutation_refused": true,
+      "matched_anchors": 3
+    },
+    "hamme-2004": {
+      "byte_mutation_refused": true,
+      "matched_anchors": 3
+    },
+    "ma-2022": {
+      "byte_mutation_refused": true,
+      "matched_anchors": 2
+    },
+    "naykki-2013": {
+      "byte_mutation_refused": true,
+      "matched_anchors": 3
+    },
+    "penha-2022": {
+      "byte_mutation_refused": true,
+      "matched_anchors": 4
+    },
+    "rettich-2024": {
+      "byte_mutation_refused": true,
+      "matched_anchors": 3
+    },
+    "zhu-2021": {
+      "byte_mutation_refused": true,
+      "matched_anchors": 2
+    }
+  }
+}

@@ -1,0 +1,23 @@
+........................................................................ [ 91%]
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:357: RuntimeWarning: overflow encountered in multiply
+    h_new = (y[ind] + new_factor * y_scale[ind]) - y[ind]
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:326: RuntimeWarning: overflow encountered in multiply
+    h = (y + factor * y_scale) - y
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:356: RuntimeWarning: overflow encountered in multiply
+    new_factor = NUM_JAC_FACTOR_INCREASE * factor[ind]
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:378: RuntimeWarning: overflow encountered in multiply
+    factor[max_diff < NUM_JAC_DIFF_SMALL * scale] *= NUM_JAC_FACTOR_INCREASE
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+79 passed, 4 warnings in 121.18s (0:02:01)
+..........................................................               [100%]
+58 passed in 163.45s (0:02:43)

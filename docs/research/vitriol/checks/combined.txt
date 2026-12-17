@@ -1,0 +1,16 @@
+OOM-safe suite runner
+  interpreter : /workspace/venv/bin/python
+  files       : 13 (0 heavy solo, 13 chunked @ 10)
+  logs + xml  : /workspace/scratch/combo-controls
+
+[batch   1] test_condensation_water.py +9 more       ok    103 passed in 45.65s
+[batch   2] test_vitriol_index.py +2 more            ok    22 passed in 22.17s
+
+=== aggregate (from junit xml) ===
+  collected : 125
+  passed    : 125
+  failed    : 0
+  errors    : 0
+  skipped   : 0
+
+SUITE GREEN. logs in /workspace/scratch/combo-controls

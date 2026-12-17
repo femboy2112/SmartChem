@@ -1,0 +1,73 @@
+[
+  {
+    "id": "penha-2022",
+    "source": "V. C. S. Penha, UFRN MSc thesis, handle 123456789/49714, pp. 42, 58–59 (§4.2.1), 94 (Appendix I, Table AI)",
+    "access": "UFRN Acesso Aberto. No reuse licence inferred.",
+    "url": "https://repositorio.ufrn.br/server/api/core/bitstreams/a5fe5437-5b3a-453b-8fc3-aa7964d33e79/content",
+    "sha256": "4663264999e324e9aadd193ee7862de7be73158ff8bee6abe97c950a65cff78a",
+    "anchors": ["retiradas duas", "NAKAYAMA, 1968; PLUMMER E", "decréscimo de 85 mmHg", "Tabela AI"],
+    "exclusion": "The 675 mmHg row looks usable. The author reports a pressure drop and subtracts 85 mmHg using Nakayama 1968 and Plummer & Busenberg 1982, the latter also supplying SmartChem's equilibrium constants. Two aliquots offer no independent equilibration count or row uncertainty. The table reports mmol/kg, whereas the XXV runner observes mol/L."
+  },
+  {
+    "id": "gledhill-2005",
+    "source": "D. K. Gledhill, Texas A&M dissertation, handle 1969.1/3810, §2.3.2 p. 21 and §4.4.1",
+    "access": "Public institutional PDF. No reuse licence inferred.",
+    "url": "https://oaktrust.library.tamu.edu/bitstreams/d686f0fb-4cfc-4d28-898d-f7c7b2fa74d7/download",
+    "sha256": "9ef51fd768599ea2b02d16cc600726853fdee48353f48b3af2645c5fb626bc0d",
+    "anchors": ["a draw down of pCO2", "The pCO2 was derived using EQPITZER", "Calcite Dissolution in ‘Model’ Brines"],
+    "exclusion": "Brines lie outside the dilute pure-water model. Closed-system dissolution can draw down the gas. The reported EQPITZER pressure comes from alkalinity and total CO₂."
+  },
+  {
+    "id": "bo-2018",
+    "source": "J. Bo, Y. Zhang and Y. Zhang, J. Chem. Eng. Data 63, 2868–2874, doi:10.1021/acs.jced.8b00185, NIST ThermoML PureOrMixtureData[0]",
+    "access": "Public NIST ThermoML record. Publisher rights and supplementary licence are separate. No article or dataset redistributed.",
+    "url": "https://trc.nist.gov/ThermoML/10.1021/acs.jced.8b00185.json",
+    "sha256": "ba15e413adde8e373c7795da9cca35aa0fde45a019a64ff84dffe939f984333b",
+    "exclusion": "All 30 calcium carbonate points have gas pressures of 1000–5000 kPa, above the XXV upper limit of one atmosphere. The second block is magnesium carbonate and cannot be substituted."
+  },
+  {
+    "id": "zhu-2021",
+    "source": "Y. Zhu et al., Geochem. Trans. 22, 1, doi:10.1186/s12932-021-00075-1, p. 3 dissolution experiments, Tables 2–4",
+    "access": "CC BY 4.0",
+    "url": "https://geochemicaltransactions.biomedcentral.com/counter/pdf/10.1186/s12932-021-00075-1",
+    "sha256": "c49953b9435680397a30899d12dd8e7a232901eeb62bf8f6f578db6982189a2c",
+    "anchors": ["solutions in a closed system", "one bottle from each group was removed."],
+    "exclusion": "Initial gas saturation followed by capped bottles. Terminal times are distinct samples. A dispersion on inferred log Ksp cannot replace replicate analytical uncertainty on calcium at a fixed external pressure."
+  },
+  {
+    "id": "ma-2022",
+    "source": "C. Ma et al., Minerals 12, 756, doi:10.3390/min12060756, §2.3",
+    "access": "CC BY 4.0",
+    "url": "https://mdpi-res.com/d_attachment/minerals/minerals-12-00756/article_deploy/minerals-12-00756.pdf",
+    "sha256": "81dff0e8133425b2882c290257cd3dcbe70568ed1d1ed832be3cdea1d805a6f4",
+    "anchors": ["in a closed system", "regularly sampled"],
+    "exclusion": "Even the calcite end member starts in a closed vessel with repeated sampling, outside the constant gas reservoir boundary. Author overlap with Zhu 2021."
+  },
+  {
+    "id": "hamme-2004",
+    "source": "R. C. Hamme and S. R. Emerson, Deep-Sea Research I 51, 1517–1528, doi:10.1016/j.dsr.2004.06.009, §§2–3 and Table 2",
+    "access": "Public UC eScholarship copy. Elsevier, all rights reserved.",
+    "url": "https://escholarship.org/content/qt9vz275td/qt9vz275td.pdf",
+    "sha256": "c1afdca6aecb417c396d2436f20651d8b2f7d795e8076936eb925eefc758a278",
+    "anchors": ["replicate samples", "relative humidity was 100%", "Pressures include the contribution from water"],
+    "exclusion": "Winkler oxygen, five analytical samples each for experiments 7, 9, 11 and 19, routine accuracy 0.2%. Total headspace pressures and temperature are measured, humidity assumed, dry oxygen fraction unresolved, preservative present. The sandbox O₂ law lacks a traced primary data family. Independence and boundary accuracy remain open."
+  },
+  {
+    "id": "naykki-2013",
+    "source": "T. Näykki et al., Water 5, 420, doi:10.3390/w5020420, §2.2 and Table 1",
+    "access": "CC BY 3.0",
+    "url": "https://mdpi-res.com/d_attachment/water/water-05-00420/article_deploy/water-05-00420.pdf",
+    "sha256": "1e7bba55043c50343bb31ba18239ee1f99fca07e5446e7ee468d13f561fd0d07",
+    "anchors": ["the theoretical DO saturation concentrations", "ISO 5814:2012", "gravimetric Winkler"],
+    "exclusion": "Controlled air, water and temperature. The assigned dissolved oxygen values are calculated by ISO 5814. Winkler verification of the apparatus does not turn these reference rows into independent measurements."
+  },
+  {
+    "id": "rettich-2024",
+    "source": "T. R. Rettich, R. Battino and E. Wilhelm, J. Solution Chem. 53, 28–42, doi:10.1007/s10953-023-01289-w, abstract, §2, Table 3 and p. 38",
+    "access": "CC BY 4.0",
+    "url": "https://link.springer.com/content/pdf/10.1007/s10953-023-01289-w.pdf",
+    "sha256": "c1b9755ee134156874ccab3afd203564dd84c41885ae73cbadea34aa0a2b72ae",
+    "anchors": ["IPTS-68", "multiple measurements exist", "uncertainty (reasons unknown)"],
+    "exclusion": "Measured pressures and five determinations near 298 K, at different pressures. Generic method imprecision is accompanied by a system-specific uncertainty warning. A corrected Henry fugacity at solvent vapor pressure differs from a concentration measured against a fixed partial pressure. No audited conversion or independent parameter source was established."
+  }
+]

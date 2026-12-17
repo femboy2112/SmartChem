@@ -1,0 +1,17 @@
+OOM-safe suite runner
+  interpreter : /workspace/venv/bin/python
+  files       : 11 (0 heavy solo, 11 chunked @ 4)
+  logs + xml  : /workspace/scratch/water-suite
+
+[batch   1] test_condensation_water.py +3 more       ok    82 passed in 43.53s
+[batch   2] test_poor_man_etherification_recognizer.py +3 more ok    46 passed in 1006.79s (0:16:46)
+[batch   3] test_issue_126_forged_center.py +2 more  ok    47 passed in 23.28s
+
+=== aggregate (from junit xml) ===
+  collected : 175
+  passed    : 175
+  failed    : 0
+  errors    : 0
+  skipped   : 0
+
+SUITE GREEN. logs in /workspace/scratch/water-suite

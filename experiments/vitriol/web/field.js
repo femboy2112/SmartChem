@@ -156,7 +156,7 @@ function schedule() {
     Object.assign(count, {type: 'number', min: 1, max: 24, required: true, value: stage.steps});
     count.setAttribute('aria-label', `Stage ${i+1} steps`);
     count.oninput = () => {
-      stage.steps = Number(count.value);
+      stage.steps = inputValue(count);
       budget();
       edit();
     };
@@ -218,11 +218,32 @@ function setDraft(s) {
   tools();
 }
 
+// Reject input that would silently change to a different decimal when
+// serialized for the worker. Equivalent trailing zeroes and exponents pass.
+function decimal(token) {
+  const match = /^([+-]?)([0-9]*)(?:[.]([0-9]*))?(?:e([+-]?[0-9]+))?$/i.exec(token);
+  if (!match || !(match[2] || match[3])) return null;
+  const digits = (match[2]+(match[3] || '')).replace(/^0+/, '');
+  if (!digits) return '0';
+  const tail = digits.replace(/0+$/, '');
+  const power = Number(match[4] || 0) - (match[3]?.length || 0) + digits.length - tail.length;
+  return (match[1] === '-' ? '-' : '') + tail + 'e' + power;
+}
+function exactNumber(text) {
+  if (text.length > 128) return null;
+  const n = Number(text);
+  return Number.isFinite(n) && decimal(text) === decimal(String(n)) ? n : null;
+}
+function inputValue(element) {
+  const n = exactNumber(element.value);
+  element.setCustomValidity(n === null ? 'Enter a finite number that round-trips without decimal changes.' : '');
+  return n;
+}
+
 function valid(ids) {
   for (const el of ids) {
-    el.setCustomValidity('');
-    if (el.type === 'number' && el.value && Number(el.value) < 1e-8 &&
-        /[1-9]/.test(el.value.split(/[eE]/)[0])) {
+    const n = inputValue(el);
+    if (n !== null && n > 0 && n < 1e-8) {
       el.setCustomValidity('The smallest supported nonzero value is 1e-8.');
     }
     if (!el.checkValidity()) {
@@ -247,7 +268,7 @@ function edit() {
 for (const [id, key] of Object.entries({volume:'cell_volume_L', dt:'dt_s',
   kf:'forward_s', kr:'reverse_s', kd:'dissolution_s'})) {
   $(id).oninput = () => {
-    draft[key] = Number($(id).value);
+    draft[key] = inputValue($(id));
     edit();
   };
 }
@@ -256,13 +277,13 @@ for (const id of ['scheme', 'model']) $(id).onchange = () => {
   edit();
 };
 for (const [id, species] of [['ga','A'], ['gb','B']]) $(id).oninput = () => {
-  draft.conductance_L_s[species] = Number($(id).value);
+  draft.conductance_L_s[species] = inputValue($(id));
   if (!isTracer(draft)) draft.conductance_L_s.B = draft.conductance_L_s.A;
   edit();
 };
 
 $('clear-grid').onclick = () => {
-  if (!valid([$('nx'), $('ny')])) return;
+  if (!valid(all('#inputs input[type=number]:not(#stages input)'))) return;
   const nx = Number($('nx').value), ny = Number($('ny').value);
   if (nx * ny > 36) return message('Use at most 36 cells in total.', true);
   const zeros = () => Array(nx * ny).fill(0);

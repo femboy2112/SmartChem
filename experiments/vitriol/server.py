@@ -1,0 +1,189 @@
+"""Loopback-only workbench, with bounded static routes and supervised local jobs."""
+
+from __future__ import annotations
+
+import json
+import os
+import select
+import socket
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from .core import LIMIT
+
+WEB = Path(__file__).parent / "web"
+ASSETS = {
+    "/": ("index.html", "text/html"),
+    "/favicon.ico": ("favicon.svg", "image/svg+xml"),
+    "/app.js": ("app.js", "text/javascript"),
+    "/style.css": ("style.css", "text/css"),
+}
+TIMEOUT = 60
+
+
+def execute(operation, raw=b"", *, pin=None, cancelled=lambda: False):
+    cmd = [sys.executable, "-m", "experiments.vitriol.worker", operation]
+    if pin is not None:
+        cmd.append(pin)
+    env = dict(
+        os.environ, OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", OMP_NUM_THREADS="1"
+    )
+    deadline = time.monotonic() + TIMEOUT
+    # With a pipe, a timeout can leave a partial stdin write. A bounded,
+    # anonymous file makes the complete request available before process start.
+    with tempfile.TemporaryFile() as stream:
+        stream.write(raw)
+        stream.seek(0)
+        return _supervise(cmd, stream, env, deadline, cancelled)
+
+
+def _supervise(cmd, stream, env, deadline, cancelled):
+    with subprocess.Popen(cmd, stdin=stream, stdout=subprocess.PIPE, env=env) as job:
+        try:
+            while True:
+                if cancelled():
+                    raise InterruptedError("computation cancelled")
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("time budget exhausted, incomplete")
+                try:
+                    output, _ = job.communicate(timeout=0.1)
+                    break
+                except subprocess.TimeoutExpired:
+                    continue
+        finally:
+            if job.poll() is None:
+                job.kill()
+                job.wait()
+    if job.returncode == 2 and output:
+        raise ValueError(json.loads(output)["error"])
+    if job.returncode or not output or len(output) > LIMIT:
+        raise RuntimeError("worker failed or exhausted its budget, incomplete")
+    return output
+
+
+class LabServer(ThreadingHTTPServer):
+    """Cap live socket handlers as well as expensive child processes."""
+
+    def __init__(self, port):
+        self.slots = threading.BoundedSemaphore(8)
+        self.jobs = threading.BoundedSemaphore(1)
+        super().__init__(("127.0.0.1", port), Handler)
+
+    def process_request(self, request, client_address):
+        if not self.slots.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        try:
+            request.settimeout(5)
+            super().process_request(request, client_address)
+        except BaseException:
+            self.slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.slots.release()
+
+
+class Handler(BaseHTTPRequestHandler):
+    def _reply(self, status, data, mime="application/json"):
+        self.send_response(status)
+        self.send_header("Content-Type", mime + "; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; "
+            "object-src 'none'; form-action 'none'",
+        )
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _error(self, status, message):
+        self._reply(status, json.dumps({"error": message}).encode("ascii"))
+
+    def _allowed(self):
+        host = self.headers.get("Host")
+        port = self.server.server_port
+        return (
+            len(self.headers.get_all("Host", [])) == 1
+            and host in (f"127.0.0.1:{port}", f"localhost:{port}")
+            and all(
+                origin == f"http://{host}"
+                for origin in self.headers.get_all("Origin", [])
+            )
+            and self.headers.get("Sec-Fetch-Site") in (None, "none", "same-origin")
+        )
+
+    def _gone(self):
+        return bool(
+            select.select([self.connection], [], [], 0)[0]
+            and not self.connection.recv(1, socket.MSG_PEEK)
+        )
+
+    def _job(self, operation, data=b""):
+        if not self.server.jobs.acquire(timeout=0.5):
+            return self._error(429, "A computation is already in progress.")
+        try:
+            self._reply(200, execute(operation, data, cancelled=self._gone))
+        except (InterruptedError, ConnectionError):
+            return
+        except ValueError as exc:
+            self._error(422, str(exc))
+        except (TimeoutError, RuntimeError) as exc:
+            self._error(503, str(exc))
+        finally:
+            self.server.jobs.release()
+
+    def do_GET(self):
+        if not self._allowed():
+            return self._error(403, "Local requests only.")
+        if self.path in ASSETS:
+            name, mime = ASSETS[self.path]
+            return self._reply(200, (WEB / name).read_bytes(), mime)
+        if self.path in ("/api/demos", "/api/graph"):
+            return self._job(self.path.split("/")[-1])
+        return self._error(404, "Unknown resource.")
+
+    def do_POST(self):
+        if not self._allowed() or self.headers.get("X-Vitriol") != "1":
+            return self._error(403, "Local application requests only.")
+        if self.path not in ("/api/run", "/api/replay"):
+            return self._error(404, "Unknown operation.")
+        if self.headers.get_content_type() != "application/json":
+            return self._error(415, "JSON required.")
+        sizes = self.headers.get_all("Content-Length", [])
+        if (
+            "Transfer-Encoding" in self.headers
+            or len(sizes) != 1
+            or len(sizes[0]) > 7
+            or not sizes[0].isascii()
+            or not sizes[0].isdecimal()
+            or int(sizes[0]) > LIMIT
+        ):
+            return self._error(413, "Provide a body of at most one MiB.")
+        size = int(sizes[0])
+        body = self.rfile.read(size)
+        if len(body) != size:
+            return self._error(400, "Incomplete request.")
+        return self._job(self.path.split("/")[-1], body)
+
+
+def serve(port):
+    with LabServer(port) as server:
+        print(
+            f"SmartChem research workbench at http://127.0.0.1:{server.server_port}/",
+            flush=True,
+        )
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass

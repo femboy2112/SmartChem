@@ -1,30 +1,30 @@
 {
   "files_sha256": {
     "0001.json": "146658e47efcdf4d613502b605c6c13bf261f052f4bc572fc0728ff45daeb152",
-    "checkpoint.json": "8299aafef4af0bacde98700ff3f9819f23e968632752436ca8b7da0382824e24",
-    "prefix-0000.json": "7d0c99ca77f6954e264f2d1b7138928771c3bb608cdea19109fb31da8d9768c5",
-    "prefix-0001.json": "8299aafef4af0bacde98700ff3f9819f23e968632752436ca8b7da0382824e24"
+    "checkpoint.json": "bdc4ca8650f20379e9bef47a3ce35990654286b5b98276b5ac4be7551e2d82f2",
+    "prefix-0000.json": "29a852bd5b1dd1c6a81c7e886df19a1cc3209df3ca904182e082ea93e76e4b1f",
+    "prefix-0001.json": "bdc4ca8650f20379e9bef47a3ce35990654286b5b98276b5ac4be7551e2d82f2"
   },
   "fresh": {
     "allocated_bytes": 40960,
     "bytes": 29017,
-    "coordinator_peak_KiB": 86136,
-    "recover_coordinator_cpu_s": 0.0712689999999998,
-    "recover_ns": 4662288958,
-    "recover_workers_cpu_s": 2.625949,
-    "resume_coordinator_cpu_s": 0.06866300000000014,
-    "resume_ns": 203567488,
+    "coordinator_peak_KiB": 86508,
+    "recover_coordinator_cpu_s": 0.10435200000000022,
+    "recover_ns": 3044041833,
+    "recover_workers_cpu_s": 2.717823,
+    "resume_coordinator_cpu_s": 0.08756199999999992,
+    "resume_ns": 93050655,
     "resume_workers_cpu_s": 0.0,
-    "start_coordinator_cpu_s": 0.13114899999999996,
-    "start_ns": 7534807960,
-    "start_workers_cpu_s": 3.1596949999999997,
-    "worker_peak_KiB": 88648,
+    "start_coordinator_cpu_s": 0.10018600000000011,
+    "start_ns": 3281038449,
+    "start_workers_cpu_s": 3.065276,
+    "worker_peak_KiB": 88796,
     "workers": [
       "run",
       "replay"
     ]
   },
-  "fresh_process_ns": 14389029214,
+  "fresh_process_ns": 7458619819,
   "linux": "6.18.64",
   "machine": "x86_64",
   "plan": {
@@ -79,14 +79,14 @@
       }
     ]
   },
-  "revision": "f60d2554651db761ab4172f147a48c30697fcdf7",
+  "revision": "d52b6b3a48a5b101d2e78ab4557be5aa80b6268b",
   "state": {
     "complete": true,
     "completed": 1,
     "members": [
       "146658e47efcdf4d613502b605c6c13bf261f052f4bc572fc0728ff45daeb152"
     ],
-    "pin": "3dd963ba2a8a05586612c5bcabd5aa512b43a32d7f29076ecefda34f4dfeb871",
+    "pin": "6608a5f1958fe47a633e2249f19b6eeaad5eeba51608d89826d80e84b172a215",
     "plan_sha256": "80637cb76b1e51f54c75950d079d99a8aad1fefb2f14ed316cee0c4c74aa60be",
     "runtime": {
       "numpy": "2.5.5",
@@ -98,7 +98,7 @@
     "source_sha256": "95a9197084c16e9bb5a4f2f18467c5780aa53d98bc798abc3c1369b295caf784",
     "total": 1,
     "worker_sha256": {
-      "ensemble.py": "ec57718f506deee62508bcaffd38d9dee23dcb0639463c85ef1cac6741885067",
+      "ensemble.py": "c3054119fe73c4681c9c2e80ececd2dbf65daf5871f60a375824c35b13220c7d",
       "journal.py": "6379f5e448c920263a33b4a96f0dad331dc4b65f36270bcf93e560255ee43d1c",
       "server.py": "6ef2356f9f0ed104e23ae800bf7ff21207b0d1c13e3bd15f7a90b93659bb39a1",
       "worker.py": "b62300b9d24ae7fc4c297ec3d49ff2bcf268950bce03b56d0040e24438888310"
@@ -113,17 +113,17 @@
     {
       "allocated_bytes": 40960,
       "bytes": 29017,
-      "coordinator_peak_KiB": 86212,
-      "recover_coordinator_cpu_s": 0.1214179999999998,
-      "recover_ns": 3473231147,
-      "recover_workers_cpu_s": 2.6912249999999993,
-      "resume_coordinator_cpu_s": 0.08856599999999992,
-      "resume_ns": 108263682,
+      "coordinator_peak_KiB": 86504,
+      "recover_coordinator_cpu_s": 0.08641600000000005,
+      "recover_ns": 1948060220,
+      "recover_workers_cpu_s": 1.8600380000000003,
+      "resume_coordinator_cpu_s": 0.09384199999999998,
+      "resume_ns": 97831931,
       "resume_workers_cpu_s": 0.0,
-      "start_coordinator_cpu_s": 0.12697700000000012,
-      "start_ns": 5504123753,
-      "start_workers_cpu_s": 2.795828,
-      "worker_peak_KiB": 88928,
+      "start_coordinator_cpu_s": 0.095669,
+      "start_ns": 2833661515,
+      "start_workers_cpu_s": 2.712346,
+      "worker_peak_KiB": 88800,
       "workers": [
         "run",
         "replay"
@@ -132,17 +132,17 @@
     {
       "allocated_bytes": 40960,
       "bytes": 29017,
-      "coordinator_peak_KiB": 86212,
-      "recover_coordinator_cpu_s": 0.09331299999999998,
-      "recover_ns": 2264375379,
-      "recover_workers_cpu_s": 1.8184159999999991,
-      "resume_coordinator_cpu_s": 0.08818300000000012,
-      "resume_ns": 145951479,
+      "coordinator_peak_KiB": 86504,
+      "recover_coordinator_cpu_s": 0.08567799999999992,
+      "recover_ns": 3479125110,
+      "recover_workers_cpu_s": 2.630851999999999,
+      "resume_coordinator_cpu_s": 0.07745600000000019,
+      "resume_ns": 96970583,
       "resume_workers_cpu_s": 0.0,
-      "start_coordinator_cpu_s": 0.09999100000000016,
-      "start_ns": 4375637241,
-      "start_workers_cpu_s": 2.699313,
-      "worker_peak_KiB": 89536,
+      "start_coordinator_cpu_s": 0.08322899999999978,
+      "start_ns": 1850758870,
+      "start_workers_cpu_s": 1.5911719999999994,
+      "worker_peak_KiB": 89024,
       "workers": [
         "run",
         "replay"
@@ -151,17 +151,17 @@
     {
       "allocated_bytes": 40960,
       "bytes": 29017,
-      "coordinator_peak_KiB": 86212,
-      "recover_coordinator_cpu_s": 0.08645500000000017,
-      "recover_ns": 3740794015,
-      "recover_workers_cpu_s": 2.8612470000000005,
-      "resume_coordinator_cpu_s": 0.09031100000000003,
-      "resume_ns": 109460473,
+      "coordinator_peak_KiB": 86632,
+      "recover_coordinator_cpu_s": 0.057916999999999996,
+      "recover_ns": 2001561815,
+      "recover_workers_cpu_s": 1.585654,
+      "resume_coordinator_cpu_s": 0.058546999999999905,
+      "resume_ns": 60649877,
       "resume_workers_cpu_s": 0.0,
-      "start_coordinator_cpu_s": 0.09473399999999987,
-      "start_ns": 3129135666,
-      "start_workers_cpu_s": 2.517722000000001,
-      "worker_peak_KiB": 89536,
+      "start_coordinator_cpu_s": 0.0827420000000001,
+      "start_ns": 3550449174,
+      "start_workers_cpu_s": 1.7967040000000019,
+      "worker_peak_KiB": 89024,
       "workers": [
         "run",
         "replay"
@@ -170,17 +170,17 @@
     {
       "allocated_bytes": 40960,
       "bytes": 29017,
-      "coordinator_peak_KiB": 86340,
-      "recover_coordinator_cpu_s": 0.09807100000000002,
-      "recover_ns": 3851060781,
-      "recover_workers_cpu_s": 2.7292950000000005,
-      "resume_coordinator_cpu_s": 0.08007400000000064,
-      "resume_ns": 136240606,
+      "coordinator_peak_KiB": 86632,
+      "recover_coordinator_cpu_s": 0.05876799999999993,
+      "recover_ns": 1976200382,
+      "recover_workers_cpu_s": 1.5861079999999994,
+      "resume_coordinator_cpu_s": 0.05230800000000024,
+      "resume_ns": 55363633,
       "resume_workers_cpu_s": 0.0,
-      "start_coordinator_cpu_s": 0.08894999999999986,
-      "start_ns": 3411020407,
-      "start_workers_cpu_s": 2.6568219999999982,
-      "worker_peak_KiB": 89536,
+      "start_coordinator_cpu_s": 0.07981900000000008,
+      "start_ns": 4655843414,
+      "start_workers_cpu_s": 2.1821459999999995,
+      "worker_peak_KiB": 89024,
       "workers": [
         "run",
         "replay"
@@ -189,24 +189,24 @@
     {
       "allocated_bytes": 40960,
       "bytes": 29017,
-      "coordinator_peak_KiB": 88132,
-      "recover_coordinator_cpu_s": 0.10291600000000001,
-      "recover_ns": 7155038433,
-      "recover_workers_cpu_s": 2.705722000000005,
-      "resume_coordinator_cpu_s": 0.08678099999999977,
-      "resume_ns": 208099640,
+      "coordinator_peak_KiB": 88552,
+      "recover_coordinator_cpu_s": 0.05996699999999988,
+      "recover_ns": 2213676159,
+      "recover_workers_cpu_s": 1.7510340000000006,
+      "resume_coordinator_cpu_s": 0.05952499999999983,
+      "resume_ns": 91266336,
       "resume_workers_cpu_s": 0.0,
-      "start_coordinator_cpu_s": 0.09776099999999976,
-      "start_ns": 3562106229,
-      "start_workers_cpu_s": 2.4539909999999985,
-      "worker_peak_KiB": 89536,
+      "start_coordinator_cpu_s": 0.07214599999999982,
+      "start_ns": 2181275147,
+      "start_workers_cpu_s": 1.6729669999999999,
+      "worker_peak_KiB": 89096,
       "workers": [
         "run",
         "replay"
       ]
     }
   ],
-  "warm_process_ns": 42788922638,
+  "warm_process_ns": 28393462568,
   "warm_summary": {
     "allocated_bytes": {
       "median": 40960,
@@ -217,48 +217,48 @@
       "p95": 29017
     },
     "coordinator_peak_KiB": {
-      "median": 86212,
-      "p95": 88132
+      "median": 86632,
+      "p95": 88552
     },
     "recover_coordinator_cpu_s": {
-      "median": 0.09807100000000002,
-      "p95": 0.1214179999999998
+      "median": 0.05996699999999988,
+      "p95": 0.08641600000000005
     },
     "recover_ns": {
-      "median": 3740794015,
-      "p95": 7155038433
+      "median": 2001561815,
+      "p95": 3479125110
     },
     "recover_workers_cpu_s": {
-      "median": 2.705722000000005,
-      "p95": 2.8612470000000005
+      "median": 1.7510340000000006,
+      "p95": 2.630851999999999
     },
     "resume_coordinator_cpu_s": {
-      "median": 0.08818300000000012,
-      "p95": 0.09031100000000003
+      "median": 0.05952499999999983,
+      "p95": 0.09384199999999998
     },
     "resume_ns": {
-      "median": 136240606,
-      "p95": 208099640
+      "median": 91266336,
+      "p95": 97831931
     },
     "resume_workers_cpu_s": {
       "median": 0.0,
       "p95": 0.0
     },
     "start_coordinator_cpu_s": {
-      "median": 0.09776099999999976,
-      "p95": 0.12697700000000012
+      "median": 0.0827420000000001,
+      "p95": 0.095669
     },
     "start_ns": {
-      "median": 3562106229,
-      "p95": 5504123753
+      "median": 2833661515,
+      "p95": 4655843414
     },
     "start_workers_cpu_s": {
-      "median": 2.6568219999999982,
-      "p95": 2.795828
+      "median": 1.7967040000000019,
+      "p95": 2.712346
     },
     "worker_peak_KiB": {
-      "median": 89536,
-      "p95": 89536
+      "median": 89024,
+      "p95": 89096
     }
   }
 }

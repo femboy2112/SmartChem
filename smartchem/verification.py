@@ -1276,7 +1276,8 @@ class EnumerationCache:
     Bounds (§4): at most ``max_transforms`` retained transforms in total and ``max_entries`` entries; an output
     heavier than ``max_entry_transforms`` is returned but never retained.  0.9.5 S16 (Wave C3 C3-F3) adds the bound
     that means memory: at most ``max_retained_size`` units of :func:`retained_size` in total, and an output over
-    ``max_entry_size`` is never retained.  The shape/centre reduction is NOT cached (it stays textually inside the
+    ``max_entry_size`` is never retained. A caller can also cap the number of work-closure nodes per retained entry.
+    The shape/centre reduction is NOT cached (it stays textually inside the
     D29.1 check, so source-level mutants of it still act on live code).  Disabled, the cache computes every call and
     stores nothing.  :meth:`clear` bumps a generation: a value computed before a clear is never stored after it
     (C3-F4 -- a patch-then-clear must not be undone by an enumeration that was already in flight).
@@ -1284,7 +1285,8 @@ class EnumerationCache:
 
     def __init__(self, *, max_transforms: int = 65_536, max_entries: int = 512,
                  max_entry_transforms: int = 8_192, max_retained_size: int = _ENUM_CACHE_MAX_SIZE,
-                 max_entry_size: int = _ENUM_CACHE_MAX_ENTRY_SIZE) -> None:
+                 max_entry_size: int = _ENUM_CACHE_MAX_ENTRY_SIZE,
+                 max_entry_work_nodes: int | None = None) -> None:
         for name, value in (("max_transforms", max_transforms), ("max_entries", max_entries),
                             ("max_entry_transforms", max_entry_transforms), ("max_retained_size", max_retained_size),
                             ("max_entry_size", max_entry_size)):
@@ -1296,15 +1298,20 @@ class EnumerationCache:
         if max_entry_size > max_retained_size:
             raise ValueError("EnumerationCache.max_entry_size cannot exceed max_retained_size (such an entry could "
                              "never be retained within the total bound); refused")
+        if max_entry_work_nodes is not None and (
+            type(max_entry_work_nodes) is not int or max_entry_work_nodes <= 0
+        ):
+            raise ValueError("EnumerationCache.max_entry_work_nodes must be a positive int or None")
         self.max_transforms = max_transforms
         self.max_entries = max_entries
         self.max_entry_transforms = max_entry_transforms
         self.max_retained_size = max_retained_size
         self.max_entry_size = max_entry_size
+        self.max_entry_work_nodes = max_entry_work_nodes
         self._lock = threading.Lock()
         self._entries: "OrderedDict[object, tuple[tuple, bool]]" = OrderedDict()
         # S16: key -> (the enumeration's closure of charged nodes, retained size), beside the value, never inside it
-        self._meta: "dict[object, tuple[int, int]]" = {}
+        self._meta: "dict[object, tuple[dict[object, int], int]]" = {}
         self._weight = 0
         self._size = 0
         self._hits = 0
@@ -1345,6 +1352,8 @@ class EnumerationCache:
         def store(value, closure):
             weight = len(value[0])
             if not enabled or weight > self.max_entry_transforms:
+                return
+            if self.max_entry_work_nodes is not None and len(closure) > self.max_entry_work_nodes:
                 return
             size = retained_size(value[0])
             if size > self.max_entry_size:

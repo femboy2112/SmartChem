@@ -105,6 +105,7 @@ from ..transform_provider import (
     assert_registry_supports_use,
     search_algebra_digest,
 )
+from .event_cache import EventExpansionCache
 from .routes import _conditions_for, _ident, _refuse_charged_target
 from .step import ExperimentRoute, ExperimentStep
 
@@ -355,6 +356,7 @@ def search_event_routes(
     coproduct_match_budget: int = 10_000,
     registry: TransformProviderRegistry = DEFAULT_TRANSFORM_REGISTRY,
     coproduct_producers: tuple[CoproductProducer, ...] = DEFAULT_COPRODUCT_PRODUCERS,
+    expansion_cache: EventExpansionCache | None = None,
 ) -> EventRouteSearchResult:
     """Bounded typed-event retrosynthesis: find routes to ``target`` that interleave rank-descending SCISSION
     events with up to ``lateral_hops`` rank-flat CONNECTED_LATERAL hops and up to ``max_coproduct_events``
@@ -377,9 +379,14 @@ def search_event_routes(
     search, so caller order cannot change routes, truncation or digests.  Every producer shares the ONE per-route
     ``max_coproduct_events`` budget and ``coproduct_match_budget``, so the termination measure is unchanged.  A
     non-default producer set is folded into the grammar digest; the default set leaves it byte-identical.
+
+    An explicit research ``expansion_cache`` reuses raw immutable built-in producer results by literal inputs.
+    Every branch, route witness and logical receipt counter is still reconstructed by the search.
     """
     if type(target) is not Molecule:
         raise TypeError("target must be a Molecule")
+    if expansion_cache is not None and type(expansion_cache) is not EventExpansionCache:
+        raise TypeError("expansion_cache must be an EventExpansionCache or None")
     if type(coproduct_producers) is not tuple:
         raise TypeError("coproduct_producers must be a tuple of built-in CoproductProducer objects")
     for producer in coproduct_producers:
@@ -454,6 +461,39 @@ def search_event_routes(
     coproduct_events_considered = 0
     candidates_emitted = 0
 
+    # Only the audited default registry and literal material tuples are admitted here. Custom providers
+    # need independent purity and authority contracts before their results can be shared across requests.
+    scission_cacheable = (expansion_cache is not None and registry is DEFAULT_TRANSFORM_REGISTRY
+                          and type(reagents) is tuple and all(type(m) is Molecule for m in reagents))
+    scission_context = registry.digest if scission_cacheable else None
+
+    def enumerate_scissions(t: Molecule):
+        if scission_cacheable:
+            return expansion_cache._reuse(
+                ("scission", scission_context, t, reagents, cut_budget), (t, *reagents),
+                lambda: registry.enumerate(t, reagents, budget=cut_budget),
+            )
+        return registry.enumerate(t, reagents, budget=cut_budget)
+
+    def enumerate_lateral(family: _SigmatropicFamily, t: Molecule):
+        if expansion_cache is not None and any(family is known for known in LATERAL_FAMILIES):
+            return expansion_cache._reuse(
+                ("lateral", guarded_isomer_edges, family, t, lateral_match_budget), (t,),
+                lambda: guarded_isomer_edges(family, t, budget=lateral_match_budget),
+            )
+        return guarded_isomer_edges(family, t, budget=lateral_match_budget)
+
+    def enumerate_coproduct(producer: CoproductProducer, t: Molecule):
+        def compute():
+            enum = producer.enumerate(t, budget=coproduct_match_budget)
+            return enum.edges, enum.exhaustive
+
+        if expansion_cache is not None:
+            return expansion_cache._reuse(
+                ("coproduct", producer, t, coproduct_match_budget), (t,), compute,
+            )
+        return compute()
+
     def _branch(step: ExperimentStep, t: Molecule, depth: int, hops_left: int, cop_left: int,
                 ancestors: frozenset[str]):
         """Yield every completed route that ends in ``step`` (which makes ``t``), recursing linearly to make a
@@ -492,7 +532,7 @@ def search_event_routes(
         expansions_attempted += 1
         _refuse_charged_target(t)   # neutral-only search: a charged species is a model-boundary refusal
         # -- SCISSION events (the inherited W1 rank-descending grammar; atom_count strictly drops) --
-        cleavages, complete = registry.enumerate(t, reagents, budget=cut_budget)
+        cleavages, complete = enumerate_scissions(t)
         if not complete:
             incomplete_expansions += 1
         for et in cleavages:
@@ -503,7 +543,7 @@ def search_event_routes(
         # -- CONNECTED_LATERAL events (rank-flat; atom_count equal, consume one hop) --
         if hops_left > 0:
             for family in lateral_families:
-                edges, fam_complete = guarded_isomer_edges(family, t, budget=lateral_match_budget)
+                edges, fam_complete = enumerate_lateral(family, t)
                 if not fam_complete:
                     lateral_match_truncated += 1
                 for edge in edges:
@@ -526,7 +566,7 @@ def search_event_routes(
             # family would skip reading its flag.
             found_successor = False
             for family in lateral_families:
-                edges, fam_complete = guarded_isomer_edges(family, t, budget=lateral_match_budget)
+                edges, fam_complete = enumerate_lateral(family, t)
                 if not fam_complete:
                     lateral_match_truncated += 1
                 if edges:
@@ -541,10 +581,10 @@ def search_event_routes(
         # cop_left budget, so the loop never loosens the termination measure -- it only widens the fan-out per node.
         if cop_left > 0:
             for producer in coproduct_producers:
-                enum = producer.enumerate(t, budget=coproduct_match_budget)
-                if not enum.exhaustive:
+                edges, exhaustive = enumerate_coproduct(producer, t)
+                if not exhaustive:
                     coproduct_match_truncated += 1    # a truncated candidate-site scan cannot feed a COMPLETE receipt
-                for edge in enum.edges:
+                for edge in edges:
                     coproduct_events_considered += 1
                     step = ExperimentStep.from_transform(edge, envelope=None)
                     yield from _branch(step, t, depth, hops_left, cop_left - 1, ancestors)
@@ -556,10 +596,10 @@ def search_event_routes(
             # honesty must not rest on the unasserted accident that a cut scan happened to return no edges.
             found_coproduct_successor = False
             for producer in coproduct_producers:
-                enum = producer.enumerate(t, budget=coproduct_match_budget)
-                if not enum.exhaustive:
+                edges, exhaustive = enumerate_coproduct(producer, t)
+                if not exhaustive:
                     coproduct_match_truncated += 1
-                if enum.edges:
+                if edges:
                     found_coproduct_successor = True
             if found_coproduct_successor:
                 coproduct_events_truncated += 1

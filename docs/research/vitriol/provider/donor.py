@@ -1,4 +1,4 @@
-"""Read-only residual audit against the four git objects named in the charter."""
+"""Read-only residual audit against the five git objects named in the charter."""
 from __future__ import annotations
 
 import ast

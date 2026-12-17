@@ -16,3 +16,11 @@ Compare the computed history against exact-rational Taylor enclosures of the uns
 4. Refuse negative feeds, nonlinear reactions, charge, changed slot identity, temperature or volume, malformed numbers, ill-shaped budgets, invalid amplification assumptions, and excessive schedules. Recheck #188 controls and independent Green regressions.
 
 Retain failures and distinguish invalid input, failed ledger review, exhausted budgets and model exclusions. No tuning on these outcomes to support a stronger claim.
+
+## Additional hostile controls after the first nine tests passed
+
+These are new regressions. They do not replace the original comparisons or thresholds. Freeze before measuring the following cases.
+
+- **Terminal masking.** Use the open stage of control 1 alone for two one-second gaps and then replace all channels with independent 8 L/s exchanges against 0.25 mol/L reservoirs for one second, keeping both unit cells. Retain control 1's tolerances but allow just one Strang step per gap. Require the terminal frame ratio at most one, an intermediate ratio above one and no accepted trajectory.
+- **Recentering.** Starting empty, apply 0.1 and then 0.2 mol/s to a single slot for one second each. Check that the exact sum of represented inputs differs from the recentered binary64 value and at least that much numerical error is reported. Use control 3's contract.
+- **Source-only change.** At 0.5 per second, exchange A to B in a unit cell starting with 1 mol A for 0.5 seconds with control 3's contract. Change only the provenance string of the declared rate, retaining numerically identical values. Require rejection by replay.

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heat diffusion · SmartChem</title>
+  <link rel="icon" href="/favicon.ico" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/heat.css">
+  <script src="/heat.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><img src="/favicon.ico" alt="" width="34" height="38">SmartChem</div>
+    <nav aria-label="Laboratory">
+      <a href="/">Workbench</a>
+      <a href="/field">Spatial</a>
+      <a href="/heat" aria-current="page">Heat</a>
+    </nav>
+    <div class="actions">
+      <button id="upload" disabled>Import &amp; verify</button>
+      <input id="file" type="file" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="heading">
+    <div>
+      <p class="kicker">Independent model · Research preview</p>
+      <h1>Heat diffusion</h1>
+      <p id="scope">Synthetic thermal network. No chemical coupling or measured validation.</p>
+    </div>
+    <div class="actions">
+      <button id="restore" hidden>Restore result</button>
+      <button id="replay" disabled>Replay</button>
+      <button id="download" disabled>Download JSON</button>
+    </div>
+  </div>
+  <div id="notice" role="status" hidden></div>
+  <div id="failure" role="alert" hidden></div>
+  <div class="bench">
+    <section class="panel" id="editor" aria-label="Thermal settings">
+      <fieldset id="settings" disabled>
+        <div class="row">
+          <h2>Network</h2>
+          <button class="link" id="example">Reset example</button>
+        </div>
+        <div class="pair">
+          <label>Capacity (J/K)<input type="text" inputmode="decimal" autocomplete="off" id="capacity" required min="1" max="100" step="any"></label>
+          <label>Link (W/K)<input type="text" inputmode="decimal" autocomplete="off" id="conductance" required min=".01" max="1" step="any"></label>
+        </div>
+        <div class="pair">
+          <label>Step (s)<input type="text" inputmode="decimal" autocomplete="off" id="dt" required min=".01" max="2" step="any"></label>
+          <label><span id="selected-label">Cell 0</span> start (K)<input type="text" inputmode="decimal" autocomplete="off" id="start" required min="278.15" max="318.15" step="any"></label>
+        </div>
+        <details>
+          <summary>Grid &amp; internal faces</summary>
+          <div id="edge-controls">
+            <label>Face<select id="edge"></select></label>
+            <label>Barrier<select id="barrier">
+              <option value="open">Open</option>
+              <option value="wall">Insulating wall</option>
+              <option value="valve">Scheduled valve</option>
+            </select></label>
+          </div>
+          <div class="pair">
+            <label>Columns<input id="nx" type="text" inputmode="decimal" autocomplete="off" min="1" max="8" step="1"></label>
+            <label>Rows<input id="ny" type="text" inputmode="decimal" autocomplete="off" min="1" max="8" step="1"></label>
+          </div>
+          <p>Up to 36 cells. A new grid resets temperatures to 298.15 K and clears barriers, stages and baths.</p>
+          <button id="new-grid">Create new grid</button>
+        </details>
+        <div class="stage-bar row">
+          <h2>Schedule</h2>
+          <code id="budget"></code>
+        </div>
+        <div class="row" id="stage-tabs" aria-label="Select stage"></div>
+        <div class="row">
+          <label class="inline">Steps<input id="steps" type="text" inputmode="decimal" autocomplete="off" min="1" max="24" step="1" required></label>
+          <button class="link" id="remove-stage">Remove stage</button>
+        </div>
+        <div id="valves"></div>
+        <div class="row"><h3>Boundary baths</h3><button class="link" id="add-bath">+ Bath</button></div>
+        <p id="insulated">Exterior faces without a bath are insulated.</p>
+        <div id="baths"></div>
+      </fieldset>
+      <div class="run-actions">
+        <button id="run" class="primary" disabled>Run model</button>
+        <button id="cancel" hidden>Cancel</button>
+      </div>
+    </section>
+    <section class="panel" id="scene" aria-label="Thermal map">
+      <div class="row">
+        <h2>Cell temperatures</h2>
+        <span id="mode">Loading</span>
+      </div>
+      <p id="hint">Select a cell to inspect its history or edit its initial temperature.</p>
+      <div id="viewport">
+        <div id="cells"></div>
+      </div>
+      <div class="scale"><span>278.15 K</span><span aria-hidden="true"></span><span>318.15 K</span></div>
+      <div id="map-legend"><span>▰ Bath</span><span>━ Wall</span><span>◇ Open valve</span><span>◆ Closed valve</span></div>
+      <div id="timeline" hidden>
+        <div class="row"><strong id="event"></strong><output id="time"></output></div>
+        <div class="row scrub">
+          <button id="back" aria-label="Prior sample">←</button>
+          <input id="frame" type="range" min="0" value="0" aria-label="Recorded sample">
+          <button id="next" aria-label="Next sample">→</button>
+        </div>
+        <div class="row"><p id="position"></p><p>Both sides of every switch</p></div>
+      </div>
+    </section>
+    <aside class="panel" id="history" aria-label="Selected histories">
+      <div class="row"><h2 id="probe">Cell 0</h2><output id="reading"></output></div>
+      <p id="energy"></p>
+      <div id="traces" hidden>
+        <div id="temperatures"></div>
+        <label for="channel">Signed heat per interval</label>
+        <select id="channel"></select>
+        <div class="row" id="flows"><output id="transfer"></output><output id="power"></output></div>
+        <div id="heats"></div>
+        <p id="sign"></p>
+        <p>Horizontal axis shows sample number. Select a mark to move the timeline.</p>
+        <details>
+          <summary>Sample values</summary>
+          <div class="scroll"><table>
+            <thead><tr><th>Sample</th><th>K</th><th>J</th><th>W</th></tr></thead>
+            <tbody id="samples"></tbody>
+          </table></div>
+        </details>
+      </div>
+      <p id="draft-note">Run this draft to calculate heat and temperature histories.</p>
+    </aside>
+    <section class="panel" id="audit" hidden aria-label="Thermal verification">
+      <div class="row"><h2>Energy balances</h2><code id="evidence"></code></div>
+      <p>Positive external heat enters the cells. Residual equals energy change minus external heat.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Stage</th><th>Change (J)</th><th>External (J)</th><th>Residual (J)</th><th>Tolerance (J)</th></tr></thead>
+        <tbody id="balances"></tbody>
+      </table></div>
+      <div class="pair">
+        <div><h4>Largest cell residual</h4><output id="residual"></output></div>
+        <div><h4>Spectral discrepancy</h4><output id="estimate"></output></div>
+      </div>
+      <p>Numerical comparison at recorded samples only. Parameter uncertainty is unknown.</p>
+      <details id="receipt-panel">
+        <summary>Source &amp; verification pins</summary>
+        <h4>Record SHA-256</h4><code id="record-pin"></code>
+        <h4>Source SHA-256</h4><code id="source-pin"></code>
+        <p>Compare a separately retained record pin to detect replacement of a complete experiment.</p>
+        <pre id="receipt"></pre>
+      </details>
+    </section>
+  </div>
+</main>
+<footer>SmartChem · Local simulation only · <a href="/field">Return to spatial laboratory</a></footer>
+</body>
+</html>

@@ -46,3 +46,11 @@ python -m experiments.vitriol.e2e --out browser-check
 
 A changed source tree can change the record pin. Never reuse these hashes
 to certify a later installation.
+
+## Second review
+
+On the first workbench version the conservation table put total implicit-reservoir change alongside integrated external flux. With a vent and two steps in the first demo, raw O was −0.017649864 mol and external O was −0.000419650 mol. Adding the columns counts vented O twice. The residual O, approximately −0.017230214 mol, agreed with half the H change in this control. The [three red controls](review/solvent-red.txt) require explicit separation of the initial projection, later change minus flux and explicit water. This subtraction includes numerical residuals. Charge remains a separate approximation.
+
+Another control put 5 × 10⁻³²⁴ mol HAc in 2 L while compartment B contained bulk carbon. At t = 0 both A/HAc and A/Ac⁻ were zero. [Four red input cases](review/solvent-trace-red.txt) now fail closed. The input screen refuses a positive amount at or below twice the solver's absolute tolerance in mol. The earlier positivity test still reaches the physical kernel by constructing its simulation spec directly. Chromium can turn the input 1e-999 into zero before transmission, so the browser also checks the typed mantissa.
+
+Commit `17976c714efafeb038b03b473e371946cf9554d4` passed the [58 workbench tests](review/solvent-final.txt) on Python 3.12 with zero skips. Reproduce with `python -m pytest -q experiments/sandbox_foundation/tests/test_vitriol_*.py`. The [browser rerun](review/e2e-review.json) from the isolated checkout at `d055b1f6fc339bc5bf6f6c93c3d361b7905a48b0` includes the updated marked carrier. It used the same editable development environment as the earlier fresh install. The probe now checks the solvent disclosure and confirms that 1e-999 blocks submission while explicit zero remains valid. [HTTP log](review/e2e-review.txt) · [Workbench](review/workbench.png) · [Formal graph](review/graph.png) · [Mobile](review/mobile.png).

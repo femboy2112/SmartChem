@@ -13,7 +13,7 @@ from smartchem.category import (
     _CanonicalMeter,
     _wl_colours,
 )
-from smartchem.contracts import canonical_digest
+from smartchem.contracts import canonical_digest, canonical_payload
 from smartchem.identity import MatchLayer
 from smartchem.smiles import (
     _AROMATIC,
@@ -99,6 +99,19 @@ def parse_marked_smiles(text: str) -> MarkedMolecule:
     )
 
 
+def _require_source(molecule: MarkedMolecule) -> None:
+    """Check the indexed declaration before projecting or normalizing any marks.
+
+    Frozen dataclasses can still be constructed with unrelated spelling and
+    fields. Typed comparison catches True masquerading as the integer 1.
+    """
+    if type(molecule) is not MarkedMolecule or type(molecule.source_smiles) is not str:
+        raise ValueError("a marked molecule with a source spelling is required")
+    expected = parse_marked_smiles(molecule.source_smiles)
+    if canonical_payload(molecule) != canonical_payload(expected):
+        raise ValueError("marked graph and declarations disagree with their source spelling")
+
+
 def _adjacency(size: int, bonds: frozenset[Bond]) -> list[dict[int, int]]:
     adjacent = [{} for _ in range(size)]
     for bond in bonds:
@@ -113,6 +126,7 @@ def _ring_pairs(size: int, bonds: frozenset[Bond]) -> frozenset[tuple[int, int]]
 
 def _research_bonds(molecule: MarkedMolecule) -> frozenset[Bond] | None:
     """Admit the declared resonance orbit of isolated neutral six-carbon rings."""
+    _require_source(molecule)
     size = len(molecule.atoms)
     adjacent = _adjacency(size, molecule.bonds)
     ring_pairs = _ring_pairs(size, molecule.bonds)
@@ -319,6 +333,7 @@ class LegacyProjection:
 
 def project_legacy(molecule: MarkedMolecule) -> LegacyProjection:
     """Produce a V1 migration receipt via the original parsing and identity path."""
+    _require_source(molecule)
     losses = ["configuration-resolution", "localized-bond-order-authority"]
     if molecule.tetrahedral or molecule.directions:
         losses.append("configuration-declarations")
@@ -347,7 +362,24 @@ class GraphTransport:
 
 
 def check_graph_transport(before: MarkedMolecule, after: MarkedMolecule, witness: GraphTransport) -> bool:
-    """Check conservation and exact declared local changes in this finite model."""
+    """Check source-bound element, isotope, charge and bond edits.
+
+    Configuration transport remains a separate provider obligation.
+    """
+    try:
+        _require_source(before)
+        _require_source(after)
+    except (TypeError, ValueError, RecursionError):
+        return False
+    return _check_edits(before, after, witness)
+
+
+def _check_edits(before: MarkedMolecule, after: MarkedMolecule, witness: GraphTransport) -> bool:
+    """Check edits on validated graphs or their provider-built disjoint unions."""
+    if (type(witness) is not GraphTransport or type(witness.atom_map) is not tuple
+            or type(witness.charge_shifts) is not tuple or type(witness.bond_edits) is not tuple
+            or any(type(edit) is not tuple or len(edit) != 4 for edit in witness.bond_edits)):
+        return False
     size = len(before.atoms)
     if (len(after.atoms) != size or len(witness.atom_map) != size or len(witness.charge_shifts) != size
             or any(type(i) is not int for i in witness.atom_map + witness.charge_shifts)
@@ -393,6 +425,7 @@ class MaterialLot:
     access: MaterialAccess = MaterialAccess.UNKNOWN
 
     def __post_init__(self) -> None:
+        _require_source(self.molecule)
         if type(self.count) is not int or self.count <= 0:
             raise ValueError("lot count must be a positive integer")
         if (not isinstance(self.phase, Phase) or not isinstance(self.access, MaterialAccess)

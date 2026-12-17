@@ -48,6 +48,12 @@ CASES = {
 }
 TIMED = ("tiny", "ring", "starved", "null", "cycle", "ester", "second_ester")
 MODES = ("direct", "fallback", "disabled", "reuse")
+_SCISSION = ("CC(=O)Nc1ccc(O)cc1", ("O", "CC(=O)O", "CC(=O)OC(=O)C"), ("Nc1ccc(O)cc1",))
+OVERFLOW = {
+    "both": (*_SCISSION, {"max_depth": 1}),
+    "first": (*_SCISSION, {"max_depth": 1, "max_routes": 1}),
+    "restore": (*_SCISSION, {"max_depth": 1}),
+}
 
 
 def _bytes(value):
@@ -75,11 +81,11 @@ def digest(value):
     return sha256(_bytes(_literal(value))).hexdigest()
 
 
-def _inputs(case):
+def _inputs(case, table=CASES):
     from smartchem.category import Bond, Molecule
     from smartchem.smiles import parse_smiles
 
-    target, reagents, available, controls = CASES[case]
+    target, reagents, available, controls = table[case]
     m = parse_smiles(target)
     if case == "reversed":
         n = len(m.atoms)
@@ -117,7 +123,9 @@ def _worker(mode, name):
         from smartchem.experiment.event_cache import EventExpansionCache
 
         cache = EventExpansionCache(enabled=mode == "reuse")
-    jobs = {k: _inputs(k) for k in (CASES if name == "check" else (name,))}
+    table = OVERFLOW if name == "overflow" else CASES
+    preflight = name in ("check", "overflow")
+    jobs = {k: _inputs(k, table) for k in (table if preflight else (name,))}
     setup = time.perf_counter_ns() - start
 
     def execute(case, budget):
@@ -129,7 +137,7 @@ def _worker(mode, name):
             result = search_event_routes(target, **options)
         return result, context.meter.snapshot()
 
-    if name == "check":
+    if preflight:
         controls = {}
         for case in jobs:
             observed = _contract(*execute(case, VerificationBudget.unlimited()))
@@ -145,6 +153,8 @@ def _worker(mode, name):
                 else:
                     raise ValueError(f"unpaid work in {case}")
             controls[case] = observed
+        if name == "overflow":
+            _check_overflow(controls)
         return controls
 
     wall, cpu, states, frozen = [], [], [], None
@@ -197,7 +207,17 @@ def _invoke(root, mode, case):
     return json.loads(raw)
 
 
-def experiment():
+def _check_overflow(rows):
+    both, first = rows["both"], rows["first"]
+    if (both != rows["restore"] or len(both["ordered_routes"]) != 2
+            or len(set(both["ordered_routes"])) != 2
+            or both["receipt"]["result_limit_saturated"]
+            or not first["receipt"]["result_limit_saturated"] or first["complete"]
+            or first["ordered_routes"] != both["ordered_routes"][:1]):
+        raise ValueError("overflow prefix, truncation or restoration drift")
+
+
+def experiment(*, overflow=False):
     baseline = _source(DIRECT, ("smartchem",))
     delta = _source(DONOR, DELTA)
     if set(delta) != set(DELTA):
@@ -206,12 +226,13 @@ def experiment():
         base, candidate = Path(directory) / "base", Path(directory) / "candidate"
         _export(base, baseline)
         _export(candidate, {**baseline, **delta})
-        reference = _invoke(base, "direct", "check")
+        checks = "overflow" if overflow else "check"
+        reference = _invoke(base, "direct", checks)
         for mode in MODES[1:]:
-            if reference != _invoke(candidate, mode, "check"):
+            if reference != _invoke(candidate, mode, checks):
                 raise ValueError(f"preflight comparison failed in {mode}")
         samples = {}
-        for i, case in enumerate(TIMED):
+        for i, case in enumerate(() if overflow else TIMED):
             samples[case] = {}
             for mode in (MODES if i % 2 == 0 else MODES[::-1]):
                 row = _invoke(base if mode == "direct" else candidate, mode, case)
@@ -230,7 +251,7 @@ if __name__ == "__main__":
     if len(sys.argv) == 4 and sys.argv[1] == "--worker":
         sys.path.insert(0, str(Path.cwd()))
         print(json.dumps(_worker(*sys.argv[2:]), sort_keys=True))
-    elif len(sys.argv) == 1:
-        print(json.dumps(experiment(), indent=2, sort_keys=True))
+    elif sys.argv[1:] in ([], ["--overflow"]):
+        print(json.dumps(experiment(overflow=len(sys.argv) == 2), indent=2, sort_keys=True))
     else:
-        raise SystemExit("run from a trusted checkout with no arguments")
+        raise SystemExit("run from a trusted checkout with no arguments or --overflow")

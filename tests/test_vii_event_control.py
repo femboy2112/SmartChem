@@ -65,3 +65,18 @@ def test_export_stays_inside_private_root(tmp_path):
     with pytest.raises(ValueError, match="tracked path"):
         audit._export(tmp_path, {"smartchem/../unexpected": b""})
     assert not list(tmp_path.iterdir())
+
+
+def test_overflow_requires_ordered_prefix_and_untruncated_restore():
+    both = {"receipt": {"result_limit_saturated": False}, "ordered_routes": ["a", "b"]}
+    first = {"receipt": {"result_limit_saturated": True}, "ordered_routes": ["a"], "complete": False}
+    rows = {"both": both, "first": first, "restore": both}
+    audit._check_overflow(rows)
+    for mutation in [
+        {"first": {**first, "ordered_routes": ["b"]}},
+        {"first": {**first, "complete": True}},
+        {"restore": first},
+        {"both": {**both, "ordered_routes": ["a", "a"]}, "restore": {**both, "ordered_routes": ["a", "a"]}},
+    ]:
+        with pytest.raises(ValueError):
+            audit._check_overflow({**rows, **mutation})

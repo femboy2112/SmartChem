@@ -1,0 +1,99 @@
+Original V1 at 34b9ce187df862457a31cbfc7104e5d0b1a81b7d with the three new tests from f5b7702
+=========================== short test summary info ============================
+FAILED tests/test_principia_carrier.py::test_source_binding_refuses_a_relabelled_graph_for_identity_supply_and_projection
+FAILED tests/test_principia_carrier.py::test_duplicate_or_type_aliased_declarations_cannot_overwrite_a_parsed_mark
+FAILED tests/test_principia_carrier.py::test_transport_refuses_mixed_shape_or_aliased_integer_fields
+3 failed, 12 deselected in 0.86s
+
+V1 source check at f5b77020dc2f585c25fe3b125a3d99f12f00970d
+OOM-safe suite runner
+  interpreter : /workspace/venv/bin/python
+  files       : 9 (1 heavy solo, 8 chunked @ 10)
+  logs + xml  : /workspace/scratch/review-mr/v1
+
+[batch   1] test_resonance_identity.py [heavy/solo]  ok    10 passed in 24.52s
+[batch   2] test_principia_carrier.py +7 more        ok    105 passed in 16.18s
+
+=== aggregate (from junit xml) ===
+  collected : 115
+  passed    : 115
+  failed    : 0
+  errors    : 0
+  skipped   : 0
+
+SUITE GREEN. logs in /workspace/scratch/review-mr/v1
+
+Current demo and original 34b9ce1 demo under new verifier
+seed 0 fields ['source_digest', 'receipt_digest'] current True previous False source 651a4e19897d8796fbbcc1cfc9528c16be0ddfbd7a70625049906cfc52310f94 receipt 2e4a987d6247628561039a0f84d46b8beed4a80febb18d4903c76134cd57b447
+seed 912 fields ['source_digest', 'receipt_digest'] current True previous False source 651a4e19897d8796fbbcc1cfc9528c16be0ddfbd7a70625049906cfc52310f94 receipt 2e4a987d6247628561039a0f84d46b8beed4a80febb18d4903c76134cd57b447
+
+Optional independent RDKit structural check on f5b7702
+{
+  "cohorts": {
+    "alkene": {
+      "classes": 2,
+      "pairs": 6,
+      "spellings": 4
+    },
+    "charge": {
+      "classes": 2,
+      "pairs": 3,
+      "spellings": 3
+    },
+    "joint": {
+      "classes": 7,
+      "pairs": 120,
+      "spellings": 16
+    },
+    "labels": {
+      "classes": 4,
+      "pairs": 10,
+      "spellings": 5
+    },
+    "localized": {
+      "classes": 4,
+      "pairs": 6,
+      "spellings": 4
+    },
+    "ports": {
+      "classes": 2,
+      "pairs": 1128,
+      "spellings": 48
+    }
+  },
+  "corpus_digest": "12f5c10af9081a25f351bcad128fc260ac07bc8c8c307de8211a4c0c880e4a16",
+  "omissions": [
+    "FC=CCl",
+    "CC(O)C(=O)O",
+    "[13CH3]C(O)C(=O)O"
+  ],
+  "reference": "RDKit",
+  "registry_graphs": [
+    "acid",
+    "water",
+    "lactate",
+    "hydronium",
+    "bicarbonate",
+    "carbonic"
+  ],
+  "scope": "structural comparisons only",
+  "source_digest": "651a4e19897d8796fbbcc1cfc9528c16be0ddfbd7a70625049906cfc52310f94",
+  "version": "2026.09.3"
+}
+
+Scratch integration of f5b7702 with V4 tests and modules from 9f153cf963603366d57c5c89c06f97bdd91150d3
+OOM-safe suite runner
+  interpreter : /workspace/venv/bin/python
+  files       : 5 (0 heavy solo, 5 chunked @ 10)
+  logs + xml  : /workspace/scratch/review-mr/v4
+
+[batch   1] test_principia_event_rank.py +4 more     ok    48 passed in 24.28s
+
+=== aggregate (from junit xml) ===
+  collected : 48
+  passed    : 48
+  failed    : 0
+  errors    : 0
+  skipped   : 0
+
+SUITE GREEN. logs in /workspace/scratch/review-mr/v4

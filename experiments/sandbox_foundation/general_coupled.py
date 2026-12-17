@@ -1392,16 +1392,11 @@ class CoupledWorld:
                 f"made.")
 
         positivity_held = pos.held                          # XXIV-1B: caller-independent floor + solver-band verdict
-        # XXII-3 positivity resolution audit: the negativity gate is an ABSOLUTE floor (pos_tol).  If the deepest dip is
-        # negative, passed that floor, yet the dipping species' own inventory scale is itself <= pos_tol, then the floor
-        # exceeds the species' whole inventory and nonnegativity at that scale is NOT resolvable -- surfaced, not read as
-        # a physical guarantee (the conservation-resolution gate above already fails such a trace component closed).
-        positivity_resolution_limited = False
-        if min_amount < 0.0 and positivity_held:
-            s_star = min(range(len(step_min)), key=lambda s: step_min[s])
-            slot_scale = abs(float(ys[0][step_argmin[s_star]]))
-            if slot_scale <= floor_vec[step_argmin[s_star]]:
-                positivity_resolution_limited = True
+        # Check every dipping slot. A larger roundoff deficit on a well-resolved
+        # inventory must not hide a smaller deficit that exceeds a trace inventory.
+        positivity_resolution_limited = positivity_held and any(
+            abs(float(ys[0][j])) <= floor_vec[j] for j in pos.negative_minima
+        )
         conserved_components_held = material_balance_closed
         feed_ledger_closed = all(feed_max_resid[lab] <= comp_tol[lab] for lab in feed_max_resid)   # XXI-3: per-component
         solver_completed = True
@@ -1461,7 +1456,7 @@ class CoupledWorld:
             caveats += (f"charge: {charge_validity.bulk_electroneutrality} -- {charge_validity.explanation}; admitted "
                         f"tier REFUSED (XXIV-1C)",)
         if positivity_resolution_limited:
-            caveats += (f"positivity is resolution-limited: the deepest inventory dip ({min_amount:.3e}) is within the "
+            caveats += (f"positivity is resolution-limited: at least one inventory dip is within the "
                         f"physical nonnegativity floor ({float(np.max(floor_vec)):.1e} mol max) but exceeds the dipping "
                         f"species' own "
                         f"inventory scale, so nonnegativity at this scale is NUMERICALLY_UNRESOLVED, not a physical "

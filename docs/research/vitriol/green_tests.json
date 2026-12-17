@@ -75,7 +75,7 @@
       "experiments/sandbox_foundation/tests/test_principia_green.py": "ef02e0be0467e72261e745c4744b90c18467b1cd983c0d7941f59a7c6135dae4",
       "experiments/sandbox_foundation/tests/test_xxv_reactive_grid.py": "107da18d13d64632485aa7f42cadb2d5e147d70b35c25d8eec41912f64748a93"
     },
-    "command": "PY=\"$(command -v python)\" OPENBLAS_NUM_THREADS=1 scripts/run_suite.sh experiments/sandbox_foundation/tests/test_general_coupled_xv.py experiments/sandbox_foundation/tests/test_general_kernel_p0_xv.py experiments/sandbox_foundation/tests/test_general_kernel_xiv.py experiments/sandbox_foundation/tests/test_green_endpoint.py experiments/sandbox_foundation/tests/test_principia_green.py experiments/sandbox_foundation/tests/test_xxv_reactive_grid.py",
+    "command": "PY=\"$(command -v python)\" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 scripts/run_suite.sh experiments/sandbox_foundation/tests/test_green_endpoint.py experiments/sandbox_foundation/tests/test_principia_green.py experiments/sandbox_foundation/tests/test_general_coupled_xv.py experiments/sandbox_foundation/tests/test_general_kernel_p0_xv.py experiments/sandbox_foundation/tests/test_general_kernel_xiv.py experiments/sandbox_foundation/tests/test_xxv_reactive_grid.py",
     "versions": "3.12.14 2.5.5 1.18.1 9.2.0",
     "version_keys": [
       "Python",
@@ -102,7 +102,7 @@
       "experiments/sandbox_foundation/tests/test_green_endpoint.py": "391ed8e20ef09acfcc0ea536810d52f923e418f09aae27ed2c9008099558f34d",
       "experiments/sandbox_foundation/tests/test_principia_green.py": "ef02e0be0467e72261e745c4744b90c18467b1cd983c0d7941f59a7c6135dae4"
     },
-    "command": "PY=\"$(command -v python)\" OPENBLAS_NUM_THREADS=1 scripts/run_suite.sh experiments/sandbox_foundation/tests/test_green_endpoint.py experiments/sandbox_foundation/tests/test_principia_green.py",
+    "command": "PY=\"$(command -v python)\" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 scripts/run_suite.sh experiments/sandbox_foundation/tests/test_green_endpoint.py experiments/sandbox_foundation/tests/test_principia_green.py",
     "versions": "3.10.22 2.2.6 1.15.3 9.2.0",
     "version_keys": [
       "Python",

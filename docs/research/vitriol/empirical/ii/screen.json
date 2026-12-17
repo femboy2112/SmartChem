@@ -1,0 +1,23 @@
+{
+  "sources_verified": [
+    "gypsum.json",
+    "hamme.pdf",
+    "linnemann.json",
+    "linnemann.pdf",
+    "mishra.pdf",
+    "mostr.json",
+    "mostr.pdf",
+    "schwenk.json",
+    "schwenk.pdf"
+  ],
+  "hamme_pressure_and_ratio_headers": true,
+  "linnemann_simulated_water_tables": [
+    2,
+    3,
+    4
+  ],
+  "mostr_averaging_seconds": 5,
+  "gypsum_compilation_papers": 42,
+  "mishra_plus_minus_markers": 12,
+  "holdout_scored": false
+}

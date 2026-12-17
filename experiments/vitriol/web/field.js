@@ -854,6 +854,17 @@ for (const [id, path] of [['sample-tracer','example'], ['sample-aqueous','aqueou
   };
 }
 function start() {
+  if (location.hash === '#world') {
+    history.replaceState(null, '', '/field');
+    return work('Verifying the transferred spatial record…', async () => {
+      const raw = sessionStorage.getItem('vitriol-world-open');
+      sessionStorage.removeItem('vitriol-world-open');
+      if (!raw || new Blob([raw]).size > LIMIT) throw Error('Missing or oversized world transfer. Reopen the result from Create.');
+      const verified = await replay(raw);
+      setDraft(verified.data.spec);
+      return accept(verified);
+    });
+  }
   work('Computing the tracer example…', async () => {
     await example('example');
     return execute();

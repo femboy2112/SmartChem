@@ -50,3 +50,26 @@ An independent decimal exponential check covers unequal-volume partitioned trans
 ## Local regression evidence
 
 [Runner summaries](green_tests.json) include test source hashes, JUnit counts, XML hashes, commands and pytest output. Only the short summary is retained for the expected red run. Python 3.12.14 passed 128 tests across the two Green files and four coupled, kernel and reactive grid files. A fresh Python 3.10.22 environment passed the 31 Green tests. Neither run skipped any tests. The two runs overlap. Ruff passed on the seven Python files. Hosted checks, the complete science suite, release and empirical gates require separate evidence.
+
+## Review of the material balance gate
+
+An inert, neutral, single-species compartment with an inventory of `1e-18` mol of X triggers the resolution floor. At `665b7a0df5b37696d3da3f8d0a051f996a675c5f`, replacing the synthetic element label `X` with `charge` caused the global component matrix to drop the element. The sole surviving row held zero net charge. The endpoint passed its material gate and replay even though the elemental check had disappeared. Direct construction with an empty composition had the same effect. This failure concerns the balance gate. The Taylor inequality and the actual endpoint of this inert system remain valid.
+
+- Controls `b8b729980643b1feb6d31451f4536fb8af786646` and `dacadf307a98e9d6b746ec0341d9ea3f17ac5991` exposed the missing refusals. In each red batch one of the failures was an incorrect refusal reason for a stale world label. The positive control keeps distinct synthetic labels `Charge` and `charge2`, a species named `charge`, and the separate signed charge row. It rejects a relabelled millimole receipt.
+- At `98e047b05d1eece81c5b7f72d12e4848a71268fc`, [Species and ChemicalSystem](../../../experiments/sandbox_foundation/general_kernel.py) require a nonempty composition with plain string element labels, reserve the exact key `charge`, and compare cached system labels with the live species before integration. The descriptor and digest formats are unchanged.
+- The original coupled integrator also accepted post-construction changes to its cached global matrix or reservoir exemptions. In the X example, setting `world._Eg[0, 0] = 0` or `world.reservoir_components = frozenset({"X"})` changed `material_balance_closed` from false to true under the same declaration hash. The recording path reconstructs its own matrix. Commit `bede3b86d990a40b4428dc2e0c881831a13f4d31` tests the original integrator directly. All five cache mutations failed to raise the expected stale-certificate error.
+- At `8fcf5b44bd1c0d95ee4e6fc2fe7e58f1fea4034c`, [CoupledWorld](../../../experiments/sandbox_foundation/general_coupled.py) reconstructs the slot map, component labels, element and charge matrix, and reservoir partition before integration. Green uses this same check before recording or replaying an endpoint. The additional matrix takes space proportional to the number of components times the number of slots. This check addresses stale caches at verification time. It provides no protection against concurrent mutation during a solve.
+
+### Source compatibility
+
+Changing both sandbox modules moves the historical XXV open-calcite model identity. For the default arguments of `open_calcite_xxv.model_identity_digest()`, the code closure at `665b7a0` gives `0f89db30b9f161d4174876bc2489152726349ce039bd3c495a40a2bc7b5be3e4` and the closure at `8fcf5b4` gives `6a45572099f0e4c3f0231ba8f0d2021fae515257d31c9fb25fbd15515a6d8a19`. The first value uses `model_identity_digest_for_code` with the two earlier source hashes. Reproduce either on the indicated checkout with
+
+```bash
+python -c 'from experiments.sandbox_foundation.open_calcite_xxv import model_identity_digest; print(model_identity_digest())'
+```
+
+Keep earlier preregistrations bound to their original source and model parameters. No measurement or holdout verdict was evaluated or transferred by this check.
+
+### Review receipts
+
+At `8fcf5b4`, the [runner summaries](green_tests.json) record 140 passing tests on Python 3.12.14 across all six files in the command above. The 74 Green and kernel cases also passed on 3.10.22, with zero skips on either run. The [six-cell replay](green_endpoint.json) agreed with the earlier receipt in every field except the hashes of `general_kernel.py`, `general_coupled.py` and `green_coupled.py`. The seven Green Python files passed Ruff. The general kernel and coupled files retained their previous five and 22 lint findings respectively. These runs cover the changed paths locally. Hosted science and the complete sandbox suite remain separate checks.

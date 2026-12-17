@@ -60,3 +60,18 @@ The build commands are in the [V0 dossier](../../v0/README.md).
 python "$EVIDENCE/exports.py" "$ARTIFACTS" "$SHA"
 python -I "$EVIDENCE/consumer.py" "$ARTIFACTS" "$OLD" "$MERGED" "$VERSIONED"
 ```
+
+## Full versioned trials
+
+At 8d0cf84, the [local suite](../regression/rc161.txt) ran all 42 batches
+in the [PySCF environment](rcqc-versions.txt). It recorded 8,326 passes,
+zero failures and 50 skips. The [identities and reasons](../regression/rc161.json)
+match those on e53a3e4. A [separate run](rc161-depiction.txt) covered the
+18 RDKit-dependent files with 171 passes, zero skips. The [real benchmark](bench.txt)
+retained the coverage exclusions. Reuse the [regression commands](../regression/README.md).
+
+The [PR science run](pr-science.json) and [direct run](direct-science.json)
+used the [same tree](test-merge.txt). The [test merge](pr-science-logs.json)
+and [direct checkout](direct-science-logs.json) each passed 79 designated tests
+and 1,562 sandbox tests with zero skips. The two groups overlap and include
+four SciPy warnings each. No physical validation is inferred.

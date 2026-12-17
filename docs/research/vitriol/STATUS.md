@@ -23,8 +23,10 @@ both passed. [CI receipt](checks/main779/ci.json) ·
 **1.6.1 preparation.** [#195](https://github.com/femboy2112/SmartChem/pull/195)
 heads the versioned check at `8d0cf843daaa610f743c6e99ebb96886d0d0665f`.
 [Compatibility, two clean builds and isolated replay](checks/versioned/README.md).
-Do not tag the PR commit. Require its CI, both science checks, final local
-suite and a fresh merged-main verification before publication.
+The versioned local suite and both science runs passed. The [versioned
+trials](checks/versioned/README.md) retain the exact counts, optional
+skips and coverage exclusions. A fresh merged-main verification and
+separate release artifacts are required before publication.
 The research checkout remains pinned to pre-bump code for replay.
 
 [First successful PR runs](checks/first-greens.json) include the later

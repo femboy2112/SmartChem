@@ -14,7 +14,9 @@
                            its evidence file (preregistration before result); the registry AT prereg_commit already
                            holds the entry's id as a qualified PENDING entry; the evidence file exists at the run
                            commit and hashes to evidence_sha256. The registry must match the run commit too.
-                           The result must bind the preregistered pins, controls, ID, tier and outcome. This is
+                           The result must bind the preregistered pins, controls, ID, tier and outcome. Evidence
+                           must agree with its original publication. Before PASS, previous qualified registrations
+                           and results on every merged branch must still be accounted for. This is
                            provenance verification only. Source independence, actual execution and the suitability
                            of the rules still require scientific review. A qualified entry of tier "W" is malformed by
                            definition (tier W can never qualify).  ANY malformed or unverifiable qualified entry =>
@@ -32,6 +34,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import platform
 import re
@@ -145,14 +148,20 @@ def git_blob_at(commit: str, path: str, repo=REPO):
     return p.stdout if p is not None and p.returncode == 0 else None
 
 
+def _path_commits(commit, path, changes, repo):
+    """Path-limited history across all parents. An unreadable history cannot establish absence."""
+    p = _git(repo, "--literal-pathspecs", "log", "--full-history", "-m", "--no-renames",
+             f"--diff-filter={changes}", "--format=%H", commit, "--", path)
+    if p is None or p.returncode != 0:
+        return None
+    revisions = {line.strip() for line in p.stdout.splitlines() if line.strip()}
+    return sorted(revisions) if all(_SHA1_40.fullmatch(rev) for rev in revisions) else None
+
+
 def git_adding_commits(commit: str, path: str, repo=REPO):
     """Every commit reachable from ``commit`` that ADDED ``path`` (renames counted as adds, merges diffed against each
     parent), or None if git could not answer."""
-    p = _git(repo, "--literal-pathspecs", "log", "--full-history", "-m", "--no-renames", "--diff-filter=A",
-             "--format=%H", commit, "--", path)
-    if p is None or p.returncode != 0:
-        return None
-    return sorted({ln.strip() for ln in p.stdout.splitlines() if ln.strip()})
+    return _path_commits(commit, path, "A", repo)
 
 
 def _safe_rel_path(path) -> bool:
@@ -173,8 +182,15 @@ def _object(blob: bytes | None) -> dict:
     def nonfinite(token):
         raise ValueError(token)
 
+    def finite_float(token):
+        value = float(token)
+        if not math.isfinite(value):
+            raise ValueError(token)
+        return value
+
     try:
-        obj = json.loads(blob.decode("utf-8"), object_pairs_hook=unique, parse_constant=nonfinite) if blob else None
+        obj = json.loads(blob.decode("utf-8"), object_pairs_hook=unique, parse_constant=nonfinite,
+                         parse_float=finite_float) if blob else None
     except (ValueError, RecursionError):
         return {}
     return obj if isinstance(obj, dict) else {}
@@ -197,30 +213,48 @@ def _registration(commit, registry_rel, entry, repo):
     return None
 
 
-def _receipt_problems(entry, pending, blob, repo):
+def _receipt_problems(entry, pending, blob, repo, additions):
     """Use the XXV runner's existing field names. A matching file hash cannot confer a different verdict."""
     path = pending.get("preregistration_path")
     frozen = git_blob_at(entry["prereg_commit"], path, repo) if _safe_rel_path(path) else None
     rules, report = _object(frozen), _object(blob)
     if (not frozen or rules.get("holdout_id") != entry["id"] or report.get("holdout_id") != entry["id"]
-            or report.get("preregistration_path") != path
+            or entry.get("preregistration_path", path) != path or report.get("preregistration_path") != path
             or report.get("preregistration_sha256") != hashlib.sha256(frozen).hexdigest()):
         return ["receipt does not bind the registered holdout ID and frozen preregistration bytes"]
     for field in ("runner_sha256", "model_identity_digest"):
         digest = rules.get(field)
         if not (isinstance(digest, str) and _SHA256_64.fullmatch(digest) and report.get(field) == digest):
             return [f"receipt does not bind preregistered {field}"]
+    if report.get("runner_path") != rules.get("runner_path"):
+        return ["receipt disagrees with preregistered runner_path"]
     data, measurement = rules.get("measured"), report.get("measured")
     if not isinstance(data, dict) or not isinstance(measurement, dict):
         return ["missing measured source"]
     for key in ("transcription_path", "transcription_sha256", "quantity"):
         if not isinstance(data.get(key), str) or not data[key] or measurement.get(key) != data[key]:
             return [f"receipt disagrees with preregistered {key}"]
+    sources = {path: frozen}
     for kind, source, digest in (("transcription", data["transcription_path"], data["transcription_sha256"]),
                                  ("runner", rules.get("runner_path"), rules["runner_sha256"])):
         raw = git_blob_at(entry["prereg_commit"], source, repo) if _safe_rel_path(source) else None
         if not raw or hashlib.sha256(raw).hexdigest() != digest:
             return [f"{kind} bytes do not match the preregistered hash"]
+        sources[source] = raw
+    # Reconstruct the declared measurement from the frozen XXV transcription, never from the receipt.
+    rows = _object(sources[data["transcription_path"]]).get("measured")
+    row = rows.get(data["quantity"]) if isinstance(rows, dict) else None
+    for key in ("value", "u_2sigma"):
+        value = row.get(key) if isinstance(row, dict) else None
+        if (type(value) not in (int, float) or (key == "u_2sigma" and value < 0)
+                or type(measurement.get(key)) is not type(value) or measurement[key] != value):
+            return [f"missing or inconsistent measured {key}"]
+    for rev in additions:
+        if git_blob_at(rev, entry["evidence"], repo) != blob:
+            return [f"published evidence changed since {rev}"]
+        for source, raw in sources.items():
+            if git_blob_at(rev, source, repo) != raw:
+                return [f"{source} disagrees with preregistration at evidence publication {rev}"]
     rule = rules.get("verdict_rule")
     if (not isinstance(rule, dict) or not rule or
             json.dumps(rule, sort_keys=True) != json.dumps(report.get("verdict_rule"), sort_keys=True)):
@@ -236,7 +270,8 @@ def _receipt_problems(entry, pending, blob, repo):
         if not isinstance(control, dict) or not isinstance(result, dict):
             return ["malformed control"]
         name, expected = control.get("name"), control.get("expected")
-        if (not isinstance(name, str) or not name or name in seen or not isinstance(expected, str) or not expected
+        if (not all(isinstance(v, str) and v.strip() for v in (name, control.get("kind"), expected))
+                or name in seen
                 or result.get("name") != name or result.get("expected") != expected
                 or result.get("kind") != control.get("kind")
                 or result.get("outcome") != expected or result.get("as_expected") is not True):
@@ -289,8 +324,6 @@ def verify_holdout_entry(e: dict, run_full: str, repo=REPO, registry_rel=None) -
     elif hashlib.sha256(blob).hexdigest() != ev_sha:
         probs.append(f"evidence {ev} at the run commit hashes to {hashlib.sha256(blob).hexdigest()}, "
                      f"not evidence_sha256 {ev_sha}")
-    elif pending is not None:
-        probs.extend(_receipt_problems(e, pending, blob, repo))
     adds = git_adding_commits(run_full, ev, repo)
     if not adds:
         probs.append(f"no commit adding evidence {ev} is visible from the run commit (shallow clone?)")
@@ -299,7 +332,43 @@ def verify_holdout_entry(e: dict, run_full: str, repo=REPO, registry_rel=None) -
         if late:
             probs.append(f"prereg_commit {pre} is not a strict ancestor of evidence-adding commit(s) {late} "
                          f"(the result was not committed after the preregistration)")
+    if not probs:
+        probs.extend(_receipt_problems(e, pending, blob, repo, adds))
     return probs
+
+
+def _history_problem(run_full, registry_rel, entries, repo):
+    """A current PASS must account for every earlier qualified registration and retain settled results.
+
+    Only walk commits changing this registry. A previous FAIL blocks a green result even if a merge
+    discarded the entire study. Missing or unreadable history invalidates the claim, not the experiment.
+    """
+    revisions = _path_commits(run_full, registry_rel, "AMT", repo)
+    if not revisions:
+        return "registry history unavailable"
+    current = {e["id"]: e for e in entries if e["qualified"]}
+    for entry in current.values():
+        if entry["outcome"] == PENDING and git_adding_commits(run_full, entry["evidence"], repo) != []:
+            return f"cannot establish absence of prior evidence for pending holdout {entry['id']!r}"
+    for rev in revisions:
+        if rev == run_full:
+            continue
+        previous = _object(git_blob_at(rev, registry_rel, repo)).get("entries")
+        if not isinstance(previous, list):
+            return f"missing or unreadable registry at {rev}"
+        for old in previous:
+            if not isinstance(old, dict) or type(old.get("qualified")) is not bool:
+                return f"malformed registry entry at {rev}"
+            if not old["qualified"]:
+                continue
+            identifier = old.get("id")
+            new = current.get(identifier) if isinstance(identifier, str) else None
+            keys = ("tier", "evidence")
+            if old.get("outcome") != PENDING:
+                keys += ("outcome", "prereg_commit", "evidence_sha256")
+            if new is None or any(old.get(k) != new.get(k) for k in keys):
+                return f"qualified holdout {identifier!r} from {rev} omitted, demoted or rewritten"
+    return None
 
 
 def measured_lane(registry_path, run_commit, repo=REPO) -> dict:
@@ -349,6 +418,9 @@ def measured_lane(registry_path, run_commit, repo=REPO) -> dict:
     if any(c["outcome"] == "FAIL" for c in considered):
         return dict(base, status=FAIL, reason="QUALIFIED_HOLDOUT_FAILED")
     if any(c["outcome"] == "PASS" for c in considered):
+        issue = _history_problem(run_full, registry_rel, entries, repo)
+        if issue:
+            return dict(base, status=INVALID_REGISTRY, reason=f"REGISTRY_HISTORY_INVALID: {issue}")
         return dict(base, status=PASS, reason="QUALIFIED_PREREGISTERED_HOLDOUT_PASSED")
     return dict(base, status=UNVERIFIED, reason="NO_QUALIFIED_PREREGISTERED_PASS")
 

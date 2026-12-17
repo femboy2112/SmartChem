@@ -19,15 +19,25 @@ import json
 import math
 from pathlib import Path
 
-from experiments.sandbox_foundation.aqueous_equilibrium import DAVIES_A_25C, SourcedConstant, _davies_gamma
+from experiments.sandbox_foundation.aqueous_equilibrium import (
+    DAVIES_A_25C,
+    SourcedConstant,
+    _davies_gamma,
+)
 from experiments.sandbox_foundation.general_coupled import Compartment, CoupledWorld
-from experiments.sandbox_foundation.general_kernel import ChemicalSystem, Phase, Reaction, Species
+from experiments.sandbox_foundation.general_kernel import (
+    ChemicalSystem,
+    Phase,
+    Reaction,
+    Species,
+)
 from experiments.sandbox_foundation.solid_bicarbonate import NAHCO3_SOLUBILITY_25C
 from experiments.sandbox_foundation.solid_equilibrium import (
     ActivityReversibleRate,
     ActivitySolubilityRate,
     OutOfDomainError,
 )
+from experiments.sandbox_foundation.standard_state import ActivityBasis
 
 HERE = Path(__file__).resolve().parent
 SANDBOX = HERE.parent.parent
@@ -107,11 +117,13 @@ def _logk_at_25(block: dict) -> float:
     return a[0] + a[1] * T_K + a[2] / T_K + a[3] * math.log10(T_K) + a[4] / T_K ** 2 + a[5] * T_K ** 2
 
 
-def _constant(name: str, logk: float, source: str) -> SourcedConstant:
+def _constant(name: str, logk: float, source: str, *, basis: ActivityBasis | None = None) -> SourcedConstant:
     """A SourcedConstant for 10**logk.  Uncertainty = the TABULATION-RESOLUTION FLOOR only (half the last printed
     decimal, propagated to K) -- an honest lower bound, NOT a measurement uncertainty (which is larger, unquantified)."""
     K = 10.0 ** logk
-    return SourcedConstant(name, K, K * math.log(10.0) * TABULATION_HALF_UNIT, "dimensionless (activity, 1 mol/L std)",
+    # Only closed calcite opts into this basis audit. Preserve other harness callers.
+    units = "dimensionless (activity, 1 mol/L std)" if basis is None else basis.units
+    return SourcedConstant(name, K, K * math.log(10.0) * TABULATION_HALF_UNIT, units,
                            T_K, source, "SOURCED",
                            "uncertainty is the 2-decimal tabulation-resolution floor, NOT a measured error bar")
 
@@ -157,12 +169,16 @@ def build_calcite_world(mode: str = "nominal", *, k_diss: float = K_DISS, kf: fl
     """``standard_state_basis`` (XXIV-2B): 'as_tabulated_molal' (default, the XXIII-S4 behaviour: molal-basis log K fed
     to MOLAR activities, a disclosed basis mismatch) or 'converted_to_molar' (every constant transported to the molar
     basis by standard_state.molal_to_molar_logK, sum over aqueous solutes of nu, rho_w* = 0.997047 kg/L)."""
-    if standard_state_basis not in ("as_tabulated_molal", "converted_to_molar"):
-        raise ValueError("standard_state_basis must be 'as_tabulated_molal' or 'converted_to_molar'")
+    if type(standard_state_basis) is not str:
+        raise ValueError("standard_state_basis must be a declared string")
+    try:
+        basis = ActivityBasis(standard_state_basis)
+    except ValueError as exc:
+        raise ValueError("standard_state_basis must be 'as_tabulated_molal' or 'converted_to_molar'") from exc
     sp = calcite_species()
     consts = load_constants(mode)
     lk = dict(consts["logk"])
-    src = f"{MINTEQ.name} / {PHREEQC_DAT.name} ({mode})"
+    src = f"{MINTEQ.name} / {PHREEQC_DAT.name} ({mode}) [{basis.value}]"
     # reactions AS WRITTEN (all with K >= 1 so the reverse coefficients stay finite); K = products/reactants.
     k2 = lk["carbonate_2h"] - lk["carbonate_h"]                        # HCO3- + H+ = CO2 + H2O
     spec = [
@@ -174,19 +190,24 @@ def build_calcite_world(mode: str = "nominal", *, k_diss: float = K_DISS, kf: fl
         ("CaOH+ formation (reverse)", ((sp["CaOH"], -1), (sp["H"], -1), (sp["Ca"], 1), (sp["H2O"], 1)), (sp["H2O"],),
          -lk["caoh"]),
     ]
-    if standard_state_basis == "converted_to_molar":
-        from experiments.sandbox_foundation.standard_state import aqueous_nu, molal_to_molar_logK
+    if basis is ActivityBasis.MOLAR:
+        from experiments.sandbox_foundation.standard_state import (
+            aqueous_nu,
+            molal_to_molar_logK,
+        )
         spec = [(nm, st, unit, molal_to_molar_logK(logk, aqueous_nu(st, unit))) for nm, st, unit, logk in spec]
         lk["calcite_ksp"] = molal_to_molar_logK(lk["calcite_ksp"], 2)          # CaCO3(s) = Ca+2 + CO3-2: nu_aq = 2
         src += " [log K transported molal->molar, XXIV-2B]"
+    ksp = _constant("Ksp_calcite", lk["calcite_ksp"], f"{src}: Calcite log_k {lk['calcite_ksp']:.4f}", basis=basis)
     rxns = [Reaction(
         "calcite dissolution",
         ((sp["calcite"], -1), (sp["Ca"], 1), (sp["CO3"], 1)),
-        ActivitySolubilityRate(k_diss, _constant("Ksp_calcite", lk["calcite_ksp"], f"{src}: Calcite log_k {lk['calcite_ksp']:.4f}"),
+        ActivitySolubilityRate(k_diss, ksp,
                                ((sp["calcite"], -1), (sp["Ca"], 1), (sp["CO3"], 1)),
                                allow_precipitation=allow_precipitation, ionic_strength_max=ionic_strength_max))]
     for nm, st, unit, logk in spec:
-        rxns.append(Reaction(nm, st, ActivityReversibleRate(kf, _constant("K " + nm, logk, f"{src}: logK {logk:.4f}"), st,
+        constant = _constant("K " + nm, logk, f"{src}: logK {logk:.4f}", basis=basis)
+        rxns.append(Reaction(nm, st, ActivityReversibleRate(kf, constant, st,
                                                             unit_activity=unit, ionic_strength_max=ionic_strength_max)))
     species = list(sp.values())
     world = CoupledWorld([Compartment("cell", ChemicalSystem(species, rxns, 1.0))])

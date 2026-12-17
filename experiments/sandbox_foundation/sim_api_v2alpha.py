@@ -66,7 +66,6 @@ import hashlib
 import json
 import math
 from dataclasses import dataclass, field
-from enum import Enum
 from types import MappingProxyType
 
 from experiments.sandbox_foundation import admissibility as _adm
@@ -80,6 +79,10 @@ from experiments.sandbox_foundation.coupled_equilibrium import (
 )
 from experiments.sandbox_foundation.general_coupled import _canon_num, _species_key
 from experiments.sandbox_foundation.solid_bicarbonate import KSP_NAHCO3_25C
+from experiments.sandbox_foundation.standard_state import (
+    ActivityBasis,
+    StandardStateVerdict,
+)
 from experiments.sandbox_foundation.unified_chemical_world import (
     Phase_,
     UnifiedParams,
@@ -282,16 +285,6 @@ class _UnifiedBuilder:
                 "detail": "PHREEQC acetate/carbonate benchmarks (model-vs-model)"}}
 
 
-class StandardStateVerdict(str, Enum):
-    """XXV-1 (#165): whether a calcite parameter set feeds constants on the SAME standard state as its molar activity
-    law.  DERIVED from ``CalciteParams.standard_state_basis`` by the builder; no spec/result field accepts it."""
-    SOURCE_CONSISTENT_MOLAR = "SOURCE_CONSISTENT_MOLAR"
-    LEGACY_REPLAY_BASIS_MISMATCH = "LEGACY_REPLAY_BASIS_MISMATCH"
-
-
-_BASIS_VERDICT = {"converted_to_molar": StandardStateVerdict.SOURCE_CONSISTENT_MOLAR,
-                  "as_tabulated_molal": StandardStateVerdict.LEGACY_REPLAY_BASIS_MISMATCH}
-
 #: model-vs-model Ca residuals vs PHREEQC recorded in XXIV-2B (constants_mode='nominal', the XXIII-S4 scenario);
 #: re-measured live by tests/test_xxv_calcite_live_phreeqc.py in the science workflow
 _RECORDED_CA_REL_DIFF = {"converted_to_molar": -7.1e-5, "as_tabulated_molal": 2.98e-3}
@@ -317,13 +310,18 @@ class CalciteParams:
 
 def standard_state_verdict(params: CalciteParams) -> StandardStateVerdict:
     """The derived standard-state verdict of a calcite parameter set (refuses an undeclared basis)."""
-    if type(params) is not CalciteParams or params.standard_state_basis not in _BASIS_VERDICT:
+    if type(params) is not CalciteParams or type(params.standard_state_basis) is not str:
         raise SimulationSpecError("standard_state_verdict takes CalciteParams with a declared standard_state_basis")
-    return _BASIS_VERDICT[params.standard_state_basis]
+    try:
+        return ActivityBasis(params.standard_state_basis).verdict
+    except ValueError as exc:
+        raise SimulationSpecError("standard_state_basis must be 'as_tabulated_molal' or 'converted_to_molar'") from exc
 
 
 def _calcite_harness():
-    from experiments.sandbox_foundation.benchmarks.solid_equilibrium_xxiii import run_solid_equilibrium_xxiii as h
+    from experiments.sandbox_foundation.benchmarks.solid_equilibrium_xxiii import (
+        run_solid_equilibrium_xxiii as h,
+    )
     return h
 
 
@@ -341,8 +339,7 @@ class _CalciteBuilder:
                 raise SimulationSpecError(f"{nm} must be finite and > 0")
         if params.constants_mode not in ("nominal", "phreeqc_effective"):
             raise SimulationSpecError("constants_mode must be 'nominal' or 'phreeqc_effective'")
-        if params.standard_state_basis not in ("as_tabulated_molal", "converted_to_molar"):
-            raise SimulationSpecError("standard_state_basis must be 'as_tabulated_molal' or 'converted_to_molar'")
+        standard_state_verdict(params)
         if type(params.allow_precipitation) is not bool:
             raise SimulationSpecError("allow_precipitation must be a bool")
         world = self._world(params)
@@ -435,6 +432,11 @@ class _CalciteBuilder:
         """XXV-1: rungs 2-3, computed from the params.  A legacy-basis result is never formula-domain valid."""
         verdict = standard_state_verdict(params)
         basis = params.standard_state_basis
+        world = self._world(params)
+        declared = _adm.source_domain([(c.name, r) for c in world.compartments for r in c.system.reactions],
+                                      params.temperature_K)
+        if declared.basis != basis or declared.verdict is not verdict:
+            raise SimulationSpecError("SOURCE_DOMAIN: standard state of the executed constants disagrees with params")
         if verdict is StandardStateVerdict.SOURCE_CONSISTENT_MOLAR:
             domain = {"holds": True, "reason": verdict.value, "standard_state_verdict": verdict.value,
                       "standard_state_basis": basis,
@@ -446,6 +448,7 @@ class _CalciteBuilder:
                       "detail": "molal-basis log K applied in a MOLAR activity law (dlog K = sum(nu_aq) * "
                                 "log10(0.997047)); executable for replay of XXIII/XXIV receipts only, NOT "
                                 "formula-domain valid"}
+        domain["source_domain"] = declared.label
         if params.constants_mode != "nominal":
             ref = {"holds": False, "kind": "MODEL_VS_MODEL", "reason": "NOT_COMPARED_FOR_THIS_CONFIGURATION",
                    "detail": f"no recorded PHREEQC comparison for constants_mode={params.constants_mode!r} with "
@@ -621,6 +624,9 @@ class PhaseReceipt:
     execution_identity_basis: str            # verbatim from the integrator -- never upgraded here
     numerically_unresolved_components: tuple
     caveats: tuple
+    source_domain: str = "UNVERIFIED"
+    standard_state_basis: str | None = None
+    standard_state_verdict: StandardStateVerdict | None = None
 
 
 @dataclass(frozen=True)
@@ -813,6 +819,14 @@ def compute_validation_ladder(spec: SimulationSpec, structural, receipts, frames
              "material_balance_closed_and_positive": closed, "numerically_unresolved_components": tuple(unresolved),
              "frames_conservation": frames_ck}
     rungs = _builder(spec.model.world).claim_rungs(spec.model.params)
+    domain = rungs[_adm.WITHIN_DECLARED_FORMULA_DOMAIN]
+    if "standard_state_basis" in domain:
+        for receipt in rc:
+            if (type(receipt.standard_state_basis) is not str or type(receipt.source_domain) is not str
+                    or receipt.standard_state_basis != domain["standard_state_basis"]
+                    or receipt.standard_state_verdict is not StandardStateVerdict(domain["standard_state_verdict"])
+                    or receipt.source_domain != domain["source_domain"]):
+                raise SimulationSpecError("SOURCE_DOMAIN: phase receipt disagrees with declared standard state")
     rung4 = {"holds": False, "reason": "NO_QUALIFIED_INDEPENDENT_HOLDOUT",
              "detail": "no qualified independent holdout is registered (XXIV section 6: 2.0-alpha gate NOT MET); "
                        "model-vs-model agreement is not measurement"}
@@ -849,7 +863,8 @@ def _phase_receipt(name: str, traj) -> PhaseReceipt:
         execution_identity_certified=bool(rc.execution_identity_certified),
         execution_identity_basis=rc.execution_identity_basis,
         numerically_unresolved_components=tuple(rc.numerically_unresolved_components),
-        caveats=tuple(traj.caveats))
+        caveats=tuple(traj.caveats), source_domain=rc.source_domain,
+        standard_state_basis=rc.standard_state_basis, standard_state_verdict=rc.standard_state_verdict)
 
 
 def build_phase_world(spec: SimulationSpec, phase: BoundaryPhase):
@@ -949,7 +964,14 @@ def frame_to_dict(f: Frame) -> dict:
 
 
 def receipt_to_dict(r: PhaseReceipt) -> dict:
-    return {k: _plain(getattr(r, k)) for k in r.__dataclass_fields__}
+    fields = {k: _plain(getattr(r, k)) for k in r.__dataclass_fields__}
+    if r.standard_state_verdict is None:
+        # Preserve the existing wire projection for worlds outside the basis audit.
+        for key in ("standard_state_basis", "standard_state_verdict", "source_domain"):
+            del fields[key]
+    else:
+        fields["standard_state_verdict"] = r.standard_state_verdict.value
+    return fields
 
 
 def result_to_dict(res: SimulationResult) -> dict:

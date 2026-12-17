@@ -13,7 +13,10 @@
                            a full 40-hex commit and a STRICT ancestor of the run commit AND of every commit that added
                            its evidence file (preregistration before result); the registry AT prereg_commit already
                            holds the entry's id as a qualified PENDING entry; the evidence file exists at the run
-                           commit and hashes to evidence_sha256.  A qualified entry of tier "W" is malformed by
+                           commit and hashes to evidence_sha256. The registry must match the run commit too.
+                           The result must bind the preregistered pins, controls, ID, tier and outcome. This is
+                           provenance verification only. Source independence, actual execution and the suitability
+                           of the rules still require scientific review. A qualified entry of tier "W" is malformed by
                            definition (tier W can never qualify).  ANY malformed or unverifiable qualified entry =>
                            INVALID_REGISTRY (never silently dropped); any verified qualified FAIL => FAIL (a sibling
                            PASS does not outvote it); PASS only for a verified qualified PASS; otherwise UNVERIFIED.
@@ -113,7 +116,7 @@ def _git(repo, *args, binary: bool = False):
     """Run git read-only; None if git itself could not be run."""
     try:
         return subprocess.run(["git", *args], cwd=repo, capture_output=True, text=not binary, timeout=60)
-    except (OSError, subprocess.SubprocessError):
+    except (OSError, ValueError, subprocess.SubprocessError):
         return None
 
 
@@ -145,61 +148,139 @@ def git_blob_at(commit: str, path: str, repo=REPO):
 def git_adding_commits(commit: str, path: str, repo=REPO):
     """Every commit reachable from ``commit`` that ADDED ``path`` (renames counted as adds, merges diffed against each
     parent), or None if git could not answer."""
-    p = _git(repo, "log", "--full-history", "-m", "--no-renames", "--diff-filter=A", "--format=%H", commit,
-             "--", path)
+    p = _git(repo, "--literal-pathspecs", "log", "--full-history", "-m", "--no-renames", "--diff-filter=A",
+             "--format=%H", commit, "--", path)
     if p is None or p.returncode != 0:
         return None
     return sorted({ln.strip() for ln in p.stdout.splitlines() if ln.strip()})
 
 
 def _safe_rel_path(path) -> bool:
-    if not isinstance(path, str) or not path or "\\" in path:
+    if not isinstance(path, str) or not path or "\\" in path or "\0" in path:
         return False
     pp = PurePosixPath(path)
     return not pp.is_absolute() and all(part not in ("", ".", "..") for part in path.split("/"))
 
 
-def _preregistered_at(commit: str, registry_rel, entry_id: str, repo=REPO) -> bool:
-    """True iff the registry at ``commit`` already holds ``entry_id`` as a qualified PENDING entry -- the comparison
-    was registered before its outcome (an arbitrary ancestor such as the root commit holds no such entry)."""
-    if registry_rel is None:
-        return False
-    blob = git_blob_at(commit, registry_rel, repo)
+def _object(blob: bytes | None) -> dict:
+    """Reject ambiguous JSON at all three boundaries (registry, preregistration and receipt)."""
+    def unique(items):
+        obj = dict(items)
+        if len(obj) != len(items):
+            raise ValueError("duplicate JSON key")
+        return obj
+
+    def nonfinite(token):
+        raise ValueError(token)
+
     try:
-        reg = json.loads(blob.decode("utf-8")) if blob is not None else None
-    except (UnicodeDecodeError, ValueError):
-        return False
-    ents = reg.get("entries") if isinstance(reg, dict) else None
-    return isinstance(ents, list) and any(
-        isinstance(x, dict) and x.get("id") == entry_id and x.get("qualified") is True and x.get("outcome") == "PENDING"
-        for x in ents)
+        obj = json.loads(blob.decode("utf-8"), object_pairs_hook=unique, parse_constant=nonfinite) if blob else None
+    except (ValueError, RecursionError):
+        return {}
+    return obj if isinstance(obj, dict) else {}
+
+
+def _registration(commit, registry_rel, entry, repo):
+    if registry_rel is None:
+        return None
+    entries = _object(git_blob_at(commit, registry_rel, repo)).get("entries")
+    if not isinstance(entries, list):
+        return None
+    matches = [x for x in entries if isinstance(x, dict) and x.get("id") == entry["id"]]
+    if len(matches) != 1:
+        return None
+    pending = matches[0]
+    if (pending.get("qualified") is True and pending.get("outcome") == PENDING
+            and pending.get("evidence_sha256") is None
+            and pending.get("tier") == entry.get("tier") and pending.get("evidence") == entry["evidence"]):
+        return pending
+    return None
+
+
+def _receipt_problems(entry, pending, blob, repo):
+    """Use the XXV runner's existing field names. A matching file hash cannot confer a different verdict."""
+    path = pending.get("preregistration_path")
+    frozen = git_blob_at(entry["prereg_commit"], path, repo) if _safe_rel_path(path) else None
+    rules, report = _object(frozen), _object(blob)
+    if (not frozen or rules.get("holdout_id") != entry["id"] or report.get("holdout_id") != entry["id"]
+            or report.get("preregistration_path") != path
+            or report.get("preregistration_sha256") != hashlib.sha256(frozen).hexdigest()):
+        return ["receipt does not bind the registered holdout ID and frozen preregistration bytes"]
+    for field in ("runner_sha256", "model_identity_digest"):
+        digest = rules.get(field)
+        if not (isinstance(digest, str) and _SHA256_64.fullmatch(digest) and report.get(field) == digest):
+            return [f"receipt does not bind preregistered {field}"]
+    data, measurement = rules.get("measured"), report.get("measured")
+    if not isinstance(data, dict) or not isinstance(measurement, dict):
+        return ["missing measured source"]
+    for key in ("transcription_path", "transcription_sha256", "quantity"):
+        if not isinstance(data.get(key), str) or not data[key] or measurement.get(key) != data[key]:
+            return [f"receipt disagrees with preregistered {key}"]
+    for kind, source, digest in (("transcription", data["transcription_path"], data["transcription_sha256"]),
+                                 ("runner", rules.get("runner_path"), rules["runner_sha256"])):
+        raw = git_blob_at(entry["prereg_commit"], source, repo) if _safe_rel_path(source) else None
+        if not raw or hashlib.sha256(raw).hexdigest() != digest:
+            return [f"{kind} bytes do not match the preregistered hash"]
+    rule = rules.get("verdict_rule")
+    if (not isinstance(rule, dict) or not rule or
+            json.dumps(rule, sort_keys=True) != json.dumps(report.get("verdict_rule"), sort_keys=True)):
+        return ["receipt disagrees with preregistered verdict rule"]
+    if report.get("tier") != entry.get("tier") or report.get("verdict") != entry["outcome"]:
+        return ["receipt tier or verdict disagrees with registry"]
+    declared, observed = rules.get("controls"), report.get("controls")
+    if (report.get("controls_all_as_expected") is not True or not isinstance(declared, list) or not declared
+            or not isinstance(observed, list) or len(observed) != len(declared)):
+        return ["missing or failed preregistered controls"]
+    seen = set()
+    for control, result in zip(declared, observed):
+        if not isinstance(control, dict) or not isinstance(result, dict):
+            return ["malformed control"]
+        name, expected = control.get("name"), control.get("expected")
+        if (not isinstance(name, str) or not name or name in seen or not isinstance(expected, str) or not expected
+                or result.get("name") != name or result.get("expected") != expected
+                or result.get("kind") != control.get("kind")
+                or result.get("outcome") != expected or result.get("as_expected") is not True):
+            return ["receipt control disagrees with preregistration"]
+        seen.add(name)
+    return []
 
 
 def verify_holdout_entry(e: dict, run_full: str, repo=REPO, registry_rel=None) -> list:
     """Every reason a QUALIFIED registry entry cannot be verified at ``run_full`` (empty list = verified).
     ``registry_rel``: the registry's repo-relative path, used to confirm the entry was PENDING at prereg_commit."""
     probs = []
-    if isinstance(e.get("tier"), str) and e["tier"].strip().upper() == TIER_WEAK:
+    if "tier" in e and (not isinstance(e["tier"], str) or not e["tier"].strip()):
+        probs.append("tier, when present, must be a nonempty string")
+    elif "tier" in e and re.match(rf"^{TIER_WEAK}\b", e["tier"].strip().upper()):
         probs.append("tier W (weak, nuisance-limited) can never qualify: it cannot by itself satisfy the 2.0-alpha "
                      "gate whatever its outcome")
-    if not (isinstance(e.get("id"), str) and e["id"]):
+    if not (isinstance(e.get("id"), str) and e["id"].strip()):
         probs.append("id must be a non-empty string")
     if e.get("outcome") not in ("PASS", "FAIL", "PENDING"):
         probs.append(f"outcome {e.get('outcome')!r} is not PASS | FAIL | PENDING")
     pre, ev, ev_sha = e.get("prereg_commit"), e.get("evidence"), e.get("evidence_sha256")
-    if not (isinstance(pre, str) and _SHA1_40.fullmatch(pre)):
-        probs.append(f"prereg_commit {pre!r} is not a full 40-hex lowercase SHA")
     if not _safe_rel_path(ev):
         probs.append(f"evidence {ev!r} is not a repo-relative path")
+    if e.get("outcome") == PENDING:
+        # At registration the containing commit SHA and result hash cannot be known.
+        if ev_sha is not None or (not probs and git_blob_at(run_full, ev, repo) is not None):
+            probs.append("a PENDING entry cannot already carry evidence")
+        return probs
+    if not (isinstance(pre, str) and _SHA1_40.fullmatch(pre)):
+        probs.append(f"prereg_commit {pre!r} is not a full 40-hex lowercase SHA")
     if not (isinstance(ev_sha, str) and _SHA256_64.fullmatch(ev_sha)):
         probs.append(f"evidence_sha256 {ev_sha!r} is not a 64-hex lowercase sha256")
     if probs:
         return probs
+    shallow = _git(repo, "rev-parse", "--is-shallow-repository")
+    if shallow is None or shallow.returncode != 0 or shallow.stdout.strip() != "false":
+        return ["complete history is required to check evidence additions"]
     if git_resolve_commit(pre, repo) != pre:
         return [f"prereg_commit {pre} does not resolve to a commit"]
     if not git_is_strict_ancestor(pre, run_full, repo):
         probs.append(f"prereg_commit {pre} is not a strict ancestor of the run commit {run_full}")
-    if not _preregistered_at(pre, registry_rel, e["id"], repo):
+    pending = _registration(pre, registry_rel, e, repo)
+    if pending is None:
         probs.append(f"the registry at prereg_commit {pre} holds no qualified PENDING entry {e['id']!r} "
                      f"(nothing was preregistered there)")
     blob = git_blob_at(run_full, ev, repo)
@@ -208,6 +289,8 @@ def verify_holdout_entry(e: dict, run_full: str, repo=REPO, registry_rel=None) -
     elif hashlib.sha256(blob).hexdigest() != ev_sha:
         probs.append(f"evidence {ev} at the run commit hashes to {hashlib.sha256(blob).hexdigest()}, "
                      f"not evidence_sha256 {ev_sha}")
+    elif pending is not None:
+        probs.extend(_receipt_problems(e, pending, blob, repo))
     adds = git_adding_commits(run_full, ev, repo)
     if not adds:
         probs.append(f"no commit adding evidence {ev} is visible from the run commit (shallow clone?)")
@@ -221,7 +304,8 @@ def verify_holdout_entry(e: dict, run_full: str, repo=REPO, registry_rel=None) -
 
 def measured_lane(registry_path, run_commit, repo=REPO) -> dict:
     try:
-        reg = json.loads(Path(registry_path).read_text())
+        raw = Path(registry_path).read_bytes()
+        reg = _object(raw)
     except (OSError, ValueError) as exc:
         return {"status": UNVERIFIED, "reason": f"REGISTRY_UNREADABLE: {exc}"}
     entries = reg.get("entries") if isinstance(reg, dict) else None
@@ -235,18 +319,26 @@ def measured_lane(registry_path, run_commit, repo=REPO) -> dict:
         registry_rel = Path(registry_path).resolve().relative_to(Path(repo).resolve()).as_posix()
     except ValueError:
         registry_rel = None                             # outside the repository: no preregistration can be shown
-    considered, invalid = [], []
+    if run_full is None or registry_rel is None or git_blob_at(run_full, registry_rel, repo) != raw:
+        return dict(base, run_commit_resolved=run_full, status=INVALID_REGISTRY,
+                    reason="REGISTRY_NOT_BOUND_TO_RUN_COMMIT")
+    base["registry_sha256"] = hashlib.sha256(raw).hexdigest()
+    considered, invalid, seen = [], [], set()
     for i, e in enumerate(entries):
         if not isinstance(e, dict) or type(e.get("qualified")) is not bool:
             invalid.append({"index": i, "id": e.get("id") if isinstance(e, dict) else None,
                             "problems": ["entry is not an object with a JSON-boolean 'qualified'"]})
             continue
+        identifier = e.get("id")
+        if not isinstance(identifier, str) or not identifier.strip() or identifier in seen:
+            invalid.append({"index": i, "problems": ["missing or duplicate registry id"]})
+            continue
+        seen.add(identifier)
         if e["qualified"] is not True:
             continue
-        probs = (["run commit does not resolve to a commit"] if run_full is None
-                 else verify_holdout_entry(e, run_full, repo, registry_rel))
+        probs = verify_holdout_entry(e, run_full, repo, registry_rel)
         row = {"index": i, "id": e.get("id"), "outcome": e.get("outcome"), "prereg_commit": e.get("prereg_commit"),
-               "evidence": e.get("evidence"), "verified": not probs, "problems": probs}
+               "evidence": e.get("evidence"), "verified": not probs and e["outcome"] != PENDING, "problems": probs}
         considered.append(row)
         if probs:
             invalid.append(row)

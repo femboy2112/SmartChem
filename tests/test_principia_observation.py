@@ -237,3 +237,17 @@ def test_ambiguity_witness_budget_refuses_before_quadratic_expansion():
     with pytest.raises(ObserverBudgetExceeded):
         observer.ambiguities(max_work=2)
     assert len(observer.ambiguities(max_work=3)) == 3
+
+
+def test_one_shot_evidence_cannot_reintroduce_excluded_outcomes():
+    observer = Observer("snapshot", (Probe("p", 1, ("a", "b"), "family"),), (
+        Rival("left", "first", (None,)), Rival("right", "second", (None,)),
+    ))
+    pair = _read(observer.snapshot, observer.probes[0], "a")
+    witness, = observer.ambiguities((pair,))
+    assert witness.common_outcomes == (("p", ("a",)),)
+    # A one-shot iterable was exhausted by the first pass through survivors.
+    # The ambiguity witness then offered 'b' as if 'a' had never been observed.
+    for evidence in (iter((pair,)), (iter(pair),)):
+        with pytest.raises(ValueError, match="tuple"):
+            observer.ambiguities(evidence)

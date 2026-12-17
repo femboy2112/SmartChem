@@ -102,6 +102,10 @@ class Observer:
 
     def survivors(self, evidence: tuple[tuple[Reading, str], ...] = ()) -> tuple[Rival, ...]:
         """Each accompanying digest must come from the caller's trusted intake."""
+        # The ambiguity witness reads the same evidence again after filtering.
+        # Refuse one-shot inputs at both levels before consuming any readings.
+        if type(evidence) is not tuple or any(type(pair) is not tuple or len(pair) != 2 for pair in evidence):
+            raise ValueError("expected a tuple of (reading, trusted digest) tuples")
         indexes = {probe.name: i for i, probe in enumerate(self.probes)}
         observed: dict[str, str] = {}
         remaining = self.rivals

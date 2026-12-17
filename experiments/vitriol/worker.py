@@ -55,7 +55,26 @@ def main():
         )
         sys.stdout.buffer.write(provider.encode(result))
         return
-    if operation == "field-example":
+    if operation.startswith("world-"):
+        from . import world
+
+        if operation == "world-catalog":
+            result = world.catalog()
+        else:
+            obj = core.decode(sys.stdin.buffer.read(core.LIMIT + 1))
+            if operation == "world-check":
+                result = world.check(obj).report()
+            elif operation == "world-run":
+                result = world.run(obj)
+            elif operation in ("world-open", "world-replay"):
+                result = world.replay(
+                    obj, expected_sha256=sys.argv[2] if len(sys.argv) == 3 else None
+                )
+                if operation == "world-open":
+                    result = result["record"]
+            else:
+                raise ValueError("unknown world operation")
+    elif operation == "field-example":
         result = field.example()
     elif operation == "field-aqueous":
         result = instrument.aqueous_example()

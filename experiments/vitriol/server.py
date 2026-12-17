@@ -18,6 +18,9 @@ from .core import LIMIT
 
 WEB = Path(__file__).parent / "web"
 ASSETS = {
+    "/create": ("create.html", "text/html"),
+    "/create.js": ("create.js", "text/javascript"),
+    "/create.css": ("create.css", "text/css"),
     "/field": ("field.html", "text/html"),
     "/field.js": ("field.js", "text/javascript"),
     "/field.css": ("field.css", "text/css"),
@@ -155,6 +158,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in (
             "/api/demos",
             "/api/graph",
+            "/api/world-catalog",
             "/api/field-example",
             "/api/field-aqueous",
         ):
@@ -169,6 +173,10 @@ class Handler(BaseHTTPRequestHandler):
             "/api/replay",
             "/api/formal-run",
             "/api/formal-replay",
+            "/api/world-run",
+            "/api/world-check",
+            "/api/world-open",
+            "/api/world-replay",
             "/api/field-run",
             "/api/field-bound",
             "/api/field-replay",

@@ -305,6 +305,7 @@ function loadPreset() {
   dirty = true;
   updateStatus("");
 }
+$("create").onclick = () => location.assign("/create");
 $("jump").onclick = () => $("preset").focus();
 $("editor").oninput = () => { dirty = true; describeDraft(); updateStatus(""); };
 $("editor").onchange = describeDraft;
@@ -854,6 +855,14 @@ async function start() {
     presets.push(...JSON.parse(await fetchText("demos")));
     for (const demo of presets) $("preset").add(new Option(demo.title, demo.title));
     edit(presets[0].spec);
+    if (location.hash === "#world") {
+      const bytes = sessionStorage.getItem("vitriol-world-open");
+      sessionStorage.removeItem("vitriol-world-open");
+      history.replaceState(null, "", "/");
+      if (!bytes) throw new Error("Missing world handoff. Reopen the record in New world.");
+      await execute("open", bytes);
+      return;
+    }
     await execute();
     if (location.hash === "#compiler") await $("compiler").onclick();
   } catch (error) {

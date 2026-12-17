@@ -22,10 +22,26 @@ def main():
         "field-example", help="print a switched reaction and transport scene"
     )
     commands.add_parser("field-aqueous", help="print a closed bulk mixing scene")
-    for command in ("run", "replay", "field-run", "field-replay", "field-bound"):
+    commands.add_parser(
+        "world-catalog", help="list registered model families and material bindings"
+    )
+    commands.add_parser("world-example", help="new editable world").add_argument(
+        "family", choices=("calcite", "exchange", "tracer", "acetate")
+    )
+    for command in (
+        "world-run",
+        "world-check",
+        "world-open",
+        "world-replay",
+        "run",
+        "replay",
+        "field-run",
+        "field-replay",
+        "field-bound",
+    ):
         sub = commands.add_parser(command)
         sub.add_argument("path", help="JSON file or - for stdin")
-        if command.endswith(("replay", "bound")):
+        if command.endswith(("replay", "bound", "open")):
             sub.add_argument("--pin", help="externally retained record SHA-256")
     args = parser.parse_args()
     try:
@@ -33,7 +49,11 @@ def main():
             if not 0 <= args.port <= 65535:
                 parser.error("invalid port")
             return serve(args.port)
-        if args.operation == "demo":
+        if args.operation == "world-example":
+            from . import world
+
+            data = core.encode(world.example(args.family))
+        elif args.operation == "demo":
             data = core.encode(core.demos()[args.index - 1]["spec"])
         else:
             raw = b""

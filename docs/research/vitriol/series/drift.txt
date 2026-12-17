@@ -1,0 +1,24 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_lab_does_not_stamp_an_edited_file_over_imported_code ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f97af3933e0>
+
+    def test_lab_does_not_stamp_an_edited_file_over_imported_code(monkeypatch):
+        # Equivalent to adding a comment to a source file in a running notebook.
+        # The loaded implementation can no longer assert identity with disk.
+        original = Path.read_bytes
+
+        def edited(path):
+            raw = original(path)
+            return raw + b"# changed" if path == Path(core.__file__) else raw
+
+        monkeypatch.setattr(Path, "read_bytes", edited)
+>       with pytest.raises(ValueError, match="source"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+experiments/sandbox_foundation/tests/test_vitriol_ensemble.py:29: Failed
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vitriol_ensemble.py::test_lab_does_not_stamp_an_edited_file_over_imported_code
+1 failed, 6 deselected in 3.96s

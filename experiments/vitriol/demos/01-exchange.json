@@ -1,0 +1,51 @@
+{
+  "title": "Carbonate exchange",
+  "description": "Compare acid and bicarbonate speciation in two liquid cells. Only B exchanges CO₂ directly with the headspace.",
+  "spec": {
+    "schema": "vitriol/1",
+    "world": "unified_vinegar_bicarbonate",
+    "model": "davies",
+    "temperature_K": 298.15,
+    "volumes_L": {
+      "A": 1,
+      "B": 1,
+      "gas": 1
+    },
+    "initial": [
+      {
+        "compartment": "A",
+        "species": "HAc",
+        "phase": "aqueous",
+        "amount_mol": 0.02
+      },
+      {
+        "compartment": "B",
+        "species": "NaHCO3(s)",
+        "phase": "solid",
+        "amount_mol": 0.01
+      },
+      {
+        "compartment": "B",
+        "species": "HCO3-",
+        "phase": "aqueous",
+        "amount_mol": 0.01
+      },
+      {
+        "compartment": "B",
+        "species": "Na+",
+        "phase": "aqueous",
+        "amount_mol": 0.01
+      }
+    ],
+    "schedule": [
+      {
+        "name": "Exchange",
+        "duration_s": 10,
+        "n_steps": 16,
+        "transport_mode": "bulk",
+        "vented": false
+      }
+    ],
+    "scheme": "strang"
+  }
+}

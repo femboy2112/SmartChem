@@ -12,6 +12,8 @@ replay, skips, warnings, the draft upload retry and download verification.
 **2.0-alpha is blocked.** No qualifying independent measurement.
 The lab is an experimental source checkout. The 1.x releases exclude it.
 
+[Latest integration checkpoint and exact outstanding checks](checks/queue/RESUME.md)
+
 ## Run the lab
 
 [Get the research preview](https://github.com/femboy2112/SmartChem/tree/vitriol/research-preview)

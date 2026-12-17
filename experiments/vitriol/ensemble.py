@@ -57,10 +57,12 @@ def read_plan(stream):
 
 def _worker_files():
     here = Path(__file__).parent
-    return {
-        name: _sha((here / name).read_bytes())
-        for name in ("worker.py", "server.py", "ensemble.py", "journal.py")
-    }
+    # A dispatcher may share optional modules with other laboratory
+    # schemas. Capture their bytes and presence without importing them.
+    required = ("worker.py", "server.py", "ensemble.py", "journal.py", "__init__.py")
+    paths = {here / name for name in required}
+    paths.update(here.glob("*.py"))
+    return {path.name: _sha(path.read_bytes()) for path in sorted(paths)}
 
 
 _IMPORTED_FILES = _worker_files()

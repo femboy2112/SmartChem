@@ -225,3 +225,29 @@ def test_component_basis_preserves_distinct_synthetic_labels_and_molar_units():
     assert not verify_endpoint(world, initial, contract, replace(result, trials=(replace(trial, ledger=ledger),)))
     with pytest.raises(ValueError, match="binary64"):
         _resolve(world, {"v": {species: "500 mmol"}})
+
+
+@pytest.mark.parametrize("cache", ["labels", "matrix", "reservoir", "conserved", "slots"])
+def test_coupled_component_basis_gates_the_original_integrator(cache):
+    world = CoupledWorld([Compartment("v", ChemicalSystem([A], []))])
+    initial = {"v": {A: 1e-18}}
+
+    def run():
+        return world.integrate(initial, duration=1.0, n_steps=1, require_certified_execution=True).receipt
+
+    raw = run()
+    assert raw.execution_identity_certified and not raw.material_balance_closed
+    assert raw.component_resolution["X"] == "NUMERICALLY_UNRESOLVED_AT_REQUESTED_SCALE"
+    if cache == "labels":
+        world.component_labels = ("charge",)
+    elif cache == "matrix":
+        world._Eg[0, 0] = 0
+    elif cache == "reservoir":
+        world.reservoir_components = frozenset({"X"})
+    elif cache == "conserved":
+        world.conserved_components = ("charge",)
+    else:
+        world._slot["v", A] = 3
+    assert world._compute_world_certificate() == world._world_certificate
+    with pytest.raises(StaleCertificateError, match="component basis|slot map"):
+        run()

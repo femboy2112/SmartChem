@@ -1,0 +1,18 @@
+1e2be64f7ba2b6f52319fb8494413ff2f22c4073
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+Python 3.12.14
+python -m pytest -q -s -rs -p no:cacheprovider experiments/sandbox_foundation/tests/test_vii_field_cycles.py
+A open cycle residual mol 545/37778931862957161709568
+B open cycle residual mol 0
+forged B circulation mol 1/131072
+S open cycle residual mol 0
+.
+1 passed in 5.04s
+Python 3.10.22
+python -m pytest -q -s -rs -p no:cacheprovider experiments/sandbox_foundation/tests/test_vii_field_cycles.py
+A open cycle residual mol 15/37778931862957161709568
+B open cycle residual mol 0
+forged B circulation mol 1/131072
+S open cycle residual mol 0
+.
+1 passed in 3.77s

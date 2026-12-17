@@ -51,3 +51,10 @@ python -m pytest -q -p no:cacheprovider --tb=short experiments/sandbox_foundatio
 
 For the negative control use the same tests in an isolated baseline
 checkout with its original `status_record.py`.
+
+Both transcripts use the test file from `6e2620177b1b93c781a4cc45e94b667ddf4cc26a`
+on CPython 3.12.14. [Baseline](red.txt) exited 1 with five failures,
+including four false PASS cases and a stale PENDING entry.
+[Patched](green.txt) ran at that commit and exited 0 with 38 passes.
+Trailing spaces in pytest output are stripped. The science workflow
+and full suite have separate gates.

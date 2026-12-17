@@ -154,3 +154,43 @@ def test_rehashed_wrong_model_or_field_and_unavailable_reference(monkeypatch):
     assert receipt["propagated"]["max_error_pH"] is None and not receipt["propagated"]["frames"]
     receipt["conditional"]["frames"][0]["activity_error_pH"][0] = False
     assert not ac.verify_certificate(spec, record, receipt)
+
+
+@pytest.mark.parametrize("model", LAWS)
+@pytest.mark.parametrize("a,b", [(0., 0.), (0.01, 0.), (0., 0.01), (0.01, 0.01),
+                                  (0.0001, 0.02), (0.025, 0.025)])
+def test_certify_the_production_seed_under_low_external_decimal_precision(model, a, b):
+    op = instrument.eq.MixedAcetateCarbonateEquilibriumOperator(activity_model=instrument._LAWS[model])
+    concentrations, diagnostics = instrument._cell(op, 1., a, b)
+    seed = (concentrations["H+"], diagnostics["ionic_strength_M"],
+            diagnostics["pH_activity"], diagnostics["pH_concentration"])
+    box = ac._box(model, (F(a), F(a)), (F(b), F(b)), seed, F("1e-9"))
+    assert box is not None
+    with localcontext() as ctx:
+        ctx.prec = 5
+        assert box == ac._box(model, (F(a), F(a)), (F(b), F(b)), seed, F("1e-9"))
+    with localcontext() as ctx:
+        ctx.prec = 60
+        reference = _decimal(D.from_float(a), D.from_float(b), model)
+        for true, (lo, hi) in zip(reference, box, strict=True):
+            assert lo - F("1e-36") <= F(true) <= hi + F("1e-36")
+        for p, ends in zip(seed[2:], box[2:], strict=True):
+            assert max(abs(F(p) - e) for e in ends) <= F("1e-8")
+
+
+def test_small_residual_does_not_certify_water_ph():
+    h = F("1.0001e-7")
+    assert abs(ac._charge(h, F(1), F(0), F(0))) < F("1e-10")
+    assert abs(-D("1.0001e-7").log10() - 7) > D("1e-8")
+    zero = (F(0), F(0))
+    assert ac._box(LAWS[0], zero, zero, (float(h), 1e-7, 7., 7.), F("1e-9")) is None
+
+
+def test_changed_ph_with_unchanged_seed_fails_every_frame_disposition():
+    spec = _pair(LAWS[1])
+    frames = instrument.run(spec)["result"]["frames"]
+    aq = frames[-1]["aqueous"]
+    aq["pH_activity"], aq["pH_concentration"] = aq["pH_concentration"], aq["pH_activity"]
+    result = ac._lane(spec, frames)
+    assert result["status"] == "INCOMPLETE_REFERENCE" and not result["frames"]
+    assert "tolerance exceeded" in result["reason"]

@@ -18,6 +18,12 @@ from .core import LIMIT
 
 WEB = Path(__file__).parent / "web"
 ASSETS = {
+    "/heat": ("heat.html", "text/html"),
+    "/heat.js": ("heat.js", "text/javascript"),
+    "/heat.css": ("heat.css", "text/css"),
+    "/create": ("create.html", "text/html"),
+    "/create.js": ("create.js", "text/javascript"),
+    "/create.css": ("create.css", "text/css"),
     "/field": ("field.html", "text/html"),
     "/field.js": ("field.js", "text/javascript"),
     "/field.css": ("field.css", "text/css"),
@@ -155,6 +161,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in (
             "/api/demos",
             "/api/graph",
+            "/api/thermal-example",
+            "/api/world-catalog",
             "/api/field-example",
             "/api/field-aqueous",
         ):
@@ -169,6 +177,13 @@ class Handler(BaseHTTPRequestHandler):
             "/api/replay",
             "/api/formal-run",
             "/api/formal-replay",
+            "/api/thermal-run",
+            "/api/thermal-replay",
+            "/api/field-acidity",
+            "/api/world-run",
+            "/api/world-check",
+            "/api/world-open",
+            "/api/world-replay",
             "/api/field-run",
             "/api/field-bound",
             "/api/field-replay",

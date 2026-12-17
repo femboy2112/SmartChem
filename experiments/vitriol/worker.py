@@ -41,7 +41,7 @@ def main():
             limit = maximum if soft == resource.RLIM_INFINITY else min(soft, maximum)
             resource.setrlimit(kind, (limit, hard))
 
-    from . import core, instrument, field
+    from . import core, field, instrument, world
 
     operation = sys.argv[1]
     if operation in ("formal-run", "formal-replay"):
@@ -55,7 +55,39 @@ def main():
         )
         sys.stdout.buffer.write(provider.encode(result))
         return
-    if operation == "field-example":
+    if operation.startswith("thermal-"):
+        from . import thermal
+
+        if operation == "thermal-example":
+            result = thermal.example()
+        else:
+            obj = world.decode(sys.stdin.buffer.read(core.LIMIT + 1))
+            if operation == "thermal-run":
+                result = thermal.run(obj)
+            elif operation == "thermal-replay":
+                result = thermal.replay(
+                    obj, expected_sha256=sys.argv[2] if len(sys.argv) == 3 else None
+                )
+            else:
+                raise ValueError("unknown thermal operation")
+    elif operation.startswith("world-"):
+        if operation == "world-catalog":
+            result = world.catalog()
+        else:
+            obj = world.decode(sys.stdin.buffer.read(core.LIMIT + 1))
+            if operation == "world-check":
+                result = world.check(obj).report()
+            elif operation == "world-run":
+                result = world.run(obj)
+            elif operation in ("world-open", "world-replay"):
+                result = world.replay(
+                    obj, expected_sha256=sys.argv[2] if len(sys.argv) == 3 else None
+                )
+                if operation == "world-open":
+                    result = result["record"]
+            else:
+                raise ValueError("unknown world operation")
+    elif operation == "field-example":
         result = field.example()
     elif operation == "field-aqueous":
         result = instrument.aqueous_example()
@@ -66,14 +98,24 @@ def main():
     else:
         raw = sys.stdin.buffer.read(core.LIMIT + 1)
         obj = core.decode(raw)
+        spec = obj if operation in ("run", "field-run") else obj.get("spec")
+        if operation.startswith("field-") or (
+            type(spec) is dict and spec.get("schema") == field.SCHEMA
+        ):
+            obj = world.decode(raw)
         if operation.startswith("field-"):
             spec = obj if operation == "field-run" else obj.get("spec")
             if type(spec) is not dict or spec.get("schema") != field.SCHEMA:
                 raise ValueError("expected a field experiment")
-        if operation == "field-bound":
-            from . import field_bound
+        if operation in ("field-bound", "field-acidity"):
+            from . import aqueous_certificate, field_bound
 
-            result = field_bound.certificate(spec, obj)
+            certificate = (
+                field_bound.certificate
+                if operation == "field-bound"
+                else aqueous_certificate.certificate
+            )
+            result = certificate(spec, obj)
             if len(sys.argv) == 3 and sys.argv[2] != result["record_sha256"]:
                 raise ValueError("external record pin mismatch")
         elif operation in ("run", "field-run"):

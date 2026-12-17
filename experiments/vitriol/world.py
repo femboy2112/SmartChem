@@ -520,13 +520,46 @@ def compile_spec(data):
     return _require(data)[1][1]
 
 
+def _bind(expected, source, child):
+    """Fail closed on a valid result accidentally returned for another job."""
+    core._fields(child, "spec result verification")
+    checks = child["verification"]
+    if (
+        type(checks) is not dict
+        or type(child["result"]) is not dict
+        or core.encode(child["spec"]) != expected
+    ):
+        raise ValueError("native child differs from the requested experiment")
+    scope = {
+        "source_sha256": source,
+        "spec_sha256": core._sha(expected),
+        "empirical": "UNVERIFIED",
+        "uncertainty": "UNKNOWN",
+        "disposition": "MODELED",
+    }
+    if any(checks.get(k) != v for k, v in scope.items()):
+        raise ValueError("native child has incorrect source, specification or scope")
+    own = dict(checks)
+    pin = own.pop("record_sha256", None)
+    if pin != core._sha(core.encode({**child, "verification": own})):
+        raise ValueError("native child record digest mismatch")
+
+
 def run(data):
     """Return both the original declaration and the complete native receipt."""
     if _source() != _IMPORTED:
         raise ValueError("world source changed since import")
     status, (s, native, metrics, bindings, projection) = _require(data)
+    expected = core.encode(native)
+    if s["family"] == "tracer":
+        source = field._source_pin()
+    elif s["family"] == "acetate":
+        source = instrument._source()
+    else:
+        source = core._source_pin()
     try:
         child = instrument.run(native)
+        _bind(expected, source, child)
     except (ValueError, ArithmeticError, RuntimeError) as error:
         raise ValueError(f"solve refused: {error}") from error
     if _source() != _IMPORTED:

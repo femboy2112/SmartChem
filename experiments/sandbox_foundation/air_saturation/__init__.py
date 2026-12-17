@@ -30,6 +30,18 @@ _P = "barometric_pressure_atm"
 _PLACES = 36
 
 
+def _implementation_digest():
+    try:
+        return sha256(Path(__file__).read_bytes()).hexdigest()
+    except OSError as exc:
+        raise ValueError("cannot verify the local oxygen implementation") from exc
+
+
+# A trusted, clean source import establishes this process's baseline. An
+# edit on disk cannot authorize the still-loaded solver under a new digest.
+_IMPORTED_SHA256 = _implementation_digest()
+
+
 def _interval(pair, lower, upper):
     if (
         type(pair) is not list
@@ -114,6 +126,8 @@ def evaluate(request):
     # On the stated domain the correlation increases in P and decreases in t.
     low = _point(thi, plo)[0]
     high = _point(tlo, phi)[1]
+    if _implementation_digest() != _IMPORTED_SHA256:
+        raise ValueError("oxygen implementation changed since import, reload in a fresh process")
     return {
         "schema": "air-saturation-result/1",
         "input": {**_FIXED, _T: list(inputs[_T]), _P: list(inputs[_P])},
@@ -122,7 +136,7 @@ def evaluate(request):
             "url": "https://water.usgs.gov/admin/memo/QW/qw11.03.pdf",
             "coordinate": "Attachment A2 eq. 1 and A4 eqs. 7-11 at S=0",
             "document_sha256": "3e1c50979cbaadbf88bf832e7a3e14e30b883a438f0e6f50082fec01254eec12",
-            "implementation_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
+            "implementation_sha256": _IMPORTED_SHA256,
         },
         "disposition": "MODELED",
         "scope": "Input box and arithmetic only. Decimal places are guard digits, not physical precision.",

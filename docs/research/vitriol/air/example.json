@@ -25,7 +25,7 @@
   "source": {
     "coordinate": "Attachment A2 eq. 1 and A4 eqs. 7-11 at S=0",
     "document_sha256": "3e1c50979cbaadbf88bf832e7a3e14e30b883a438f0e6f50082fec01254eec12",
-    "implementation_sha256": "f6a09f769c6755b259c045df294851b94230447b617c24349b11e3fecf226926",
+    "implementation_sha256": "c0f8f43acaebd88c8ccc9581a133cf80ffec732d38c277050193af27d04f0ba5",
     "url": "https://water.usgs.gov/admin/memo/QW/qw11.03.pdf"
   }
 }

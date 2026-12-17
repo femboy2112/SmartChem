@@ -1,0 +1,101 @@
+{
+  "runid": 50052106158,
+  "jobs": [
+    {
+      "name": "Optional PySCF backend (smoke)",
+      "id": 154300893926,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T12:26:34.8166445Z 3497ee6251429b749ec8b823b7b60f95386db456",
+        "2026-12-17T13:10:35.9849641Z   collected : 8376",
+        "2026-12-17T13:10:35.9850032Z   passed    : 8325",
+        "2026-12-17T13:10:35.9850462Z   failed    : 0",
+        "2026-12-17T13:10:35.9850780Z   errors    : 0",
+        "2026-12-17T13:10:35.9851089Z   skipped   : 51",
+        "2026-12-17T13:10:35.9884253Z SUITE GREEN. logs in /home/runner/work/_temp/smartchem-pyscf-suite",
+        "2026-12-17T13:11:49.9751673Z   CCSD(T)/cc-pVTZ        INCOMPLETE COVERAGE (conditional MAE only; no accuracy tier)   [declined 3/11; conditional MAE excludes them]",
+        "2026-12-17T13:11:49.9752333Z   heuristic (legacy)     INCOMPLETE COVERAGE (conditional MAE only; no accuracy tier)   [declined 5/11; conditional MAE excludes them]"
+      ]
+    },
+    {
+      "name": "Wheel install matrix (3.12)",
+      "id": 154300894168,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T12:34:38.4476493Z 3497ee6251429b749ec8b823b7b60f95386db456"
+      ]
+    },
+    {
+      "name": "Wheel install matrix (3.10)",
+      "id": 154300894434,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T13:11:45.1252838Z 3497ee6251429b749ec8b823b7b60f95386db456"
+      ]
+    },
+    {
+      "name": "Wheel install matrix (3.13)",
+      "id": 154300894450,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T13:12:01.6691998Z 3497ee6251429b749ec8b823b7b60f95386db456"
+      ]
+    },
+    {
+      "name": "Wheel install matrix (3.11)",
+      "id": 154300894608,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T13:14:00.7120378Z 3497ee6251429b749ec8b823b7b60f95386db456"
+      ]
+    },
+    {
+      "name": "test (3.10)",
+      "id": 154300894971,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T13:14:34.5430202Z 3497ee6251429b749ec8b823b7b60f95386db456",
+        "2026-12-17T13:56:32.0956610Z   collected : 8372",
+        "2026-12-17T13:56:32.0956883Z   passed    : 8284",
+        "2026-12-17T13:56:32.0957366Z   failed    : 0",
+        "2026-12-17T13:56:32.0957659Z   errors    : 0",
+        "2026-12-17T13:56:32.0958128Z   skipped   : 88",
+        "2026-12-17T13:56:32.0997694Z SUITE GREEN. logs in /home/runner/work/_temp/smartchem-suite",
+        "2026-12-17T13:56:32.2217888Z   heuristic (legacy)     INCOMPLETE COVERAGE (conditional MAE only; no accuracy tier)   [declined 5/11; conditional MAE excludes them]"
+      ]
+    },
+    {
+      "name": "test (3.12)",
+      "id": 154300895009,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T13:16:25.4492689Z 3497ee6251429b749ec8b823b7b60f95386db456",
+        "2026-12-17T13:59:58.0252804Z   collected : 8372",
+        "2026-12-17T13:59:58.0253143Z   passed    : 8284",
+        "2026-12-17T13:59:58.0253402Z   failed    : 0",
+        "2026-12-17T13:59:58.0253604Z   errors    : 0",
+        "2026-12-17T13:59:58.0253837Z   skipped   : 88",
+        "2026-12-17T13:59:58.0286146Z SUITE GREEN. logs in /home/runner/work/_temp/smartchem-suite",
+        "2026-12-17T13:59:58.1547690Z   heuristic (legacy)     INCOMPLETE COVERAGE (conditional MAE only; no accuracy tier)   [declined 5/11; conditional MAE excludes them]"
+      ]
+    },
+    {
+      "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+      "id": 154300895093,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T13:17:56.0381633Z 3497ee6251429b749ec8b823b7b60f95386db456",
+        "2026-12-17T13:22:59.5424600Z 1516 passed, 11 skipped, 4 warnings in 288.81s (0:04:48)"
+      ]
+    },
+    {
+      "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+      "id": 154300895617,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T13:23:17.1886768Z 3497ee6251429b749ec8b823b7b60f95386db456",
+        "2026-12-17T13:29:17.2214491Z 1516 passed, 11 skipped, 4 warnings in 340.21s (0:05:40)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Source 14dfec86a3f03237e134d2152019f32fb39e3f79 wheel e7a112bdfe03f8680f18a46aa5b07f41eed4cec764c89027b4a9c44411ee3286
+acetal fresh exact replay passed, old stale readiness refused under both policies
+alkyl fresh exact replay passed, old canonical accepted, cross-version exact replay refused
+ether fresh exact replay passed, old canonical accepted, cross-version exact replay refused
+mixed acyl fresh exact replay passed, old stale readiness refused under both policies
+reversed caps fresh exact replay passed, old stale readiness refused under both policies
+undercoordinated fresh exact replay passed, old stale readiness refused under both policies

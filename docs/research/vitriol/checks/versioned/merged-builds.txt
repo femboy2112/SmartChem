@@ -1,0 +1,14 @@
+14dfec86a3f03237e134d2152019f32fb39e3f79
+b34b0257018c8a0fac2a9753289a6bd2d9c0791c6e172497d293b5bb5060cc92  SHA256SUMS
+30a7a82eb184bac6c63cce08819a0b0bd82d7981c9086eb17ebeedf333ff19fa  release_manifest.json
+e7a112bdfe03f8680f18a46aa5b07f41eed4cec764c89027b4a9c44411ee3286  smartchem-1.6.1-py3-none-any.whl
+2f657e84e660953462ea91f502fc235f2eda30a23e3ba59ef239462ee7f3b436  smartchem-1.6.1.tar.gz
+smartchem-1.6.1-py3-none-any.whl: OK
+smartchem-1.6.1.tar.gz: OK
+b34b0257018c8a0fac2a9753289a6bd2d9c0791c6e172497d293b5bb5060cc92  SHA256SUMS
+30a7a82eb184bac6c63cce08819a0b0bd82d7981c9086eb17ebeedf333ff19fa  release_manifest.json
+e7a112bdfe03f8680f18a46aa5b07f41eed4cec764c89027b4a9c44411ee3286  smartchem-1.6.1-py3-none-any.whl
+2f657e84e660953462ea91f502fc235f2eda30a23e3ba59ef239462ee7f3b436  smartchem-1.6.1.tar.gz
+smartchem-1.6.1-py3-none-any.whl: OK
+smartchem-1.6.1.tar.gz: OK
+No build differences

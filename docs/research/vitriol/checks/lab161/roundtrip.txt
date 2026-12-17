@@ -1,0 +1,42 @@
+Source snapshot, Git revision unavailable
+Kernel SHA-256 76e71626bb08f3aff92ceef51b845ba7c32246b7b46cc86a4283f7284f01c910
+Python 3.12.14
+completed=0 pin=95178103df66de82ca2e8cd3b5f6707c1407977ff9e6517afe42bfdac4bdd3d5
+completed=1 pin=cf28a63124e0f6d8735f1bc78bcaa1adfd51bfa4446707f31d993d3bb20c79a3
+completed=2 pin=625946bb2401748be31246294fac0737c6c675980106e1497874d71a7f1ef1f4
+completed=3 pin=5667756ddfab54657c63e2a611974b2cc6e704f9592154e769bbdad88d6e48f7
+completed=0 pin=95178103df66de82ca2e8cd3b5f6707c1407977ff9e6517afe42bfdac4bdd3d5
+completed=1 pin=cf28a63124e0f6d8735f1bc78bcaa1adfd51bfa4446707f31d993d3bb20c79a3
+completed=2 pin=625946bb2401748be31246294fac0737c6c675980106e1497874d71a7f1ef1f4
+completed=3 pin=5667756ddfab54657c63e2a611974b2cc6e704f9592154e769bbdad88d6e48f7
+{
+  "complete": true,
+  "completed": 3,
+  "members": [
+    "c6318d6c0e6f69e02792b2d442b3d70a83ed142b647db19899171b26b5b307fc",
+    "e01b55572247847c07a4597e37c0ff952723975cebcbd29f7225029faa6a140c",
+    "ac402c4e2c182bdf5be288ff96c271c995df9b43d04a6d048b22a19d1e30ebca"
+  ],
+  "pin": "5667756ddfab54657c63e2a611974b2cc6e704f9592154e769bbdad88d6e48f7",
+  "plan_sha256": "5147a7fdf3002754a9608785936df0d2f6b3f119d8f7d20e78278fbf6ff4fb22",
+  "runtime": {
+    "numpy": "2.5.5",
+    "python": "3.12.14",
+    "scipy": "1.18.1",
+    "smartchem": "1.6.1"
+  },
+  "schema": "vitriol-checkpoint/1",
+  "source_sha256": "76e71626bb08f3aff92ceef51b845ba7c32246b7b46cc86a4283f7284f01c910",
+  "total": 3,
+  "worker_sha256": {
+    "ensemble.py": "8f3034b7e2114dc298e83db7d2df412bf02db0f32b806619f90f563e23f8ff19",
+    "server.py": "6ef2356f9f0ed104e23ae800bf7ff21207b0d1c13e3bd15f7a90b93659bb39a1",
+    "worker.py": "b62300b9d24ae7fc4c297ec3d49ff2bcf268950bce03b56d0040e24438888310"
+  }
+}
+320e91f46909da04098cf44fee65478aa4d87c13373593e569a84299062160ba  plan.json
+c6318d6c0e6f69e02792b2d442b3d70a83ed142b647db19899171b26b5b307fc  copy/0001.json
+e01b55572247847c07a4597e37c0ff952723975cebcbd29f7225029faa6a140c  copy/0002.json
+ac402c4e2c182bdf5be288ff96c271c995df9b43d04a6d048b22a19d1e30ebca  copy/0003.json
+87136ac0de4065c26cff5c98a5c8864e1df3dcfc20c9f46fd1f91dedcb443b14  copy/checkpoint.json
+Resumed, replayed and uninterrupted outputs match. Standalone exchange matches.

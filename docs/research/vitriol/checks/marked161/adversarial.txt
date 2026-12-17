@@ -1,0 +1,2 @@
+seed 20261217: 50 BFS cases, visited prefix and reverse map checks 45
+rehashed semantic mutants rejected 43

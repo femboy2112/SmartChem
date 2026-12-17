@@ -1,0 +1,879 @@
+{
+  "captured": "2026-12-17 14:33:17 UTC",
+  "repository": "femboy2112/SmartChem",
+  "heads": [
+    {
+      "pr": 186,
+      "sha": "f0ee7163ee69c28acb1a1696d673ba2191963ecc",
+      "base": "main",
+      "state": "closed",
+      "draft": false,
+      "mergeable": false,
+      "merged": true,
+      "runs": [
+        {
+          "run": 50052106174,
+          "name": "Science reproduction",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "Live reference solver + history guards (CPython 3.12)",
+              "id": 154300892783,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "log_extract": [
+            "2026-12-17T12:24:54.8510940Z 3497ee6251429b749ec8b823b7b60f95386db456",
+            "2026-12-17T12:25:10.9544747Z control OK: the pin check went red on the mutated copy",
+            "2026-12-17T12:25:11.0551367Z     \"skipped\": 0",
+            "2026-12-17T12:25:11.0919393Z     \"skipped\": 1",
+            "2026-12-17T12:25:11.0964509Z control OK: check_junit went red on the synthetic skip",
+            "2026-12-17T12:25:40.3696039Z 79 passed, 4 warnings in 28.89s",
+            "2026-12-17T12:25:40.5874423Z     \"skipped\": 0",
+            "2026-12-17T12:32:13.8021905Z 1562 passed, 4 warnings in 392.88s (0:06:32)",
+            "2026-12-17T12:32:14.2563107Z     \"skipped\": 0",
+            "2026-12-17T12:32:15.2286631Z   \"production_compat\": \"NOT_EVALUATED\",",
+            "2026-12-17T12:32:15.2287289Z   \"sandbox_numerical\": \"PASS\",",
+            "2026-12-17T12:32:15.2287853Z   \"live_reference_solver\": \"PASS\",",
+            "2026-12-17T12:32:15.2288448Z   \"measured_validation\": \"UNVERIFIED\""
+          ],
+          "artifacts": [
+            {
+              "id": 17117140806,
+              "name": "science-receipt-50052106174-1",
+              "digest": "sha256:429862baaf0518b4144110b92fe9a0106739783731de448e54f9aad111c0d3f4"
+            }
+          ]
+        },
+        {
+          "run": 50052106158,
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "Optional PySCF backend (smoke)",
+              "id": 154300893926,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.12)",
+              "id": 154300894168,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.10)",
+              "id": 154300894434,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.13)",
+              "id": 154300894450,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.11)",
+              "id": 154300894608,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.10)",
+              "id": 154300894971,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.12)",
+              "id": 154300895009,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+              "id": 154300895093,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+              "id": 154300895617,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 187,
+      "sha": "c1f496beae4336589361ba13d3ebc9b55acced92",
+      "base": "main",
+      "state": "open",
+      "draft": false,
+      "mergeable": true,
+      "merged": false,
+      "runs": [
+        {
+          "run": 50048037079,
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "test (3.10)",
+              "id": 154287000798,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+              "id": 154287001218,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.10)",
+              "id": 154287001259,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Optional PySCF backend (smoke)",
+              "id": 154287001292,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.12)",
+              "id": 154287001378,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.11)",
+              "id": 154287001398,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.12)",
+              "id": 154287001426,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.13)",
+              "id": 154287001427,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+              "id": 154287001578,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 188,
+      "sha": "196f9bbddc705418de44e55d4f57291b501e47fa",
+      "base": "main",
+      "state": "open",
+      "draft": false,
+      "mergeable": true,
+      "merged": false,
+      "runs": [
+        {
+          "run": 50050807797,
+          "name": "Science reproduction",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "Live reference solver + history guards (CPython 3.12)",
+              "id": 154296450225,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "log_extract": [
+            "2026-12-17T12:17:11.1773034Z f3c76f185b530bf0fa234c80f5351f92c5e1b8c2",
+            "2026-12-17T12:17:25.5447951Z control OK: the pin check went red on the mutated copy",
+            "2026-12-17T12:17:25.6358665Z     \"skipped\": 0",
+            "2026-12-17T12:17:25.6732852Z     \"skipped\": 1",
+            "2026-12-17T12:17:25.6782156Z control OK: check_junit went red on the synthetic skip",
+            "2026-12-17T12:17:57.6281473Z 79 passed, 4 warnings in 31.61s",
+            "2026-12-17T12:17:57.9274821Z     \"skipped\": 0",
+            "2026-12-17T12:25:50.5112916Z 1605 passed, 4 warnings in 472.21s (0:07:52)",
+            "2026-12-17T12:25:51.0726707Z     \"skipped\": 0",
+            "2026-12-17T12:25:51.9865809Z   \"production_compat\": \"NOT_EVALUATED\",",
+            "2026-12-17T12:25:51.9866637Z   \"sandbox_numerical\": \"PASS\",",
+            "2026-12-17T12:25:51.9867352Z   \"live_reference_solver\": \"PASS\",",
+            "2026-12-17T12:25:51.9868124Z   \"measured_validation\": \"UNVERIFIED\""
+          ],
+          "artifacts": [
+            {
+              "id": 17114968101,
+              "name": "science-receipt-50050807797-1",
+              "digest": "sha256:fdcfc75c5cae62c2878d33ecd15b0a13d588fc1a38117b25029b69d815edc05a"
+            }
+          ]
+        },
+        {
+          "run": 50050807810,
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+              "id": 154296450218,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+              "id": 154296450477,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.11)",
+              "id": 154296450557,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.12)",
+              "id": 154296450603,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.13)",
+              "id": 154296450692,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Optional PySCF backend (smoke)",
+              "id": 154296450702,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.10)",
+              "id": 154296450826,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.12)",
+              "id": 154296450868,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.10)",
+              "id": 154296450909,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 189,
+      "sha": "6ab81638f36d5425f3b1e90d91b8727f98bb58df",
+      "base": "main",
+      "state": "open",
+      "draft": false,
+      "mergeable": true,
+      "merged": false,
+      "runs": [
+        {
+          "run": 50051250952,
+          "name": "Science reproduction",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "Live reference solver + history guards (CPython 3.12)",
+              "id": 154297973394,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "log_extract": [
+            "2026-12-17T12:21:04.6561922Z 53d8571bf7dd3d520d8b11015033733ea888b4da",
+            "2026-12-17T12:21:18.4970254Z control OK: the pin check went red on the mutated copy",
+            "2026-12-17T12:21:18.5813716Z     \"skipped\": 0",
+            "2026-12-17T12:21:18.6139190Z     \"skipped\": 1",
+            "2026-12-17T12:21:18.6179858Z control OK: check_junit went red on the synthetic skip",
+            "2026-12-17T12:21:43.8655006Z 79 passed, 4 warnings in 24.84s",
+            "2026-12-17T12:21:44.0788728Z     \"skipped\": 0",
+            "2026-12-17T12:27:47.1569566Z 1590 passed, 4 warnings in 362.74s (0:06:02)",
+            "2026-12-17T12:27:47.6690326Z     \"skipped\": 0",
+            "2026-12-17T12:27:48.9295315Z   \"production_compat\": \"NOT_EVALUATED\",",
+            "2026-12-17T12:27:48.9295697Z   \"sandbox_numerical\": \"PASS\",",
+            "2026-12-17T12:27:48.9296009Z   \"live_reference_solver\": \"PASS\",",
+            "2026-12-17T12:27:48.9296334Z   \"measured_validation\": \"UNVERIFIED\""
+          ],
+          "artifacts": [
+            {
+              "id": 17113954438,
+              "name": "science-receipt-50051250952-1",
+              "digest": "sha256:18c90881c64bd99bbc2fc3d81b3b2d65453c8b43e936f9c6b13a2097ad46168f"
+            }
+          ]
+        },
+        {
+          "run": 50051251064,
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "Optional PySCF backend (smoke)",
+              "id": 154297973186,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.12)",
+              "id": 154297973624,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.10)",
+              "id": 154297973661,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.11)",
+              "id": 154297973745,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+              "id": 154297973813,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.13)",
+              "id": 154297973826,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.12)",
+              "id": 154297973852,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+              "id": 154297974000,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.10)",
+              "id": 154297974375,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 190,
+      "sha": "ca6cba6859f2ec2bcf4bac90f41dfe3f80122442",
+      "base": "vitriol/marked",
+      "state": "open",
+      "draft": true,
+      "mergeable": true,
+      "merged": false,
+      "runs": [
+        {
+          "run": 50048319772,
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "test (3.12)",
+              "id": 154287968700,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.10)",
+              "id": 154287969120,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Optional PySCF backend (smoke)",
+              "id": 154287969185,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+              "id": 154287969277,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.13)",
+              "id": 154287969399,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.10)",
+              "id": 154287969430,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+              "id": 154287969502,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.11)",
+              "id": 154287969519,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.12)",
+              "id": 154287969538,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 191,
+      "sha": "96b76c70db1cabe996270cbcab87322300ba28a0",
+      "base": "vitriol/marked",
+      "state": "open",
+      "draft": true,
+      "mergeable": true,
+      "merged": false,
+      "runs": [
+        {
+          "run": 50048727350,
+          "name": "Science reproduction",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "Live reference solver + history guards (CPython 3.12)",
+              "id": 154289343425,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "log_extract": [
+            "2026-12-17T12:09:09.3892774Z 21751fe145b97f50aec59c9ace56e3d6a2e0b427",
+            "2026-12-17T12:09:24.3501235Z control OK: the pin check went red on the mutated copy",
+            "2026-12-17T12:09:24.4513829Z     \"skipped\": 0",
+            "2026-12-17T12:09:24.4797405Z     \"skipped\": 1",
+            "2026-12-17T12:09:24.4835448Z control OK: check_junit went red on the synthetic skip",
+            "2026-12-17T12:09:42.8965099Z 79 passed, 4 warnings in 18.13s",
+            "2026-12-17T12:09:43.0528905Z     \"skipped\": 0",
+            "2026-12-17T12:14:04.7631307Z 1620 passed, 4 warnings in 261.30s (0:04:21)",
+            "2026-12-17T12:14:05.5012376Z     \"skipped\": 0",
+            "2026-12-17T12:14:07.9837660Z   \"production_compat\": \"NOT_EVALUATED\",",
+            "2026-12-17T12:14:07.9837965Z   \"sandbox_numerical\": \"PASS\",",
+            "2026-12-17T12:14:07.9838144Z   \"live_reference_solver\": \"PASS\",",
+            "2026-12-17T12:14:07.9838359Z   \"measured_validation\": \"UNVERIFIED\""
+          ],
+          "artifacts": [
+            {
+              "id": 17115570747,
+              "name": "science-receipt-50048727350-1",
+              "digest": "sha256:54662981c96c5edd72b462d3ad3a317fdd5aa6d4b83e172a87a0b8d004d6c22a"
+            }
+          ]
+        },
+        {
+          "run": 50048727377,
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "Optional PySCF backend (smoke)",
+              "id": 154289343781,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.11)",
+              "id": 154289344131,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.12)",
+              "id": 154289344259,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.12)",
+              "id": 154289344294,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+              "id": 154289344334,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.10)",
+              "id": 154289344365,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.10)",
+              "id": 154289344393,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.13)",
+              "id": 154289344395,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+              "id": 154289344400,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 192,
+      "sha": "d5b3b91865a80b22e1e2506a234685e226f3889b",
+      "base": "main",
+      "state": "open",
+      "draft": true,
+      "mergeable": true,
+      "merged": false,
+      "runs": [
+        {
+          "run": 50052115514,
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "test (3.10)",
+              "id": 154300923806,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.12)",
+              "id": 154300924116,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.11)",
+              "id": 154300924230,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Optional PySCF backend (smoke)",
+              "id": 154300924295,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+              "id": 154300924398,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.13)",
+              "id": 154300924413,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+              "id": 154300924495,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.12)",
+              "id": 154300924548,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.10)",
+              "id": 154300924730,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 193,
+      "sha": "421a6ce88d7d523088526472744672675ddeadfa",
+      "base": "main",
+      "state": "open",
+      "draft": false,
+      "mergeable": true,
+      "merged": false,
+      "runs": [
+        {
+          "run": 50055637458,
+          "name": "Science reproduction",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "Live reference solver + history guards (CPython 3.12)",
+              "id": 154313025056,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "log_extract": [
+            "2026-12-17T12:50:41.6910174Z 53686a1bcda7b6432483a5ea2fe128aa2c20e796",
+            "2026-12-17T12:50:59.4946840Z control OK: the pin check went red on the mutated copy",
+            "2026-12-17T12:50:59.6729334Z     \"skipped\": 0",
+            "2026-12-17T12:50:59.6991816Z     \"skipped\": 1",
+            "2026-12-17T12:50:59.7024460Z control OK: check_junit went red on the synthetic skip",
+            "2026-12-17T12:51:21.5578642Z 79 passed, 4 warnings in 21.41s",
+            "2026-12-17T12:51:21.7117124Z     \"skipped\": 0",
+            "2026-12-17T12:56:08.3510826Z 1596 passed, 4 warnings in 286.40s (0:04:46)",
+            "2026-12-17T12:56:08.6477507Z     \"skipped\": 0",
+            "2026-12-17T12:56:11.4952916Z   \"production_compat\": \"NOT_EVALUATED\",",
+            "2026-12-17T12:56:11.4953176Z   \"sandbox_numerical\": \"PASS\",",
+            "2026-12-17T12:56:11.4953372Z   \"live_reference_solver\": \"PASS\",",
+            "2026-12-17T12:56:11.4953593Z   \"measured_validation\": \"UNVERIFIED\""
+          ],
+          "artifacts": [
+            {
+              "id": 17116804142,
+              "name": "science-receipt-50055637458-1",
+              "digest": "sha256:1008f1907a9273e7454ea9f2a271dd744623ad6e3e2e524ae973d27dfd2ccb6c"
+            }
+          ]
+        },
+        {
+          "run": 50055637460,
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+              "id": 154313025129,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.12)",
+              "id": 154313025574,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.10)",
+              "id": 154313025589,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.13)",
+              "id": 154313025612,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+              "id": 154313025629,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Optional PySCF backend (smoke)",
+              "id": 154313025756,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.12)",
+              "id": 154313025891,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.10)",
+              "id": 154313025897,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.11)",
+              "id": 154313025906,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 194,
+      "sha": "9cf8361bd8d5eeddbc41bdc7bfd3d568440b8dec",
+      "base": "vitriol/lab",
+      "state": "open",
+      "draft": true,
+      "mergeable": true,
+      "merged": false,
+      "runs": [
+        {
+          "run": 50055688129,
+          "name": "Science reproduction",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "Live reference solver + history guards (CPython 3.12)",
+              "id": 154313197733,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "log_extract": [
+            "2026-12-17T12:48:00.7199690Z d01a97aab5900d02a588945dbf924212eb5a4183",
+            "2026-12-17T12:48:20.5053530Z control OK: the pin check went red on the mutated copy",
+            "2026-12-17T12:48:20.7203739Z     \"skipped\": 0",
+            "2026-12-17T12:48:20.7492511Z     \"skipped\": 1",
+            "2026-12-17T12:48:20.7530070Z control OK: check_junit went red on the synthetic skip",
+            "2026-12-17T12:48:43.0092168Z 79 passed, 4 warnings in 21.80s",
+            "2026-12-17T12:48:43.1811762Z     \"skipped\": 0",
+            "2026-12-17T12:53:48.9222689Z 1641 passed, 4 warnings in 305.50s (0:05:05)",
+            "2026-12-17T12:53:49.2300290Z     \"skipped\": 0",
+            "2026-12-17T12:53:52.8151409Z   \"production_compat\": \"NOT_EVALUATED\",",
+            "2026-12-17T12:53:52.8151915Z   \"sandbox_numerical\": \"PASS\",",
+            "2026-12-17T12:53:52.8152349Z   \"live_reference_solver\": \"PASS\",",
+            "2026-12-17T12:53:52.8152822Z   \"measured_validation\": \"UNVERIFIED\""
+          ],
+          "artifacts": [
+            {
+              "id": 17118347713,
+              "name": "science-receipt-50055688129-1",
+              "digest": "sha256:100ab57280f74c9e9a6c35f4e2acf85212128be173878be450c13b823c4f7db4"
+            }
+          ]
+        },
+        {
+          "run": 50055688210,
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "test (3.10)",
+              "id": 154313197880,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.10)",
+              "id": 154313198350,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+              "id": 154313198357,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Optional PySCF backend (smoke)",
+              "id": 154313198407,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+              "id": 154313198483,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.13)",
+              "id": 154313198550,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.12)",
+              "id": 154313198568,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.12)",
+              "id": 154313198639,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.11)",
+              "id": 154313198689,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+59b833f120f117bed30810d45875c5044d798572
+Python 3.12.14
+completed=0 pin=d676614e3ee83537702df5cd86e96988553f5cafa5ffec96e9423f16c85e815d
+completed=1 pin=e3b6f37f497456b7456b67dcf03504d423cc2fdbc06be1075ef8fc3b19ce8012
+completed=2 pin=5f949abd9f167133d8c71c1eae216854a623e4aeb5184a157f6e6ed0d1f6928d
+completed=3 pin=a0d8f9e20d9d49fadb74deeb927163f1d35dca6c243731abc748eaaa7bd52ccf
+completed=0 pin=d676614e3ee83537702df5cd86e96988553f5cafa5ffec96e9423f16c85e815d
+completed=1 pin=e3b6f37f497456b7456b67dcf03504d423cc2fdbc06be1075ef8fc3b19ce8012
+completed=2 pin=5f949abd9f167133d8c71c1eae216854a623e4aeb5184a157f6e6ed0d1f6928d
+completed=3 pin=a0d8f9e20d9d49fadb74deeb927163f1d35dca6c243731abc748eaaa7bd52ccf
+{
+  "complete": true,
+  "completed": 3,
+  "members": [
+    "6ec7674361bf5c1424059c4f11a171ed9c5fc5aef6370cd59af28c09be622dab",
+    "e40d58473a8322f98dc3bbacf518ca71164837d6ed4f74b1aa38e0221d582caa",
+    "fbb9d3d2a408d3c35f1d683da721df14671c0e4e01df1c949fdb5abf1cdba9ca"
+  ],
+  "pin": "a0d8f9e20d9d49fadb74deeb927163f1d35dca6c243731abc748eaaa7bd52ccf",
+  "plan_sha256": "5147a7fdf3002754a9608785936df0d2f6b3f119d8f7d20e78278fbf6ff4fb22",
+  "runtime": {
+    "numpy": "2.5.5",
+    "python": "3.12.14",
+    "scipy": "1.18.1",
+    "smartchem": "1.6.0"
+  },
+  "schema": "vitriol-checkpoint/1",
+  "source_sha256": "e0905921b189fe893263f3e39394630cd91a4cceb8a979059f3f7529f50fc5f9",
+  "total": 3,
+  "worker_sha256": {
+    "ensemble.py": "8f3034b7e2114dc298e83db7d2df412bf02db0f32b806619f90f563e23f8ff19",
+    "server.py": "6ef2356f9f0ed104e23ae800bf7ff21207b0d1c13e3bd15f7a90b93659bb39a1",
+    "worker.py": "b62300b9d24ae7fc4c297ec3d49ff2bcf268950bce03b56d0040e24438888310"
+  }
+}
+320e91f46909da04098cf44fee65478aa4d87c13373593e569a84299062160ba  plan.json
+6ec7674361bf5c1424059c4f11a171ed9c5fc5aef6370cd59af28c09be622dab  copy/0001.json
+e40d58473a8322f98dc3bbacf518ca71164837d6ed4f74b1aa38e0221d582caa  copy/0002.json
+fbb9d3d2a408d3c35f1d683da721df14671c0e4e01df1c949fdb5abf1cdba9ca  copy/0003.json
+f798b98b8912ee08be0d3866d338a8a27d5e97c03d802c71a9b9410359b8e7c1  copy/checkpoint.json
+Resumed, replayed and uninterrupted outputs match. Standalone exchange matches.

@@ -1,146 +1,128 @@
 # VITRIOL execution ledger
 
-**17 December 2026 • Research preview.** The released package remains **1.6.0**.
-No version change, alpha qualification, stable acceptance or package publication
-is asserted here. [Current charter](../OPERATION_VITRIOL_2_0.md) ·
-[Launch instructions](../OPERATION_VITRIOL_ASTRA_LAUNCH.md) ·
-[Compatibility](../../../COMPATIBILITY.md).
+**17 December 2026** · [Charter](../OPERATION_VITRIOL_2_0.md) ·
+[Launch](../OPERATION_VITRIOL_ASTRA_LAUNCH.md) ·
+[Stable contract](../../../COMPATIBILITY.md) ·
+[Earlier runs and donor coordinates](EARLY_RUNS.md)
 
-## Current integration
+**1.6.1 is on main.** Publication is pending exact merged CI.
+**2.0-alpha is blocked.** No qualifying independent measurement.
+The lab is an experimental source checkout. The 1.x releases exclude it.
 
-- **Charter merged.** [#185](https://github.com/femboy2112/SmartChem/pull/185)
-  passed [nine CI jobs](checks/charter-ci.json). Main commit
-  `3244262f2965c1fb240971c691e11ca226f75642` has the reviewed tree exactly.
-  [Push CI](https://github.com/femboy2112/SmartChem/actions/runs/50049690647)
-  is a separate check. [#192](https://github.com/femboy2112/SmartChem/pull/192)
-  carries this ledger and the roadmap update.
-- **Combined research snapshot.** Use
-  [51deb42](https://github.com/femboy2112/SmartChem/tree/51deb42b6c23bfaecd5c7ef5ca560c11377fef41)
-  for the latest reviewed integration of #186–191. This separate source preview
-  preserves the test histories. Never merge that branch wholesale into main.
-  [Pinned example, CLI checks and screenshots](https://github.com/femboy2112/SmartChem/blob/51deb42b6c23bfaecd5c7ef5ca560c11377fef41/docs/research/vitriol/checks/joint/README.md).
-  The retained 1.6.0 stamp comes from the release line. Research checkouts are
-  distinct from tagged code.
-- **V0.** The [direct science run](checks/v0-direct-science.json)
-  checked out `e53a3e4c7c01f2d900f6646f562d17fd9e1e36c6`.
-  [Log extracts](checks/v0-dispatch.json) show 79 designated and 1,562 sandbox
-  passes with no skips. The single synthetic skip is the deliberate negative
-  control. The production lane was PENDING when the receipt was created.
-  The [PR science run](checks/v0-pr-science.json) checked out temporary
-  merge `998e4af0fcd12944ebaa73eb5904c2e6357547d2`, the same tree
-  `8d41c948d75fcd1de66ee46cc4c678b6e406c6c2` as the head.
-  Production CI, post-merge verification and release review remain separate.
-- **V1 and V4.** The second-review heads below are included. Reuse is opt-in.
-- **V2 and V5.** [#191](https://github.com/femboy2112/SmartChem/pull/191)
-  passed hosted science, 79 designated and 1,620 sandbox cases at the PR
-  test merge. [Second-review snapshot](checks/second-review.json).
-  The [first integrated science run](checks/combo/science-receipt.json)
-  executed 79 and 1,647 on the earlier `490106b` combination.
-  A passing solver check establishes no measurement agreement.
-- **V3 and V6.** Two findings after the second review invalidated prior
-  evidence for the affected claims. The revised guards are included in the
-  preview. Earlier results remain below with their original scopes.
-  EMP is UNVERIFIED. No independent physical verdict has been promoted.
+## Run the lab
 
-### Additional hostile review
+[Get the research preview](https://github.com/femboy2112/SmartChem/tree/vitriol/research-preview)
+and follow the [lab guide](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/experiments/vitriol/README.md). A source
+checkout, Python 3.12 and the two runtime dependencies suffice.
+From an environment with that checkout installed, run
+`python -m experiments.vitriol serve` and visit http://127.0.0.1:8765/.
+Start with Carbonate exchange. Save, fork, change Davies to Ideal,
+compare both pH definitions and export the pair. In Compiler remove
+water from stock, then compare with a search stopped after three attempts.
 
-[Green and component controls](https://github.com/femboy2112/SmartChem/blob/196f9bbddc705418de44e55d4f57291b501e47fa/docs/research/vitriol/green.md)
-at `196f9bbddc705418de44e55d4f57291b501e47fa` reject element labels colliding
-with charge, empty compositions, and altered balance matrices, reservoir
-exemptions or slots. Targeted runs passed 140 cases on 3.12 and 74 overlapping
-cases on 3.10. In the combined tree at `09521c18e7c5fa250b98f6027ac9d2f338bc770b`
-the [lab cohort](checks/joint/review-lab.txt) passed 58/58. The exchange
-example's modeled output and spec remained equal. Only the scientific source
-and record digests changed. Keep old XXV source pins and replay them at the
-historical revision.
+[Downloadable records and verification](checks/lab161/README.md) ·
+[Desktop comparison](checks/lab161/comparison.png) ·
+[Mobile](checks/lab161/comparison-mobile.png) ·
+[Formal relay](checks/lab161/graph.png) ·
+[Series restart](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/ensemble.md) · [Compatibility draft](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/simulation-compatibility.md)
 
-[Registry history controls](https://github.com/femboy2112/SmartChem/tree/6ab81638f36d5425f3b1e90d91b8727f98bb58df/docs/research/vitriol/science-guard)
-at `6ab81638f36d5425f3b1e90d91b8727f98bb58df` cover a registered failure lost
-in a merge, rewritten studies, discarded evidence, mismatched published inputs
-and malformed controls. The earlier guard failed 23 negative cases. All 82
-focused tests passed after repair. The history check runs before any measured
-PASS. Scientific independence, replay and source review remain mandatory.
+## V0 · Maintenance
 
-## Use the software
-
-The [local laboratory guide](https://github.com/femboy2112/SmartChem/blob/vitriol/lab/experiments/vitriol/README.md)
-covers a source checkout, browser, CLI, Python and replay. Use the exact checkout
-and numerical environment that created a record. The browser can compare a
-model fork, inspect water and gas exchange and explore the alternate paths of
-a formal proton transfer. The formal graph supplies no physical rate or process.
-There is no physical control channel. The wheel excludes these research modules.
-
-## Baselines and provenance
-
-- Released v1.6.0 at `ac8bdde03893da8522efba04929da3fe29aa62a1`.
-  The fetched main baseline at `b4209dd4e2e71fa907e9037be2da56263d3ff11c`
-  already includes the acetal demotion. XXVI's explicit-stock reachability
-  question is resolved for the three finite witnesses in [REACH](v0/reach.json).
-  The [XXVI handoff](../OPERATION_XXVI_HANDOFF.md) and
-  [XXV preregistration](../OPERATION_XXV_PREREGISTRATION.md) remain historical records.
-- [#185](https://github.com/femboy2112/SmartChem/pull/185) introduced the charter
-  at `99ae2e9c567bb7f29e1c52e8e08ff308a03b4161` and launcher at
-  `2dc92a849aada783fc09d9bc04a373dd0c9d3e4c`. This ledger follows that charter.
-- [#183](https://github.com/femboy2112/SmartChem/pull/183) at
-  `68d35dc0f7a13a70a46516d94a8260123aa41f17` is an ancestor of
-  [#184](https://github.com/femboy2112/SmartChem/pull/184) at
-  `a3cdb09b9f83c7cf1529879c00e2a466428a2030`.
-  [Execution record](https://github.com/femboy2112/SmartChem/blob/a3cdb09b9f83c7cf1529879c00e2a466428a2030/docs/research/principia_chemicae/EXECUTION.md).
-  The REACH probe and recognition predicate, marked carrier, history and
-  inventory algebra, finite observers and Green diagnostics came over in
-  separate slices. The production event cache and recursive search changes
-  were left for separate comparison. Keep both donors open and preserve
-  their original digests and receipts. #116 remains deferred.
-
-## Review coordinates
-
-Each coordinate below is a specific observation. Follow the PR link for newer
-heads. A green result on an earlier head cannot qualify a later revision.
-
-| PR and work | Source at first review | Evidence and finding |
+| Change | Merged main | Evidence |
 |---|---|---|
-| [#186](https://github.com/femboy2112/SmartChem/pull/186) V0 | `b15fc1c69b86effa4ccdf31ecce37e07f3515996` | [Recognition and packaging](v0/README.md). 80 focused passes. Six fresh responses, two valid legacy positives and four stale claims rejected. Identical normalized live fingerprints. The archived comparison still has **115** differences on each side. Two trial builds matched and eight fresh installs agreed. Follow-up coordination control reopens qualification. |
-| [#187](https://github.com/femboy2112/SmartChem/pull/187) V1 | `34b9ce187df862457a31cbfc7104e5d0b1a81b7d` | [Marked corpus and provider](https://github.com/femboy2112/SmartChem/blob/c1f496beae4336589361ba13d3ebc9b55acced92/docs/research/vitriol/marked.md). One closed provider. 1,273 RDKit pair comparisons, omissions and scope limits recorded there. Source-spelling and conflicting-mark controls required a repair. |
-| [#188](https://github.com/femboy2112/SmartChem/pull/188) V3, V4 | `665b7a0df5b37696d3da3f8d0a051f996a675c5f` | [Endpoint derivation and raw tests](https://github.com/femboy2112/SmartChem/blob/665b7a0df5b37696d3da3f8d0a051f996a675c5f/docs/research/vitriol/green.md). 128 focused passes. The finite affine example needed eight steps for the endpoint enclosure despite small residuals throughout. |
-| [#189](https://github.com/femboy2112/SmartChem/pull/189) V3 | `c521e519f4a9a7250e865c438eec35e257d54830` | [Registry guards](https://github.com/femboy2112/SmartChem/blob/c521e519f4a9a7250e865c438eec35e257d54830/docs/research/vitriol/science-guard/README.md). Five failures reproduced, 38 targeted passes after repair. [Literature review](empirical/README.md) found no new qualifying holdout. |
-| [#190](https://github.com/femboy2112/SmartChem/pull/190) V4 | `b786a0a4573056947da2b590b7694fd28ab762b3` | [Benchmarks and reference](https://github.com/femboy2112/SmartChem/blob/vitriol/economy/docs/research/vitriol/economy.md). First marked benchmark, 9,840 attempts and 463 ordered witnesses. Warm median 731.3 ms direct and 21.6 ms indexed on that revision. Smaller workloads can lose time. Direct stays the default. |
-| [#191](https://github.com/femboy2112/SmartChem/pull/191) V2, V5 | `45b3a9b28a641859ae5ab6b78f7e73966a9619c1` | [Workbench tests and real screenshots](https://github.com/femboy2112/SmartChem/tree/vitriol/lab/docs/research/vitriol/lab). Three demonstrations on two audited worlds. Initial fresh-source browser test covered editing, comparison, tampering, cancellation and replay. Follow-up controls distinguish implicit solvent from external flux. |
+| [#185](https://github.com/femboy2112/SmartChem/pull/185) Charter | `3244262f2965c1fb240971c691e11ca226f75642` | [Push CI](checks/charter-main.json) |
+| [#186](https://github.com/femboy2112/SmartChem/pull/186) Recognition | `779337cc65cc06e22c1f51daa4df72d40d72c51f` | [Counterexamples](v0/README.md) · [Post-merge CI and science](checks/main779/README.md) |
+| [#195](https://github.com/femboy2112/SmartChem/pull/195) Version, fixtures and release documentation | `14dfec86a3f03237e134d2152019f32fb39e3f79` | [Transition, merged build and verification](checks/versioned/README.md) |
 
-The V4 and workbench PRs are stacked on the marked carrier. Review the additions
-against that parent, then retarget to main after the parent lands. Verify the
-resulting diff and all applicable checks again. Avoid folding these changes into V0.
+The 1.6.0 baseline at `ac8bdde03893da8522efba04929da3fe29aa62a1`
+credited false positives on public bounded requests. The [correction](V0_1_6_1.md)
+retains formal candidates. Recompile affected requests. Two genuine old
+controls still loaded canonically. Use the producing environment for exact
+historical replay. All six new answers verified with exact replay. The
+[version comparison](checks/versioned/161-compare.txt) found 29 expected
+changes and no unexplained changes on its corpus. The older historical
+check still reports 115 differences. No historical data was reset.
 
-## Regression receipts
+## Integrated research
 
-[First review](checks/first-review.json) records the job IDs and states including
-queued work. The hosted science extracts include GitHub's temporary test merge
-SHA, mutation controls, counts and verdicts. A pull-request test merge has its
-own coordinate. A production lane marked NOT_EVALUATED cannot qualify a release.
-[Local baseline](checks/base/science-receipt.json) ran the pinned solver with
-79 designated and 1,562 sandbox passes, zero skips. Both include four SciPy
-overflow warnings during the calcite steady-state control. They overlap.
-[Baseline](checks/base-designated.txt) and [first V0 head](checks/oracle-designated.txt)
-retain the warning text. The local [runner](checks/reproduce.sh) checks pins
-before and after tests. The separate GitHub science workflow also exercises
-manifest and mutation controls.
+Scientific source [b9220b5](https://github.com/femboy2112/SmartChem/tree/b9220b5141eb6281cdaf18e12190d3c3c73f43c6)
+has the production package of 14dfec8. Reproduce the [browser trial](checks/lab161/README.md)
+from the preview for the current examples. The integration branch is a
+distribution of research for review. Land changes via the individual PRs.
 
-The research integration commit `490106bbf841be1e705a6216f79508faa5095c52`
-combines the first review code with workbench code at
-`6de53167fb51b3885a06f148c9b18734c68630d7`.
-The [13 test files](checks/combined-tests.txt) produced [125 passes](checks/combined.txt)
-with [batch one](checks/batch_001.xml) and [batch two](checks/batch_002.xml).
-The [observer output](checks/combo-observer.json) preserves the witnesses.
-These counts overlap the PR runs. Reproduce from that exact revision with
-a separate path to the ledger and a fresh 3.12 development environment.
+The [integrated science job](checks/lab161/run.txt) passed **1,749 sandbox
+tests and 79 overlapping designated checks** with zero skips. Four SciPy
+warnings in each run came from the calcite control. [The receipt](checks/lab161/science-receipt.json)
+records unchanged database and solver bytes, numerical and live-reference
+passes, production compatibility unevaluated in this lane and measured
+validation unverified.
 
-```bash
-set -eu
-evidence=/absolute/path/to/docs/research/vitriol/checks
-python -m pip install --require-hashes --no-deps --only-binary :all: -r experiments/sandbox_foundation/science/requirements-science.txt
-PY="$(command -v python)" scripts/run_suite.sh $(awk '{print $4}' "$evidence/combined-tests.txt")
-python -m experiments.principia_observer
-bash "$evidence/reproduce.sh" "$(mktemp -d)/receipt"
-```
+- **V1.** [#187](https://github.com/femboy2112/SmartChem/pull/187) at
+  `3ebadfad54e08bdef875c85d69c2283e0e2dbf80` isolates the [marked carrier](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/marked.md)
+  from #184. One closed proton-transfer provider retains maps, reciprocal
+  stock histories and explicit loss in legacy projection. [Independent
+  review](checks/marked161/README.md) compared 50 prefixes, 45 reverse
+  words and 43 rehashed semantic mutations. The RDKit check compared
+  1,273 within-cohort pairs. These are structural tests only.
+- **V2 and V5.** [#191](https://github.com/femboy2112/SmartChem/pull/191)
+  at `e9ea6703d9f0abd0c429a7121671bd32687d1e2a` shares a laboratory
+  record across Python, CLI and browser. Three presets use two audited
+  worlds. [Browser tests](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/lab/fork-controls/README.md) cover boundary labels,
+  draft retention, transfer of both records, a tampered second record and
+  mobile overflow. [Decimal reference](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/lab/liquid-control.md) checked both
+  pH definitions on 156 sampled liquid states with the recorded totals.
+  The doubled-step state error remains an estimate. Parameter uncertainty
+  is unknown. The engine cannot infer rates from the formal graph.
+- **V3 and V4.** [#188](https://github.com/femboy2112/SmartChem/pull/188)
+  at `196f9bbddc705418de44e55d4f57291b501e47fa` adds
+  [Green and Schur checks](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/green.md) and a bounded neutral affine endpoint
+  calculation. Those bounds do not extend to the nonlinear lab demos.
+  [#193](https://github.com/femboy2112/SmartChem/pull/193) at
+  `421a6ce88d7d523088526472744672675ddeadfa` supplies the stand-alone
+  [freshwater oxygen interval calculation](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/air/README.md). The 315
+  synthetic rectangles check arithmetic, without measured validation.
+- **V3 evidence.** [#189](https://github.com/femboy2112/SmartChem/pull/189)
+  at `6ab81638f36d5425f3b1e90d91b8727f98bb58df` hardens the
+  [study registry](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/science-guard/README.md). [Calcite screen](empirical/README.md)
+  · [Oxygen](empirical/oxygen/OXYGEN.md) · [ACT methods and seven source pins](empirical/oxygen/act/ACT.md).
+  No new held-out values were scored. The Guidone comparison remains tier W.
+  Helm lacks sufficient independent gas and processing records. The ACT
+  stability arm lacks a public link between each sample and the pressure
+  log, together with equilibration evidence. Replicate counts from the
+  compressed-gas arm cannot fill that gap. Secure documented reusable
+  inputs without seeing new outcomes. Commit the eligibility, frozen runner,
+  controls, thresholds and independent groups before scoring.
+- **V4 search.** [#190](https://github.com/femboy2112/SmartChem/pull/190)
+  at `ca6cba6859f2ec2bcf4bac90f41dfe3f80122442` adds
+  [bounded reuse and observation](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/economy.md). On b9220b5 the
+  [joint batch](checks/lab161/marked.txt) passed [108 cases](checks/lab161/marked.xml)
+  with zero skips. The [timed comparison](checks/lab161/marked-index.json)
+  preserved the result hash and all 463 witnesses at 9,840 attempts. Median
+  times were 182.89 ms direct and 16.49 ms indexed. Peak RSS was 21,624 and
+  17,652 KiB. With only two attempts the index was slower at 13.17 vs
+  12.00 ms. This is workload specific. The [earlier timed trial](checks/series/marked-index.json)
+  on 59b833f used 9,840 canonical attempts for 463 ordered witnesses and
+  recorded 832.35 ms direct and 81.69 ms indexed medians on this CPU.
+  Tiny cases can run slower. Direct evaluation remains the default.
+- **V4 and V5 resume.** [#194](https://github.com/femboy2112/SmartChem/pull/194)
+  at `182c961cc979992a065f91bf3877f7ccfb06c484` carries portable restart at
+  whole-member boundaries. [The ZIP rerun](checks/lab161/roundtrip.txt)
+  used the b9220b5 archive with the corrected diagnostic script from
+  a1fa40f. The [branch tests](https://github.com/femboy2112/SmartChem/blob/b61eccf3c5774feb765176d9dbd1ca966471258b/docs/research/vitriol/ensemble.md) passed 82 cases per interpreter
+  on 3.10 and 3.12. The single-writer, private-directory assumption remains.
+  This is portable local execution. There is no cloud dispatcher.
+
+## Integration order
+
+Check [protection](checks/align/main-protection.json) and current main
+again before any update. Refresh and verify #187 before landing the
+workbench. Retarget #191 and #190 only after #187 lands and #194 only
+after #191 lands. Update #188, #189, #193 and the documentation PR #192
+against the current base before merging. Every base change needs renewed
+checks. The [first successful PR runs](checks/first-greens.json) apply
+only to their own commits. Keep the [superseded runs](checks/superseded.txt)
+out of the success counts. Preserve #183 and #184 for the remaining research.
+Keep #116 deferred.
 
 ## Stable acceptance matrix
 
@@ -153,7 +135,7 @@ before each run and retain every new failure.
 | ID | PARTIAL | #187. Preserve source and withheld-mark controls. Expand independent configuration cases before admitting a second provider. |
 | MAP | PARTIAL | #187. Check additional isotope, edit, and stereocenter permutations on independent incoming and outgoing maps. |
 | HISTORY | PARTIAL | #187, #190. Compare repeated and competing witnesses under multi-compartment joint stock. |
-| COMPAT | PARTIAL | #186. Repeat release-to-wheel verification after every source or version change. Write the simulation compatibility and migration contract. |
+| COMPAT | PARTIAL | #186. Repeat release-to-wheel verification after every source or version change. Test the draft migration policy on independent installations. |
 | SEARCH | PARTIAL | #187, #190. Check full route order, truncation prefix and work for a second audited provider. |
 | MODEL | PARTIAL | #191. Exercise schedule boundaries across every supported regime, including valid and out-of-domain alternatives. |
 | NUM | PARTIAL | #188, #191. Freeze intermediate times on a changing topology. The lab's doubled-step estimate supplies no enclosure. |
@@ -161,11 +143,11 @@ before each run and retain every new failure.
 | EMP | UNVERIFIED | #189. Guidone 2025 remains tier W. No new measured evaluation. Require independent pressure, uncertainty, replicates, provenance, frozen runner, controls and committed preregistration before evaluation. |
 | EVID | PARTIAL | #189, #191. Audit independence and recompute the verdict. A content digest alone cannot authenticate authorship. |
 | WORK | PARTIAL | #190. Retain slower cases. Check interrupted checkpoint restoration and memory on target hardware. No cloud dispatcher qualification. |
-| UI | PARTIAL | #191. Add full scenario coverage, pause and portable restart, a user study and distribution testing before beta. |
-| RELEASE | BLOCKED | V0 and V6. Run complete batched core, optional backend, fresh matrix and science on the final candidate and merged main. Confirm reproducibility again at versioned source. |
+| UI | PARTIAL | #191. Check interactive pause, cross-host restart, user studies and distribution before beta. |
+| RELEASE | BLOCKED | V6 requires its own evidence. Run complete batched core, optional backend, fresh matrix and science on the final candidate and merged main. Confirm reproducibility again at versioned source. |
 | REVIEW | PARTIAL | Recheck all adversarial controls on the final combination. Independent implementations here often share declarations and parsers. |
 
-## Release procedure still outstanding
+## V6 qualification procedure
 
 Inspect branch rules again. Verify both core versions, four wheel versions,
 PySCF and both sandbox jobs on the intended PR head. For scientific and production
@@ -176,66 +158,3 @@ failures. Only a qualified maintenance change can proceed to the version,
 golden-file, changelog and reproducible release review. Never reuse trial
 artifacts stamped 1.6.0. Stable 2.0 additionally requires the full charter
 matrix and genuine independent measurements in the claimed regimes.
-
-## Second review · revised branch heads
-
-On the first production candidate the [full local science rerun](checks/oracle/science-receipt.json)
-also passed the numerical and live-reference lanes. These runs predate the
-following corrections. The [superseded CI list](checks/superseded.txt)
-records cancellation requests for obsolete campaign runs after replacement
-runs existed. Do not count those old attempts as passes.
-
-- **V0 #186** `e53a3e4c7c01f2d900f6646f562d17fd9e1e36c6`.
-  [Review evidence](v0/coordination/summary.json) and [reproduction](v0/README.md).
-  Retest on exact source, then on merged main before any versioned release work.
-- **V1 #187** `c1f496beae4336589361ba13d3ebc9b55acced92`.
-  Reject a water graph bound to a methane spelling, conflicting stereo
-  declarations and mistyped maps. The patched cohort passed 115 tests.
-  The implementation pin changed. Keep old research records with their source.
-- **V4 #190** `ca6cba6859f2ec2bcf4bac90f41dfe3f80122442` includes that V1 repair.
-  The observer now rejects a one-shot iterator that otherwise gave inconsistent
-  ambiguity witnesses. Independent finite comparisons covered 1,750 snapshots
-  and 10,080 state pairs. [Integrated tests](checks/marked-index.txt) passed 78/78.
-  The [repeated benchmark](checks/marked-index.json) on this version measured
-  737.4 ms direct and 71.7 ms indexed medians on the 9,840-attempt case. Both
-  reproduced all 463 ordered witnesses and the same output hash. The timing
-  includes the new source checks and concurrent CPU load. Use the commands in
-  the linked V4 dossier.
-- **V2 and V5 #191** `96b76c70db1cabe996270cbcab87322300ba28a0`.
-  [Browser evidence](https://github.com/femboy2112/SmartChem/tree/96b76c70db1cabe996270cbcab87322300ba28a0/docs/research/vitriol/lab/review).
-  Corrected underflow at form entry, loss of sub-resolution positive input
-  before the first frame and a misleading implicit-water display that could
-  lead to counting oxygen exchange twice. The code and browser controls
-  passed on the documented revisions. Parameter uncertainty remains unknown.
-- **V3 #188 and #189** retain their original heads. The alpha decision remains
-  blocked by EMP. Stable, RC and beta remain unqualified.
-
-## Combined source check
-
-Research snapshot `1ead836cf65ee010212900aea7740fb70acf451d` has the six
-second-review heads above in its history. This is an integration test tree.
-Review and merge individual changes through their own PRs. The only file in
-`smartchem/` changed against the original main is the recognition oracle.
-The [14 files](checks/joint/joint-tests.txt) passed [144 tests](checks/joint/joint-controls.txt)
-with zero skips. Use the earlier combined test commands with this file list.
-The [designated science XML](checks/joint/science-junit.xml) records 79 passes,
-zero skips with the reference dependency present. The local whole sandbox,
-full production runs and hosted checks have separate status.
-
-The [whole sandbox](checks/joint/receipt.json) at the first combined
-`1ead836` revision then passed 1,655 tests with zero skips. This preceded
-the last component and registry amendments. [Full log](checks/joint/run.txt).
-
-## Install check of the hardened preview
-
-At `51deb42b6c23bfaecd5c7ef5ca560c11377fef41`, export a ZIP with
-`git archive --format zip --prefix=SmartChem/ -o preview.zip HEAD`. Unpack
-outside the checkout, create a new CPython 3.12 environment and follow the
-preview README with `python -m pip install -e .`.
-[Install and pinned replay](checks/joint/zip-install.txt) passed with the
-declared core dependencies alone. The CLI graph matched the prior graph.
-After installing Playwright, the [browser rerun](checks/joint/zip-browser.json)
-passed with no JavaScript errors. Its record pin matches the committed CLI
-example. [HTTP transcript](checks/joint/zip-browser.txt). The
-[designated tests](checks/latest-designated.xml) on the matching Git revision
-passed 79 cases with zero skips, including live PHREEQC checks.

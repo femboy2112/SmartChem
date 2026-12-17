@@ -1,0 +1,79 @@
+{
+  "captured": "2026-12-17 12:11:15 UTC",
+  "repository": "femboy2112/SmartChem",
+  "heads": [
+    {
+      "pr": 185,
+      "sha": "2dc92a849aada783fc09d9bc04a373dd0c9d3e4c",
+      "base": "main",
+      "state": "closed",
+      "draft": false,
+      "mergeable": false,
+      "merged": true,
+      "runs": [
+        {
+          "run": 50040972847,
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+              "id": 154262731918,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.10)",
+              "id": 154262732320,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+              "id": 154262732390,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.10)",
+              "id": 154262732419,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.12)",
+              "id": 154262732439,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Optional PySCF backend (smoke)",
+              "id": 154262732495,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "test (3.12)",
+              "id": 154262732502,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.11)",
+              "id": 154262732519,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Wheel install matrix (3.13)",
+              "id": 154262732587,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

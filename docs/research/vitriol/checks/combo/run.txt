@@ -1,0 +1,130 @@
+490106bbf841be1e705a6216f79508faa5095c52
+No broken requirements found.
+1.6.2
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_---.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_--C.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-BC.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A--.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A-C.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_AB-.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_ABC.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.nopairs.dat
+OK   experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/db/pitzer.dat
+OK   experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/phreeqc.dat
+OK   experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/wateq4f_PWN.dat
+OK   installed:database/phreeqc.dat
+OK   installed:database/pitzer.dat
+OK   installed:database/vitens.dat
+OK   installed:database/wateq4f_PWN.dat
+........................................................................ [ 91%]
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:357: RuntimeWarning: overflow encountered in multiply
+    h_new = (y[ind] + new_factor * y_scale[ind]) - y[ind]
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:326: RuntimeWarning: overflow encountered in multiply
+    h = (y + factor * y_scale) - y
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:356: RuntimeWarning: overflow encountered in multiply
+    new_factor = NUM_JAC_FACTOR_INCREASE * factor[ind]
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:378: RuntimeWarning: overflow encountered in multiply
+    factor[max_diff < NUM_JAC_DIFF_SMALL * scale] *= NUM_JAC_FACTOR_INCREASE
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+79 passed, 4 warnings in 87.40s (0:01:27)
+{
+  "summary": {
+    "tests": 79,
+    "executed": 79,
+    "passed": 79,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "expected_executed": 72,
+  "violations": []
+}
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 21%]
+........................................................................ [ 26%]
+........................................................................ [ 30%]
+........................................................................ [ 34%]
+........................................................................ [ 39%]
+........................................................................ [ 43%]
+........................................................................ [ 48%]
+........................................................................ [ 52%]
+........................................................................ [ 56%]
+........................................................................ [ 61%]
+........................................................................ [ 65%]
+........................................................................ [ 69%]
+........................................................................ [ 74%]
+........................................................................ [ 78%]
+........................................................................ [ 83%]
+........................................................................ [ 87%]
+........................................................................ [ 91%]
+........................................................................ [ 96%]
+...............................................................          [100%]
+=============================== warnings summary ===============================
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:357: RuntimeWarning: overflow encountered in multiply
+    h_new = (y[ind] + new_factor * y_scale[ind]) - y[ind]
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:326: RuntimeWarning: overflow encountered in multiply
+    h = (y + factor * y_scale) - y
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:356: RuntimeWarning: overflow encountered in multiply
+    new_factor = NUM_JAC_FACTOR_INCREASE * factor[ind]
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:378: RuntimeWarning: overflow encountered in multiply
+    factor[max_diff < NUM_JAC_DIFF_SMALL * scale] *= NUM_JAC_FACTOR_INCREASE
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1647 passed, 4 warnings in 967.13s (0:16:07)
+{
+  "summary": {
+    "tests": 1647,
+    "executed": 1647,
+    "passed": 1647,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "expected_executed": 1539,
+  "violations": []
+}
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_---.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_--C.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-BC.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A--.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A-C.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_AB-.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_ABC.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.nopairs.dat
+OK   experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/db/pitzer.dat
+OK   experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/phreeqc.dat
+OK   experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/wateq4f_PWN.dat
+OK   installed:database/phreeqc.dat
+OK   installed:database/pitzer.dat
+OK   installed:database/vitens.dat
+OK   installed:database/wateq4f_PWN.dat
+{
+  "production_compat": "NOT_EVALUATED",
+  "sandbox_numerical": "PASS",
+  "live_reference_solver": "PASS",
+  "measured_validation": "UNVERIFIED"
+}

@@ -205,3 +205,50 @@ def test_malformed_and_overlong_inputs_refuse():
     for text in ("C=#C", "C1C1", "C.O", "C" * 16_385):
         with pytest.raises(SmilesError):
             parse(text)
+
+
+def test_source_binding_refuses_a_relabelled_graph_for_identity_supply_and_projection():
+    water = parse("O")
+    forged = replace(water, source_smiles="C")
+    for consume in (
+        ISOTOPIC.key, ISOTOPIC.configuration, project_legacy,
+        lambda m: MaterialLot(m, 1, Phase.LIQUID, "A", "lot", MaterialAccess.SEPARATE),
+        lambda m: match_supply(m, 1, (), ISOTOPIC),
+    ):
+        with pytest.raises(ValueError, match="source"):
+            consume(forged)
+    witness = GraphTransport((0, 1, 2), (0, 0, 0), ())
+    assert check_graph_transport(water, water, witness)
+    assert not check_graph_transport(forged, water, witness)
+    assert not check_graph_transport(water, forged, witness)
+
+
+def test_duplicate_or_type_aliased_declarations_cannot_overwrite_a_parsed_mark():
+    left, right = parse("C[C@H](N)C(=O)O"), parse("C[C@@H](N)C(=O)O")
+    index, sense, ports = left.tetrahedral[0]
+    assert sense == 1
+    alkene = parse(r"F/C=C/Cl")
+    a, b, side = alkene.directions[0]
+    for forged in (
+        replace(left, tetrahedral=left.tetrahedral + right.tetrahedral),
+        replace(left, tetrahedral=((index, True, ports),)),
+        replace(left, atoms=(replace(left.atoms[0], charge=False), *left.atoms[1:])),
+        replace(alkene, directions=(*alkene.directions, (a, b, not side))),
+    ):
+        with pytest.raises(ValueError, match="source"):
+            ISOTOPIC.key(forged)
+    # Authentic alternate source orders are allowed. The source digests remain distinct.
+    lhs, rhs = parse("F[C@H](Cl)Br"), parse("[C@@H](F)(Cl)Br")
+    assert ISOTOPIC.key(lhs) is not None and ISOTOPIC.key(lhs) == ISOTOPIC.key(rhs)
+    assert project_legacy(lhs).source_digest != project_legacy(rhs).source_digest
+
+
+def test_transport_refuses_mixed_shape_or_aliased_integer_fields():
+    water = parse("O")
+    witness = GraphTransport((0, 1, 2), (0, 0, 0), ())
+    for mutant in (
+        replace(witness, atom_map=[0, 1, 2]),
+        replace(witness, charge_shifts=(0, False, 0)),
+        replace(witness, bond_edits=(None,)),
+    ):
+        assert not check_graph_transport(water, water, mutant)

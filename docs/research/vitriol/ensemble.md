@@ -114,3 +114,23 @@ with the new guard, committed at
 to new records. Replay old records on their original source. These checks
 require a trusted interpreter with a clean import and unchanged runtime.
 They cannot detect an attacker controlling the process.
+
+## Aligned with the comparison workbench
+
+At `34741e0db4cc441ae5207af4eda7685ad9091c7a`, 82 workbench and series
+tests passed on both [3.10](series/series161-310.txt) and
+[3.12](series/series161-312.txt). The drift checks for the lab and the
+marked provider are now in the parent branches. Each still requires a
+trusted clean process. Run the tests with
+`python -m pytest -q --tb=short experiments/sandbox_foundation/tests/test_vitriol*.py`.
+
+An unpacked archive stopped at [the script's Git query](series/zip-missing-head.txt)
+before any simulation. At `a1fa40f5cbe5d0a0c4795863b834835d82bf1119`
+the script reports a kernel hash and identifies a missing Git revision.
+An earlier [interrupted invocation](series/live-script-interruption.txt)
+was still reading the script while it was being edited and failed in
+the shell. It is excluded. On the fixed checkout, the
+[complete rerun](series/series161-checked.txt) matched the uninterrupted
+run, copied prefix, verified resume and standalone exchange bytes.
+Different branches containing additional scientific modules can have
+different source and checkpoint digests even for the same plan.

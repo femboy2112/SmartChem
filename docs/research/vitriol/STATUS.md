@@ -16,7 +16,21 @@ archive drift and test commands](checks/main779/README.md). The only
 production module in this PR is the recognition oracle. The lab and
 acceleration code remain separate. The [merged CI](https://github.com/femboy2112/SmartChem/actions/runs/50070435228)
 and [merged science](https://github.com/femboy2112/SmartChem/actions/runs/50070463593)
-were in progress at this checkpoint. No release cut.
+both passed. [CI receipt](checks/main779/ci.json) ·
+[Counts](checks/main779/ci-logs.json) · [Science receipt](checks/main779/science.json)
+· [Reference counts](checks/main779/science-logs.json).
+
+**1.6.1 preparation.** [#195](https://github.com/femboy2112/SmartChem/pull/195)
+heads the versioned check at `8d0cf843daaa610f743c6e99ebb96886d0d0665f`.
+[Compatibility, two clean builds and isolated replay](checks/versioned/README.md).
+Do not tag the PR commit. Require its CI, both science checks, final local
+suite and a fresh merged-main verification before publication.
+The research checkout remains pinned to pre-bump code for replay.
+
+[First successful PR runs](checks/first-greens.json) include the later
+[series](checks/series/pr-ci.json), [ledger](checks/ledger-ci.json)
+and [oxygen](checks/oxygen/pr-ci.json) jobs. A base change resets the
+merge decision. No research PR has merged in this phase.
 
 [Green diagnostics](checks/green-ci.json) and [registry safeguards](checks/guards-ci.json)
 also passed all nine CI jobs. Their branches require a base update.

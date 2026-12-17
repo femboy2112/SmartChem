@@ -1,0 +1,16 @@
+{
+  "commit": "8d0cf843daaa610f743c6e99ebb96886d0d0665f",
+  "generator": "setuptools (84.2.1)",
+  "archives": {
+    "smartchem-1.6.1-py3-none-any.whl": {
+      "sha256": "b8445db543f21c17ef21ef6d829f3915962ebdac120fd097f824649d185ef8c2",
+      "files": 203,
+      "package_files": 197
+    },
+    "smartchem-1.6.1.tar.gz": {
+      "sha256": "7f45c845b5e0de4f698c275887a59a5c9f069928010d1dcd6ea5086555a9f17b",
+      "files": 210,
+      "package_files": 197
+    }
+  }
+}

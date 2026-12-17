@@ -1,0 +1,8 @@
+--- merged
++++ candidate
+@@ -48 +48 @@
+-      "tool_version": "1.6.0",
++      "tool_version": "1.6.1",
+@@ -183 +183 @@
+-    "result_digest": "83f6cd07577016219f0952bc9be1ca30b8de4a47628ee5dbaffc27767041393a",
++    "result_digest": "fa90392fdfec75f9f547d3face3883d358dfee3e068044859c41c26fa5c13904",

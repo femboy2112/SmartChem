@@ -1,0 +1,264 @@
+{
+  "files_sha256": {
+    "0001.json": "146658e47efcdf4d613502b605c6c13bf261f052f4bc572fc0728ff45daeb152",
+    "checkpoint.json": "8299aafef4af0bacde98700ff3f9819f23e968632752436ca8b7da0382824e24",
+    "prefix-0000.json": "7d0c99ca77f6954e264f2d1b7138928771c3bb608cdea19109fb31da8d9768c5",
+    "prefix-0001.json": "8299aafef4af0bacde98700ff3f9819f23e968632752436ca8b7da0382824e24"
+  },
+  "fresh": {
+    "allocated_bytes": 40960,
+    "bytes": 29017,
+    "coordinator_peak_KiB": 86136,
+    "recover_coordinator_cpu_s": 0.0712689999999998,
+    "recover_ns": 4662288958,
+    "recover_workers_cpu_s": 2.625949,
+    "resume_coordinator_cpu_s": 0.06866300000000014,
+    "resume_ns": 203567488,
+    "resume_workers_cpu_s": 0.0,
+    "start_coordinator_cpu_s": 0.13114899999999996,
+    "start_ns": 7534807960,
+    "start_workers_cpu_s": 3.1596949999999997,
+    "worker_peak_KiB": 88648,
+    "workers": [
+      "run",
+      "replay"
+    ]
+  },
+  "fresh_process_ns": 14389029214,
+  "linux": "6.18.64",
+  "machine": "x86_64",
+  "plan": {
+    "schema": "vitriol-ensemble/1",
+    "specs": [
+      {
+        "initial": [
+          {
+            "amount_mol": 0.02,
+            "compartment": "A",
+            "phase": "aqueous",
+            "species": "HAc"
+          },
+          {
+            "amount_mol": 0.01,
+            "compartment": "B",
+            "phase": "solid",
+            "species": "NaHCO3(s)"
+          },
+          {
+            "amount_mol": 0.01,
+            "compartment": "B",
+            "phase": "aqueous",
+            "species": "HCO3-"
+          },
+          {
+            "amount_mol": 0.01,
+            "compartment": "B",
+            "phase": "aqueous",
+            "species": "Na+"
+          }
+        ],
+        "model": "davies",
+        "schedule": [
+          {
+            "duration_s": 10,
+            "n_steps": 2,
+            "name": "Exchange",
+            "transport_mode": "bulk",
+            "vented": false
+          }
+        ],
+        "schema": "vitriol/1",
+        "scheme": "strang",
+        "temperature_K": 298.15,
+        "volumes_L": {
+          "A": 1,
+          "B": 1,
+          "gas": 1
+        },
+        "world": "unified_vinegar_bicarbonate"
+      }
+    ]
+  },
+  "revision": "f60d2554651db761ab4172f147a48c30697fcdf7",
+  "state": {
+    "complete": true,
+    "completed": 1,
+    "members": [
+      "146658e47efcdf4d613502b605c6c13bf261f052f4bc572fc0728ff45daeb152"
+    ],
+    "pin": "3dd963ba2a8a05586612c5bcabd5aa512b43a32d7f29076ecefda34f4dfeb871",
+    "plan_sha256": "80637cb76b1e51f54c75950d079d99a8aad1fefb2f14ed316cee0c4c74aa60be",
+    "runtime": {
+      "numpy": "2.5.5",
+      "python": "3.12.14",
+      "scipy": "1.18.1",
+      "smartchem": "1.6.1"
+    },
+    "schema": "vitriol-checkpoint/2",
+    "source_sha256": "95a9197084c16e9bb5a4f2f18467c5780aa53d98bc798abc3c1369b295caf784",
+    "total": 1,
+    "worker_sha256": {
+      "ensemble.py": "ec57718f506deee62508bcaffd38d9dee23dcb0639463c85ef1cac6741885067",
+      "journal.py": "6379f5e448c920263a33b4a96f0dad331dc4b65f36270bcf93e560255ee43d1c",
+      "server.py": "6ef2356f9f0ed104e23ae800bf7ff21207b0d1c13e3bd15f7a90b93659bb39a1",
+      "worker.py": "b62300b9d24ae7fc4c297ec3d49ff2bcf268950bce03b56d0040e24438888310"
+    }
+  },
+  "threads": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "warm": [
+    {
+      "allocated_bytes": 40960,
+      "bytes": 29017,
+      "coordinator_peak_KiB": 86212,
+      "recover_coordinator_cpu_s": 0.1214179999999998,
+      "recover_ns": 3473231147,
+      "recover_workers_cpu_s": 2.6912249999999993,
+      "resume_coordinator_cpu_s": 0.08856599999999992,
+      "resume_ns": 108263682,
+      "resume_workers_cpu_s": 0.0,
+      "start_coordinator_cpu_s": 0.12697700000000012,
+      "start_ns": 5504123753,
+      "start_workers_cpu_s": 2.795828,
+      "worker_peak_KiB": 88928,
+      "workers": [
+        "run",
+        "replay"
+      ]
+    },
+    {
+      "allocated_bytes": 40960,
+      "bytes": 29017,
+      "coordinator_peak_KiB": 86212,
+      "recover_coordinator_cpu_s": 0.09331299999999998,
+      "recover_ns": 2264375379,
+      "recover_workers_cpu_s": 1.8184159999999991,
+      "resume_coordinator_cpu_s": 0.08818300000000012,
+      "resume_ns": 145951479,
+      "resume_workers_cpu_s": 0.0,
+      "start_coordinator_cpu_s": 0.09999100000000016,
+      "start_ns": 4375637241,
+      "start_workers_cpu_s": 2.699313,
+      "worker_peak_KiB": 89536,
+      "workers": [
+        "run",
+        "replay"
+      ]
+    },
+    {
+      "allocated_bytes": 40960,
+      "bytes": 29017,
+      "coordinator_peak_KiB": 86212,
+      "recover_coordinator_cpu_s": 0.08645500000000017,
+      "recover_ns": 3740794015,
+      "recover_workers_cpu_s": 2.8612470000000005,
+      "resume_coordinator_cpu_s": 0.09031100000000003,
+      "resume_ns": 109460473,
+      "resume_workers_cpu_s": 0.0,
+      "start_coordinator_cpu_s": 0.09473399999999987,
+      "start_ns": 3129135666,
+      "start_workers_cpu_s": 2.517722000000001,
+      "worker_peak_KiB": 89536,
+      "workers": [
+        "run",
+        "replay"
+      ]
+    },
+    {
+      "allocated_bytes": 40960,
+      "bytes": 29017,
+      "coordinator_peak_KiB": 86340,
+      "recover_coordinator_cpu_s": 0.09807100000000002,
+      "recover_ns": 3851060781,
+      "recover_workers_cpu_s": 2.7292950000000005,
+      "resume_coordinator_cpu_s": 0.08007400000000064,
+      "resume_ns": 136240606,
+      "resume_workers_cpu_s": 0.0,
+      "start_coordinator_cpu_s": 0.08894999999999986,
+      "start_ns": 3411020407,
+      "start_workers_cpu_s": 2.6568219999999982,
+      "worker_peak_KiB": 89536,
+      "workers": [
+        "run",
+        "replay"
+      ]
+    },
+    {
+      "allocated_bytes": 40960,
+      "bytes": 29017,
+      "coordinator_peak_KiB": 88132,
+      "recover_coordinator_cpu_s": 0.10291600000000001,
+      "recover_ns": 7155038433,
+      "recover_workers_cpu_s": 2.705722000000005,
+      "resume_coordinator_cpu_s": 0.08678099999999977,
+      "resume_ns": 208099640,
+      "resume_workers_cpu_s": 0.0,
+      "start_coordinator_cpu_s": 0.09776099999999976,
+      "start_ns": 3562106229,
+      "start_workers_cpu_s": 2.4539909999999985,
+      "worker_peak_KiB": 89536,
+      "workers": [
+        "run",
+        "replay"
+      ]
+    }
+  ],
+  "warm_process_ns": 42788922638,
+  "warm_summary": {
+    "allocated_bytes": {
+      "median": 40960,
+      "p95": 40960
+    },
+    "bytes": {
+      "median": 29017,
+      "p95": 29017
+    },
+    "coordinator_peak_KiB": {
+      "median": 86212,
+      "p95": 88132
+    },
+    "recover_coordinator_cpu_s": {
+      "median": 0.09807100000000002,
+      "p95": 0.1214179999999998
+    },
+    "recover_ns": {
+      "median": 3740794015,
+      "p95": 7155038433
+    },
+    "recover_workers_cpu_s": {
+      "median": 2.705722000000005,
+      "p95": 2.8612470000000005
+    },
+    "resume_coordinator_cpu_s": {
+      "median": 0.08818300000000012,
+      "p95": 0.09031100000000003
+    },
+    "resume_ns": {
+      "median": 136240606,
+      "p95": 208099640
+    },
+    "resume_workers_cpu_s": {
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "start_coordinator_cpu_s": {
+      "median": 0.09776099999999976,
+      "p95": 0.12697700000000012
+    },
+    "start_ns": {
+      "median": 3562106229,
+      "p95": 5504123753
+    },
+    "start_workers_cpu_s": {
+      "median": 2.6568219999999982,
+      "p95": 2.795828
+    },
+    "worker_peak_KiB": {
+      "median": 89536,
+      "p95": 89536
+    }
+  }
+}

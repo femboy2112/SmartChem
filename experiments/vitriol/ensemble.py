@@ -189,7 +189,15 @@ def _read_state(store, context, *, recovery):
             # and no installed experiment, even a single stranded member.
             if store.names - {".pending"}:
                 raise ValueError("missing initial prefix")
-            return _checkpoint(context, [])
+            initial = _checkpoint(context, [])
+            # An unrelated private directory can contain its own .pending
+            # file. Without a journal marker only an actual prefix of the
+            # expected first write is safe to reclaim.
+            if ".pending" in store.names and not core.encode(initial).startswith(
+                store.read(".pending")
+            ):
+                raise ValueError("unrecognized initial working file")
+            return initial
         raw = store.read(latest)
     else:
         raise ValueError("missing checkpoint, use recover with a retained prefix pin")

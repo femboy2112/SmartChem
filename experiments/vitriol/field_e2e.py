@@ -266,6 +266,7 @@ def aqueous(page, directory):
     loc("#model").select_option("acetate-davies")
     davies = run(page)
     assert davies["spec"] == {**ideal["spec"], "model": "acetate-davies"}
+    sweep(page, davies, "pH", lambda f: f["aqueous"]["pH_activity"])
     loc("#cell-6").click()
     loc("#metric").select_option("pH")
     x = davies["result"]["frames"][-1]["aqueous"]
@@ -288,6 +289,50 @@ def aqueous(page, directory):
         loc("#metric").select_option(ion)
         assert float(loc("#reading").get_attribute("title")) == values[6]
     return core.encode(davies)
+
+
+def sweep(page, record, key, values):
+    """Check every projection and barrier after reversing across stage switches."""
+    page.locator("#metric").select_option(key)
+    frames = record["result"]["frames"]
+    expected = [
+        {
+            "cells": values(f),
+            "faces": [[e["tail"], e["head"], e["state"]] for e in f["faces"]],
+        }
+        for f in frames
+    ]
+    page.locator("#frame").evaluate(
+        """(el, expected) => {
+          const start = el.value;
+          const choose = i => {
+            el.value = i;
+            el.dispatchEvent(new Event('input'));
+          };
+          for (let i = expected.length - 1; i >= 0; i--) {
+            choose(i);
+            const {cells, faces} = expected[i];
+            if (document.querySelectorAll('.cell').length !== cells.length ||
+                document.querySelectorAll('.face').length !== faces.length) {
+              throw Error('Changed geometry');
+            }
+            cells.forEach((value, n) => {
+              const cell = document.getElementById('cell-' + n);
+              const shown = Number(cell.firstChild.nodeValue);
+              if (shown !== Number(value.toPrecision(3)) ||
+                  !cell.title.includes(' ' + value + ' ')) throw Error('Stale cell');
+            });
+            for (const [tail, head, state] of faces) {
+              const edge = document.getElementById('edge-' + tail + '-' + head);
+              if (!edge.title.endsWith(state) || !edge.classList.contains(state.toLowerCase())) {
+                throw Error('Stale face');
+              }
+            }
+          }
+          choose(start);
+        }""",
+        expected,
+    )
 
 
 def sample_rendering(page):
@@ -329,6 +374,8 @@ def exercise(browser, url, out):
     expect(page.locator("#notice")).to_contain_text("Verified")
     assert export(page) == example
     custom = compose(page, out)
+    sweep(page, custom, "B", lambda f: f["concentrations_mol_L"]["B"])
+    sweep(page, custom, "A", lambda f: f["concentrations_mol_L"]["A"])
     inspect(page, custom, out)
     fork = fork_and_restore(page, custom)
     hostile(page, core.encode(custom), fork)

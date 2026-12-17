@@ -767,7 +767,7 @@ $('play').onclick = () => {
 };
 $('run').onclick = () => {
   if (!draft) return start();
-  if (valid(all('#inputs input:not(#nx):not(#ny)'))) work('Computing recorded frames…', execute);
+  if (valid(all('#inputs input[type=number]:not(#nx):not(#ny)'))) work('Computing recorded frames…', execute);
 };
 $('cancel').onclick = () => job?.abort();
 $('replay').onclick = () => work('Checking source and recomputing every frame…', async () => {

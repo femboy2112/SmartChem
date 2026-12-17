@@ -70,15 +70,19 @@ function decimal(token) {
   const power = Number(match[4] || 0) - (match[3]?.length || 0) + digits.length - tail.length;
   return (match[1] === '-' ? '-' : '') + tail + 'e' + power;
 }
+function exactNumber(text) {
+  if (text.length > 128) return null;
+  const n = Number(text);
+  return Number.isFinite(n) && decimal(text) === decimal(String(n)) ? n : null;
+}
 function number(title, id, target, key, fixed=false) {
   const input = el('input');
-  Object.assign(input, {id, inputMode: 'decimal', required: true, maxLength: 50,
+  Object.assign(input, {id, inputMode: 'decimal', required: true,
     value: target[key] ?? '', disabled: fixed, autocomplete: 'off'});
   input.oninput = () => {
-    const text = input.value.trim(), value = Number(text);
-    const valid = Number.isFinite(value) && decimal(text) === decimal(String(value));
-    input.setCustomValidity(valid ? '' : 'Enter a finite number that round-trips without decimal changes.');
-    target[key] = valid ? value : null;
+    const value = exactNumber(input.value.trim());
+    input.setCustomValidity(value !== null ? '' : 'Enter a finite number that round-trips without decimal changes.');
+    target[key] = value;
     changed();
   };
   return label(title,input);
@@ -189,10 +193,10 @@ function system() {
   const size = {};
   for (const id of ['nx','ny']) {
     size[id] = el('input');
-    Object.assign(size[id], {id,type:'number',min:1,max:8,value:s[id],required:true});
+    Object.assign(size[id], {id,inputMode:'numeric',value:s[id],required:true});
   }
   const build = button('Create empty grid', () => {
-    const nx = Number(size.nx.value), ny = Number(size.ny.value);
+    const nx = exactNumber(size.nx.value.trim()), ny = exactNumber(size.ny.value.trim());
     if (![nx,ny].every(n => Number.isInteger(n) && n > 0 && n <= 8) || nx*ny > 36) {
       return message('Use 1–8 rows and columns with at most 36 cells.', true);
     }

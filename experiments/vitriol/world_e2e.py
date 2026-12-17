@@ -108,6 +108,9 @@ def field_case(page, out):
     assert core.decode(check(page))["schedule"][-1]["open"] == []
     loc("#family").select_option("acetate")
     loc("#geometry summary").first.click()
+    loc("#nx").fill("3.000000000000000001")
+    loc("#build").click()
+    expect(loc("#failure")).to_contain_text("36")
     loc("#nx").fill("3")
     loc("#ny").fill("1")
     loc("#build").click()
@@ -118,8 +121,14 @@ def field_case(page, out):
     loc("#ga").fill("0.14")
     loc("#add-stock").click()
     loc("#material-0").select_option("acid")
-    loc("#amount-0").fill("0.10000000000000001")
-    assert not loc("#amount-0").evaluate("e => e.checkValidity()")
+    for token in [
+        "0.10000000000000001",
+        "100000.000000000001",
+        "1e-999",
+        "1." + "0" * 60 + "1",
+    ]:
+        loc("#amount-0").fill(token)
+        assert not loc("#amount-0").evaluate("e => e.checkValidity()")
     loc("#amount-0").fill("9")
     loc("#add-stock").click()
     loc("#material-1").select_option("acid")
@@ -191,6 +200,13 @@ def tamper(page, saved):
         expect(loc("#failure")).to_be_visible()
         expect(loc("#amount-0")).to_have_value("8")
         assert export(page) == saved
+    # Preserve the original token, even when Number(token) equals 9.
+    overprecise = saved.replace(b'"amount":9,', b'"amount":9.000000000000000001,', 1)
+    assert overprecise != saved
+    with page.expect_response("**/api/world-replay") as response:
+        upload(page, overprecise)
+    assert response.value.request.post_data_buffer == overprecise
+    expect(loc("#failure")).to_contain_text("precision")
     upload(page, b'{"world":null,"world":null}')
     expect(loc("#failure")).to_contain_text("duplicate")
     upload(page, b" " * (core.LIMIT + 1))

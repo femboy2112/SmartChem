@@ -1,4 +1,6 @@
-# Reproduce the preview
+# Reproduce the earlier preview
+
+Use [926d0cb](https://github.com/femboy2112/SmartChem/tree/926d0cbfec4c599d6a0f088cc152b2953fadd977) with this receipt. The [new example](../series/README.md) uses the source drift guard.
 
 [Exchange record](exchange.json) is the unedited output from the CLI at
 `09521c18e7c5fa250b98f6027ac9d2f338bc770b`. The research preview adds

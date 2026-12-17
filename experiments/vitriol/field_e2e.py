@@ -100,6 +100,7 @@ def compose(page, directory):
         loc(f"#cell-{i}").click()
     loc("[data-tool=react]").click()
     loc("#cell-1").press("Enter")
+    expect(loc("#cell-1")).to_be_focused()
     loc("[data-tool=wall]").click()
     loc("#edge-3-4").click()
     loc("[data-tool=valve]").click()
@@ -266,6 +267,7 @@ def aqueous(page, directory):
     loc("#model").select_option("acetate-davies")
     davies = run(page)
     assert davies["spec"] == {**ideal["spec"], "model": "acetate-davies"}
+    sweep(page, davies, "pH", lambda f: f["aqueous"]["pH_activity"])
     loc("#cell-6").click()
     loc("#metric").select_option("pH")
     x = davies["result"]["frames"][-1]["aqueous"]
@@ -288,6 +290,60 @@ def aqueous(page, directory):
         loc("#metric").select_option(ion)
         assert float(loc("#reading").get_attribute("title")) == values[6]
     return core.encode(davies)
+
+
+def sweep(page, record, key, values):
+    """Check every projection and barrier after reversing across stage switches."""
+    page.locator("#metric").select_option(key)
+    frames = record["result"]["frames"]
+    expected = [
+        {
+            "cells": values(f),
+            "faces": [[e["tail"], e["head"], e["state"]] for e in f["faces"]],
+        }
+        for f in frames
+    ]
+    page.locator("#frame").evaluate(
+        """(el, expected) => {
+          const start = el.value;
+          const luminance = rgb => {
+            const channels = rgb.match(/[0-9]+/g).map(x => Number(x)/255);
+            return channels.reduce((sum, x, i) => sum + [0.2126,0.7152,0.0722][i] *
+              (x < 0.04045 ? x/12.92 : Math.pow((x+0.055)/1.055,2.4)), 0);
+          };
+          const choose = i => {
+            el.value = i;
+            el.dispatchEvent(new Event('input'));
+          };
+          for (let i = expected.length - 1; i >= 0; i--) {
+            choose(i);
+            const {cells, faces} = expected[i];
+            if (document.querySelectorAll('.cell').length !== cells.length ||
+                document.querySelectorAll('.face').length !== faces.length) {
+              throw Error('Changed geometry');
+            }
+            cells.forEach((value, n) => {
+              const cell = document.getElementById('cell-' + n);
+              const shown = Number(cell.firstChild.nodeValue);
+              const style = getComputedStyle(cell);
+              const a = luminance(style.color), b = luminance(style.backgroundColor);
+              if ((Math.max(a,b)+0.05)/(Math.min(a,b)+0.05) < 4.5) {
+                throw Error('Insufficient text contrast');
+              }
+              if (shown !== Number(value.toPrecision(3)) ||
+                  !cell.title.includes(' ' + value + ' ')) throw Error('Stale cell');
+            });
+            for (const [tail, head, state] of faces) {
+              const edge = document.getElementById('edge-' + tail + '-' + head);
+              if (!edge.title.endsWith(state) || !edge.classList.contains(state.toLowerCase())) {
+                throw Error('Stale face');
+              }
+            }
+          }
+          choose(start);
+        }""",
+        expected,
+    )
 
 
 def sample_rendering(page):
@@ -329,6 +385,8 @@ def exercise(browser, url, out):
     expect(page.locator("#notice")).to_contain_text("Verified")
     assert export(page) == example
     custom = compose(page, out)
+    sweep(page, custom, "B", lambda f: f["concentrations_mol_L"]["B"])
+    sweep(page, custom, "A", lambda f: f["concentrations_mol_L"]["A"])
     inspect(page, custom, out)
     fork = fork_and_restore(page, custom)
     hostile(page, core.encode(custom), fork)

@@ -374,19 +374,29 @@ function color(button, ratio) {
   const i = Math.min(Math.floor(position), palette.length - 2);
   const mix = palette[i].map((v, c) => Math.round(v + (palette[i+1][c] - v) * (position-i)));
   button.style.backgroundColor = rgb(mix);
-  button.style.color = ratio > .58 ? 'white' : '#082536';
+  // Select text by sRGB luminance. The larger black/white contrast
+  // ratio is always at least sqrt(21), including mid-tone cells.
+  const [r, g, b] = mix.map(v => v <= 10 ? v/3294.6 : ((v/255 + .055)/1.055)**2.4);
+  const L = .2126*r + .7152*g + .0722*b;
+  button.style.color = (L + .05)/.05 > 1.05/(L + .05) ? 'black' : 'white';
 }
 
 function drawGrid(q, values) {
   const grid = $('grid'), f = frame(), s = spec(), {nx, ny} = s;
-  const focus = grid.contains(document.activeElement) && document.activeElement.id;
   const series = editing ? values : frames().flatMap(q.values);
   const low = Math.min(...series), high = Math.max(...series);
   $('low').textContent = fmt(low, 4);
   $('high').textContent = `${fmt(high, 4)} ${q.unit}`;
   $('scale').querySelector('div').hidden = low === high;
   $('low').hidden = low === high;
-  grid.replaceChildren();
+  // Preserve native focus and avoid reallocating the same layout on every
+  // sample. Only button positions are reusable. Always refresh values,
+  // markers, colors and face states from the selected frame or draft.
+  const shape = nx + 'x' + ny;
+  if (grid.dataset.shape !== shape) {
+    grid.replaceChildren();
+    grid.dataset.shape = shape;
+  }
   grid.classList.toggle('tall', ny > 4);
   grid.classList.toggle('target-face', editing && ['wall','valve','erase'].includes(tool));
   const gap = grid.classList.contains('target-face') ? 27 : 18;
@@ -395,36 +405,47 @@ function drawGrid(q, values) {
   grid.style.minWidth = `calc(${nx} * var(--cell-min) + ${gap * (nx-1)}px)`;
   grid.style.maxWidth = `${nx * 154 + gap * (nx-1)}px`;
   const place = (b, x, y, selected) => {
-    b.style.gridColumn = x;
-    b.style.gridRow = y;
+    if (!b.isConnected) {
+      b.style.gridColumn = x;
+      b.style.gridRow = y;
+      grid.append(b);
+    }
     b.setAttribute('aria-pressed', selected);
     b.setAttribute('aria-label', b.title);
-    grid.append(b);
   };
   function edge(a, b, x, y, right) {
     const pair = [a, b];
     const link = f && faceAt(f, pair);
     const state = link ? link.state : barrier(s, pair);
-    const button = elem('button', undefined,
-      `face ${right ? 'vertical' : 'horizontal'} ${state.toLowerCase()}`);
-    button.id = `edge-${a}-${b}`;
+    const id = `edge-${a}-${b}`;
+    const button = $(id) || elem('button');
+    button.id = id;
+    button.className = `face ${right ? 'vertical' : 'horizontal'} ${state.toLowerCase()}`;
     button.title = `Face ${a} → ${b} · ${state}`;
     const flux = link?.flux_mol_s[$('metric').value];
     const arrow = right ? (flux > 0 ? '→' : '←') : (flux > 0 ? '↓' : '↑');
     const icon = state === 'VALVE_OPEN' ? '◇' : state === 'VALVE_CLOSED' ? '◆' : flux ? arrow : '';
-    if (icon) button.append(elem('span', icon));
+    if (icon !== button.textContent) {
+      button.replaceChildren();
+      if (icon) button.append(elem('span', icon));
+    }
     button.onclick = () => selectFace(pair);
     place(button, x, y, !!face && sameFace(face, pair));
   }
   values.forEach((value, i) => {
     const x = 2*(i % nx)+1, y = 2*Math.floor(i / nx)+1;
-    const button = elem('button', fmt(value, 3), 'cell');
-    button.id = 'cell-' + i;
+    const id = 'cell-' + i;
+    const button = $(id) || elem('button', undefined, 'cell');
+    if (!button.isConnected) {
+      button.id = id;
+      button.append(document.createTextNode(''), elem('small', i), elem('b'));
+    }
+    button.firstChild.nodeValue = fmt(value, 3);
     const tags = [];
     if (s.reactive_cells.includes(i)) tags.push('⇌');
     if (s.inlet_mol_s[i]) tags.push('+');
     if (s.outlet_L_s[i]) tags.push('−');
-    button.append(elem('small', i), elem('b', tags.join(' ')));
+    button.lastChild.textContent = tags.join(' ');
     button.title = `Cell ${i} · ${q.label} ${value} ${q.unit} ${tags.join(' ')}`;
     button.onclick = () => selectCell(i);
     color(button, low === high ? 0 : (value-low)/(high-low));
@@ -432,7 +453,6 @@ function drawGrid(q, values) {
     if (i % nx < nx-1) edge(i, i+1, x+1, y, true);
     if (i+nx < values.length) edge(i, i+nx, x, y+1, false);
   });
-  if (focus) $(focus)?.focus({preventScroll: true});
 }
 
 function plot(q) {
@@ -763,4 +783,3 @@ function start() {
   });
 }
 start();
-

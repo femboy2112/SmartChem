@@ -1,0 +1,49 @@
+{
+  "title": "Closed calcite",
+  "description": "Explore calcium species in a sealed one-litre cell on the converted molar basis.",
+  "spec": {
+    "schema": "vitriol/1",
+    "world": "calcite_closed_dissolution",
+    "model": "nominal",
+    "temperature_K": 298.15,
+    "volumes_L": {
+      "cell": 1
+    },
+    "initial": [
+      {
+        "compartment": "cell",
+        "species": "CaCO3(s)",
+        "phase": "solid",
+        "amount_mol": 0.01
+      },
+      {
+        "compartment": "cell",
+        "species": "H2O",
+        "phase": "pure_liquid",
+        "amount_mol": 55.34
+      },
+      {
+        "compartment": "cell",
+        "species": "H+",
+        "phase": "aqueous",
+        "amount_mol": 1e-07
+      },
+      {
+        "compartment": "cell",
+        "species": "OH-",
+        "phase": "aqueous",
+        "amount_mol": 1e-07
+      }
+    ],
+    "schedule": [
+      {
+        "name": "Dissolution",
+        "duration_s": 600,
+        "n_steps": 20,
+        "transport_mode": "closed",
+        "vented": false
+      }
+    ],
+    "scheme": "strang"
+  }
+}

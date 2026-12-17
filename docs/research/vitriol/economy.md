@@ -142,3 +142,38 @@ The [combined V1/V4 focused run](economy-marked-tests.txt) at the same pin passe
 ```bash
 PY=/workspace/venv/bin/python scripts/run_suite.sh tests/test_principia_{carrier,history,history_interface,history_capsule,event_rank,observation}.py tests/test_vitriol_{marked,marked_index,index}.py
 ```
+
+## Challenge to fixed-snapshot observation and quotient order
+
+At `b786a0a4573056947da2b590b7694fd28ab762b3` the observer accepted a one-shot iterator where
+the API required a tuple. Filtering consumed the evidence. The ambiguity witness then
+reported both outcomes `a` and `b` for a probe already pinned to `a`. The new control
+`test_one_shot_evidence_cannot_reintroduce_excluded_outcomes` failed before repair.
+Commit `5517cfd2b007c7027ebd541b88a3010e972a41d1` now requires an immutable tuple of
+reading and digest pairs at intake. The positive control retains just `a`.
+The three affected test files passed 36 tests with zero failures, errors or skips
+on Python 3.12.14. These overlap the preceding regression run.
+
+The [independent finite checker](../../../experiments/vitriol_observation_reference.py)
+at `d99bcba7dc0c5dfb822a40e944099297384cf7bb` expands every complete admissible
+reading vector for each sampled snapshot. A reading partitions these vectors by one
+coordinate. Minimizing over unused probes and maximizing over nonempty groups gives
+a separate reference for worst-case cost. A probe with just one possible reading
+can be skipped because it has positive cost. Every vector is consistent with a
+single rival, as required by the declared joint access model. Shared hidden
+constraints would require a different model.
+
+For the quotient, expand per-request trees with ordered rows or counted, sorted
+rows as specified by each machine. Comparing trees through depth `n-1` suffices
+on `n` states because every strict refinement increases the block count and an
+unchanged partition stays fixed. The [receipt](economy-reference.json) records
+zero discrepancies in cost and ambiguity existence across 1,750 synthetic
+snapshots and in partition membership and first separating depth across 10,080
+state pairs in 1,260 machines. The first exploratory run informed this
+regression corpus. This check uses the same declarations and separately derived
+algorithms. It makes no empirical measurement claim.
+
+```bash
+PY="$(command -v python)" OPENBLAS_NUM_THREADS=1 scripts/run_suite.sh tests/test_principia_observation.py tests/test_principia_history_capsule.py tests/test_vitriol_index.py
+PYTHONHASHSEED=149 python -m experiments.vitriol_observation_reference
+```

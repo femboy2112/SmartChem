@@ -92,6 +92,11 @@ def _operator(world):
     n = world.n_slots
     if n > 16 or any(sp.charge for _, sp in world._slots):
         raise ValueError("the exact endpoint reference supports at most 16 neutral slots")
+    # The kernel checked each system's labels. A separate mutable cache
+    # in the coupled world must also cover every declared component.
+    elements = {e for _, sp in world._slots for e in sp.elements}
+    if world.component_labels != (*sorted(elements), "charge"):
+        raise ValueError("world component basis disagrees with the declared species")
     idx = {key: i for i, key in enumerate(world._slots)}
     g = [[F(0)] * (n + 1) for _ in range(n + 1)]
     volume = {c.name: _number(c.system.volume_L) for c in world.compartments}

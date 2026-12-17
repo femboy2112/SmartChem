@@ -1,0 +1,42 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+___________ test_refuse_unresolved_trace_at_any_observation_cadence ____________
+
+    def test_refuse_unresolved_trace_at_any_observation_cadence():
+        s = small()
+        s["schedule"][0].update(duration_s=0.5, n_steps=1)
+        s["initial"][1]["amount_mol"] = 1e-16
+>       with pytest.raises(ValueError, match="positivity"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+experiments/sandbox_foundation/tests/test_vitriol_lab.py:111: Failed
+_____________________ test_underflow_cannot_erase_material _____________________
+
+    def test_underflow_cannot_erase_material():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+experiments/sandbox_foundation/tests/test_vitriol_lab.py:116: Failed
+__________ test_reject_refused_phase_even_when_ladder_claims_success ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2de5e2e030>
+
+    def test_reject_refused_phase_even_when_ladder_claims_success(monkeypatch):
+        from dataclasses import replace
+        compiled = core.compile_spec(small())
+        real = core.sim.run(compiled)
+        phase = replace(real.receipts[0], admitted_tier="REFUSED")
+        changed = replace(real, receipts=(phase,))
+        monkeypatch.setattr(core.sim, "run", lambda _: changed)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+experiments/sandbox_foundation/tests/test_vitriol_lab.py:127: Failed
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vitriol_lab.py::test_refuse_unresolved_trace_at_any_observation_cadence
+FAILED experiments/sandbox_foundation/tests/test_vitriol_lab.py::test_underflow_cannot_erase_material
+FAILED experiments/sandbox_foundation/tests/test_vitriol_lab.py::test_reject_refused_phase_even_when_ladder_claims_success
+3 failed, 40 deselected in 7.65s

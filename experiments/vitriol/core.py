@@ -105,6 +105,11 @@ def _source_pin():
     )
 
 
+# Long-lived notebooks must restart after source edits. This check assumes
+# a trusted, fresh import, with no stale bytecode or runtime monkeypatches.
+_IMPORTED_SOURCE = _source_pin()
+
+
 def _fields(obj, names):
     if type(obj) is not dict or set(obj) != set(names.split()):
         raise ValueError(f"expected exactly these fields: {names}")
@@ -291,6 +296,8 @@ def run(spec: dict) -> dict:
     catalog = sim._species_catalog(compiled.model.world)
     materials = _compile_materials(compiled, catalog)
     source = _source_pin()
+    if source != _IMPORTED_SOURCE:
+        raise ValueError("source changed after import, restart the Python process")
     base = _integrate(compiled)
     phases = tuple(replace(p, n_steps=2 * p.n_steps) for p in compiled.schedule.phases)
     fine = _integrate(replace(compiled, schedule=sim.BoundarySchedule(phases)))

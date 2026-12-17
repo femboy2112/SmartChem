@@ -3,7 +3,12 @@
 set -euo pipefail
 d=$(mktemp -d)
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
-git rev-parse HEAD
+if [[ -e .git ]] && command -v git >/dev/null; then
+    git rev-parse --verify HEAD
+else
+    echo "Source snapshot, Git revision unavailable"
+fi
+python -c 'from experiments.vitriol import core; print("Kernel SHA-256", core._source_pin())'
 python -V
 series() { python -m experiments.vitriol.ensemble "$@"; }
 pin() { python -c 'import json,sys; print(json.load(sys.stdin)["pin"])' < "$1"; }

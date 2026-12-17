@@ -1,10 +1,10 @@
 """Opt-in research ledger for the sandbox's bounded first-order coupled worlds."""
 
-from dataclasses import dataclass
-from fractions import Fraction as F
 import hashlib
 import json
 import math
+from dataclasses import dataclass
+from fractions import Fraction as F
 
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -71,7 +71,7 @@ def _coordinates(world) -> _Coordinates:
             or world._slot != {key: i for i, key in enumerate(slots)}
             or world._comp != {c.name: c for c in world.compartments}):
         raise ValueError("coupled ledger slot map disagrees with the source declaration")
-    if world._has_equilibrium or world.bulk_exchanges:
+    if world._has_equilibrium or any(c.equilibrium is not None for c in world.compartments) or world.bulk_exchanges:
         raise ValueError("the coupled ledger requires no equilibrium projection or bulk exchange")
     nz = world.n_slots
     reactions = []
@@ -113,12 +113,16 @@ class _RecordingWorld(CoupledWorld):
         super().__init__(world.compartments, world.interfaces, world.boundaries, temperature_K=world.temperature_K)
         self.coordinates = coordinates
         self.subflows = []
+        self.rhs_calls = 0
 
     def _flow(self, y, acc, which, dt, rtol, atol):
         nr, ni, nb = map(len, (self.coordinates.reactions, self.coordinates.interfaces, self.coordinates.boundaries))
         n = len(y)
 
         def derivative(_t, z):
+            self.rhs_calls += 1
+            if self.rhs_calls > 200_000:
+                raise ValueError("coupled ledger RHS budget exhausted")
             amounts = z[:n]
             d_inventory = np.zeros(n)
             d_reaction = np.zeros(nr)
@@ -145,6 +149,8 @@ class _RecordingWorld(CoupledWorld):
         if not solution.success:
             raise ValueError(f"coupled ledger solve failed for {which}: {solution.message}")
         end = solution.y[:, -1]
+        if not np.isfinite(end).all() or (end[:n] < 0).any():
+            raise ValueError("nonfinite channel or negative inventory in a recorded subflow")
         boundary = end[n + nr + ni:]
         self.subflows.append(SubflowLedger(which, dt, _float_tuple(y), _float_tuple(end[:n]),
                                            _float_tuple(end[n:n + nr]), _float_tuple(end[n + nr:n + nr + ni]),
@@ -194,16 +200,21 @@ def _check_budget(reference, start, contract):
 
 def record_coupled_ledger(world: CoupledWorld, initial: dict, contract: LedgerContract) -> CoupledLedger:
     """Capture the inventory and actual integrated, oriented molar channels from a bounded solve."""
+    return _record_with_receipt(world, initial, contract)[0]
+
+
+def _record_with_receipt(world, initial, contract):
     c = _coordinates(world)
     start = world._pack(initial)
     _check_budget(_affine_reference(world, c), start, contract)
     recording_world = _RecordingWorld(world, c)
     source = _source(world, start, contract)
-    recording_world.integrate(recording_world._unpack(start), duration=contract.duration_s, n_steps=contract.steps,
-                              scheme=contract.scheme, rtol=contract.rtol, atol=contract.atol,
-                              require_certified_execution=True)
+    trajectory = recording_world.integrate(
+        recording_world._unpack(start), duration=contract.duration_s, n_steps=contract.steps,
+        scheme=contract.scheme, rtol=contract.rtol, atol=contract.atol, require_certified_execution=True,
+    )
     world._verify_world_certificate()
-    return CoupledLedger(source, "mol", tuple(recording_world.subflows))
+    return CoupledLedger(source, "mol", tuple(recording_world.subflows)), trajectory.receipt
 
 
 def _reference_flow(operator, duration, start, reference):
@@ -241,7 +252,9 @@ def verify_coupled_ledger(world: CoupledWorld, initial: dict, contract: LedgerCo
     """Replay an external expected source and verify endpoints and each channel within acceptance_mol."""
     c = _coordinates(world)
     start = world._pack(initial)
-    if ledger.source_sha256 != _source(world, start, contract) or ledger.unit != "mol":
+    if (type(ledger) is not CoupledLedger or type(ledger.source_sha256) is not str
+            or ledger.source_sha256 != _source(world, start, contract)
+            or type(ledger.unit) is not str or ledger.unit != "mol"):
         return False
     expected = _expected_subflows(contract)
     if type(ledger.subflows) is not tuple or len(expected) != len(ledger.subflows):
@@ -250,8 +263,9 @@ def verify_coupled_ledger(world: CoupledWorld, initial: dict, contract: LedgerCo
     _check_budget(reference, start, contract)
     before = _float_tuple(start)
     for (operator, duration), record in zip(expected, ledger.subflows):
-        if (type(record) is not SubflowLedger or record.operator != operator
-                or record.duration_s != duration or record.before_mol != before
+        if (type(record) is not SubflowLedger or type(record.operator) is not str or record.operator != operator
+                or type(record.duration_s) is not float or record.duration_s != duration
+                or type(record.before_mol) is not tuple or record.before_mol != before
                 or any(type(x) is not float for x in record.before_mol)):
             return False
         check = _reference_flow(operator, duration, before, reference)
@@ -261,6 +275,8 @@ def verify_coupled_ledger(world: CoupledWorld, initial: dict, contract: LedgerCo
                     or any(type(x) is not float or not math.isfinite(x) for x in observed)
                     or not np.all(np.abs(np.asarray(observed) - predicted) <= contract.acceptance_mol)):
                 return False
+        if any(x < 0 for x in record.after_mol):
+            return False
         before = record.after_mol
     return True
 

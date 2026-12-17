@@ -1,10 +1,10 @@
 """Reproduce the Principia local-residual and independent affine replay receipt."""
 
-from hashlib import sha256
 import json
-from pathlib import Path
 import platform
 import resource
+from hashlib import sha256
+from pathlib import Path
 from time import perf_counter
 
 import numpy as np
@@ -13,7 +13,11 @@ import scipy
 from . import reactive_grid_xxv as rg
 from .general_kernel import Species
 from .green_coupled import (
-    LedgerContract, component_residuals, local_residual, record_coupled_ledger, verify_coupled_ledger,
+    LedgerContract,
+    component_residuals,
+    local_residual,
+    record_coupled_ledger,
+    verify_coupled_ledger,
 )
 from .green_residual import green_certificate, verify_green
 

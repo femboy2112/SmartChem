@@ -7,13 +7,26 @@ import numpy as np
 import pytest
 
 from experiments.sandbox_foundation import reactive_grid_xxv as rg
-from experiments.sandbox_foundation.general_coupled import Compartment, CoupledWorld, InterfaceTransfer
+from experiments.sandbox_foundation.general_coupled import (
+    Compartment,
+    CoupledWorld,
+    InterfaceTransfer,
+)
 from experiments.sandbox_foundation.general_kernel import ChemicalSystem, Species
 from experiments.sandbox_foundation.green_coupled import (
-    LedgerContract, component_residuals, local_residual, record_coupled_ledger, verify_coupled_ledger,
+    LedgerContract,
+    component_residuals,
+    local_residual,
+    record_coupled_ledger,
+    verify_coupled_ledger,
 )
 from experiments.sandbox_foundation.green_residual import (
-    Incidence, cycle_discrepancy, flow_error_squared_bound, green_certificate, probe_stress, verify_green,
+    Incidence,
+    cycle_discrepancy,
+    flow_error_squared_bound,
+    green_certificate,
+    probe_stress,
+    verify_green,
 )
 
 ALPHA = Species.of("alpha", {"X": 1})

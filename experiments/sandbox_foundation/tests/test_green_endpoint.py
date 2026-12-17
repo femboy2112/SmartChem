@@ -8,13 +8,21 @@ import pytest
 
 from experiments.sandbox_foundation import reactive_grid_xxv as rg
 from experiments.sandbox_foundation.general_coupled import (
-    Compartment, CoupledWorld, ExternalBoundary, InterfaceTransfer,
+    Compartment,
+    CoupledWorld,
+    ExternalBoundary,
+    InterfaceTransfer,
 )
 from experiments.sandbox_foundation.general_kernel import (
-    ChemicalSystem, MassActionIrreversible, Reaction, Species,
+    ChemicalSystem,
+    MassActionIrreversible,
+    Reaction,
+    Species,
 )
 from experiments.sandbox_foundation.green_coupled import (
-    LedgerContract, record_coupled_ledger, verify_coupled_ledger,
+    LedgerContract,
+    record_coupled_ledger,
+    verify_coupled_ledger,
 )
 from experiments.sandbox_foundation.principia_green_probe import _make_control
 
@@ -33,7 +41,10 @@ def test_replay_does_not_hide_negative_inventory_below_channel_tolerance():
 
 
 def _resolve(world, initial, **changes):
-    from experiments.sandbox_foundation.green_endpoint import EndpointContract, resolve_endpoint
+    from experiments.sandbox_foundation.green_endpoint import (
+        EndpointContract,
+        resolve_endpoint,
+    )
 
     contract = replace(EndpointContract(2.0, "strang", 1e-4, 5e-4, 16), **changes)
     return contract, resolve_endpoint(world, initial, contract)
@@ -144,6 +155,19 @@ def test_refuse_model_outside_positive_affine_domain():
     world = CoupledWorld([Compartment("v", ChemicalSystem([A2, A], [rx]))])
     with pytest.raises(ValueError, match="first order"):
         _resolve(world, {})
+
+
+def test_guard_small_inventory_charge_and_typed_amounts():
+    vessel = Compartment("v", ChemicalSystem([A], []))
+    world = CoupledWorld([vessel])
+    with pytest.raises(ValueError, match="unresolved numerical balance"):
+        _resolve(world, {"v": {A: 1e-18}})
+    for bad in (True, "0.1", float("nan")):
+        with pytest.raises(ValueError, match="binary64"):
+            _resolve(world, {"v": {A: bad}})
+    ion = Species.of("ion", {"X": 1}, charge=1)
+    with pytest.raises(ValueError, match="neutral"):
+        _resolve(CoupledWorld([Compartment("v", ChemicalSystem([ion], []))]), {})
 
 
 @pytest.mark.parametrize("change", [

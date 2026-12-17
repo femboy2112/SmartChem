@@ -1,0 +1,171 @@
+{
+  "after_clear_and_oversized": {
+    "canonical_work": 95859,
+    "sha256": "0b9aaca767ee7fbe5d2a36f940b74bdc1c34d8cc19edf2c0e8b43123f2ae3ed1",
+    "stats": {
+      "entries": 0,
+      "hits": 0,
+      "misses": 0,
+      "retained_size": 0,
+      "retained_transforms": 0
+    }
+  },
+  "ordered": [
+    {
+      "budget": 1,
+      "canonical_work": 63393,
+      "sha256": "ac5a402a640b2214dd5163d7d0bd49b1bb67f89b14cb0d8945f2cd5e9fbc11b8",
+      "stats": {
+        "entries": 8,
+        "hits": 0,
+        "misses": 8,
+        "retained_size": 0,
+        "retained_transforms": 0
+      }
+    },
+    {
+      "budget": 2,
+      "canonical_work": 63393,
+      "sha256": "721f5c790c32f0bbe96df4ba3bbd61d36542e20221ad31ceb6bc66d4a26296a2",
+      "stats": {
+        "entries": 14,
+        "hits": 2,
+        "misses": 14,
+        "retained_size": 0,
+        "retained_transforms": 0
+      }
+    },
+    {
+      "budget": 3,
+      "canonical_work": 63393,
+      "sha256": "b8d1a3a41c2e6d0aba217622c71ad809329d5e18f3d30f1ed6080c00603f888d",
+      "stats": {
+        "entries": 20,
+        "hits": 4,
+        "misses": 20,
+        "retained_size": 0,
+        "retained_transforms": 0
+      }
+    },
+    {
+      "budget": 4,
+      "canonical_work": 63393,
+      "sha256": "88e76d7372165e69b8b2f82db758441863162f4ca809c53a5610b80d40c31120",
+      "stats": {
+        "entries": 26,
+        "hits": 6,
+        "misses": 26,
+        "retained_size": 0,
+        "retained_transforms": 0
+      }
+    },
+    {
+      "budget": 5,
+      "canonical_work": 63393,
+      "sha256": "5378dfd0e327dd856ef4dd378327f4db1f1b113d3b39c95e0b10a6bc89bec8c1",
+      "stats": {
+        "entries": 32,
+        "hits": 8,
+        "misses": 32,
+        "retained_size": 0,
+        "retained_transforms": 0
+      }
+    },
+    {
+      "budget": 6,
+      "canonical_work": 63393,
+      "sha256": "59864ca2f5e971f719bc22fc5ebe74c25a0b7e1a7555389de4ffb50929cdc10e",
+      "stats": {
+        "entries": 32,
+        "hits": 10,
+        "misses": 38,
+        "retained_size": 0,
+        "retained_transforms": 0
+      }
+    },
+    {
+      "budget": 7,
+      "canonical_work": 63393,
+      "sha256": "54a06d13362eae827436d9b5fd1302e25937dad905a13818ccbfdb7ca4611b2b",
+      "stats": {
+        "entries": 32,
+        "hits": 12,
+        "misses": 44,
+        "retained_size": 0,
+        "retained_transforms": 0
+      }
+    },
+    {
+      "budget": 8,
+      "canonical_work": 63393,
+      "sha256": "1e32c23cc0015e0d2caa4e52910c1e078375b66a7025b0bf65ce2e61819c4805",
+      "stats": {
+        "entries": 32,
+        "hits": 14,
+        "misses": 50,
+        "retained_size": 0,
+        "retained_transforms": 0
+      }
+    },
+    {
+      "budget": 9,
+      "canonical_work": 63393,
+      "sha256": "ef0864ad46f50292b3854235459ca8e44a4d5292cc666ed6890ca00bce0c9de2",
+      "stats": {
+        "entries": 32,
+        "hits": 16,
+        "misses": 56,
+        "retained_size": 0,
+        "retained_transforms": 0
+      }
+    },
+    {
+      "budget": 10,
+      "canonical_work": 63393,
+      "sha256": "83601fe154032eadd313441a0488e9da1b5adcaa698fe22b3407dfcd165dc22c",
+      "stats": {
+        "entries": 32,
+        "hits": 18,
+        "misses": 62,
+        "retained_size": 0,
+        "retained_transforms": 0
+      }
+    },
+    {
+      "budget": 11,
+      "canonical_work": 63393,
+      "sha256": "4ca0b912d64db109d3967c4043b2b07271da0dcb34a1f2020868e4e5e2e7e1bf",
+      "stats": {
+        "entries": 32,
+        "hits": 20,
+        "misses": 68,
+        "retained_size": 0,
+        "retained_transforms": 0
+      }
+    },
+    {
+      "budget": 12,
+      "canonical_work": 63393,
+      "sha256": "61f2eec252ab0f24342497a8669fece0e8b944e1f8c6e8d5b320e6f895e4b703",
+      "stats": {
+        "entries": 32,
+        "hits": 22,
+        "misses": 74,
+        "retained_size": 0,
+        "retained_transforms": 0
+      }
+    },
+    {
+      "budget": 1,
+      "canonical_work": 63393,
+      "sha256": "ac5a402a640b2214dd5163d7d0bd49b1bb67f89b14cb0d8945f2cd5e9fbc11b8",
+      "stats": {
+        "entries": 32,
+        "hits": 24,
+        "misses": 80,
+        "retained_size": 0,
+        "retained_transforms": 0
+      }
+    }
+  ]
+}

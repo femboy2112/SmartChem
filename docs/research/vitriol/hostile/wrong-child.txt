@@ -1,0 +1,4 @@
+outer mmoles 1.0 native mol 0.002
+decision {'detail': 'Native record returned', 'stage': 'solve', 'status': 'PASS'}
+faulty engine replay True
+normal engine replay refuses world record mismatch

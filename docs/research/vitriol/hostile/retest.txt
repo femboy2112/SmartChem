@@ -1,0 +1,7 @@
+dc8eb04ea1267d1b687d2bc5746bf7b420164201
+e198b296d3c62379f11c3937c4ade576bd83cbd0
+c25af3fb135308ad3781dd7f87a762f5fbea1a0316900740b704159a67834280  experiments/sandbox_foundation/tests/test_vii_world_hostile.py
+Python 3.12.14
+All checks passed!
+..................................................                       [100%]
+50 passed in 45.16s

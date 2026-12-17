@@ -1,0 +1,38 @@
+{
+  "gypsum.json": {
+    "sha256": "c84f2fe74909a233852143ee619d18ba40532149d3413bcf16e4e155544e3f04",
+    "url": "https://api.datacite.org/dois/10.17632/phmrfngcxn.1"
+  },
+  "hamme.pdf": {
+    "sha256": "c1afdca6aecb417c396d2436f20651d8b2f7d795e8076936eb925eefc758a278",
+    "url": "https://escholarship.org/content/qt9vz275td/qt9vz275td.pdf"
+  },
+  "linnemann.json": {
+    "sha256": "15b63fa542c0d585a9fddab116897e4fe8aa09af9a430ff5f26dc8481d924f2f",
+    "url": "https://api.figshare.com/v2/articles/9941753"
+  },
+  "linnemann.pdf": {
+    "sha256": "e8827448041b15d27dbe0ae67aa96eaa57c7416ca46a098cddca64c56a937626",
+    "url": "https://ndownloader.figshare.com/files/17903603"
+  },
+  "mishra.pdf": {
+    "sha256": "52278b2cb64a46ffa339c6f86b57e3ff780912d440f4edd3f4bf15a7b40fb081",
+    "url": "https://journalirjpac.com/index.php/IRJPAC/article/download/670/1342"
+  },
+  "mostr.json": {
+    "sha256": "440ed32c4a3d1e140c4fa392123f106e04386d425c40807e90f58b77616ac380",
+    "url": "https://api.datacite.org/dois/10.17632/z24ggxmg5f.3"
+  },
+  "mostr.pdf": {
+    "sha256": "8666759d1bcab495ccc8a332d3d79a2bb7b8b949ea58d3e2fb21a7c50997eb5e",
+    "url": "https://eprints.whiterose.ac.uk/id/eprint/241093/1/1-s2.0-S2468067226000362-main%20%281%29.pdf"
+  },
+  "schwenk.json": {
+    "sha256": "e31b7da6e750165fbf6cf7d793aa6ed8578eae47619dbc8f06cd913ddd9fefb8",
+    "url": "https://api.figshare.com/v2/articles/19706577"
+  },
+  "schwenk.pdf": {
+    "sha256": "9da035d607c063a446d99b1787c0481987d940b57e4126f9fdf205b7b1254e58",
+    "url": "https://ndownloader.figshare.com/files/35005158"
+  }
+}

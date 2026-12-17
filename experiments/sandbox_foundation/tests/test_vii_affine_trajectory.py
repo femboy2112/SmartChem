@@ -243,3 +243,37 @@ def test_invalid_contraction_and_schedule_budgets():
     for invalid in ((), (fine,) * 17, [fine]):
         with pytest.raises(ValueError):
             resolve_trajectory(invalid, {}, MONO)
+
+
+def test_terminal_relaxation_must_not_mask_intermediate_error():
+    active = replace(_switch()[1], intervals_s=(1.0, 1.0))
+    cells = [_vessel(key, (A, B)) for key in ("left", "right")]
+    ports = [ExternalBoundary(f"{cell.name}-{sp.name}", cell.name, sp, "fixed_activity",
+                              k_transfer=8, target_conc=0.25)
+             for cell in cells for sp in (A, B)]
+    relax = Stage(CoupledWorld(cells, boundaries=ports), (1.0,))
+    result = resolve_trajectory((active, relax), {"left": {A: 1.0}}, replace(SWITCHED, max_steps=1))
+    trial, = result.trials
+    assert trial.frames[1].max_ratio_upper > 1
+    assert trial.frames[-1].max_ratio_upper <= 1
+    assert result.frames is None and result.status == "INCOMPLETE_STEPS"
+
+
+def test_recenter_loss_is_carried_and_reported():
+    stages = tuple(replace(_feed(rate), intervals_s=(1.0,)) for rate in (0.1, 0.2))
+    result = resolve_trajectory(stages, {}, MONO)
+    last = result.frames[-1].reference
+    loss = abs(F(0.1) + F(0.2) - last.center_mol[0])
+    assert 0 < loss <= last.numerical_atom_mol == last.radius_mol
+
+
+def test_identical_rates_different_declared_source_fail_replay():
+    def stage(source):
+        law = MassActionIrreversible(0.5, source=source)
+        rx = Reaction("decay", ((A, -1), (B, 1)), law)
+        return Stage(CoupledWorld([_vessel(species=(A, B), reactions=(rx,))]), (0.5,))
+
+    initial = {"v": {A: 1.0}}
+    result = resolve_trajectory((stage("synthetic control"),), initial, MONO)
+    assert result.frames
+    assert not verify_trajectory((stage("different synthetic control"),), initial, MONO, result)

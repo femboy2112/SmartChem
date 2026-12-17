@@ -1,0 +1,16 @@
+OOM-safe suite runner
+  interpreter : /workspace/venv/bin/python
+  files       : 15 (0 heavy solo, 15 chunked @ 10)
+  logs + xml  : /workspace/scratch/main779-focus
+
+[batch   1] test_oxoacid_coordination.py +9 more     ok    106 passed in 19.07s
+[batch   2] test_affordability_wire.py +4 more       ok    137 passed in 20.20s
+
+=== aggregate (from junit xml) ===
+  collected : 243
+  passed    : 243
+  failed    : 0
+  errors    : 0
+  skipped   : 0
+
+SUITE GREEN. logs in /workspace/scratch/main779-focus

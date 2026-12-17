@@ -6,6 +6,21 @@ is asserted here. [Current charter](../OPERATION_VITRIOL_2_0.md) ·
 [Launch instructions](../OPERATION_VITRIOL_ASTRA_LAUNCH.md) ·
 [Compatibility](../../../COMPATIBILITY.md).
 
+## Integration checkpoint
+
+[Charter push CI](checks/charter-main.json) passed on 3244262.
+**Recognition correction merged.** [#186](https://github.com/femboy2112/SmartChem/pull/186)
+landed at `779337cc65cc06e22c1f51daa4df72d40d72c51f` after all nine CI
+jobs and PR science passed. [Tree equality, counts, fresh installs, replay,
+archive drift and test commands](checks/main779/README.md). The only
+production module in this PR is the recognition oracle. The lab and
+acceleration code remain separate. The [merged CI](https://github.com/femboy2112/SmartChem/actions/runs/50070435228)
+and [merged science](https://github.com/femboy2112/SmartChem/actions/runs/50070463593)
+were in progress at this checkpoint. No release cut.
+
+[Green diagnostics](checks/green-ci.json) and [registry safeguards](checks/guards-ci.json)
+also passed all nine CI jobs. Their branches require a base update.
+
 ## Current delivery
 
 **Source preview.** [Use this checkout](https://github.com/femboy2112/SmartChem/tree/46131e8ce7b23c524103eac9415359954d7ff151)

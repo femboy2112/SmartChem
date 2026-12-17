@@ -1,0 +1,15 @@
+OOM-safe suite runner
+  interpreter : /workspace/venv/bin/python
+  files       : 10 (0 heavy solo, 10 chunked @ 10)
+  logs + xml  : /workspace/scratch/lab161-marked
+
+[batch   1] test_principia_carrier.py +9 more        ok    108 passed in 14.97s
+
+=== aggregate (from junit xml) ===
+  collected : 108
+  passed    : 108
+  failed    : 0
+  errors    : 0
+  skipped   : 0
+
+SUITE GREEN. logs in /workspace/scratch/lab161-marked

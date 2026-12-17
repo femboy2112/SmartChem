@@ -1,0 +1,9 @@
+# Composer browser controls
+
+At `371aadfb33bee475a95364fec6af93caa3faf29a` the workbench and spatial pages have their own editors. The [baseline probe](baseline.py) checks for a shared composer. Freeze these requirements before adding the new page.
+
+1. Request the catalog from the local server. Expose each registered world and only its models, material identities and location choices. Keep mandatory fixed water and ion stocks intact on a cleared calcite grid. Check the admission path for a missing compulsory material, a valid edit and a repeated stock. A refusal cannot authorize a run.
+2. Build a previously undeclared field from a blank inventory using two units. Declare a model, geometry, step length, stocks and stage schedule. Check then solve through the real worker. Confirm the returned world, mapped amounts and child identity. Editing invalidates admission and preserves the previous completed record. No simulated value comes from the editor.
+3. Export and replay canonical world bytes, including in a fresh browser context. Reject duplicate JSON, a tampered child or verification field and oversized input. Check that a refusal and cancellation never replace the prior result. Preserve previous draft input on record replay. Verify downloaded bytes with the same-build Python implementation.
+4. Open a verified field in Spatial and a verified well-mixed record in Workbench. Each receiving page must remove the one-use transfer and verify the native record before display. Match the exported native records to the children authorized by the worker. Reject a stale or modified field transfer.
+5. Exercise desktop and phone Chromium at 1390 and 390 CSS pixels respectively. Observe no out-of-origin requests, uncaught page errors or horizontal document overflow. These are local source-checkout controls, without any claim about external measurements or packaged release eligibility.

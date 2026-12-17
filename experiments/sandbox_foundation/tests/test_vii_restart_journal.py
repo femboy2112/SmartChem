@@ -450,3 +450,13 @@ def test_restore_each_synchronized_directory_image(tmp_path, fast, monkeypatch):
         assert e.resume(plan(), copy, pin=recovered["pin"]) == end
         assert fast == ["replay"] * count + ["run"] * (2 - count)
         assert snapshot(copy) == snapshot(direct)
+
+
+def test_cancel_on_progress_before_next_worker(tmp_path, fast):
+    directory = tmp_path / "trial"
+    pins = {}
+    with pytest.raises(InterruptedError):
+        e.start(plan(), directory, notify=pins.__setitem__, cancelled=lambda: 1 in pins)
+    assert fast == ["run"] and set(pins) == {0, 1}
+    assert e.resume(plan(), directory, pin=pins[1])["complete"]
+    assert fast == ["run", "run"]

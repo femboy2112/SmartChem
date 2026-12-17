@@ -34,8 +34,25 @@ def _plan(obj, limit=None):
     ):
         raise ValueError("expected a vitriol-ensemble/1 plan with 1 to 16 members")
     for spec in specs:
+        if type(spec) is not dict or spec.get("schema") != "vitriol/1":
+            raise ValueError("ensemble members must be vitriol/1 experiments")
         core.compile_spec(spec)
     return plan
+
+
+def compose(*specs):
+    """Copy an ordered series, admitting all members before starting any."""
+    if not 1 <= len(specs) <= MAX_MEMBERS:
+        raise ValueError("expected one through sixteen experiments")
+    return _plan({"schema": "vitriol-ensemble/1", "specs": list(specs)})
+
+
+def read_plan(stream):
+    """Read and admit one plan from a bounded binary stream."""
+    raw = stream.read(core.LIMIT + 1)
+    if type(raw) is not bytes:
+        raise ValueError("expected a binary plan stream")
+    return _plan(core.decode(raw))
 
 
 def _worker_files():
@@ -80,12 +97,30 @@ def _checkpoint(context, hashes):
     return dict(state, pin=_sha(core.encode(state)))
 
 
-def _read(path: os.PathLike):
+def _read_bytes(path, limit=core.LIMIT):
+    if os.fspath(path) == "-":
+        return sys.stdin.buffer.read(limit + 1)
     path = Path(path)
     if path.is_symlink() or not path.is_file():
         raise ValueError(f"expected a regular file: {path.name}")
     with path.open("rb") as stream:
-        return core.decode(stream.read(core.LIMIT + 1))
+        return stream.read(limit + 1)
+
+
+def _compose_files(paths):
+    if len(paths) > MAX_MEMBERS:
+        raise ValueError("at most sixteen experiments per plan")
+    if paths.count("-") > 1:
+        raise ValueError("stdin may supply only one experiment")
+    remaining = core.LIMIT
+    specs = []
+    for path in paths:
+        raw = _read_bytes(path, remaining)
+        remaining -= len(raw)
+        if remaining < 0:
+            raise ValueError("combined inputs exceed one MiB")
+        specs.append(core.decode(raw))
+    return compose(*specs)
 
 
 _POINTER = "checkpoint.json"
@@ -125,10 +160,11 @@ def _member(record, spec, context):
     check = record["verification"]
     if (
         type(check) is not dict
+        or check.get("schema") != "vitriol-receipt/1"
         or check.get("source_sha256") != context["source_sha256"]
         or check.get("runtime") != context["runtime"]
     ):
-        raise ValueError("member source or runtime mismatch")
+        raise ValueError("member receipt, source or runtime mismatch")
     fields = check.copy()
     digest = fields.pop("record_sha256", None)
     if digest != _sha(core.encode(dict(record, verification=fields))):
@@ -253,11 +289,13 @@ def initial_pin(plan):
     return _checkpoint(_context(_plan(plan)), [])["pin"]
 
 
-def start(plan, directory, *, limit=None, notify=None, cancelled=None):
+def start(plan, directory, *, pin=None, limit=None, notify=None, cancelled=None):
     """Create a new directory. Never resume or overwrite an existing run."""
     plan = _plan(plan, limit)
     context = _context(plan)
     state = _checkpoint(context, [])
+    if pin is not None and (type(pin) is not str or pin != state["pin"]):
+        raise ValueError("plan, source or runtime does not match initial pin")
     with journal.locked(directory, limits=_limits(plan), create=True) as store:
         _publish(store, state)
         if notify:
@@ -306,36 +344,60 @@ def _report(completed, pin):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("example")
-    commands.add_parser("anchor").add_argument("plan", type=Path)
-    for name in ("start", "resume", "verify", "recover"):
-        sub = commands.add_parser(name)
-        sub.add_argument("plan", type=Path)
+    commands.add_parser("example", help="print the demonstration plan")
+    commands.add_parser("compose", help="assemble an ordered series").add_argument(
+        "spec",
+        nargs="+",
+        help="one to sixteen vitriol/1 JSON files, use - once for stdin",
+    )
+    plan_help = "vitriol-ensemble/1 JSON file or - for stdin"
+    commands.add_parser("anchor", help="pin a plan before starting").add_argument(
+        "plan", help=plan_help
+    )
+    for name, description in (
+        ("start", "create a private run and execute new members"),
+        ("resume", "reuse a trusted latest prefix and execute new members"),
+        ("verify", "replay the committed prefix without advancing"),
+        ("recover", "replay from a retained pin and restore a missing pointer"),
+    ):
+        sub = commands.add_parser(name, help=description)
+        sub.add_argument("plan", help=plan_help)
         sub.add_argument("directory", type=Path)
-        if name != "start":
-            sub.add_argument("--pin", required=True)
+        pin_help = {
+            "start": "optional trusted initial pin from anchor",
+            "recover": "latest independently retained prefix pin",
+        }.get(name, "trusted pin of the current checkpoint")
+        sub.add_argument("--pin", required=name != "start", help=pin_help)
         if name in ("start", "resume"):
-            sub.add_argument("--limit", type=int)
+            sub.add_argument(
+                "--limit", type=int, help="maximum new members this invocation"
+            )
     args = parser.parse_args()
     try:
         if args.command == "example":
             result = example()
+        elif args.command == "compose":
+            result = _compose_files(args.spec)
         elif args.command == "anchor":
-            result = {"pin": initial_pin(_read(args.plan))}
+            result = {"pin": initial_pin(core.decode(_read_bytes(args.plan)))}
         else:
-            plan = _read(args.plan)
+            plan = core.decode(_read_bytes(args.plan))
             directory = args.directory
             if args.command == "recover":
                 result = recover(plan, directory, pin=args.pin)
             elif args.command == "verify":
                 result = verify(plan, directory, pin=args.pin)
-            elif args.command == "start":
-                result = start(plan, directory, limit=args.limit, notify=_report)
             else:
-                result = resume(
+                operation = start if args.command == "start" else resume
+                result = operation(
                     plan, directory, pin=args.pin, limit=args.limit, notify=_report
                 )
         sys.stdout.buffer.write(core.encode(result) + b"\n")
+    except KeyboardInterrupt:
+        parser.exit(
+            130,
+            "Interrupted. Use recover with the last retained pin before resuming a run.\n",
+        )
     except (ValueError, OSError, RuntimeError) as error:
         parser.error(str(error))
 

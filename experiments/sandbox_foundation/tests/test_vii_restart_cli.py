@@ -120,3 +120,35 @@ def test_reject_ambiguous_or_unsupported_stdin(tmp_path):
     refused = command("start", "-", run, "--limit", "1", data=core.encode(plan))
     assert refused.returncode == 2 and b"vitriol/1" in refused.stderr
     assert not run.exists()
+
+
+def test_combined_input_cap_and_nonbinary_stream(tmp_path):
+    path = tmp_path / "member"
+    path.write_bytes(core.encode(small()) + b" " * (core.LIMIT // 2))
+    with pytest.raises(ValueError, match="combined"):
+        e._compose_files([path, path])
+    with pytest.raises(ValueError, match="sixteen"):
+        e._compose_files([tmp_path / "missing"] * 17)
+    with pytest.raises(ValueError, match="binary"):
+        e.read_plan(io.StringIO("{}"))
+
+
+def test_keyboard_interrupt_reports_recovery_and_releases_lock(
+    tmp_path, monkeypatch, capsys
+):
+    def interrupt(*_args):
+        raise KeyboardInterrupt
+
+    plan = e.compose(small())
+    path = tmp_path / "plan"
+    path.write_bytes(core.encode(plan))
+    directory = tmp_path / "run"
+    monkeypatch.setattr(sys, "argv", ["ensemble", "start", str(path), str(directory)])
+    monkeypatch.setattr(e.server, "execute", interrupt)
+    with pytest.raises(SystemExit) as error:
+        e.main()
+    assert error.value.code == 130
+    stdout, stderr = capsys.readouterr()
+    pin = e.initial_pin(plan)
+    assert not stdout and f"completed=0 pin={pin}" in stderr and "recover" in stderr
+    assert e.recover(plan, directory, pin=pin)["completed"] == 0

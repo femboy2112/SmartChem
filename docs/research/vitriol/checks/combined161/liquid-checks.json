@@ -1,0 +1,90 @@
+[
+  {
+    "scenario": "Carbonate exchange",
+    "model": "davies",
+    "volumes_L": {
+      "A": 1,
+      "B": 1,
+      "gas": 1
+    },
+    "sha256": "36cad540765a0df9e0165313b81b2fc6491adf9b6a2c9c2149eb560c664242ed",
+    "cells": 34,
+    "maximum_absolute_differences": {
+      "time_s": 0.0,
+      "phase_time_s": 0.0,
+      "conversion_M": 0.0,
+      "speciation_M": 5.4633968146925556e-18,
+      "ionic_strength_M": 1.5734185e-18,
+      "gamma_monovalent": 1.965318653455275e-15,
+      "pH_activity": 5.318742111943385e-15,
+      "pH_concentration": 6.5747937100957525e-15,
+      "pH": 5.318742111943385e-15
+    }
+  },
+  {
+    "scenario": "Carbonate exchange",
+    "model": "ideal",
+    "volumes_L": {
+      "A": 1.25,
+      "B": 0.75,
+      "gas": 1
+    },
+    "sha256": "1ceeaba6ca009f724b91550fba7397a76551836efe78d7e9ecbe2464f77dcec6",
+    "cells": 34,
+    "maximum_absolute_differences": {
+      "time_s": 0.0,
+      "phase_time_s": 0.0,
+      "conversion_M": 1.6666666666666667e-18,
+      "speciation_M": 4.058244850476911e-18,
+      "ionic_strength_M": 4.901273333333333e-18,
+      "gamma_monovalent": 0.0,
+      "pH_activity": 1.5444379990713654e-15,
+      "pH_concentration": 1.5444379990713654e-15,
+      "pH": 1.5444379990713654e-15
+    }
+  },
+  {
+    "scenario": "Membrane switch",
+    "model": "ideal",
+    "volumes_L": {
+      "A": 1,
+      "B": 1,
+      "gas": 1
+    },
+    "sha256": "b7f4f475f0b9887d7bb9671a057305c067298f69535ad6f7a27414e2b987fc74",
+    "cells": 44,
+    "maximum_absolute_differences": {
+      "time_s": 1.3333333333333332e-15,
+      "phase_time_s": 1.3333333333333332e-15,
+      "conversion_M": 0.0,
+      "speciation_M": 8.435733839420601e-18,
+      "ionic_strength_M": 3.364633e-18,
+      "gamma_monovalent": 0.0,
+      "pH_activity": 2.7204154959787923e-15,
+      "pH_concentration": 2.7204154959787923e-15,
+      "pH": 2.7204154959787923e-15
+    }
+  },
+  {
+    "scenario": "Membrane switch",
+    "model": "davies",
+    "volumes_L": {
+      "A": 1.25,
+      "B": 0.75,
+      "gas": 1
+    },
+    "sha256": "e26188e1a7dac60c724b4b6b216266cce19988a993f981badf9480f9fd563535",
+    "cells": 44,
+    "maximum_absolute_differences": {
+      "time_s": 1.3333333333333332e-15,
+      "phase_time_s": 1.3333333333333332e-15,
+      "conversion_M": 2.6666666666666667e-18,
+      "speciation_M": 1.307178028968687e-17,
+      "ionic_strength_M": 4.030709333333333e-18,
+      "gamma_monovalent": 1.2107492132585079e-15,
+      "pH_activity": 2.0343258381759935e-15,
+      "pH_concentration": 2.272416005775053e-15,
+      "pH": 2.0343258381759935e-15
+    }
+  }
+]

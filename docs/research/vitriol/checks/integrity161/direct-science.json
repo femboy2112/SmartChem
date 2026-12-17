@@ -1,0 +1,192 @@
+{
+  "expected": {
+    "workflow": "science",
+    "run_id": 50114058984,
+    "sha": "a0f1648b263f00b23c3f9e29287c3b7c347ed4fa",
+    "event": "workflow_dispatch",
+    "branch": "vitriol/reference-integrity"
+  },
+  "run": {
+    "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50114058984",
+    "run_attempt": 1,
+    "head_sha": "a0f1648b263f00b23c3f9e29287c3b7c347ed4fa",
+    "head_branch": "vitriol/reference-integrity",
+    "path": ".github/workflows/science.yml",
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "updated_at": "2026-12-17T17:33:15Z"
+  },
+  "jobs": [
+    {
+      "name": "Live reference solver + history guards (CPython 3.12)",
+      "id": 154518414183,
+      "head_sha": "a0f1648b263f00b23c3f9e29287c3b7c347ed4fa",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-17T17:28:11Z",
+          "completed_at": "2026-12-17T17:28:12Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-17T17:28:12Z",
+          "completed_at": "2026-12-17T17:28:14Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-17T17:28:14Z",
+          "completed_at": "2026-12-17T17:28:14Z"
+        },
+        {
+          "name": "Install (core + hash-locked reference solver)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-17T17:28:14Z",
+          "completed_at": "2026-12-17T17:28:27Z"
+        },
+        {
+          "name": "Manifest floors vs the PR base (no silent lowering)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-12-17T17:28:27Z",
+          "completed_at": "2026-12-17T17:28:27Z"
+        },
+        {
+          "name": "Gate -- the reference solver must import (no silent skip)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-17T17:28:27Z",
+          "completed_at": "2026-12-17T17:28:27Z"
+        },
+        {
+          "name": "Pinned database bytes (vendored + installed phreeqpython), before tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-17T17:28:27Z",
+          "completed_at": "2026-12-17T17:28:27Z"
+        },
+        {
+          "name": "Expected-red control -- one flipped byte in a COPY must fail the pin check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-17T17:28:27Z",
+          "completed_at": "2026-12-17T17:28:27Z"
+        },
+        {
+          "name": "Expected-red control -- a junit with one skip must fail check_junit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-17T17:28:27Z",
+          "completed_at": "2026-12-17T17:28:27Z"
+        },
+        {
+          "name": "Science tests (designated list, junit)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-17T17:28:27Z",
+          "completed_at": "2026-12-17T17:28:47Z"
+        },
+        {
+          "name": "Science junit -- no skip, executed >= manifest count",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-17T17:28:47Z",
+          "completed_at": "2026-12-17T17:28:47Z"
+        },
+        {
+          "name": "Sandbox suite with the reference solver present (junit)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-17T17:28:47Z",
+          "completed_at": "2026-12-17T17:33:09Z"
+        },
+        {
+          "name": "Sandbox junit -- no skip, unique cases, executed >= manifest sandbox floor",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-17T17:33:09Z",
+          "completed_at": "2026-12-17T17:33:09Z"
+        },
+        {
+          "name": "Pinned database bytes, after tests (nothing rewrote a vendored file)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-17T17:33:09Z",
+          "completed_at": "2026-12-17T17:33:09Z"
+        },
+        {
+          "name": "Production lane input (best effort)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-17T17:33:09Z",
+          "completed_at": "2026-12-17T17:33:10Z"
+        },
+        {
+          "name": "Four-lane receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-17T17:33:10Z",
+          "completed_at": "2026-12-17T17:33:10Z"
+        },
+        {
+          "name": "Upload receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-17T17:33:10Z",
+          "completed_at": "2026-12-17T17:33:11Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-17T17:33:11Z",
+          "completed_at": "2026-12-17T17:33:11Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34,
+          "started_at": "2026-12-17T17:33:11Z",
+          "completed_at": "2026-12-17T17:33:11Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35,
+          "started_at": "2026-12-17T17:33:11Z",
+          "completed_at": "2026-12-17T17:33:11Z"
+        }
+      ]
+    }
+  ],
+  "metadata_mismatches": []
+}

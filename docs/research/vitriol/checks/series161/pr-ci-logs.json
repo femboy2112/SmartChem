@@ -1,0 +1,101 @@
+{
+  "runid": 50104273960,
+  "jobs": [
+    {
+      "name": "Optional PySCF backend (smoke)",
+      "id": 154483814802,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T16:42:17.5553336Z 5484ae3d2eb7fd8dc44a56a2d3604ab89ebb257f",
+        "2026-12-17T17:32:42.8198437Z   collected : 8407",
+        "2026-12-17T17:32:42.8198652Z   passed    : 8356",
+        "2026-12-17T17:32:42.8198825Z   failed    : 0",
+        "2026-12-17T17:32:42.8199020Z   errors    : 0",
+        "2026-12-17T17:32:42.8199208Z   skipped   : 51",
+        "2026-12-17T17:32:42.8234814Z SUITE GREEN. logs in /home/runner/work/_temp/smartchem-pyscf-suite",
+        "2026-12-17T17:33:59.9756581Z   CCSD(T)/cc-pVTZ        INCOMPLETE COVERAGE (conditional MAE only; no accuracy tier)   [declined 3/11; conditional MAE excludes them]",
+        "2026-12-17T17:33:59.9757501Z   heuristic (legacy)     INCOMPLETE COVERAGE (conditional MAE only; no accuracy tier)   [declined 5/11; conditional MAE excludes them]"
+      ]
+    },
+    {
+      "name": "test (3.10)",
+      "id": 154483815313,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T16:42:33.9360133Z 5484ae3d2eb7fd8dc44a56a2d3604ab89ebb257f",
+        "2026-12-17T17:30:29.6145825Z   collected : 8403",
+        "2026-12-17T17:30:29.6146081Z   passed    : 8315",
+        "2026-12-17T17:30:29.6146360Z   failed    : 0",
+        "2026-12-17T17:30:29.6146581Z   errors    : 0",
+        "2026-12-17T17:30:29.6146786Z   skipped   : 88",
+        "2026-12-17T17:30:29.6178987Z SUITE GREEN. logs in /home/runner/work/_temp/smartchem-suite",
+        "2026-12-17T17:30:29.7367686Z   heuristic (legacy)     INCOMPLETE COVERAGE (conditional MAE only; no accuracy tier)   [declined 5/11; conditional MAE excludes them]"
+      ]
+    },
+    {
+      "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+      "id": 154483815323,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T16:42:17.7345886Z 5484ae3d2eb7fd8dc44a56a2d3604ab89ebb257f",
+        "2026-12-17T16:49:33.6666352Z 1598 passed, 11 skipped, 4 warnings in 420.72s (0:07:00)"
+      ]
+    },
+    {
+      "name": "Wheel install matrix (3.11)",
+      "id": 154483815429,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T16:42:23.8266552Z 5484ae3d2eb7fd8dc44a56a2d3604ab89ebb257f"
+      ]
+    },
+    {
+      "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+      "id": 154483815484,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T16:42:21.8107119Z 5484ae3d2eb7fd8dc44a56a2d3604ab89ebb257f",
+        "2026-12-17T16:47:37.1931136Z 1598 passed, 11 skipped, 4 warnings in 299.62s (0:04:59)"
+      ]
+    },
+    {
+      "name": "test (3.12)",
+      "id": 154483815501,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T16:42:18.1241542Z 5484ae3d2eb7fd8dc44a56a2d3604ab89ebb257f",
+        "2026-12-17T17:32:42.3018496Z   collected : 8403",
+        "2026-12-17T17:32:42.3018754Z   passed    : 8315",
+        "2026-12-17T17:32:42.3018923Z   failed    : 0",
+        "2026-12-17T17:32:42.3019083Z   errors    : 0",
+        "2026-12-17T17:32:42.3019253Z   skipped   : 88",
+        "2026-12-17T17:32:42.3058800Z SUITE GREEN. logs in /home/runner/work/_temp/smartchem-suite",
+        "2026-12-17T17:32:42.4595642Z   heuristic (legacy)     INCOMPLETE COVERAGE (conditional MAE only; no accuracy tier)   [declined 5/11; conditional MAE excludes them]"
+      ]
+    },
+    {
+      "name": "Wheel install matrix (3.13)",
+      "id": 154483815533,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T16:42:21.2724169Z 5484ae3d2eb7fd8dc44a56a2d3604ab89ebb257f"
+      ]
+    },
+    {
+      "name": "Wheel install matrix (3.12)",
+      "id": 154483815567,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T16:42:18.6084720Z 5484ae3d2eb7fd8dc44a56a2d3604ab89ebb257f"
+      ]
+    },
+    {
+      "name": "Wheel install matrix (3.10)",
+      "id": 154483816248,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T16:43:06.8332836Z 5484ae3d2eb7fd8dc44a56a2d3604ab89ebb257f"
+      ]
+    }
+  ]
+}

@@ -22,3 +22,5 @@ vitriol/air 50053726752 82db0560d9f48d2f94193011a4ea4b3a4122eeee superseded by 5
 ✓ Request to cancel workflow 50053726752 submitted.
 vitriol/air 50053726530 82db0560d9f48d2f94193011a4ea4b3a4122eeee superseded by 50055637458 421a6ce88d7d523088526472744672675ddeadfa
 ✓ Request to cancel workflow 50053726530 submitted.
+Superseded interim series merge 39fb2bd on #191. Cancelled 50116764430 after equivalent-tree 8f48297 PR CI 50116796113 and science 50116796033 existed.
+Superseded interim series merge 39fb2bd on #191. Cancelled 50116764480 after equivalent-tree 8f48297 PR CI 50116796113 and science 50116796033 existed.

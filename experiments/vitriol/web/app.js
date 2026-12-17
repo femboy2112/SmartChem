@@ -17,6 +17,7 @@ const svg = (name, attrs, text) => {
   return e;
 };
 const icons = {
+  grid: "M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18",
   lab: "M8 3h8m-6 0v7L4 20q0 1 1 1h14q1 0 1-1l-6-10V3M8 15h8",
   network: "M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4m-7 4v-4h14v4",
   import: "M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5",
@@ -732,6 +733,8 @@ $("compiler").onclick = async () => {
 };
 $("workbench").onclick = () => workspace(false);
 
+$("spatial").onclick = () => location.assign("/field");
+
 async function start() {
   setBusy(true);
   try {
@@ -739,6 +742,7 @@ async function start() {
     for (const demo of presets) $("preset").add(new Option(demo.title, demo.title));
     edit(presets[0].spec);
     await execute();
+    if (location.hash === "#compiler") await $("compiler").onclick();
   } catch (error) {
     setBusy(false);
     message("notice", "");

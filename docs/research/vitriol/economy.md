@@ -177,3 +177,20 @@ algorithms. It makes no empirical measurement claim.
 PY="$(command -v python)" OPENBLAS_NUM_THREADS=1 scripts/run_suite.sh tests/test_principia_observation.py tests/test_principia_history_capsule.py tests/test_vitriol_index.py
 PYTHONHASHSEED=149 python -m experiments.vitriol_observation_reference
 ```
+
+## Rerun on merged #187
+
+Source `6a216dc67b6d465d6d06b64e616e95beb7a4214a` is aligned with main
+`f7b264a5ae30d5595d3f9f2f91961368dcb2a54e`. The
+[marked and observer tests](v4-aligned.txt) passed 108 cases with zero
+skips. The [new run](v4-aligned.json) observed 169.50 ms direct versus
+30.91 ms indexed medians at 9,840 attempts and all 463 ordered words.
+Both returned the same checked output digest. The short case was faster
+in this run but slower in the integrated preview. Retain the direct
+default. The shared machine was also running other jobs.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+PY="$(command -v python)" scripts/run_suite.sh tests/test_{principia_*,vitriol_*}.py
+python -m experiments.principia_marked_benchmark
+```

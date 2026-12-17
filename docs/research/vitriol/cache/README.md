@@ -77,8 +77,14 @@ observed retained inventory in reuse mode was 16 entries and 148 graph
 units on the inverse cycle. Graph units exclude Python allocator and
 closure overhead. Persistent cache size was zero. Literal expansion reuse
 does not certify recursive reuse under changed stock or ancestor constraints.
-The 32-entry eviction limit, oversized inputs and cross-context adversarial
-access deserve separate stress tests before any production adoption.
+A [separate capacity test](pressure.py) under the isolated candidate fallback
+and reuse paths varied match budgets from 1 to 12 and repeated 1. Entries
+reached 32. The repeated request incurred fresh misses and still reproduced
+all evidence. Clearing reset counters. A synthetic oversized label bypassed
+retention with identical results at 95,859 canonical work units.
+[Raw capacity evidence](pressure.json). Larger multi-context contention,
+custom registry and source replacement controls remain for any production
+candidate. The observed hit ratios do not bound cross-user retention.
 
 ## Replay
 
@@ -91,6 +97,7 @@ neither donor commit objects nor the optional cache.
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python experiments/principia_event_control.py > measured.json
 python experiments/principia_event_control.py --overflow > overflow.json
+PYTHONPATH=. python docs/research/vitriol/cache/pressure.py > pressure.json
 PY="$(command -v python)" scripts/run_suite.sh tests/test_event_search_123.py \
     tests/test_event_search_probe.py tests/test_principia_event_rank.py tests/test_vii_event_control.py
 ```

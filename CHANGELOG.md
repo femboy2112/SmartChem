@@ -9,6 +9,30 @@ This file summarises the finite chemical-compiler release arc. The exhaustive pe
 
 ---
 
+## Unreleased — recognition corrections
+
+On the bounded explicit-stock fixtures, 1.6.0 could promote acetal formation as
+etherification and could credit mixed acyl phosphates or reversed scission caps as
+alkyl oxoacid esterification. These routes now remain `FORMAL_CANDIDATE` instead of
+`REACTION_VOUCHED`. An under-coordinated phosphate oxygen also loses the
+positive verdict. Five single bonds on nitrogen and peroxy or anhydride
+substituents at the participating phosphate also lose that verdict. Existing
+phosphate ester arms remain eligible, including aryl spectators. The new
+alkyl linkage requires a saturated carbon with only C or H at its other
+positions, so an alpha-halogen substituent can also cause abstention.
+
+The oxoacid check admits nitrogen bond sums four and five only for the
+paired N/O and double-oxo nitro or nitrate drawings, including at spectator
+sites. Other representations such as quaternary ammonium zwitterions and
+amine oxides may lose recognition. The 1.x carrier cannot determine local
+charges or spin. Condensation witnesses check the water coproduct graph and
+net count. Affected stale positive claims fail verified loading and should
+be recompiled. The request schema, candidate identity and verdict definitions
+are unchanged. See
+`tests/test_principia_reach_xxvi.py`, `tests/test_oxoacid_orientation.py`
+and `tests/test_oxoacid_coordination.py` for positive, negative, truncation
+and replay controls. No process claim follows.
+
 ## [1.6.0] — 2026-11-06
 
 **Minor release: the 25th reaction class — intramolecular lactonization — plus an independent structural witness,

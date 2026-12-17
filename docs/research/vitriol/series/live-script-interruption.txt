@@ -1,0 +1,7 @@
+34741e0db4cc441ae5207af4eda7685ad9091c7a
+Python 3.12.14
+completed=0 pin=37a8653fd6d4e4aca83105434708816cc8a5fa721172a38e8fad3df696f24881
+completed=1 pin=de1b553582e11451d97490d5db93eb413df28597d62877767e95d92bcdb3fc2b
+completed=2 pin=608e31dee7c4ca472fb89fb3d348f8e9df881ef7a231eaae27089fb820a3c985
+completed=3 pin=0bc41c3302b0614afad2fdadf67124250565296e8d13f81dd319fe2eb455d599
+docs/research/vitriol/series/reproduce.sh: line 36: unexpected EOF while looking for matching `"'

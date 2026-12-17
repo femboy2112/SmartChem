@@ -6,6 +6,61 @@ is asserted here. [Current charter](../OPERATION_VITRIOL_2_0.md) ·
 [Launch instructions](../OPERATION_VITRIOL_ASTRA_LAUNCH.md) ·
 [Compatibility](../../../COMPATIBILITY.md).
 
+## Current integration
+
+- **Charter merged.** [#185](https://github.com/femboy2112/SmartChem/pull/185)
+  passed [nine CI jobs](checks/charter-ci.json). Main commit
+  `3244262f2965c1fb240971c691e11ca226f75642` has the reviewed tree exactly.
+  [Push CI](https://github.com/femboy2112/SmartChem/actions/runs/50049690647)
+  is a separate check. [#192](https://github.com/femboy2112/SmartChem/pull/192)
+  carries this ledger and the roadmap update.
+- **Combined research snapshot.** Use
+  [51deb42](https://github.com/femboy2112/SmartChem/tree/51deb42b6c23bfaecd5c7ef5ca560c11377fef41)
+  for the latest reviewed integration of #186–191. This separate source preview
+  preserves the test histories. Never merge that branch wholesale into main.
+  [Pinned example, CLI checks and screenshots](https://github.com/femboy2112/SmartChem/blob/51deb42b6c23bfaecd5c7ef5ca560c11377fef41/docs/research/vitriol/checks/joint/README.md).
+  The retained 1.6.0 stamp comes from the release line. Research checkouts are
+  distinct from tagged code.
+- **V0.** The [direct science run](checks/v0-direct-science.json)
+  checked out `e53a3e4c7c01f2d900f6646f562d17fd9e1e36c6`.
+  [Log extracts](checks/v0-dispatch.json) show 79 designated and 1,562 sandbox
+  passes with no skips. The single synthetic skip is the deliberate negative
+  control. The production lane was PENDING when the receipt was created.
+  The [PR science run](checks/v0-pr-science.json) checked out temporary
+  merge `998e4af0fcd12944ebaa73eb5904c2e6357547d2`, the same tree
+  `8d41c948d75fcd1de66ee46cc4c678b6e406c6c2` as the head.
+  Production CI, post-merge verification and release review remain separate.
+- **V1 and V4.** The second-review heads below are included. Reuse is opt-in.
+- **V2 and V5.** [#191](https://github.com/femboy2112/SmartChem/pull/191)
+  passed hosted science, 79 designated and 1,620 sandbox cases at the PR
+  test merge. [Second-review snapshot](checks/second-review.json).
+  The [first integrated science run](checks/combo/science-receipt.json)
+  executed 79 and 1,647 on the earlier `490106b` combination.
+  A passing solver check establishes no measurement agreement.
+- **V3 and V6.** Two findings after the second review invalidated prior
+  evidence for the affected claims. The revised guards are included in the
+  preview. Earlier results remain below with their original scopes.
+  EMP is UNVERIFIED. No independent physical verdict has been promoted.
+
+### Additional hostile review
+
+[Green and component controls](https://github.com/femboy2112/SmartChem/blob/196f9bbddc705418de44e55d4f57291b501e47fa/docs/research/vitriol/green.md)
+at `196f9bbddc705418de44e55d4f57291b501e47fa` reject element labels colliding
+with charge, empty compositions, and altered balance matrices, reservoir
+exemptions or slots. Targeted runs passed 140 cases on 3.12 and 74 overlapping
+cases on 3.10. In the combined tree at `09521c18e7c5fa250b98f6027ac9d2f338bc770b`
+the [lab cohort](checks/joint/review-lab.txt) passed 58/58. The exchange
+example's modeled output and spec remained equal. Only the scientific source
+and record digests changed. Keep old XXV source pins and replay them at the
+historical revision.
+
+[Registry history controls](https://github.com/femboy2112/SmartChem/tree/6ab81638f36d5425f3b1e90d91b8727f98bb58df/docs/research/vitriol/science-guard)
+at `6ab81638f36d5425f3b1e90d91b8727f98bb58df` cover a registered failure lost
+in a merge, rewritten studies, discarded evidence, mismatched published inputs
+and malformed controls. The earlier guard failed 23 negative cases. All 82
+focused tests passed after repair. The history check runs before any measured
+PASS. Scientific independence, replay and source review remain mandatory.
+
 ## Use the software
 
 The [local laboratory guide](https://github.com/femboy2112/SmartChem/blob/vitriol/lab/experiments/vitriol/README.md)
@@ -166,3 +221,21 @@ with zero skips. Use the earlier combined test commands with this file list.
 The [designated science XML](checks/joint/science-junit.xml) records 79 passes,
 zero skips with the reference dependency present. The local whole sandbox,
 full production runs and hosted checks have separate status.
+
+The [whole sandbox](checks/joint/receipt.json) at the first combined
+`1ead836` revision then passed 1,655 tests with zero skips. This preceded
+the last component and registry amendments. [Full log](checks/joint/run.txt).
+
+## Install check of the hardened preview
+
+At `51deb42b6c23bfaecd5c7ef5ca560c11377fef41`, export a ZIP with
+`git archive --format zip --prefix=SmartChem/ -o preview.zip HEAD`. Unpack
+outside the checkout, create a new CPython 3.12 environment and follow the
+preview README with `python -m pip install -e .`.
+[Install and pinned replay](checks/joint/zip-install.txt) passed with the
+declared core dependencies alone. The CLI graph matched the prior graph.
+After installing Playwright, the [browser rerun](checks/joint/zip-browser.json)
+passed with no JavaScript errors. Its record pin matches the committed CLI
+example. [HTTP transcript](checks/joint/zip-browser.txt). The
+[designated tests](checks/latest-designated.xml) on the matching Git revision
+passed 79 cases with zero skips, including live PHREEQC checks.

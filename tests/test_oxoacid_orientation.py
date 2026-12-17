@@ -11,7 +11,12 @@ import pytest
 from smartchem.category import Bond, Molecule
 from smartchem.experiment.reaction_type_oracle import recognize_reaction_type_outcome
 from smartchem.experiment.step import ExperimentStep
-from smartchem.service import build_recompile_request, load_response, response_to_payload, run_compilation
+from smartchem.service import (
+    build_recompile_request,
+    load_response,
+    response_to_payload,
+    run_compilation,
+)
 from smartchem.smiles import parse_smiles
 from smartchem.verification import VerificationPolicy
 

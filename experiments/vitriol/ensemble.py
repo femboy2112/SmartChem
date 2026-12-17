@@ -1,14 +1,13 @@
-"""Restart a bounded series at whole-experiment boundaries. Use one writer."""
+"""Restart a bounded series at whole-experiment boundaries. Private Linux run directories."""
 
 import argparse
 import hashlib
 import os
 import platform
 import sys
-import tempfile
 from pathlib import Path
 
-from . import core, server
+from . import core, journal, server
 
 MAX_MEMBERS = 16
 
@@ -43,7 +42,7 @@ def _worker_files():
     here = Path(__file__).parent
     return {
         name: _sha((here / name).read_bytes())
-        for name in ("worker.py", "server.py", "ensemble.py")
+        for name in ("worker.py", "server.py", "ensemble.py", "journal.py")
     }
 
 
@@ -57,7 +56,7 @@ def _context(plan):
     ):
         raise ValueError("source changed after import, restart the Python process")
     return {
-        "schema": "vitriol-checkpoint/1",
+        "schema": "vitriol-checkpoint/2",
         "total": len(plan["specs"]),
         "plan_sha256": _sha(core.encode(plan)),
         "source_sha256": core._IMPORTED_SOURCE,
@@ -81,35 +80,42 @@ def _checkpoint(context, hashes):
     return dict(state, pin=_sha(core.encode(state)))
 
 
-def _read(path):
+def _read(path: os.PathLike):
+    path = Path(path)
     if path.is_symlink() or not path.is_file():
         raise ValueError(f"expected a regular file: {path.name}")
     with path.open("rb") as stream:
         return core.decode(stream.read(core.LIMIT + 1))
 
 
-def _write(path, raw, *, replace=False):
-    # A stopped process may leave a temporary file or one uncommitted
-    # record. Neither contributes to the completed prefix.
-    temp = None
-    try:
-        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as file:
-            temp = Path(file.name)
-            file.write(raw)
-            file.flush()
-            os.fsync(file.fileno())
-        if replace:
-            os.replace(temp, path)
-        else:
-            try:
-                os.link(temp, path)
-            except FileExistsError:
-                # Recompute an interrupted member in full before using it.
-                if core.encode(_read(path)) != raw:
-                    raise ValueError(f"conflicting uncommitted member: {path.name}")
-    finally:
-        if temp is not None:
-            temp.unlink(missing_ok=True)
+_POINTER = "checkpoint.json"
+_STATE_LIMIT = 16 * 1024
+
+
+def _prefix(n):
+    return f"prefix-{n:04d}.json"
+
+
+def _limits(plan):
+    total = len(plan["specs"])
+    return {
+        _POINTER: _STATE_LIMIT,
+        **{_prefix(i): _STATE_LIMIT for i in range(total + 1)},
+        **{f"{i:04d}.json": core.LIMIT for i in range(1, total + 1)},
+    }
+
+
+def _check_cancelled(cancelled):
+    if cancelled is not None and cancelled():
+        raise InterruptedError("computation cancelled")
+
+
+def _execute(op, raw, cancelled):
+    _check_cancelled(cancelled)
+    options = {} if cancelled is None else {"cancelled": cancelled}
+    result = server.execute(op, raw, **options)
+    _check_cancelled(cancelled)
+    return result
 
 
 def _member(record, spec, context):
@@ -130,68 +136,167 @@ def _member(record, spec, context):
     return core.encode(record)
 
 
-def _load(plan, directory, pin, *, replay):
-    context = _context(plan)
-    state = _read(directory / "checkpoint.json")
+def _read_state(store, context, *, recovery):
+    if _POINTER in store.names:
+        raw = store.read(_POINTER)
+    elif recovery:
+        latest = next(
+            (
+                _prefix(i)
+                for i in range(context["total"], -1, -1)
+                if _prefix(i) in store.names
+            ),
+            None,
+        )
+        if latest is None:
+            # Died while initializing. Require a trusted empty-prefix pin
+            # and no installed experiment, even a single stranded member.
+            if store.names - {".pending"}:
+                raise ValueError("missing initial prefix")
+            return _checkpoint(context, [])
+        raw = store.read(latest)
+    else:
+        raise ValueError("missing checkpoint, use recover with a retained prefix pin")
+    state = core.decode(raw)
+    if state.get("schema") == "vitriol-checkpoint/1":
+        raise ValueError("legacy checkpoint requires the original source and runtime")
     members = state.get("members")
     if (
         type(members) is not list
         or len(members) > context["total"]
-        or type(pin) is not str
-        or pin != state.get("pin")
-        or core.encode(state) != core.encode(_checkpoint(context, members))
+        or any(type(x) is not str or len(x) != 64 for x in members)
+        or raw != core.encode(_checkpoint(context, members))
     ):
-        raise ValueError("checkpoint does not match pin, plan, runtime or source")
+        raise ValueError("checkpoint does not match plan, runtime or source")
+    return state
+
+
+def _read_member(store, i, plan, context):
+    raw = store.read(f"{i:04d}.json")
+    if _member(core.decode(raw), plan["specs"][i - 1], context) != raw:
+        raise ValueError("noncanonical member")
+    return raw
+
+
+def _load(plan, store, pin, *, replay, recovery=False, cancelled=None):
+    _check_cancelled(cancelled)
+    context = _context(plan)
+    state = _read_state(store, context, recovery=recovery)
+    n = state["completed"]
+    members = state["members"]
+    prefixes = [_checkpoint(context, members[:i]) for i in range(n + 1)]
+    if type(pin) is not str or (
+        pin != state["pin"]
+        and not (recovery and any(p["pin"] == pin for p in prefixes))
+    ):
+        raise ValueError("checkpoint does not match retained pin")
+
+    # A stale pointer can have one uncommitted neighbor. Never credit
+    # this work. Resume recomputes it and checks exact bytes before commit.
+    expected = {_POINTER, ".pending"}
+    bootstrap = recovery and store.names <= {".pending"}
+    for i, prefix in enumerate(prefixes):
+        name = _prefix(i)
+        if not bootstrap and store.read(name) != core.encode(prefix):
+            raise ValueError("prefix replay mismatch")
+        expected.add(name)
+        if i:
+            expected.add(f"{i:04d}.json")
+    if n < context["total"] and f"{n + 1:04d}.json" in store.names:
+        raw = _read_member(store, n + 1, plan, context)
+        expected.add(f"{n + 1:04d}.json")
+        if _prefix(n + 1) in store.names:
+            prepared = _checkpoint(context, [*members, _sha(raw)])
+            if store.read(_prefix(n + 1)) != core.encode(prepared):
+                raise ValueError("conflicting prepared prefix")
+            expected.add(_prefix(n + 1))
+    if store.names - expected:
+        raise ValueError("unexpected journal entries beyond the committed prefix")
+
     for i, digest in enumerate(members, 1):
-        record = _read(directory / f"{i:04d}.json")
-        raw = _member(record, plan["specs"][i - 1], context)
+        raw = _read_member(store, i, plan, context)
         if digest != _sha(raw):
             raise ValueError("member differs from the committed prefix")
-        if replay and server.execute("replay", raw) != raw:
+        if replay and _execute("replay", raw, cancelled) != raw:
             raise ValueError("replay output changed")
+    _check_cancelled(cancelled)
+    if _context(plan) != context:
+        raise ValueError("source or runtime changed during validation")
     return context, state
 
 
-def _advance(plan, directory, context, state, limit, notify):
+def _publish(store, state):
+    raw = core.encode(state)
+    store.publish(_prefix(state["completed"]), raw)
+    store.publish(_POINTER, raw, replace=_POINTER in store.names)
+
+
+def _advance(plan, store, context, state, limit, notify, cancelled):
     stop = min(context["total"], state["completed"] + (limit or MAX_MEMBERS))
     for i in range(state["completed"], stop):
         spec = plan["specs"][i]
-        raw = server.execute("run", core.encode(spec))
+        raw = _execute("run", core.encode(spec), cancelled)
         record = _member(core.decode(raw), spec, context)
         if _context(plan) != context:
             raise ValueError("source or runtime changed between members")
-        _write(directory / f"{i + 1:04d}.json", record)
+        _check_cancelled(cancelled)
+        store.publish(f"{i + 1:04d}.json", record)
         state = _checkpoint(context, [*state["members"], _sha(record)])
-        _write(directory / "checkpoint.json", core.encode(state), replace=True)
+        _publish(store, state)
         if notify:
             notify(state["completed"], state["pin"])
     return state
 
 
-def start(plan, directory, *, limit=None, notify=None):
+def initial_pin(plan):
+    """Compute the empty-prefix pin before even creating the run directory."""
+    return _checkpoint(_context(_plan(plan)), [])["pin"]
+
+
+def start(plan, directory, *, limit=None, notify=None, cancelled=None):
     """Create a new directory. Never resume or overwrite an existing run."""
     plan = _plan(plan, limit)
     context = _context(plan)
     state = _checkpoint(context, [])
-    directory = Path(directory)
-    directory.mkdir(mode=0o700)
-    _write(directory / "checkpoint.json", core.encode(state))
-    if notify:
-        notify(0, state["pin"])
-    return _advance(plan, directory, context, state, limit, notify)
+    with journal.locked(directory, limits=_limits(plan), create=True) as store:
+        _publish(store, state)
+        if notify:
+            notify(0, state["pin"])
+        return _advance(plan, store, context, state, limit, notify, cancelled)
 
 
-def resume(plan, directory, *, pin, limit=None, notify=None):
+def resume(plan, directory, *, pin, limit=None, notify=None, cancelled=None):
     """Reuse an externally pinned prefix, running only new whole experiments."""
     plan = _plan(plan, limit)
-    directory = Path(directory)
-    context, state = _load(plan, directory, pin, replay=False)
-    return _advance(plan, directory, context, state, limit, notify)
+    with journal.locked(directory, limits=_limits(plan)) as store:
+        context, state = _load(plan, store, pin, replay=False, cancelled=cancelled)
+        store.adopt()
+        return _advance(plan, store, context, state, limit, notify, cancelled)
 
 
-def verify(plan, directory, *, pin):
+def verify(plan, directory, *, pin, cancelled=None):
     """Re-execute all committed members, including those of a partial series."""
-    return _load(_plan(plan), Path(directory), pin, replay=True)[1]
+    plan = _plan(plan)
+    with journal.locked(directory, limits=_limits(plan)) as store:
+        return _load(plan, store, pin, replay=True, cancelled=cancelled)[1]
+
+
+def recover(plan, directory, *, pin, cancelled=None):
+    """Replay from a trusted prefix after losing a notification or pointer.
+
+    The pin sets a lower bound on progress. Always retain the most recent
+    one independently. A missing pointer can be rebuilt after full replay.
+    An existing inconsistent pointer is an error, never silently repaired.
+    """
+    plan = _plan(plan)
+    with journal.locked(directory, limits=_limits(plan)) as store:
+        _, state = _load(
+            plan, store, pin, replay=True, recovery=True, cancelled=cancelled
+        )
+        store.adopt()
+        if _POINTER not in store.names:
+            _publish(store, state)
+        return state
 
 
 def _report(completed, pin):
@@ -202,22 +307,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("example")
-    for name in ("start", "resume", "verify"):
+    commands.add_parser("anchor").add_argument("plan", type=Path)
+    for name in ("start", "resume", "verify", "recover"):
         sub = commands.add_parser(name)
         sub.add_argument("plan", type=Path)
         sub.add_argument("directory", type=Path)
         if name != "start":
             sub.add_argument("--pin", required=True)
-        if name != "verify":
+        if name in ("start", "resume"):
             sub.add_argument("--limit", type=int)
     args = parser.parse_args()
     try:
         if args.command == "example":
             result = example()
+        elif args.command == "anchor":
+            result = {"pin": initial_pin(_read(args.plan))}
         else:
             plan = _read(args.plan)
             directory = args.directory
-            if args.command == "verify":
+            if args.command == "recover":
+                result = recover(plan, directory, pin=args.pin)
+            elif args.command == "verify":
                 result = verify(plan, directory, pin=args.pin)
             elif args.command == "start":
                 result = start(plan, directory, limit=args.limit, notify=_report)

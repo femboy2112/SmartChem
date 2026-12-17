@@ -1,0 +1,55 @@
+OOM-safe suite runner
+  interpreter : ../core/bin/python
+  files       : 352 (6 heavy solo, 346 chunked @ 10)
+  logs + xml  : /workspace/scratch/suite-base
+
+[batch   1] test_resonance_actual_work.py [heavy/solo] ok    2 passed in 22.05s
+[batch   2] test_resonance_cost.py [heavy/solo]      ok    5 passed in 24.92s
+[batch   3] test_resonance_identity.py [heavy/solo]  ok    10 passed in 15.89s
+[batch   4] test_routes.py [heavy/solo]              ok    64 passed in 1024.81s (0:17:04)
+[batch   5] test_structure_descent.py [heavy/solo]   ok    56 passed in 122.57s (0:02:02)
+[batch   6] test_synthesize_provider.py [heavy/solo] ok    30 passed in 290.11s (0:04:50)
+[batch   7] test_accounting.py +9 more               ok    427 passed, 13 skipped in 80.91s (0:01:20)
+[batch   8] test_autoload.py +9 more                 ok    168 passed, 21 skipped in 15.30s
+[batch   9] test_caffeine_registered.py +9 more      ok    138 passed, 6 skipped in 134.20s (0:02:14)
+[batch  10] test_cip_charge_aware_kekulizer.py +9 more ok    217 passed, 6 skipped in 54.70s
+[batch  11] test_cip_ring_aux_rules.py +9 more       ok    109 passed, 7 skipped in 42.12s
+[batch  12] test_claisen_condensation_115.py +9 more ok    272 passed in 109.43s (0:01:49)
+[batch  13] test_closed_shell_scope.py +9 more       ok    303 passed in 204.99s (0:03:24)
+[batch  14] test_cot_identity_168_xxvi.py +9 more    ok    117 passed in 25.62s
+[batch  15] test_data_coherence.py +9 more           ok    233 passed in 8.72s
+[batch  16] test_domain.py +9 more                   ok    204 passed, 15 skipped in 7.93s
+[batch  17] test_equipment.py +9 more                ok    100 passed, 1 skipped in 40.76s
+[batch  18] test_evidence_hardening.py +9 more       ok    157 passed in 14.98s
+[batch  19] test_feasibility.py +9 more              ok    441 passed, 14 skipped in 335.36s (0:05:35)
+[batch  20] test_hazards.py +9 more                  ok    148 passed in 36.10s
+[batch  21] test_id_parse.py +9 more                 ok    224 passed in 32.26s
+[batch  22] test_ir_commute.py +9 more               ok    126 passed in 20.54s
+[batch  23] test_item5_phase_aware_ranking.py +9 more ok    161 passed in 75.25s (0:01:15)
+[batch  24] test_ledger.py +9 more                   ok    187 passed in 11.69s
+[batch  25] test_observability.py +9 more            ok    183 passed in 25.45s
+[batch  26] test_oxoacid_ester_111.py +9 more        ok    233 passed in 36.39s
+[batch  27] test_poor_man_disposition_activation.py +9 more ok    89 passed in 1359.47s (0:22:39)
+[batch  28] test_poor_man_reactivity_estimator_phase0_defer.py +9 more ok    303 passed in 699.30s (0:11:39)
+[batch  29] test_process_synthesis.py +9 more        ok    152 passed in 25.50s
+[batch  30] test_redox_displacement.py +9 more       ok    256 passed in 6.13s
+[batch  31] test_rlc_ac_program.py +9 more           ok    155 passed in 37.15s
+[batch  32] test_selectivity.py +9 more              ok    296 passed in 17.30s
+[batch  33] test_stability.py +9 more                ok    253 passed in 15.44s
+[batch  34] test_svc_collapse.py +9 more             ok    259 passed, 3 skipped in 20.13s
+[batch  35] test_transform_algebra_expansion.py +9 more ok    220 passed in 17.32s
+[batch  36] test_v0_7_transport_algebra.py +9 more   ok    162 passed in 278.58s (0:04:38)
+[batch  37] test_v0_9_5_disposition_consumption.py +9 more ok    740 passed in 59.58s
+[batch  38] test_v0_9_5_verification_core.py +9 more ok    301 passed, 1 skipped in 187.34s (0:03:07)
+[batch  39] test_v0_9_kernel_semantic_lock.py +9 more ok    289 passed in 25.11s
+[batch  40] test_v0_9_round_v_xhigh_core.py +9 more  ok    306 passed in 193.48s (0:03:13)
+[batch  41] test_water_wave_continuous_program.py +5 more ok    123 passed in 11.80s
+
+=== aggregate (from junit xml) ===
+  collected : 8306
+  passed    : 8219
+  failed    : 0
+  errors    : 0
+  skipped   : 87
+
+SUITE GREEN. logs in /workspace/scratch/suite-base

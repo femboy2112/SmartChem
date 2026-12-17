@@ -78,6 +78,11 @@ The public release is the separate tagged commit below.
   ordered witnesses and the same output digest. At two attempts the same
   incomplete result cost 56.91 and 56.39 ms. Previous slower small runs
   remain in evidence. Leave direct evaluation as default.
+- **Production runs.** The [regression dossier](checks/regression/README.md)
+  records full local runs, per-test skip reasons, the separate RDKit check
+  and the hosted PySCF result. The first two local core runs had 87 skips
+  each. These general suites use different requirements from the zero-skip
+  designated science tests.
 - **Release order.** [Main protection](checks/align/main-protection.json)
   names seven required jobs. Start with the maintenance change alone.
   Recheck every job, review and branch state before merging. Explicitly

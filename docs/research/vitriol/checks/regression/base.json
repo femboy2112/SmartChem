@@ -1,0 +1,576 @@
+{
+  "batches": 41,
+  "counts": {
+    "passed": 8219,
+    "skipped": 87
+  },
+  "python": "Python 3.12.14",
+  "sha256": {
+    "batch_001.xml": "45d4be9b523927eca3ee446730c9ca7498831685622ccae2b4a1bcdfb2a92047",
+    "batch_002.xml": "e94cc600cf6abc301cb69ebee9a49feb95e71fab424a5debbf2463247c5b463b",
+    "batch_003.xml": "d1f3e7829c750c0dee3ef46afe952956164ce8517484095ff19fb891e22e45cb",
+    "batch_004.xml": "171c5558ff8d823ca14c6aecfb3e8161a83b72949a3c03e8afa32262621bb5b4",
+    "batch_005.xml": "4c7b2ccde334851849c4a5af68101f7718734b419a8f4b10ac9a2eec16464e93",
+    "batch_006.xml": "fb901539346808544ef18ad8b476d06035e60f0e542085fbfcaac10fd585c46a",
+    "batch_007.xml": "4619fb798618de4ea080fef48f9416650d01400ff8c0139c47f386575d801432",
+    "batch_008.xml": "4695807b6e9185d704507fe9664d5f3ccde0660207d984b7de7b62d42153d99d",
+    "batch_009.xml": "bf4ba17e2319d1be738e987ee13c5e488ee2e3526b7b9d3b4e1fcdb9d96a3610",
+    "batch_010.xml": "f2e245822d4d007f414e9415edd382a18ac25c67f2d8075a475c0b275ef9cda4",
+    "batch_011.xml": "b020379dde5f8a0c3d6f0c49b2f44bb1f61b54cfbd4c9e94523bb365fbcdb8b5",
+    "batch_012.xml": "0876bfed79b3d0f3fdd5f15ea3f443b5a17ca763492df8cfbd2c925aec6214b7",
+    "batch_013.xml": "9416be48823b2bffb697078bca51ce69434cb3a3ee2151d48f3a2efaa60273d8",
+    "batch_014.xml": "f3827c315dd495ba485f38cbfad55b2b1505259d758cbe789118689da28262f1",
+    "batch_015.xml": "6e463b243fb978a947ba726062f101bb0ec12e4fb7d0fa9ac296ed8f063b0516",
+    "batch_016.xml": "dfbb019d8c1d71aa886a274f63d13826e112de5f6773db792527e2d5e03e2e18",
+    "batch_017.xml": "5e8da2f07fefee3db7dcf607dc5992ab108381eced1d6d97657f97d2f42c0e95",
+    "batch_018.xml": "4d4c650d9779d50d36ea7791bd40c5f789450db489a937dd35c35c94541c61ea",
+    "batch_019.xml": "5c4b5d1008f95a6fd8e1ce5fcfb89ec7a7bbabf153bbda9fc80955d3ef1aee88",
+    "batch_020.xml": "04a1f2ab4f1ea4cc1f3562056d29480d320398e40d8615799c849675b7ce199b",
+    "batch_021.xml": "e5b4f0553f314f6833d2be41decd15c8f13ec03e87f45a4d061b8e6fd6a55eca",
+    "batch_022.xml": "d6886622367725d99ffb3ffbe5997912ca9c59b7efeedeefea27ffb14fb9db40",
+    "batch_023.xml": "596a5da7901c4df820bbcf485613cb06fc996f7fa755a7e30180631413a84cc8",
+    "batch_024.xml": "067ee4edf706d62389c3fbff4644f0948ce82c47c5b252c7e3290207fa933d65",
+    "batch_025.xml": "51635d61e1bb02ba90a35a9521074e71e1aae87e1b24ea1b35976271ae1e24f3",
+    "batch_026.xml": "7420c2378fd30b8f913e601450e999b24c18840cf5b12843a13c55683ded3c53",
+    "batch_027.xml": "cf14bbdd58f2f8f22104589869a51f725b649e6112594d83aac0b7bdc050cba4",
+    "batch_028.xml": "c4902042c8509198bca509ef39a22fd4d1bfb182c99c28fa987f45d31ff573c8",
+    "batch_029.xml": "ad59fe0a991ebfe90d50b4daf85e8a0b2ef16db1c232a0d5a97a0ad08f2f1234",
+    "batch_030.xml": "41f53d5a850250b49d21ad55e768b0e11b3b9664abc0b24e787895c71526e5c6",
+    "batch_031.xml": "becc5293a38476c7e4d581db0042b2ed68e9d2544ff4830a32f4357d89e5d45f",
+    "batch_032.xml": "51b6258633810d882e43fdd790bbc574c939050638a03f08a48a05113a4ee1a7",
+    "batch_033.xml": "cd6d07c9de8802e3a428d874a238c74dfe24361e4ca3c31d9f2fa3121ca88d43",
+    "batch_034.xml": "423e4bea01f4683672881929950fbcaa1525b8709ee9b715254ac369db42cfb6",
+    "batch_035.xml": "84d1807e6d9f73b816f0b25a1cda8f5351f9d7ff897aeda4acea39507ddca889",
+    "batch_036.xml": "9fe68ee2abc52c5a67f4e60d48387c006e11fbc9f77bcfd60df7eeca258fb152",
+    "batch_037.xml": "7121f3a1dabbc379c1765e518032f628682df4a74bf48b98f0cfceb278f8be68",
+    "batch_038.xml": "32c5b13827b5d9e51802ed53bd24088a17e5b06b1832b6a1296162e449e70cc6",
+    "batch_039.xml": "0881caac1f02236bfe7599f2733c55d833a6c032b6b8e32c48da1d2f88f41141",
+    "batch_040.xml": "a79266164b534775d89cd705188c0f8ce60c6f656edfc07571ec0ffc7af11be5",
+    "batch_041.xml": "4ee5fb9586ab9f5fd3b1709774a658f9584e6e1ec454eb96f1d4e05f2eb2b566"
+  },
+  "skips": [
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_nonterminal_exocyclic_pi_seam_is_consistent_with_rdkit[N=c1cccc[nH]1]",
+      "location": "/workspace/baseline/tests/test_aromatic_carbonyl_kekulizer.py:89: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_nonterminal_exocyclic_pi_seam_is_consistent_with_rdkit[c1cc[nH]c(=NN=Cc2ccccc2)c1]",
+      "location": "/workspace/baseline/tests/test_aromatic_carbonyl_kekulizer.py:89: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_nonterminal_exocyclic_pi_seam_is_consistent_with_rdkit[O=c1[nH]c(=NC)cc[nH]1]",
+      "location": "/workspace/baseline/tests/test_aromatic_carbonyl_kekulizer.py:89: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[caffeine]",
+      "location": "/workspace/baseline/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[theophylline]",
+      "location": "/workspace/baseline/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[theobromine]",
+      "location": "/workspace/baseline/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[xanthine]",
+      "location": "/workspace/baseline/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[guanine]",
+      "location": "/workspace/baseline/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[uracil]",
+      "location": "/workspace/baseline/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[cytosine]",
+      "location": "/workspace/baseline/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[thymine]",
+      "location": "/workspace/baseline/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[hypoxanthine]",
+      "location": "/workspace/baseline/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[tropone]",
+      "location": "/workspace/baseline/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestResolution.test_second_row_element_gets_tight_d",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:59: parsing the vendored basis requires PySCF",
+      "reason": "parsing the vendored basis requires PySCF"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestResolution.test_every_declared_second_row_element_actually_parses[Al]",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:87: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestResolution.test_every_declared_second_row_element_actually_parses[Ar]",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:87: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestResolution.test_every_declared_second_row_element_actually_parses[Cl]",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:87: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestResolution.test_every_declared_second_row_element_actually_parses[P]",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:87: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestResolution.test_every_declared_second_row_element_actually_parses[S]",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:87: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestResolution.test_every_declared_second_row_element_actually_parses[Si]",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:87: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestProvenance.test_registered_tiers_pin_their_policy_explicitly",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:191: registry correctly omits PySCF when its backend is absent",
+      "reason": "registry correctly omits PySCF when its backend is absent"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestProvenance.test_polyatomic_profile_declines_before_backend_work",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:214: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestCostLimit.test_limit_is_inclusive",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:415: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestCostLimit.test_unknown_diatomic_zpe_is_not_silently_zero",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:421: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestCostLimit.test_internal_backend_defects_are_not_disguised_as_refusals",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:430: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestElementCoverage.test_the_two_tables_disagree_and_the_library_is_the_authority",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:454: coverage is a question for the basis library",
+      "reason": "coverage is a question for the basis library"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestElementCoverage.test_covered_elements_are_unaffected",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:458: coverage is a question for the basis library",
+      "reason": "coverage is a question for the basis library"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestElementCoverage.test_an_uncovered_element_declines_before_backend_work",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:462: coverage is a question for the basis library",
+      "reason": "coverage is a question for the basis library"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestElementCoverage.test_a_cbs_tier_needs_both_members_to_cover",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:470: coverage is a question for the basis library",
+      "reason": "coverage is a question for the basis library"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestElementCoverage.test_no_curated_reference_row_can_reach_the_backend_uncovered",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:476: coverage is a question for the basis library",
+      "reason": "coverage is a question for the basis library"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestZpeBiasTrainingRoster.test_the_committed_roster_still_matches_its_own_selection_rule",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:524: the roster is defined by basis coverage",
+      "reason": "the roster is defined by basis coverage"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestZpeBiasTrainingRoster.test_the_roster_is_the_size_the_docstring_claims",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:527: the roster is defined by basis coverage",
+      "reason": "the roster is defined by basis coverage"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestZpeBiasTrainingRoster.test_the_excluded_species_are_excluded_by_basis_and_not_by_choice",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:530: the roster is defined by basis coverage",
+      "reason": "the roster is defined by basis coverage"
+    },
+    {
+      "batch": "batch_008.xml",
+      "case": "tests.test_basis_policy.TestZpeBiasTrainingRoster.test_every_member_is_a_real_row_in_both_tables",
+      "location": "/workspace/baseline/tests/test_basis_policy.py:542: the roster is defined by basis coverage",
+      "reason": "the roster is defined by basis coverage"
+    },
+    {
+      "batch": "batch_009.xml",
+      "case": "tests.test_caffeine_registered.test_registered_structure_matches_rdkit_inchikey[caffeine]",
+      "location": "/workspace/baseline/tests/test_caffeine_registered.py:127: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_009.xml",
+      "case": "tests.test_caffeine_registered.test_registered_structure_matches_rdkit_inchikey[theophylline]",
+      "location": "/workspace/baseline/tests/test_caffeine_registered.py:127: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_009.xml",
+      "case": "tests.test_caffeine_registered.test_registered_structure_matches_rdkit_inchikey[theobromine]",
+      "location": "/workspace/baseline/tests/test_caffeine_registered.py:127: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_009.xml",
+      "case": "tests.test_caffeine_registered.test_registered_structure_matches_rdkit_inchikey[xanthine]",
+      "location": "/workspace/baseline/tests/test_caffeine_registered.py:127: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_009.xml",
+      "case": "tests.test_chem_differential_fuzzer.test_generative_campaign_finds_nothing_when_rdkit_present",
+      "location": "/workspace/baseline/tests/test_chem_differential_fuzzer.py:33: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_009.xml",
+      "case": "tests.test_cip_aromatic_fused.test_rdkit_cross_check_reproduces_the_sweep_when_available",
+      "location": "/workspace/baseline/tests/test_cip_aromatic_fused.py:53: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_010.xml",
+      "case": "tests.test_cip_charge_aware_kekulizer.test_rdkit_cross_check_zero_mislabels",
+      "location": "/workspace/baseline/tests/test_cip_charge_aware_kekulizer.py:108: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_010.xml",
+      "case": "tests.test_cip_charged_ring.test_rdkit_cross_check_zero_mislabels",
+      "location": "/workspace/baseline/tests/test_cip_charged_ring.py:97: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_010.xml",
+      "case": "tests.test_cip_conjugated_carbonyl.test_rdkit_cross_check_zero_mislabels",
+      "location": "/workspace/baseline/tests/test_cip_conjugated_carbonyl.py:75: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_010.xml",
+      "case": "tests.test_cip_exocyclic_ring.test_rdkit_cross_check_reproduces_the_sweep_when_available",
+      "location": "/workspace/baseline/tests/test_cip_exocyclic_ring.py:66: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_010.xml",
+      "case": "tests.test_cip_localized_ring.test_rdkit_cross_check_reproduces_the_sweep_when_available",
+      "location": "/workspace/baseline/tests/test_cip_localized_ring.py:80: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_010.xml",
+      "case": "tests.test_cip_per_atom_oracle.test_rdkit_per_atom_cross_check",
+      "location": "/workspace/baseline/tests/test_cip_per_atom_oracle.py:29: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_011.xml",
+      "case": "tests.test_cip_ring_aux_rules.test_rdkit_randomized_equivalents_when_available",
+      "location": "/workspace/baseline/tests/test_cip_ring_aux_rules.py:33: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_011.xml",
+      "case": "tests.test_cip_ring_centre.test_rdkit_cross_check_confirms_the_consumer_when_available",
+      "location": "/workspace/baseline/tests/test_cip_ring_centre.py:47: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_011.xml",
+      "case": "tests.test_cip_ring_vs_ring.test_rdkit_cross_check_reproduces_the_all_kind_holdout_when_available",
+      "location": "/workspace/baseline/tests/test_cip_ring_vs_ring.py:33: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_011.xml",
+      "case": "tests.test_cip_rule1b_consumer.test_rdkit_cross_check_reproduces_both_sweeps_when_available",
+      "location": "/workspace/baseline/tests/test_cip_rule1b_consumer.py:63: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_011.xml",
+      "case": "tests.test_cip_rule3_ez.test_rdkit_cross_check_reproduces_the_sweep_when_available",
+      "location": "/workspace/baseline/tests/test_cip_rule3_ez.py:55: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_011.xml",
+      "case": "tests.test_cip_rule6_consumer.test_rdkit_cross_check_zero_mislabels",
+      "location": "/workspace/baseline/tests/test_cip_rule6_consumer.py:49: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_011.xml",
+      "case": "tests.test_cip_target_relative_rules.test_rdkit_cross_check_zero_mismatch",
+      "location": "/workspace/baseline/tests/test_cip_target_relative_rules.py:48: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_016.xml",
+      "case": "tests.test_domain.TestPySCFDomain.test_pyscf_oracle_is_sound",
+      "location": "/workspace/baseline/tests/test_domain.py:184: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_016.xml",
+      "case": "tests.test_domain.TestPySCFDomain.test_the_sample_is_not_entirely_outside",
+      "location": "/workspace/baseline/tests/test_domain.py:201: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_016.xml",
+      "case": "tests.test_domain.TestPySCFDomain.test_no_configuration_declares_a_polyatomic[kwargs0-2]",
+      "location": "/workspace/baseline/tests/test_domain.py:223: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_016.xml",
+      "case": "tests.test_domain.TestPySCFDomain.test_no_configuration_declares_a_polyatomic[kwargs1-2]",
+      "location": "/workspace/baseline/tests/test_domain.py:223: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_016.xml",
+      "case": "tests.test_domain.TestPySCFDomain.test_no_configuration_declares_a_polyatomic[kwargs2-2]",
+      "location": "/workspace/baseline/tests/test_domain.py:223: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_016.xml",
+      "case": "tests.test_domain.TestPySCFDomain.test_no_configuration_declares_a_polyatomic[kwargs3-1]",
+      "location": "/workspace/baseline/tests/test_domain.py:223: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_016.xml",
+      "case": "tests.test_domain.TestPySCFDomain.test_a_tier_with_no_measured_mae_declares_nothing",
+      "location": "/workspace/baseline/tests/test_domain.py:232: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_016.xml",
+      "case": "tests.test_domain.TestPySCFDomain.test_the_pyscf_domain_is_honest_about_not_being_exact",
+      "location": "/workspace/baseline/tests/test_domain.py:241: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_016.xml",
+      "case": "tests.test_domain.TestTheFirstCrossVerticalRefusal.test_matter_and_radiation_do_not_overlap",
+      "location": "/workspace/baseline/tests/test_domain.py:263: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_016.xml",
+      "case": "tests.test_domain.TestTheFirstCrossVerticalRefusal.test_and_no_sampled_species_is_priced_by_both",
+      "location": "/workspace/baseline/tests/test_domain.py:275: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_016.xml",
+      "case": "tests.test_domain.TestTheElementAxisIsProvenAndNotMerelyDeclared.test_the_pyscf_roster_is_still_what_was_measured",
+      "location": "/workspace/baseline/tests/test_domain.py:388: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_016.xml",
+      "case": "tests.test_domain.TestTheElementAxisIsProvenAndNotMerelyDeclared.test_the_basis_library_gates_the_axis_and_not_the_spin_table",
+      "location": "/workspace/baseline/tests/test_domain.py:400: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_016.xml",
+      "case": "tests.test_domain.TestTheElementAxisIsProvenAndNotMerelyDeclared.test_symbols_no_table_declares_are_refused_by_both",
+      "location": "/workspace/baseline/tests/test_domain.py:410: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_016.xml",
+      "case": "tests.test_domain.TestTheMeetIsAValueAndBehavesLikeOne.test_the_meet_is_commutative_as_a_value",
+      "location": "/workspace/baseline/tests/test_domain.py:441: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_016.xml",
+      "case": "tests.test_domain.TestTheMeetIsAValueAndBehavesLikeOne.test_the_meet_is_idempotent_as_a_value",
+      "location": "/workspace/baseline/tests/test_domain.py:441: could not import 'pyscf': No module named 'pyscf'",
+      "reason": "could not import 'pyscf': No module named 'pyscf'"
+    },
+    {
+      "batch": "batch_017.xml",
+      "case": ".tests.test_eris_reuse",
+      "location": "('/workspace/baseline/tests/test_eris_reuse.py', 33, \"Skipped: could not import 'pyscf': No module named 'pyscf'\")",
+      "reason": "collection skipped"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_findings.TestF5EnergiesAreMeasured.test_ccsdt_cbs_reaches_chemical_accuracy_on_co",
+      "location": "/workspace/baseline/tests/test_findings.py:256: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestAgainstARealWavefunction.test_water_relaxes_to_the_known_hartree_fock_geometry",
+      "location": "/workspace/baseline/tests/test_geometry.py:863: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestAgainstARealWavefunction.test_the_vibrational_analysis_agrees_with_pyscf_exactly",
+      "location": "/workspace/baseline/tests/test_geometry.py:870: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestAgainstARealWavefunction.test_polyatomic_geometry_is_computable_but_energy_remains_unvalidated",
+      "location": "/workspace/baseline/tests/test_geometry.py:893: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestAgainstARealWavefunction.test_a_polyatomic_is_declined_without_a_gradient_capable_tier",
+      "location": "/workspace/baseline/tests/test_geometry.py:907: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestAgainstARealWavefunction.test_a_cbs_request_cannot_serve_as_the_geometry_tier",
+      "location": "/workspace/baseline/tests/test_geometry.py:918: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestAgainstARealWavefunction.test_unvalidated_polyatomic_zpe_is_not_published_as_an_estimate",
+      "location": "/workspace/baseline/tests/test_geometry.py:929: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestAgainstARealWavefunction.test_unvalidated_derived_diatomic_path_is_not_published",
+      "location": "/workspace/baseline/tests/test_geometry.py:943: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestAgainstARealWavefunction.test_a_symmetric_seed_that_lands_on_a_saddle_is_descended_from",
+      "location": "/workspace/baseline/tests/test_geometry.py:964: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestAgainstARealWavefunction.test_water_is_certified_a_minimum_not_a_saddle",
+      "location": "/workspace/baseline/tests/test_geometry.py:997: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestTheGuessDoesNotMoveTheAnswer.test_a_warm_start_lands_on_the_same_energy_as_a_cold_one",
+      "location": "/workspace/baseline/tests/test_geometry.py:1098: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestTheGuessDoesNotMoveTheAnswer.test_a_guess_for_a_different_molecule_is_ignored_not_broadcast",
+      "location": "/workspace/baseline/tests/test_geometry.py:1110: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestTheRetryFromAFailedGuessStartsClean.test_a_poisoning_guess_is_survived_rather_than_inherited",
+      "location": "/workspace/baseline/tests/test_geometry.py:1139: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestTheRetryFromAFailedGuessStartsClean.test_the_species_the_broken_retry_cost_now_relaxes",
+      "location": "/workspace/baseline/tests/test_geometry.py:1151: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_034.xml",
+      "case": "tests.test_synthesis_scheme.test_depiction_draws_real_structures_from_the_engine_graph",
+      "location": "/workspace/baseline/tests/test_synthesis_scheme.py:250: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_034.xml",
+      "case": "tests.test_synthesis_scheme.test_depiction_never_draws_two_constitutional_isomers_the_same",
+      "location": "/workspace/baseline/tests/test_synthesis_scheme.py:261: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_034.xml",
+      "case": "tests.test_synthesis_scheme.test_depiction_bridge_builds_a_valence_legal_mol_or_none",
+      "location": "/workspace/baseline/tests/test_synthesis_scheme.py:279: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_038.xml",
+      "case": "tests.test_v0_9_5_verification_core.test_predicted_work_on_lane_b_payload_files",
+      "location": "/workspace/baseline/tests/test_v0_9_5_verification_core.py:324: Lane B scratch payloads absent",
+      "reason": "Lane B scratch payloads absent"
+    }
+  ],
+  "source": "b4209dd4e2e71fa907e9037be2da56263d3ff11c"
+}

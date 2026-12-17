@@ -1,0 +1,54 @@
+2026-12-17T12:26:34.8166445Z 3497ee6251429b749ec8b823b7b60f95386db456
+2026-12-17T12:27:16.0236417Z [batch   1] test_resonance_actual_work.py [heavy/solo] ok    2 passed in 20.16s
+2026-12-17T12:27:29.2433158Z [batch   2] test_resonance_cost.py [heavy/solo]      ok    5 passed in 13.03s
+2026-12-17T12:27:35.3755733Z [batch   3] test_resonance_identity.py [heavy/solo]  ok    10 passed in 5.90s
+2026-12-17T12:32:17.2811243Z [batch   4] test_routes.py [heavy/solo]              ok    64 passed in 281.68s (0:04:41)
+2026-12-17T12:32:52.9399123Z [batch   5] test_structure_descent.py [heavy/solo]   ok    56 passed in 35.41s
+2026-12-17T12:34:15.7167425Z [batch   6] test_synthesize_provider.py [heavy/solo] ok    30 passed in 82.56s (0:01:22)
+2026-12-17T12:34:46.7107037Z [batch   7] test_accounting.py +9 more               ok    427 passed, 13 skipped in 30.75s
+2026-12-17T12:34:52.3559874Z [batch   8] test_autoload.py +9 more                 ok    189 passed, 3 warnings in 5.36s
+2026-12-17T12:36:08.2593736Z [batch   9] test_caffeine_registered.py +9 more      ok    138 passed, 6 skipped in 75.64s (0:01:15)
+2026-12-17T12:36:30.1291020Z [batch  10] test_cip_charge_aware_kekulizer.py +9 more ok    217 passed, 6 skipped in 21.58s
+2026-12-17T12:36:52.9565003Z [batch  11] test_cip_ring_aux_rules.py +9 more       ok    109 passed, 7 skipped in 22.56s
+2026-12-17T12:37:31.1029173Z [batch  12] test_claisen_condensation_115.py +9 more ok    272 passed in 37.91s
+2026-12-17T12:39:22.7903019Z [batch  13] test_closed_shell_scope.py +9 more       ok    302 passed in 111.44s (0:01:51)
+2026-12-17T12:39:32.0081175Z [batch  14] test_coproduct_producer_registry_xxvi.py +9 more ok    114 passed in 9.00s
+2026-12-17T12:39:35.5849647Z [batch  15] test_dag_thermo_rollup.py +9 more        ok    221 passed in 3.36s
+2026-12-17T12:39:40.8611485Z [batch  16] test_diels_alder_oracle.py +9 more       ok    231 passed, 1 warning in 4.97s
+2026-12-17T12:40:03.5549354Z [batch  17] test_equilibrium_extent.py +9 more       ok    112 passed in 22.40s
+2026-12-17T12:40:10.8933842Z [batch  18] test_evidence_golden.py +9 more          ok    132 passed in 7.13s
+2026-12-17T12:42:17.8359044Z [batch  19] test_eyring.py +9 more                   ok    449 passed, 15 skipped in 126.64s (0:02:06)
+2026-12-17T12:42:35.3141732Z [batch  20] test_handling.py +9 more                 ok    147 passed in 17.21s
+2026-12-17T12:42:54.4832146Z [batch  21] test_hydrogenation_recognizer_114.py +9 more ok    234 passed in 18.88s
+2026-12-17T12:43:08.4835522Z [batch  22] test_ionic_descent.py +9 more            ok    124 passed in 13.76s
+2026-12-17T12:43:28.0648223Z [batch  23] test_item5_dag_phase_aware_ranking.py +9 more ok    121 passed in 19.37s
+2026-12-17T12:43:39.3872634Z [batch  24] test_laws.py +9 more                     ok    226 passed in 11.09s
+2026-12-17T12:43:47.8366667Z [batch  25] test_nist_thermo.py +9 more              ok    182 passed in 8.20s
+2026-12-17T12:44:02.7596236Z [batch  26] test_order.py +9 more                    ok    187 passed in 14.69s
+2026-12-17T12:49:19.1441956Z [batch  27] test_phase.py +9 more                    ok    142 passed in 316.07s (0:05:16)
+2026-12-17T13:00:32.4956841Z [batch  28] test_poor_man_n_methylation_recognizer.py +9 more ok    121 passed in 673.01s (0:11:13)
+2026-12-17T13:00:55.9041971Z [batch  29] test_procedure_material_use.py +9 more   ok    335 passed in 23.17s
+2026-12-17T13:01:02.9928505Z [batch  30] test_providers.py +9 more                ok    184 passed in 6.85s
+2026-12-17T13:01:30.0778939Z [batch  31] test_resistive_dc_verifier.py +9 more    ok    199 passed in 26.84s
+2026-12-17T13:01:43.2792610Z [batch  32] test_rule_semantics.py +9 more           ok    272 passed in 12.92s
+2026-12-17T13:01:53.4785591Z [batch  33] test_smiles.py +9 more                   ok    218 passed in 9.98s
+2026-12-17T13:02:15.1733604Z [batch  34] test_stoichiometry.py +9 more            ok    242 passed, 3 skipped in 21.41s
+2026-12-17T13:02:30.5519691Z [batch  35] test_thermo_entropy.py +9 more           ok    331 passed in 15.14s
+2026-12-17T13:02:47.8757021Z [batch  36] test_units_audit.py +9 more              ok    114 passed in 17.11s
+2026-12-17T13:05:57.5330462Z [batch  37] test_v0_8_readiness_core.py +9 more      ok    664 passed in 189.35s (0:03:09)
+2026-12-17T13:06:28.5672450Z [batch  38] test_v0_9_5_loader_laws.py +9 more       ok    389 passed, 1 skipped in 30.80s
+2026-12-17T13:08:21.6792824Z [batch  39] test_v0_9_capability_core.py +9 more     ok    214 passed in 112.86s (0:01:52)
+2026-12-17T13:10:19.0467874Z [batch  40] test_v0_9_round_v_material_source_map.py +9 more ok    424 passed in 117.11s (0:01:57)
+2026-12-17T13:10:34.2335234Z [batch  41] test_v1_0_public_contract.py +9 more     ok    134 passed in 14.96s
+2026-12-17T13:10:35.9549562Z [batch  42] test_xx_s10_lactonization_witness.py +0 more ok    41 passed in 1.54s
+2026-12-17T13:10:35.9849641Z   collected : 8376
+2026-12-17T13:10:35.9850032Z   passed    : 8325
+2026-12-17T13:10:35.9850462Z   failed    : 0
+2026-12-17T13:10:35.9850780Z   errors    : 0
+2026-12-17T13:10:35.9851089Z   skipped   : 51
+2026-12-17T13:10:35.9884253Z SUITE GREEN. logs in /home/runner/work/_temp/smartchem-pyscf-suite
+2026-12-17T13:11:49.9748942Z   reference uncertainty fields       : retained as curation/source scales; not folded into MAE
+2026-12-17T13:11:49.9749737Z oracle                  cond MAE   kcal/mol   max err    n  refused      sec
+2026-12-17T13:11:49.9750523Z CCSD(T)/cc-pVTZ           0.3997       9.22     1.340    8        3    73.62
+2026-12-17T13:11:49.9751673Z   CCSD(T)/cc-pVTZ        INCOMPLETE COVERAGE (conditional MAE only; no accuracy tier)   [declined 3/11; conditional MAE excludes them]
+2026-12-17T13:11:49.9752333Z   heuristic (legacy)     INCOMPLETE COVERAGE (conditional MAE only; no accuracy tier)   [declined 5/11; conditional MAE excludes them]

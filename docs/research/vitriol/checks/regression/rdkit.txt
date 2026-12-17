@@ -1,0 +1,18 @@
+f0ee7163ee69c28acb1a1696d673ba2191963ecc
+2026.09.3 /workspace/v0/smartchem/__init__.py
+OOM-safe suite runner
+  interpreter : /workspace/venv/bin/python
+  files       : 18 (0 heavy solo, 18 chunked @ 10)
+  logs + xml  : /workspace/scratch/rdkit-extra
+
+[batch   1] test_aromatic_carbonyl_kekulizer.py +9 more ok    114 passed in 77.61s (0:01:17)
+[batch   2] test_cip_ring_aux_rules.py +7 more       ok    57 passed in 155.05s (0:02:35)
+
+=== aggregate (from junit xml) ===
+  collected : 171
+  passed    : 171
+  failed    : 0
+  errors    : 0
+  skipped   : 0
+
+SUITE GREEN. logs in /workspace/scratch/rdkit-extra

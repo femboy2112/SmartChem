@@ -1,5 +1,14 @@
 # SmartChem roadmap
 
+## VITRIOL · 2026-12-17
+
+The [1.6.1 maintenance change](docs/research/vitriol/V0_1_6_1.md) addresses
+reachable false positive verdicts. Coverage remains at 25 classes.
+See [GitHub releases](https://github.com/femboy2112/SmartChem/releases) for
+publication status. The [2.0 charter](docs/research/OPERATION_VITRIOL_2_0.md)
+tracks the experimental program. Independent measured validation is still
+unverified and #116 remains deferred. Earlier status blocks are historical.
+
 > ## ▶ PRESENT STATE (2026-11-08) — OPERATION XXV: the general chemical universe (research)
 > This block supersedes only the research-lane status lines of the OPERATION XXIV block below. Dossier:
 > `docs/research/OPERATION_XXV_HANDOFF.md`.

@@ -1,0 +1,53 @@
+{
+  "decompile_paracetamol.json": {
+    "after_sha256": "e94ab09dae939f2043cdff6899f50da70b6bc8fb55f0d3477a04a2030fae1251",
+    "before_sha256": "556cfee4be86b2a8e9f8b20cce8e3a5cf95db11100cd969cf013c0e3db7705e2",
+    "changed": [
+      "compilation_ir.tool_version",
+      "result_digest"
+    ],
+    "returncode": 0
+  },
+  "decompile_smiles_paracetamol.json": {
+    "after_sha256": "574900420f1f6b94ed5219292227b29875f138cb61d43f0b12f993ca5b40c816",
+    "before_sha256": "a9bc0ec22a017e484893e755c32093febf2662a998ff89a546dbfa9eb366d445",
+    "changed": [
+      "compilation_ir.tool_version",
+      "result_digest"
+    ],
+    "returncode": 0
+  },
+  "recompile_capability_poor_man.json": {
+    "after_sha256": "e961bec14e614b0dd3ee335a289a1b95d4fa5ddb08a1fae3016497b86b8603f8",
+    "before_sha256": "dd80780d380fcb7cfb1c854a74393fe268dd5c5caf9ee2812747051407cb2e1c",
+    "changed": [
+      "compilation_ir.tool_version",
+      "result_digest"
+    ],
+    "returncode": 0
+  },
+  "recompile_invalid.json": {
+    "after_sha256": "af25a2bc8ece0aca3763a40f81ef08c897fe1db314b90c23351de5983cf39ec7",
+    "before_sha256": "af25a2bc8ece0aca3763a40f81ef08c897fe1db314b90c23351de5983cf39ec7",
+    "changed": [],
+    "returncode": 2
+  },
+  "recompile_no_route.json": {
+    "after_sha256": "37897b4ddaadbd77f6c6b08a6ff6d1603dfa73a93e6431195cfc1e92ca1184c9",
+    "before_sha256": "9ac8f99fc7a5bae91e6da292a85e87b5b7ffce6e4b107372d375fa21162bbe2c",
+    "changed": [
+      "compilation_ir.tool_version",
+      "result_digest"
+    ],
+    "returncode": 3
+  },
+  "recompile_routes_found.json": {
+    "after_sha256": "c5df8abcd98c1ebc1522010a74bdfd366c3844c70863c3f295032681cfbb6828",
+    "before_sha256": "bf838626e31981cc989e8c993510eb761a86fa47e49839db9a8bacd884933abd",
+    "changed": [
+      "compilation_ir.tool_version",
+      "result_digest"
+    ],
+    "returncode": 0
+  }
+}

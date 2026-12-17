@@ -1810,9 +1810,11 @@ def _oxoacid_valence_sane(mol) -> bool:
     """Check explicit-H precursor and product graphs for supported valences.
 
     The neutral V1 carrier can encode a nitro/nitrate N at bond sum four
-    paired with one terminal O at one. Accept only that local exception,
-    including at spectator sites. This cannot determine individual charges,
-    unpaired electrons or the physical state of a valence-normal molecule.
+    paired with one terminal O at one, or the neutral drawing with two
+    terminal oxo groups. Require these patterns also at spectator sites.
+    A bond sum of five alone admits a nitrogen with five single bonds.
+    This cannot determine individual charges, unpaired electrons or the
+    physical state of a valence-normal molecule.
     """
     from ..diels_alder import _CLOSED_SHELL_VALENCES
 
@@ -1822,16 +1824,43 @@ def _oxoacid_valence_sane(mol) -> bool:
     degrees = [sum(order for _, order in adjacency.get(i, ())) for i in range(len(mol.atoms))]
     exceptions = {i for i, atom in enumerate(mol.atoms) if degrees[i] not in _CLOSED_SHELL_VALENCES[atom]}
     for i, atom in enumerate(mol.atoms):
-        if atom != "N" or degrees[i] != 4:
+        if atom != "N" or degrees[i] not in (4, 5):
             continue
         neighbors = adjacency[i]
-        if len(neighbors) != 3 or not any(mol.atoms[j] == "O" and order == 2 for j, order in neighbors):
+        oxos = sum(mol.atoms[j] == "O" and order == 2 and degrees[j] == 2 for j, order in neighbors)
+        if len(neighbors) != 3 or oxos != degrees[i] - 3:
             return False
+        if degrees[i] == 5:
+            continue
         terminals = [j for j, _ in neighbors if mol.atoms[j] == "O" and degrees[j] == 1]
         if len(terminals) != 1:
             return False
         exceptions.difference_update((i, terminals[0]))
     return not exceptions
+
+
+def _orthophosphate_ligands(center, neighbors, atoms, adjacency) -> bool:
+    """A terminal oxo and three O–H or O–C arms at this phosphorus.
+
+    The first shell alone also describes peroxy acids and anhydrides.
+    Exclude a directly attached acyl-like carbon, including C=S and C=N.
+    A pre-existing aryl ester or a carbonyl farther down a chain is fine.
+    The newly formed ester still needs its own alkyl-carbon witness.
+    """
+    for oxygen, order in neighbors:
+        outside = [(n, o) for n, o in adjacency[oxygen] if n != center]
+        if order == 2:
+            if outside:
+                return False
+            continue
+        if len(outside) != 1 or outside[0][1] != 1:
+            return False
+        anchor = outside[0][0]
+        if atoms[anchor] == "H":
+            continue
+        if atoms[anchor] != "C" or any(o > 1 and atoms[n] != "C" for n, o in adjacency[anchor]):
+            return False
+    return True
 
 
 def _oxoacid_ester_loci(mol) -> tuple:
@@ -1864,6 +1893,8 @@ def _oxoacid_ester_loci(mol) -> tuple:
         if tuple(sorted(order for _, order in neighbors)) not in allowed_orders:
             continue
         if atoms[center] == "N" and any(len(adjacency[n]) != 1 for n, _ in neighbors if n != oxygen):
+            continue
+        if atoms[center] == "P" and not _orthophosphate_ligands(center, neighbors, atoms, adjacency):
             continue
         other_neighbors = [(n, order) for n, order in adjacency[oxygen] if n != center]
         if len(other_neighbors) != 1 or other_neighbors[0][1] != 1:

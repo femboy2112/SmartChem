@@ -128,7 +128,7 @@ also synchronizes copied files on adoption. The temporary-write kill
 trigger was narrowed to the actual working file so it cannot fire during
 adoption. Nine additional CLI controls at
 `60ed4780677eadf0847d074ad09803c956bedf28` failed before the CLI
-implementation. The tested code is
+implementation. The first CLI implementation is
 `f60d2554651db761ab4172f147a48c30697fcdf7`.
 
 The SIGKILL trials stop a separate writer just after working-file sync,
@@ -154,18 +154,18 @@ or native libraries. Preserve the original if replay differs.
 two-step carbonate exchange under CPython 3.12.14 on shared Linux x86-64.
 All six trials produced identical files. Each used one run worker, zero
 for a complete trusted resume and one full replay. The fresh process took
-14.389 s including interpreter startup, imports and the entire sequence.
+7.459 s including interpreter startup, imports and the entire sequence.
 The second coordinator repeated the sequence five times with a new
 directory and fresh workers each time. The warm p95 is the nearest-rank
 maximum of five. File caches were uncontrolled.
 
 | Operation | First trial (s) | Warm median (s) | Warm p95 (s) |
 |---|---:|---:|---:|
-| Start | 7.535 | 3.562 | 5.504 |
-| Complete trusted resume | 0.204 | 0.136 | 0.208 |
-| Recover by replay | 4.662 | 3.741 | 7.155 |
+| Start | 3.281 | 2.834 | 4.656 |
+| Complete trusted resume | 0.093 | 0.091 | 0.098 |
+| Recover by replay | 3.044 | 2.002 | 3.479 |
 
-Peak coordinator and worker RSS reached 88,132 and 89,536 KiB respectively.
+Peak coordinator and worker RSS reached 88,552 and 89,096 KiB respectively.
 Linux `getrusage` reports cumulative peaks separately. Simultaneous
 whole-system memory was unmeasured. Files occupied 29,017 logical bytes and 40,960
 allocated bytes excluding directory metadata. Samples include per-operation
@@ -210,13 +210,25 @@ uninterrupted reference. Record environment, hosts, source and digest
 coordinates and any incompatibility. Never replace a mismatching result
 or weaken byte identity to make transfer appear successful.
 
-The initial [3.12.14](tests-3.12.14.txt) and [3.10.22](tests-3.10.22.txt)
-runs each passed 125 tests without skips. The [guide trial](guide.txt)
+The initial suites each passed 125 tests without skips. Commit
+`cfe033e67065a1a055accef49c3dee84db2a3c73` preserves both transcripts
+and the first timing trial, including its 7.155 s warm recovery maximum. The [guide trial](guide.txt)
 compared the complete CLI and Python directories and recovered a missed
 notification. These runs predate an additional adversarial test at
 `7653c9635b214b379059d0697b874374c3913894` which found an ambiguity
 before any marker exists. An unrelated private directory containing
 only a file named `.pending` could be mistaken for a torn initialization.
-Preserve the file and refuse recovery unless its entire contents are
-a byte prefix of the expected initial write. This discriminator supersedes
+The fix at
+`d52b6b3a48a5b101d2e78ab4557be5aa80b6268b` refuses to reclaim the
+file unless its entire contents are a byte prefix of the expected
+initial write. It passed five cuts and the unrelated-file discriminator.
+A sixth mutation removed that condition and failed the discriminator. This discriminator supersedes
 the earlier simulation of arbitrary scratch bytes at initialization.
+
+
+The integration review then exposed another omission. At
+`43ec94f42fc9a0cea2dc99bcb2f377405ab9c65f`, five controls showed that
+introducing additional shared dispatch modules could leave a preexisting
+checkpoint pin unchanged. A shared worker may delegate even a conventional
+`vitriol/1` plan through one of those modules. Keep the entire local
+Python package in the checkpoint commitment when combining worker paths.

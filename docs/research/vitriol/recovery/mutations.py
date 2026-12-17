@@ -1,4 +1,4 @@
-"""Five targeted specification challenges. Only edit temporary copies."""
+"""Six targeted specification challenges. Only edit temporary copies."""
 
 import os
 import shutil
@@ -8,6 +8,12 @@ import tempfile
 from pathlib import Path
 
 CASES = [
+    (
+        "ensemble",
+        'if ".pending" in store.names and not core.encode(initial).startswith(',
+        "if False and not core.encode(initial).startswith(",
+        "journal.py::test_unknown_private_directory_never_discards_unrelated_data",
+    ),
     (
         "journal",
         "self.names.add(name)\n        self.sync()",

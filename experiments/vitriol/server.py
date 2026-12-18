@@ -217,6 +217,8 @@ class Handler(BaseHTTPRequestHandler):
             "/api/thermal-run",
             "/api/thermal-replay",
             "/api/field-acidity",
+            "/api/bridge-run",
+            "/api/bridge-replay",
             "/api/world-run",
             "/api/world-check",
             "/api/world-open",

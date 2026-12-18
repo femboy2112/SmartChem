@@ -85,3 +85,9 @@ article button.link { font-size: 18px; min-height: 34px }
 #map:not(.lattice) { grid-template-columns: 1fr }
 #map:not(.lattice) article { grid-template-columns: 77px 1fr; align-items: baseline; gap: 4px 9px }
 #map:not(.lattice) article small { grid-column: 2 }
+#molecule { background: var(--tint); padding: 12px; border-radius: 8px; min-width: 0 }
+#molecule > * + *, #handoff > * + * { margin-top: 10px }
+#molecule .actions { display: flex; flex-wrap: wrap; gap: 8px }
+#molecule .actions button { white-space: normal }
+#molecule pre { max-height: 260px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere }
+#response { color: var(--dark); font-weight: 600 }

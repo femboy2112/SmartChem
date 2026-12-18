@@ -204,6 +204,26 @@
           </details>
         </div>
       </section>
+      <section id="acidity" hidden aria-label="Optional sampled pH bounds">
+        <div class="row">
+          <h3>Numerical pH bounds</h3>
+          <div class="actions">
+            <button id="acidity-check">Check pH bounds</button>
+            <button id="acidity-cancel" hidden>Cancel check</button>
+            <button id="acidity-download" hidden>Export certificate</button>
+          </div>
+        </div>
+        <p>Conditional bounds hold at recorded component totals. Propagated bounds also include numerical transport error on the same grid. Both apply to recorded samples only. Neither covers model choice, parameters, spatial resolution or measured behavior.</p>
+        <div id="acidity-report" hidden>
+          <p id="acidity-scope"></p>
+          <p id="acidity-position"></p>
+          <div id="acidity-values" class="pair"></div>
+          <details>
+            <summary>pH certificate &amp; sample bounds</summary>
+            <pre id="acidity-receipt"></pre>
+          </details>
+        </div>
+      </section>
       <details>
         <summary>Stage balances &amp; model scope</summary>
         <p id="model-domain"></p>

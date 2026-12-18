@@ -68,3 +68,27 @@ hash reports and lane receipt are in local/ under each short commit ID.
   [The latter install matrix](build/da145dc/install_matrix.md) compared
   wheel and sdist with source on Python 3.12 and 3.13. This measures the
   existing package surface. No lab wheel or new release was published.
+* The [da145dc fresh source](install/da145dc/commit.txt) passed [CLI and journal checks](install/da145dc/fresh3.log),
+  followed by the [composer, spatial, transfer, restart, provider and standalone heat checks](install/da145dc/browser-final.log).
+  The [workbench](install/da145dc/browser.json) ran last, including both models,
+  fork, file comparison, migration, cancellation and mobile rendering. The
+  initial record matched the CLI byte for byte apart from its final newline.
+  The 422 responses in these server logs are deliberate hostile requests.
+  Keep browser results separate from the numerical and production suites.
+
+## Compiler handoff
+
+PR #206 depends on #204. Its [isolated composition](stock-isolated.txt)
+passed 88 checks before the reference report and guide were added. The
+[graph reference](../../bridge/README.md) independently checks the chosen
+atom correspondence and localized edits. The [handoff guide](../../bridge-ui/README.md)
+includes the CLI and the additional composer controls in the source preview.
+No formal record supplies a dose, kinetics or empirical support.
+
+The integrated source snapshot 8a78a6f17ca88c3fc910fd90f050d5804c9c2424
+adds those controls to 474adda. To reproduce the checkout archive, use
+`git archive --format=zip 8a78a6f17ca88c3fc910fd90f050d5804c9c2424 > lab.zip`.
+The local archive used for installation had SHA-256
+`c10cfc64a1f7b7888df3422d697f0e071fe9a3d0a76cc872739e26e458274d91`.
+GitHub-generated downloads can have a different enclosing directory and
+compression. This is a source snapshot outside the release ladder.

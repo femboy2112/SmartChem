@@ -1,0 +1,25 @@
+Archive base c2f7ad54c94e103e4b80a0341604ac2b9abc6fed
+Overlay experiments/vitriol/ensemble.py fb370dd44ed74d36727139a29d940c48ce81a368a186c61a9ca293228822e2b3
+Overlay experiments/vitriol/journal.py 6379f5e448c920263a33b4a96f0dad331dc4b65f36270bcf93e560255ee43d1c
+Overlay experiments/sandbox_foundation/tests/test_vii_restart_cli.py a294720edf7e496f977ac9cd599b4480c0e4e62716995f6b46c24065a26660ef
+Overlay experiments/sandbox_foundation/tests/test_vii_restart_journal.py 5faabd426a6a157f67fc80d07e79073ede00da0161013398fff8757e29597f68
+Overlay experiments/sandbox_foundation/tests/test_vii_restart_sources.py 6abd7b19f0b934bdf22129c6fdf6a5c8ec643b8850f9a86f830cd8ec03c5cee9
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /tmp/tmpw8mstgky
+configfile: pyproject.toml
+plugins: hypothesis-6.177.1
+collecting ... collected 8 items
+
+experiments/sandbox_foundation/tests/test_vii_restart_sources.py::test_worker_dispatch_sources_cannot_change_or_disappear[instrument.py] PASSED [ 12%]
+experiments/sandbox_foundation/tests/test_vii_restart_sources.py::test_worker_dispatch_sources_cannot_change_or_disappear[field.py] PASSED [ 25%]
+experiments/sandbox_foundation/tests/test_vii_restart_sources.py::test_worker_dispatch_sources_cannot_change_or_disappear[world.py] PASSED [ 37%]
+experiments/sandbox_foundation/tests/test_vii_restart_sources.py::test_worker_dispatch_sources_cannot_change_or_disappear[geometry.py] PASSED [ 50%]
+experiments/sandbox_foundation/tests/test_vii_restart_sources.py::test_worker_dispatch_sources_cannot_change_or_disappear[field_bound.py] PASSED [ 62%]
+experiments/sandbox_foundation/tests/test_vii_restart_cli.py::test_stdin_new_plan_resumes_across_cli_and_python PASSED [ 75%]
+experiments/sandbox_foundation/tests/test_vii_restart_journal.py::test_rehash_everything_still_fails_reexecution PASSED [ 87%]
+experiments/sandbox_foundation/tests/test_vii_restart_journal.py::test_unknown_private_directory_never_discards_unrelated_data PASSED [100%]
+
+============================== 8 passed in 19.27s ==============================

@@ -43,3 +43,23 @@ Only the pass or skip designation is compared across hosts. The controls
 remove and duplicate batches, substitute identities, add a hidden failure,
 inflate counters and break XML syntax. No record here can turn a skip
 into an executed test. Do not include credentials in the command log.
+
+## First completed sweep
+
+At 53434bd7621509e067ddc3e48c53ba8881c7cdaa under Python 3.12.14,
+the runner reported 8,460 passes and 52 skips. There were 8,511
+distinct collected cases across 369 modules, plus one skipped module
+at collection. Each appears in exactly one of 43 batches. That runner
+had the live reference solver installed, so its skip profile differs
+from a core-only environment. This is an earlier development tree.
+The heuristic benchmark declined five of eleven and reports conditional
+MAE only. It gives no accuracy tier.
+
+[Raw archive](prod.zip) · [Membership, skip reasons and mutation outcomes](comparison.json)
+
+The [first recount](initial.txt) rejected the extra XML child that
+Hypothesis writes in four batches. The reader now recognizes one
+leading statistics block with named leaf properties. A failure hidden
+in that block is separately challenged. It still rejects all seven
+mutations. The code change was limited to the independent reader. No
+test, counter or XML file was edited.

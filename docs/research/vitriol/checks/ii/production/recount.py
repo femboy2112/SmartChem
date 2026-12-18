@@ -31,7 +31,24 @@ def read_batch(raw):
     )
     suite = root[0]
     rows = {}
-    for element in suite:
+    for index, element in enumerate(suite):
+        if element.tag == "properties":
+            # Pytest with Hypothesis prepends a statistics block, independent
+            # of case outcomes. No nested skipped or failed result may hide here.
+            require(
+                index == 0
+                and len(element)
+                and all(
+                    prop.tag == "property"
+                    and len(prop) == 0
+                    and not prop.text
+                    and set(prop.attrib) == {"name", "value"}
+                    and prop.get("name", "").startswith("hypothesis-statistics-")
+                    for prop in element
+                ),
+                "unexpected suite metadata",
+            )
+            continue
         require(element.tag == "testcase", "unexpected suite child")
         identity = element.get("classname"), element.get("name")
         if identity[0] == "":
@@ -105,6 +122,7 @@ def controls(data, batches):
         "duplicate",
         "swapped",
         "hidden-failure",
+        "hidden-metadata",
         "counts",
         "malformed",
     ):
@@ -113,6 +131,10 @@ def controls(data, batches):
             xml[0][0].set("name", "swapped-case")
         elif defect == "hidden-failure":
             ET.SubElement(xml[0][0], "failure")
+        elif defect == "hidden-metadata":
+            properties = ET.Element("properties")
+            ET.SubElement(properties, "failure")
+            xml[0].insert(0, properties)
         elif defect == "counts":
             xml[0].set("tests", str(len(xml[0]) + 1))
         if defect == "missing":

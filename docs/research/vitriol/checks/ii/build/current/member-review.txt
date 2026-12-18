@@ -1,0 +1,7 @@
+Hosted release and tag rebuild agree on all four files 14dfec86a3f03237e134d2152019f32fb39e3f79
+1f195f485dfa8fab83a336981827fe34c3922435 1797573086 setuptools (84.2.1)
+smartchem-1.6.1-py3-none-any.whl 203 members. Changed paths []
+smartchem-1.6.1.tar.gz 210 members. Changed paths []
+b32332f6b1a4e4de4b99b27a47f5af5d691456f1 1797573875 setuptools (84.2.1)
+smartchem-1.6.1-py3-none-any.whl 203 members. Changed paths ['smartchem-1.6.1.dist-info/METADATA', 'smartchem-1.6.1.dist-info/RECORD']
+smartchem-1.6.1.tar.gz 210 members. Changed paths ['smartchem-1.6.1/PKG-INFO', 'smartchem-1.6.1/README.md', 'smartchem-1.6.1/smartchem.egg-info/PKG-INFO']

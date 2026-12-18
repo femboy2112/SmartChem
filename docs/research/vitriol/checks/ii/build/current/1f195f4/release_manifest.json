@@ -1,0 +1,2084 @@
+{
+  "artifacts": {
+    "smartchem-1.6.1-py3-none-any.whl": {
+      "files": [
+        {
+          "path": "smartchem-1.6.1.dist-info/METADATA",
+          "sha256": "c71bf1bba112e62149c7efc14a4f8692f239e6f8379f424224af3a79bfff05d5",
+          "size": 21367
+        },
+        {
+          "path": "smartchem-1.6.1.dist-info/RECORD",
+          "sha256": "1e1b1d0ecfb2ebb1b977426155169b34b0f43ba2a090d5ddf2d66a5fbd4dc489",
+          "size": 17712
+        },
+        {
+          "path": "smartchem-1.6.1.dist-info/WHEEL",
+          "sha256": "98e75747d0b7c0c568bfb71263c3d8f970b3a374a6996087bc642be5cb09a1aa",
+          "size": 91
+        },
+        {
+          "path": "smartchem-1.6.1.dist-info/entry_points.txt",
+          "sha256": "86afe62c311eab409c606569d963ff3dd93ecb3f1c425a84aeda75cc43af94ae",
+          "size": 103
+        },
+        {
+          "path": "smartchem-1.6.1.dist-info/licenses/LICENSE",
+          "sha256": "0ed3dacdb7ade774633a3c5e22f3b29f40146c49bb7d7a1bdb050cf7a8b7045a",
+          "size": 1067
+        },
+        {
+          "path": "smartchem-1.6.1.dist-info/top_level.txt",
+          "sha256": "9b8cecabfb220194ff519b2fd69fb1b87e9a79ef5579a850dd023cdd62c627ae",
+          "size": 10
+        },
+        {
+          "path": "smartchem/__init__.py",
+          "sha256": "e96b9794ac98ce14dacf3721647c5959922be5d3897603a6df05931da874152f",
+          "size": 41631
+        },
+        {
+          "path": "smartchem/__main__.py",
+          "sha256": "8b31da0359233987639eaf15f11541cc697b661e8634d09c8805fb55a41bef79",
+          "size": 169
+        },
+        {
+          "path": "smartchem/algebra_profiles.py",
+          "sha256": "aaf7d315b163da9d95a209d9ff06770f2c162f66b9dfaefc8cfd0894cc6c62d4",
+          "size": 10234
+        },
+        {
+          "path": "smartchem/atoms.py",
+          "sha256": "31dc37f2a1c06165eb8382d5f9a69854f6fcb712b4a9de8ee2da462e7ba800d4",
+          "size": 9064
+        },
+        {
+          "path": "smartchem/bench.py",
+          "sha256": "09a9ba03ba3eba119d9f84e74574a10847f46d1cfee5b17b04cc938d956c39db",
+          "size": 11393
+        },
+        {
+          "path": "smartchem/bond_order_edit.py",
+          "sha256": "c82c41f08afbc04ab288c5bf83c15e8701bd013c45067e5fdd1e82e5b58f046f",
+          "size": 12302
+        },
+        {
+          "path": "smartchem/capability/__init__.py",
+          "sha256": "e60edee548258e966b9e989d69cd7fd68d2c21269e6548201b14a1b8c3c60cb6",
+          "size": 2974
+        },
+        {
+          "path": "smartchem/capability/assess.py",
+          "sha256": "1d33fd6424f95606da8858f70b26621b12cf71c9c7ab7f1d60c00717a906068f",
+          "size": 56320
+        },
+        {
+          "path": "smartchem/capability/coverage.py",
+          "sha256": "d99539e8a9e87a8376800f0cdcf642eadc34a3e493b540a5ebb7745d671f197e",
+          "size": 25544
+        },
+        {
+          "path": "smartchem/capability/declarations.py",
+          "sha256": "ff5cbc3ef040ddfbdfc3789dfe5ef54ca974e2e904a96cd6ee7e78de8d3b123e",
+          "size": 7774
+        },
+        {
+          "path": "smartchem/capability/enums.py",
+          "sha256": "ece89f885119366040d776675547608c8ac4aa9ffacab4f879fb66c64ee45acc",
+          "size": 10064
+        },
+        {
+          "path": "smartchem/capability/equipment_resolver.py",
+          "sha256": "a183cabde39d5a85f7abe882a23792081eddd18639b666b9b8524b88e2d554c1",
+          "size": 10325
+        },
+        {
+          "path": "smartchem/capability/measurement_resolver.py",
+          "sha256": "c0a981a58ab91717e31eefef5950d6fffb42c39dd18c8622f371c0dd97175f95",
+          "size": 5585
+        },
+        {
+          "path": "smartchem/capability/presets.py",
+          "sha256": "6b21dd3c0e9f2bb48ff330b7c9eafb46a633450296c9c27a390df4404afe233b",
+          "size": 18800
+        },
+        {
+          "path": "smartchem/capability/profile.py",
+          "sha256": "00e0e0596bc62c1184cc36741f64a12564d66b874a6abdf15a1fde552ba6fae8",
+          "size": 9523
+        },
+        {
+          "path": "smartchem/capability/quantity.py",
+          "sha256": "60f403c0bbd7dc5e5761fdfbb2b1588c9ba65ff0a134ee37d19e98759daca2a5",
+          "size": 7803
+        },
+        {
+          "path": "smartchem/capability/requirements.py",
+          "sha256": "4e0b5e6a777c527df9ebf39abc28c73a592a32ab773f27872c449a4f6c1bd8ed",
+          "size": 65844
+        },
+        {
+          "path": "smartchem/capability/waste.py",
+          "sha256": "0b394e7fd0352ec70b0d92ae356c15ad5724f6d1c8344f7aa59ad450d837def0",
+          "size": 42645
+        },
+        {
+          "path": "smartchem/category.py",
+          "sha256": "190ebbe302ea160b52ae2c5110aa1a83cff308c91632c9ed5cc968304cca0b91",
+          "size": 82349
+        },
+        {
+          "path": "smartchem/cell.py",
+          "sha256": "7df407c63bc4ff9d8b3553686979e20bba11e3ffe831d793f47cc3fb3747e1f3",
+          "size": 19436
+        },
+        {
+          "path": "smartchem/circuit.py",
+          "sha256": "b372129770e90f440401222c9624163dcb3769c06fc1e9af94be3291a3abd715",
+          "size": 15000
+        },
+        {
+          "path": "smartchem/circuit_model_ir.py",
+          "sha256": "7df0af72236a18e2de8c8e544d7ca15431ce15a94e87bf2501e92c73db146277",
+          "size": 12361
+        },
+        {
+          "path": "smartchem/circuit_selection.py",
+          "sha256": "5daaeb8f708e5c745b41e00ceba5dabf4be6e8330a218276fe2ef8db9cef24a0",
+          "size": 13134
+        },
+        {
+          "path": "smartchem/cli.py",
+          "sha256": "9840015ddd30ff844af32ed89c3ce199f6a4f311c0843dd7879de13e61658031",
+          "size": 53258
+        },
+        {
+          "path": "smartchem/compilation_ir.py",
+          "sha256": "27a22476bcb5c833f65d1b17827d1fae0ba2f54fde4531ac02607d4f61988384",
+          "size": 155195
+        },
+        {
+          "path": "smartchem/conditions.py",
+          "sha256": "fce1aabeb4a26df5f9a31845ae5cc635a07961bbc07299a30056f5e8a42171dc",
+          "size": 13645
+        },
+        {
+          "path": "smartchem/constraints.py",
+          "sha256": "ace4d33164e2d72854aefa8fefa694b680a594682251c4160a2a8b4779e603d3",
+          "size": 6690
+        },
+        {
+          "path": "smartchem/contracts.py",
+          "sha256": "f06cbe7b071db6b349dcbe8b087868439e150a8feeeca10c58ce37d24b92d04f",
+          "size": 10623
+        },
+        {
+          "path": "smartchem/data/__init__.py",
+          "sha256": "df52c63e0b4081ac66803f10da1afe29803f4e695a1406340c380933be454589",
+          "size": 813
+        },
+        {
+          "path": "smartchem/data/autoload.py",
+          "sha256": "ce2b43d6308296c3e33dddf9802e32bfb239653cf87bef73b8024ac2f5d45193",
+          "size": 18502
+        },
+        {
+          "path": "smartchem/data/basis_tight_d.py",
+          "sha256": "9428384c1431af1740360dcd967771f4a1b2448f079ad297416b2694269aa64d",
+          "size": 104590
+        },
+        {
+          "path": "smartchem/data/decompiler_thermo.py",
+          "sha256": "84c71435584317e77988ee418de67ddc54e16e198098921621fc4c53e4b6a04b",
+          "size": 9748
+        },
+        {
+          "path": "smartchem/data/derived_evidence.py",
+          "sha256": "f788d88a939478214fa45a5086cd2815005e001c1ae7172b2f3cd19064318d19",
+          "size": 34526
+        },
+        {
+          "path": "smartchem/data/eyring.py",
+          "sha256": "2d021cb59357b31b405541a239692f518c8d6857a4cd77d4f0937101d7bb1f28",
+          "size": 15760
+        },
+        {
+          "path": "smartchem/data/fetch_open_data.py",
+          "sha256": "2385cb8b5ed361abb9a96d2d076eb59530ca824fe76422a2cb92ddc1a6657435",
+          "size": 7160
+        },
+        {
+          "path": "smartchem/data/hazards.py",
+          "sha256": "b2bc9d9faf94a735e7ad08f85434e393b5a9df42c41c31552ca6be981d52d0a9",
+          "size": 36513
+        },
+        {
+          "path": "smartchem/data/kinetics.py",
+          "sha256": "71d0f2d0e1a228cb7779df91f5a6cdf0594c7fac661cafb08d5ffd134b9b3de1",
+          "size": 15564
+        },
+        {
+          "path": "smartchem/data/material_library.py",
+          "sha256": "c63d581c0476c5bfc28baac3d91010eba6b9dc7ee6f48fa98a1ab395006682a1",
+          "size": 30932
+        },
+        {
+          "path": "smartchem/data/periodic_table.py",
+          "sha256": "ccf840128df12a89f1a73f158df221a946009e41a2dfc85a0de1d58da2f43721",
+          "size": 8323
+        },
+        {
+          "path": "smartchem/data/phase_change.py",
+          "sha256": "2cd222d883f66bde5c577fd6e1ff3d6c6a58d198059f7a73920a261824c8e8fa",
+          "size": 10520
+        },
+        {
+          "path": "smartchem/data/provider_snapshot.py",
+          "sha256": "183c27ef7c707a3c8b6af6fd34267f477d3afa89607f4f239b8961c8e71a2362",
+          "size": 3907
+        },
+        {
+          "path": "smartchem/data/providers/__init__.py",
+          "sha256": "01b6a5113c1bfe521feeecd8f51ce759834bb72fd3d69d3e9c7c47b59f1e582d",
+          "size": 2809
+        },
+        {
+          "path": "smartchem/data/providers/base.py",
+          "sha256": "b9072791b2f8fdbcb6592dc0cfb77548ed9e76afc3c7a12c447098b49488eca0",
+          "size": 3065
+        },
+        {
+          "path": "smartchem/data/providers/bradley.py",
+          "sha256": "b508c098bb4b2125742ee376611ffa16e061125e1f1a0ef263a6c9e705d002b6",
+          "size": 4203
+        },
+        {
+          "path": "smartchem/data/providers/nist_thermo.py",
+          "sha256": "bdfaa171a56ffcdc0528a7388a1c095f5db2e5808caf4fc209c224f57c775528",
+          "size": 10459
+        },
+        {
+          "path": "smartchem/data/providers/pubchem.py",
+          "sha256": "8bfa58567da09605bd9d9aaea1a10b434325bd376d7fe572e58c9888104c1c61",
+          "size": 6636
+        },
+        {
+          "path": "smartchem/data/providers/tempparse.py",
+          "sha256": "1ae3921251dc4cc54559e2747821f825e53f90ceb93482aa127ae8a63725b285",
+          "size": 3873
+        },
+        {
+          "path": "smartchem/data/providers/wikidata.py",
+          "sha256": "bf3300d557634fab89f0df67afc5f08b1a524c47e1661f8d84fd994fdd3e360e",
+          "size": 5754
+        },
+        {
+          "path": "smartchem/data/reagents.py",
+          "sha256": "e3cc5459f528db5917ec7454f3e36a6ff4dc626bee290e9a90a4fa09c282cd3c",
+          "size": 12789
+        },
+        {
+          "path": "smartchem/data/reference.py",
+          "sha256": "20c2915bc594a183f3a79e4fd375af544b421696cb22b76f860011937b3acc85",
+          "size": 26973
+        },
+        {
+          "path": "smartchem/data/stability.py",
+          "sha256": "f25f790cd5ed23a9499e4f0571521e4c6e0cbd1e5edb2433f3878270dee76040",
+          "size": 14275
+        },
+        {
+          "path": "smartchem/data/thermo.py",
+          "sha256": "82522a49c54109a94b50830d71c7bde626e9def485af95ec2096d49887a63daf",
+          "size": 17561
+        },
+        {
+          "path": "smartchem/data/thermo_extended.py",
+          "sha256": "0d4a7431ce04178963d505a8c73acc6f188678c1860c08720fe3016e56409281",
+          "size": 12578
+        },
+        {
+          "path": "smartchem/data/thermo_groups.py",
+          "sha256": "08de7f0175888004adba55d3560895c470f5756770d06dbe02d2b2186c643ed1",
+          "size": 57160
+        },
+        {
+          "path": "smartchem/decompiler.py",
+          "sha256": "51944b86c34736830805adf5bedf9a650836f847f35a41adaad845a3a3b71653",
+          "size": 50882
+        },
+        {
+          "path": "smartchem/decompiler_boundary.py",
+          "sha256": "321c09e71bdf2656837671407df165847c71c3a11b8e079117c5ded91ca34288",
+          "size": 13963
+        },
+        {
+          "path": "smartchem/decompiler_conditions.py",
+          "sha256": "3614ee1c296fb51256dec7ad792ca6ae86589a3857a163198726634fff4f4083",
+          "size": 75712
+        },
+        {
+          "path": "smartchem/decompiler_mediated.py",
+          "sha256": "790650052e1990fb611d8ee6f0d592e1244cba439a72b861a32be5fb445d2711",
+          "size": 18957
+        },
+        {
+          "path": "smartchem/decompiler_review.py",
+          "sha256": "566a888e966962ca3059cb476dfce25f627aa3b539537684ae2225b2f50c402b",
+          "size": 29944
+        },
+        {
+          "path": "smartchem/depiction.py",
+          "sha256": "058dc4c9cfb5429a68be2617850001d08d9fd04d03662167bb9df4ac22aadc91",
+          "size": 5718
+        },
+        {
+          "path": "smartchem/diagnosis.py",
+          "sha256": "86da65bffc32fcc0d2d418a2790f969a33b5f6d40cff4cef41367687ab5a66ec",
+          "size": 12728
+        },
+        {
+          "path": "smartchem/diels_alder.py",
+          "sha256": "ccd599de9431086a2d59ead943889470e5726fc4982c964efd67b4dc895a7818",
+          "size": 71173
+        },
+        {
+          "path": "smartchem/domain.py",
+          "sha256": "2096bf8dfd815a1bbe897b41632f3a3554456097ace15b47fe51513ea9460981",
+          "size": 22912
+        },
+        {
+          "path": "smartchem/electrochemistry.py",
+          "sha256": "e21975c941c43e9bcbf65b49f114422cfbbfccc5882765e13c84f7963df746a6",
+          "size": 20956
+        },
+        {
+          "path": "smartchem/evidence/README.md",
+          "sha256": "d0c2eece3042437e0e00aa8d5f286bd67752b194912a1925c527e6ea1a8b9051",
+          "size": 10563
+        },
+        {
+          "path": "smartchem/evidence/__init__.py",
+          "sha256": "d35fcee29c9e8eb2ea35a980a2bc9fd5173459a07a0d0d2c7c29735d2ea9323c",
+          "size": 2599
+        },
+        {
+          "path": "smartchem/evidence/__main__.py",
+          "sha256": "56d37401282280b5e0da83c2d88c93cc5556bebd42f6d6b7015a8bcf58d700e4",
+          "size": 183
+        },
+        {
+          "path": "smartchem/evidence/auditor.py",
+          "sha256": "c0394f10bdd296018bf1ebae98b5ec03e542f10d32132ec64092703c430d17eb",
+          "size": 2364
+        },
+        {
+          "path": "smartchem/evidence/certificate.py",
+          "sha256": "c974f043e096b05fdeacf794bda3300ee2b6f0481fe79c6e608e5d856e0299a9",
+          "size": 5988
+        },
+        {
+          "path": "smartchem/evidence/cli.py",
+          "sha256": "c12bf9b602267ea7ef4558dfc10cb0aa41cb109c076e9575b263539b191ed8b1",
+          "size": 4640
+        },
+        {
+          "path": "smartchem/evidence/example.py",
+          "sha256": "f53ab815bb4897f8559a8ee6602243b49d788e39d98e2bd6032520bc51daf7cc",
+          "size": 4417
+        },
+        {
+          "path": "smartchem/evidence/manifest.schema.json",
+          "sha256": "09bbdb53c5a926af6ba57519a7b651ea6dd4586eba424fb898ef7a638b1e858e",
+          "size": 7200
+        },
+        {
+          "path": "smartchem/evidence/manifest_io.py",
+          "sha256": "c39aa1e8cf3ee276b28c888e154e318063816e67533663487ca8e513d9a2e672",
+          "size": 11157
+        },
+        {
+          "path": "smartchem/evidence/records.py",
+          "sha256": "60a246dcb00f94a16ac2d96e7cda808e45172c53b3e31745b1db76538af4f75e",
+          "size": 14119
+        },
+        {
+          "path": "smartchem/evidence/rules.py",
+          "sha256": "273ae3a6c61669e59bc221ba276052cfa1ef2bd380c9377e37657a51e8cbb2b8",
+          "size": 12221
+        },
+        {
+          "path": "smartchem/evidence_key.py",
+          "sha256": "befcb3ae83619f65965fd16a0926e87078b53527fce7e457998dc100da777298",
+          "size": 13400
+        },
+        {
+          "path": "smartchem/experiment/__init__.py",
+          "sha256": "248c3896a34153f1f97adef0e335585639db0ae69d23f72c3d861b4e9b5f5164",
+          "size": 8662
+        },
+        {
+          "path": "smartchem/experiment/__main__.py",
+          "sha256": "cdcd0ebfb44c43a82f917a04058a63950b28162224ab9cfa09f95341b7519759",
+          "size": 183
+        },
+        {
+          "path": "smartchem/experiment/accounting.py",
+          "sha256": "1ea3e650107c4e0e327d86af6c7c700b2b5b7efc49d949caa67e08912d66c817",
+          "size": 9431
+        },
+        {
+          "path": "smartchem/experiment/activator_ledger.py",
+          "sha256": "42a950a1e3c01d949d5ec3f0b7c13f08242e958fc3bb1af756ac113e48b1278a",
+          "size": 42341
+        },
+        {
+          "path": "smartchem/experiment/affordability.py",
+          "sha256": "b5e0511b18acc91f112730c7932a6fd0d06c573fa10fd18a92ce3cd89ab29279",
+          "size": 34050
+        },
+        {
+          "path": "smartchem/experiment/assembly.py",
+          "sha256": "11090b1009a5c9a9f0ab96a8f21de5f4272a948b54b8b0c9ee0186541a45f2a0",
+          "size": 8159
+        },
+        {
+          "path": "smartchem/experiment/bond_enthalpy.py",
+          "sha256": "c3e4584e6546181b6f7059a78241b8840e2f297703883aa9951fe4055ba72b37",
+          "size": 13951
+        },
+        {
+          "path": "smartchem/experiment/bucket.py",
+          "sha256": "17c26bb82ffe2fef7055e641b4880c47dfcf79fa962951d36b1b82d83240d5f6",
+          "size": 5522
+        },
+        {
+          "path": "smartchem/experiment/catalyst_availability.py",
+          "sha256": "f0adafc8d823697b537154433321dc60c53c63cdb0892b39645248571eb34e5c",
+          "size": 19269
+        },
+        {
+          "path": "smartchem/experiment/ceiling.py",
+          "sha256": "71be2ecb9e6ae8afaf0a5e219fbf3fb592a013ea83b8255aabe0b573843eeb79",
+          "size": 13111
+        },
+        {
+          "path": "smartchem/experiment/classify.py",
+          "sha256": "aa893c280ff66b4c8b9a1da716d3126b52ad82598dd475fccce228d3f7eb66bb",
+          "size": 28298
+        },
+        {
+          "path": "smartchem/experiment/cli.py",
+          "sha256": "fe03f952963489327150f84d043248ac480ae4043841106d273f689ab64ff830",
+          "size": 24834
+        },
+        {
+          "path": "smartchem/experiment/collider_kinetics.py",
+          "sha256": "a041a7e25450863efbf68eb28bc96e5e208518fbc400e6f9f3323349936c4470",
+          "size": 24742
+        },
+        {
+          "path": "smartchem/experiment/commodity_pricing.py",
+          "sha256": "6f1432cb28906bd8caf3bd41ae3ba588725edbc0a7b24adde47c24c5df508be4",
+          "size": 9764
+        },
+        {
+          "path": "smartchem/experiment/compile.py",
+          "sha256": "159bffa5745415c4ff2f3c091bfda5f1ab71b496e023cd11ebd0b91c27786d00",
+          "size": 27058
+        },
+        {
+          "path": "smartchem/experiment/composability.py",
+          "sha256": "7e0b46cb70a5e3bb16bcd008fe86cd2f49ff48662067314f692e18a6c2020c34",
+          "size": 36936
+        },
+        {
+          "path": "smartchem/experiment/dag.py",
+          "sha256": "23dc384c9a34b277d5c4b634de367f2c5c2b7c54eeff7fc06e11d6fba4d6e714",
+          "size": 61290
+        },
+        {
+          "path": "smartchem/experiment/drafter.py",
+          "sha256": "b859784c39597337e3134059727bc3504b79ada3beca82f8a2b57ade0f7bedc9",
+          "size": 62405
+        },
+        {
+          "path": "smartchem/experiment/equilibrium.py",
+          "sha256": "1626525bfbe76b22af2c6708e9d8b700f4c2be48488ea3e006aad36523f39cfa",
+          "size": 23391
+        },
+        {
+          "path": "smartchem/experiment/equipment.py",
+          "sha256": "7fe0b9237bbdf0cb60175b01eba1d2aa947f4fe4831fe21b6745cae9ce8f050d",
+          "size": 11751
+        },
+        {
+          "path": "smartchem/experiment/event_search.py",
+          "sha256": "e4f6c90dcda2303c2c55a873d9cd5e604a59bdf6db87dc639a979c2164f43f7c",
+          "size": 39738
+        },
+        {
+          "path": "smartchem/experiment/exact_lp.py",
+          "sha256": "903c87c939ddef3033a01f9087ef0f06e008c639af4dccdcf8d1c1d94f253d17",
+          "size": 5711
+        },
+        {
+          "path": "smartchem/experiment/eyring.py",
+          "sha256": "fb56099447b12d1f150c037ca6538292aa811d4a75a90e9f7fa31bcab4a57961",
+          "size": 12528
+        },
+        {
+          "path": "smartchem/experiment/feasibility.py",
+          "sha256": "d9933a82a6bce8655cbfb351476c9870408138df2e660c2d91e99c185ad67d08",
+          "size": 56899
+        },
+        {
+          "path": "smartchem/experiment/formation.py",
+          "sha256": "80b8e8332af2a85f6b4a0059deb3a146f66a3e741f104b1cd3fe2f82aa68db47",
+          "size": 6128
+        },
+        {
+          "path": "smartchem/experiment/functorial_physics.py",
+          "sha256": "73e6575df2d9dde80cd5c4f71f543a766fa884e9542a4107b107a00079620a2a",
+          "size": 9783
+        },
+        {
+          "path": "smartchem/experiment/handling.py",
+          "sha256": "c4be6276c451f9d65e5e947afb509846dfe4f631d1ef6a94cf309829f2d3829c",
+          "size": 26094
+        },
+        {
+          "path": "smartchem/experiment/kinetics.py",
+          "sha256": "df8490c7b799d8c2e0ca43723c2ab5076cfead454204509b5b325fdb7c87b472",
+          "size": 20015
+        },
+        {
+          "path": "smartchem/experiment/meta_compile.py",
+          "sha256": "26c16bcc86e73a144c4be2391c5981e4ec399e79ce8e329a60e93dbdaf7f7f2d",
+          "size": 7733
+        },
+        {
+          "path": "smartchem/experiment/order.py",
+          "sha256": "7e51312e13fb02ea8651817e8267ca6ab894920eef224cd31b639648964387f8",
+          "size": 8794
+        },
+        {
+          "path": "smartchem/experiment/phase.py",
+          "sha256": "f903ca4fb58cb1f6688ff50eae71f38a9bb17f321af46f7a2c2cadfc9ee95e58",
+          "size": 3190
+        },
+        {
+          "path": "smartchem/experiment/reaction_type_oracle.py",
+          "sha256": "85173f82dfe46bedfa23b518fc36400aaa9c632ea68bbed8b940184b37da5e3d",
+          "size": 144871
+        },
+        {
+          "path": "smartchem/experiment/readiness.py",
+          "sha256": "20773f4800a5ced29c16bb0fb8783e4ea3754221abb8b7271fb542afe3c904dd",
+          "size": 22386
+        },
+        {
+          "path": "smartchem/experiment/routes.py",
+          "sha256": "4d3918c8c090af5dee6a371f97c7dabc55e0e12fd6df7c10ccd48b89277cb911",
+          "size": 47468
+        },
+        {
+          "path": "smartchem/experiment/selectivity.py",
+          "sha256": "d00d18b0b43092d69abfd551b1638fa80ab132003f90ef11b3f7d957002a0e01",
+          "size": 25347
+        },
+        {
+          "path": "smartchem/experiment/sourcing.py",
+          "sha256": "75f17a4ba7aabbb0b764698511443f518865334bbec4dd9956fe5c2c686b165b",
+          "size": 10565
+        },
+        {
+          "path": "smartchem/experiment/stability_horizon.py",
+          "sha256": "e380f2e84f02c637a8f6410b00e1498db84df929abbd653446ea6f6f88cc99fd",
+          "size": 13440
+        },
+        {
+          "path": "smartchem/experiment/step.py",
+          "sha256": "cdcf6327018b6c0c0325532eb082235bc13bc5789dccbf5666021ed4b398e416",
+          "size": 21191
+        },
+        {
+          "path": "smartchem/experiment/stock.py",
+          "sha256": "92b1c3428e4aded61dc779cc6853aeac1b68cbc60da58bbeb40969f896e078e5",
+          "size": 50592
+        },
+        {
+          "path": "smartchem/experiment/units.py",
+          "sha256": "515af2ce95d33640fe8f2d9eefc30c02176713b40a97c63b553b390700e759d8",
+          "size": 9818
+        },
+        {
+          "path": "smartchem/formula_expr.py",
+          "sha256": "93352af1dd5be965d67f1ba0d917149fd95967b24907fa2e1e3f8460bcd48dff",
+          "size": 37568
+        },
+        {
+          "path": "smartchem/geometry.py",
+          "sha256": "8d800ac93b0a08091a831aa357d8473171e606505ae80abd842cc875643b16d0",
+          "size": 34435
+        },
+        {
+          "path": "smartchem/graph_cli.py",
+          "sha256": "a53e40d31de7cf25ebe566dc879d592fc09d5be1ba366cfb0ced82b1c4bab57a",
+          "size": 9169
+        },
+        {
+          "path": "smartchem/graph_projection.py",
+          "sha256": "80ad3d1de3892242d622f2c017592ff09a91c87f75625385b68846349da753a6",
+          "size": 63643
+        },
+        {
+          "path": "smartchem/human_isotope.py",
+          "sha256": "9df27639e7754dafb24685a66b65dd07b3747f21fde6e43c592a3f33fc8499d2",
+          "size": 42844
+        },
+        {
+          "path": "smartchem/human_isotope_domain.py",
+          "sha256": "e30b250e6dc7ef266aabc2e57fecfb1ca20cabef9a9cb0c920e95b941711b834",
+          "size": 30521
+        },
+        {
+          "path": "smartchem/human_survival.py",
+          "sha256": "1a463293953e715cf3bed762ae770f3ada35986e5a3ce15d7b5ee83e741e7d9e",
+          "size": 35536
+        },
+        {
+          "path": "smartchem/human_survival_domain.py",
+          "sha256": "9f88c7e4dce67f1faa62a14f0785727a21f759cf660760dcf362f154edc87288",
+          "size": 36452
+        },
+        {
+          "path": "smartchem/identity.py",
+          "sha256": "b5be192ca255bdfeb4290d7fa0d51868a41a58e7ba34cfafd8e0207589cf7a20",
+          "size": 29944
+        },
+        {
+          "path": "smartchem/identity_parse.py",
+          "sha256": "537e84fd5eea9f25906c19c0644d106619e721194b8b3167d435b07376f5a465",
+          "size": 43919
+        },
+        {
+          "path": "smartchem/imine_condensation.py",
+          "sha256": "e950e0788eee065bca913317c3022cf76a38387e2a60e446a4e7de7acc50561d",
+          "size": 20588
+        },
+        {
+          "path": "smartchem/intramolecular_condensation.py",
+          "sha256": "47232230123d74275cb40838f1d4ffe30416bb16f438c26bd1fe06e8db2db9d7",
+          "size": 26338
+        },
+        {
+          "path": "smartchem/ising_lattice_gas.py",
+          "sha256": "5c66cc1e7749a4333522ac814d7e4d10acbda8ba0175325e8c314cfc16d45e81",
+          "size": 34909
+        },
+        {
+          "path": "smartchem/ising_lattice_gas_domain.py",
+          "sha256": "d05bf03b6a0e3803855365c06b126337b42fc538dcf109e8f631b7a113dc3b49",
+          "size": 26203
+        },
+        {
+          "path": "smartchem/lactonization_witness.py",
+          "sha256": "8b60d5d66a71ecdd141a32a7bd7c9e5f438c8fea61752c494af67f2966239a01",
+          "size": 20250
+        },
+        {
+          "path": "smartchem/lateral_rewrite.py",
+          "sha256": "d3d37dc416821e2bb7798a745e4e844f79e864769498ab96d3d07b0a80f0669b",
+          "size": 23627
+        },
+        {
+          "path": "smartchem/lateral_search.py",
+          "sha256": "71ebf2d2fc4e048c55327dc9c09cbd690f2183f19f1677ba54b76727b211e481",
+          "size": 11687
+        },
+        {
+          "path": "smartchem/ledger.py",
+          "sha256": "e9a4d22a57316135d48e0b279268766018bf1ec905487834a3cfc67cd6c545e5",
+          "size": 47980
+        },
+        {
+          "path": "smartchem/legacy.py",
+          "sha256": "bcb498fe177cfcddf6331809f83e4fb9174a986ce12b156dc5d7c783aaf18d01",
+          "size": 14634
+        },
+        {
+          "path": "smartchem/legacy_v08.py",
+          "sha256": "7d2f0556f76b08192d5acb534f0cbe13b2a072a5c9ead638d0495c15966020c1",
+          "size": 10615
+        },
+        {
+          "path": "smartchem/material_spec.py",
+          "sha256": "7e64239f77a93befde1da96238887d5495a21278617b101b2316e706e2e26cce",
+          "size": 21476
+        },
+        {
+          "path": "smartchem/observation/__init__.py",
+          "sha256": "c8691b058a972f84026ed55b2789831b885f11c52f3918d8b033cff5156e74a4",
+          "size": 3065
+        },
+        {
+          "path": "smartchem/observation/observability.py",
+          "sha256": "c9476d846a9b35d4e0e599ec2d5b61dfd4ee934795589b6d7f5cb541d91e56a2",
+          "size": 23833
+        },
+        {
+          "path": "smartchem/observation/process_observation.py",
+          "sha256": "7f9cdaf7bf913a2c2c7b246dfe3c03bb1ce821a9a1dba44978b1a1fdb7a915b7",
+          "size": 38250
+        },
+        {
+          "path": "smartchem/open_chem_diagram.py",
+          "sha256": "a1b2d8adf074a3a696a907aa7d3d2f570d173a4d27576c5843d3c9cbd5ffffd7",
+          "size": 33063
+        },
+        {
+          "path": "smartchem/open_circuit_pipeline.py",
+          "sha256": "b225e76947912fd26103977dc910f4f533706482d472be664a563b372c377c76",
+          "size": 17483
+        },
+        {
+          "path": "smartchem/open_core.py",
+          "sha256": "a0b73402c8baef1ea08e27346f497346d69d3de15cdad8321be45d395f25f6e8",
+          "size": 29207
+        },
+        {
+          "path": "smartchem/open_diagram.py",
+          "sha256": "8f964ec17e62353f80464662d17ff6f25cef42661d3b6b64b86cf5149dfe68d6",
+          "size": 25866
+        },
+        {
+          "path": "smartchem/open_resistor_diagram.py",
+          "sha256": "fcb70d77cc414eb0a62f963ee85d80bede42901376bcc2d6f9de2bfc9ec9d009",
+          "size": 10765
+        },
+        {
+          "path": "smartchem/oracle/__init__.py",
+          "sha256": "afab4635e441c9829bd4a326619eb74ed48ec1b9b841f69b50906f05ef425797",
+          "size": 3089
+        },
+        {
+          "path": "smartchem/oracle/base.py",
+          "sha256": "e071ade4cd223e307f75cccef5777e9cc849307c99aeb211bc0f3b62ba4d70ec",
+          "size": 24942
+        },
+        {
+          "path": "smartchem/oracle/caching.py",
+          "sha256": "2d6b8bb02aa1fbe667aed1a28441c5bfdf331e43071f0696f2bbf9fd38ffc715",
+          "size": 6334
+        },
+        {
+          "path": "smartchem/oracle/heuristic.py",
+          "sha256": "e65173af599e237bb4e79b6fa68e1c577982d84fb060e1407c7797cd441f8e4f",
+          "size": 9381
+        },
+        {
+          "path": "smartchem/oracle/persistent.py",
+          "sha256": "833cd9708f17e8643e8811a6b99a940f2bef18d93380b27ac1d30d10063001e1",
+          "size": 25976
+        },
+        {
+          "path": "smartchem/oracle/photon.py",
+          "sha256": "41303835b77b3d82f2eece825ed3450d353c8af220d05cd377900b1b0bd860cd",
+          "size": 9195
+        },
+        {
+          "path": "smartchem/oracle/pyscf_oracle.py",
+          "sha256": "2bec47a4b5c20fce6a4f9b4e6f84e5c8a959ea171a707ba90ab55c1875069b8b",
+          "size": 72997
+        },
+        {
+          "path": "smartchem/pathway.py",
+          "sha256": "425b8f4b0d5bd371239275114c73e25da4e5869389cddc2475a72eb538104191",
+          "size": 19131
+        },
+        {
+          "path": "smartchem/pericyclic_selection.py",
+          "sha256": "87fa7c67f198faafcefb00f4433af3270a4e77a51fd309f6f9afbb001e63e09c",
+          "size": 8006
+        },
+        {
+          "path": "smartchem/plan.py",
+          "sha256": "b5a82b9f7094a4f29c7c735e07e41c6bfdb0851ff089abcbeadc7a048c2fd362",
+          "size": 21401
+        },
+        {
+          "path": "smartchem/procedure_evidence.py",
+          "sha256": "741bb557f8e034a74e9a85d5c2bdd04d72c18296d0a2767341768433031644e4",
+          "size": 28257
+        },
+        {
+          "path": "smartchem/process_constraints.py",
+          "sha256": "ff51eb65a9e34f4eaa2031e56709de8aafa1770fb9a96cc661b9b002d6a10289",
+          "size": 32393
+        },
+        {
+          "path": "smartchem/program.py",
+          "sha256": "926a89c78f7a6874f0070d0844c3d98feeda0d39b50b1c5684ded6b1bed353e3",
+          "size": 124015
+        },
+        {
+          "path": "smartchem/provenance.py",
+          "sha256": "660708bce72fb4b3ce3708fccce1469e37ba389dbffec9a948bc1d36f1f89a60",
+          "size": 2245
+        },
+        {
+          "path": "smartchem/radius1_environment.py",
+          "sha256": "46e78d5d010b0ea68d59c3a1fb962ddd49eb428bfee6dd913e9fcdcfead3f0ac",
+          "size": 5550
+        },
+        {
+          "path": "smartchem/reaction_center.py",
+          "sha256": "fed27c76f157f47111bc4accbc90c7a67b39a7163f4297912aa362384ca7b1f5",
+          "size": 10148
+        },
+        {
+          "path": "smartchem/redox_displacement.py",
+          "sha256": "a4cb8b1020ff447f19250f32e2a57692ad494b79685dead6682a9f19bf0c4e47",
+          "size": 23576
+        },
+        {
+          "path": "smartchem/resistive_dc.py",
+          "sha256": "e1d742d2a511ed367eefe61e7014450e013e06edcc2207b8ad109007cc8ca49b",
+          "size": 32887
+        },
+        {
+          "path": "smartchem/resistive_dc_schema.py",
+          "sha256": "1352e2a1b34ae873c5657e63543cc476351e0a452489ff40747492371ca00503",
+          "size": 25777
+        },
+        {
+          "path": "smartchem/resistive_dc_verifier.py",
+          "sha256": "b5fd6ed185c532796e6ba388584be6e306ce9d8bb07b740c6c340dd058345bd1",
+          "size": 40122
+        },
+        {
+          "path": "smartchem/rigidity.py",
+          "sha256": "5abcbb6b3037c96e985ff5825e2cea96e95ee2858d4754c108395ee3b2a2316d",
+          "size": 38732
+        },
+        {
+          "path": "smartchem/rlc_ac.py",
+          "sha256": "8e7483526b94a25f7e1a0520bcb6e33628c02e377270108fe01cfc0999bec1e3",
+          "size": 41719
+        },
+        {
+          "path": "smartchem/rlc_ac_circuit.py",
+          "sha256": "9a1fbc010150eec178a9c75b03e7f42104355924e98dfa06d12b54a6f7abb29e",
+          "size": 17982
+        },
+        {
+          "path": "smartchem/rlc_ac_schema.py",
+          "sha256": "23b1efb6b39aed116c1cc871ca7ca8864fe0d97b61ebeb121a3a8c0000e2081e",
+          "size": 25049
+        },
+        {
+          "path": "smartchem/rlc_ac_verifier.py",
+          "sha256": "c75a9ab0fda11d2eca8473ea8cdc40ee9d3583ec1d12226111b2e761117f2af7",
+          "size": 45472
+        },
+        {
+          "path": "smartchem/rule_calculus.py",
+          "sha256": "d7c50c1abf2f84b7621c2939a37b1d1e331aadfdd2a2b8a232dd21fc3fc2a4a8",
+          "size": 13738
+        },
+        {
+          "path": "smartchem/rule_calculus_bridge.py",
+          "sha256": "30e69833f3563ebfe5dcfb4bc9ee689631acb173179b260694674521954a0505",
+          "size": 9695
+        },
+        {
+          "path": "smartchem/rule_semantics.py",
+          "sha256": "aecf510fd047720cbb4885b8ac0a4dabe0e1918bd796f7c8fbf37b60d554cd5f",
+          "size": 9626
+        },
+        {
+          "path": "smartchem/runtime_registry.py",
+          "sha256": "b415b89ef3a91c7bddc724ad3c36709e1c541d773080a5aa946ded1d7f00e3fe",
+          "size": 20321
+        },
+        {
+          "path": "smartchem/search.py",
+          "sha256": "38872474027d06a434481790cac4fcb9849542a1afee940bbb9ccdcd02528ea9",
+          "size": 19476
+        },
+        {
+          "path": "smartchem/service.py",
+          "sha256": "559578aaae6b4c4fc45724e2a92b050ed2c3d59e8d1930d5ef891fb829c7e5f3",
+          "size": 468701
+        },
+        {
+          "path": "smartchem/smiles.py",
+          "sha256": "6f9521f6c91de65f32917ba01145b194bf4f85073fc4300c09985d6eb0d99cba",
+          "size": 158436
+        },
+        {
+          "path": "smartchem/stoichiometry.py",
+          "sha256": "382b5cca4cfdde94e5ab55368257b6d25ce68de70066a9c3645e689a3b341e96",
+          "size": 45772
+        },
+        {
+          "path": "smartchem/store.py",
+          "sha256": "7cd86e5c2a80f1e95de61ff083a8bb7c634c9ceba1bd363198c19ff7576be32e",
+          "size": 10638
+        },
+        {
+          "path": "smartchem/stream_disposition.py",
+          "sha256": "7a40ffc40a147e3450b550cf2d7340b9c4e43b08cd28b5dc488107ee7579b594",
+          "size": 22193
+        },
+        {
+          "path": "smartchem/structure.py",
+          "sha256": "8d044a61db08d606c920ebf771da30efaa0a1803475062cdef7d35b3fc17ee2f",
+          "size": 32695
+        },
+        {
+          "path": "smartchem/structure_descent.py",
+          "sha256": "e6b1d9339aaec9fee1d2ffe3940f01843cd954134ad7cb18d8a239eef33b82e7",
+          "size": 110692
+        },
+        {
+          "path": "smartchem/structure_ir.py",
+          "sha256": "972c3ac5162e6ed75a98e81af7cca8de6cb9d67f914e75e431e53c0af604dc3d",
+          "size": 22533
+        },
+        {
+          "path": "smartchem/thermo.py",
+          "sha256": "d129ab24b2bd1f61421a94871599b7595a195e0839ad30c98d4e2978e84a7427",
+          "size": 9405
+        },
+        {
+          "path": "smartchem/thermo_entropy.py",
+          "sha256": "362cc60a21a5356e2da4b6d4f06ca936be60af83c1109659b6976f47f1484344",
+          "size": 16235
+        },
+        {
+          "path": "smartchem/transform_provider.py",
+          "sha256": "44a33a088f6f1e14b7afd924f9eceddfdb9a3464cf158ab05b81e10bb41f93a4",
+          "size": 28144
+        },
+        {
+          "path": "smartchem/transform_registry.py",
+          "sha256": "60e6fb5537c49d8ae7962fc6ecdd75ff4dd7e37fcb4dabac5791b4eb8c767a71",
+          "size": 3310
+        },
+        {
+          "path": "smartchem/transport_integrity.py",
+          "sha256": "34fa92bfb90baf2b5f8e318d3eedb77911087835f1b511737dcf011ca19aeaa4",
+          "size": 10508
+        },
+        {
+          "path": "smartchem/transport_ledger.py",
+          "sha256": "7e6a0a81b96e731e261aa07ab2984f97194accc4041da134718eeebf9a3cd0ce",
+          "size": 24201
+        },
+        {
+          "path": "smartchem/verification.py",
+          "sha256": "2bb92c3ae3c5c26eed3c8913dc04745c815c361c2782b1ca3ec9ae9c7cc11da3",
+          "size": 80023
+        },
+        {
+          "path": "smartchem/water_wave.py",
+          "sha256": "01d72d58174c75835efb64989a275b9af593c410cfab38e5aa0963cb64f086d8",
+          "size": 38221
+        },
+        {
+          "path": "smartchem/water_wave_continuous.py",
+          "sha256": "f825463c590e32a490facacf743c8740275afd6f557d65566da1663becf4ca18",
+          "size": 36879
+        },
+        {
+          "path": "smartchem/water_wave_continuous_domain.py",
+          "sha256": "cf9b58b302b7c47f74885ef6bddd855ecb2e2a86eb90e2e83201af27b7d6344b",
+          "size": 28677
+        },
+        {
+          "path": "smartchem/water_wave_continuous_verifier.py",
+          "sha256": "442a2db94ce4a49ad8b5448ac123df26282eadfbd413fc6daf95b849ddc7251f",
+          "size": 25663
+        },
+        {
+          "path": "smartchem/water_wave_domain.py",
+          "sha256": "9cb4b4bc3adb4eb4af3a6ea3012a2d934fd1d2e6c2c19d73cc4c8c6ff472b9b8",
+          "size": 14897
+        },
+        {
+          "path": "smartchem/water_wave_validation.py",
+          "sha256": "511bea94cc441f3505f3a0e57bbd710f9da3cf3758c532ca00e5673fa97e3dc2",
+          "size": 29702
+        },
+        {
+          "path": "smartchem/water_wave_validation_domain.py",
+          "sha256": "d0dd0c57d49440d94b6b281e23bbe0e756d7ba981bbcf34cd3f90a0bebe714f9",
+          "size": 21957
+        }
+      ],
+      "sha256": "e733ae01c658ac0b3df5182cfa867d6976fa31e89de5e2af406f7ed41640f564",
+      "size": 1671250
+    },
+    "smartchem-1.6.1.tar.gz": {
+      "files": [
+        {
+          "path": "smartchem-1.6.1/COMPATIBILITY.md",
+          "sha256": "8284d44b451debe69baede2d8617720d3fa0f4f5fb9823f793ecf83320cff7d9",
+          "size": 25111
+        },
+        {
+          "path": "smartchem-1.6.1/LICENSE",
+          "sha256": "0ed3dacdb7ade774633a3c5e22f3b29f40146c49bb7d7a1bdb050cf7a8b7045a",
+          "size": 1067
+        },
+        {
+          "path": "smartchem-1.6.1/MANIFEST.in",
+          "sha256": "11dc1fbfeb0584f82e72781bb6f73582387cf628bc4e5fb47edddb1f187eee30",
+          "size": 434
+        },
+        {
+          "path": "smartchem-1.6.1/PKG-INFO",
+          "sha256": "c71bf1bba112e62149c7efc14a4f8692f239e6f8379f424224af3a79bfff05d5",
+          "size": 21367
+        },
+        {
+          "path": "smartchem-1.6.1/README.md",
+          "sha256": "1c45934e6eff670d43320de25d7176689c9e902f864d77ade62c987d542392ac",
+          "size": 20053
+        },
+        {
+          "path": "smartchem-1.6.1/pyproject.toml",
+          "sha256": "66a09ad82e9c1d3f2564964328ef35a0244c33a234beb372d9c0842382460488",
+          "size": 3211
+        },
+        {
+          "path": "smartchem-1.6.1/setup.cfg",
+          "sha256": "1c473cbaee8da5fc46e7f0158794af5cea4414c34a3cf3f180c2001f5e38bd3e",
+          "size": 38
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem.egg-info/PKG-INFO",
+          "sha256": "c71bf1bba112e62149c7efc14a4f8692f239e6f8379f424224af3a79bfff05d5",
+          "size": 21367
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem.egg-info/SOURCES.txt",
+          "sha256": "f0720af3c9cdb6cd067a01815b30b47198a920ffdc52c3f58ac46c1e72f82aa3",
+          "size": 6290
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem.egg-info/dependency_links.txt",
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "size": 1
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem.egg-info/entry_points.txt",
+          "sha256": "86afe62c311eab409c606569d963ff3dd93ecb3f1c425a84aeda75cc43af94ae",
+          "size": 103
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem.egg-info/requires.txt",
+          "sha256": "fdd5d0d6883a11887462a30934b62ae9a66ccce6bbcea7f41bbbe8df6c156116",
+          "size": 104
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem.egg-info/top_level.txt",
+          "sha256": "9b8cecabfb220194ff519b2fd69fb1b87e9a79ef5579a850dd023cdd62c627ae",
+          "size": 10
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/__init__.py",
+          "sha256": "e96b9794ac98ce14dacf3721647c5959922be5d3897603a6df05931da874152f",
+          "size": 41631
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/__main__.py",
+          "sha256": "8b31da0359233987639eaf15f11541cc697b661e8634d09c8805fb55a41bef79",
+          "size": 169
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/algebra_profiles.py",
+          "sha256": "aaf7d315b163da9d95a209d9ff06770f2c162f66b9dfaefc8cfd0894cc6c62d4",
+          "size": 10234
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/atoms.py",
+          "sha256": "31dc37f2a1c06165eb8382d5f9a69854f6fcb712b4a9de8ee2da462e7ba800d4",
+          "size": 9064
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/bench.py",
+          "sha256": "09a9ba03ba3eba119d9f84e74574a10847f46d1cfee5b17b04cc938d956c39db",
+          "size": 11393
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/bond_order_edit.py",
+          "sha256": "c82c41f08afbc04ab288c5bf83c15e8701bd013c45067e5fdd1e82e5b58f046f",
+          "size": 12302
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/capability/__init__.py",
+          "sha256": "e60edee548258e966b9e989d69cd7fd68d2c21269e6548201b14a1b8c3c60cb6",
+          "size": 2974
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/capability/assess.py",
+          "sha256": "1d33fd6424f95606da8858f70b26621b12cf71c9c7ab7f1d60c00717a906068f",
+          "size": 56320
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/capability/coverage.py",
+          "sha256": "d99539e8a9e87a8376800f0cdcf642eadc34a3e493b540a5ebb7745d671f197e",
+          "size": 25544
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/capability/declarations.py",
+          "sha256": "ff5cbc3ef040ddfbdfc3789dfe5ef54ca974e2e904a96cd6ee7e78de8d3b123e",
+          "size": 7774
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/capability/enums.py",
+          "sha256": "ece89f885119366040d776675547608c8ac4aa9ffacab4f879fb66c64ee45acc",
+          "size": 10064
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/capability/equipment_resolver.py",
+          "sha256": "a183cabde39d5a85f7abe882a23792081eddd18639b666b9b8524b88e2d554c1",
+          "size": 10325
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/capability/measurement_resolver.py",
+          "sha256": "c0a981a58ab91717e31eefef5950d6fffb42c39dd18c8622f371c0dd97175f95",
+          "size": 5585
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/capability/presets.py",
+          "sha256": "6b21dd3c0e9f2bb48ff330b7c9eafb46a633450296c9c27a390df4404afe233b",
+          "size": 18800
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/capability/profile.py",
+          "sha256": "00e0e0596bc62c1184cc36741f64a12564d66b874a6abdf15a1fde552ba6fae8",
+          "size": 9523
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/capability/quantity.py",
+          "sha256": "60f403c0bbd7dc5e5761fdfbb2b1588c9ba65ff0a134ee37d19e98759daca2a5",
+          "size": 7803
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/capability/requirements.py",
+          "sha256": "4e0b5e6a777c527df9ebf39abc28c73a592a32ab773f27872c449a4f6c1bd8ed",
+          "size": 65844
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/capability/waste.py",
+          "sha256": "0b394e7fd0352ec70b0d92ae356c15ad5724f6d1c8344f7aa59ad450d837def0",
+          "size": 42645
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/category.py",
+          "sha256": "190ebbe302ea160b52ae2c5110aa1a83cff308c91632c9ed5cc968304cca0b91",
+          "size": 82349
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/cell.py",
+          "sha256": "7df407c63bc4ff9d8b3553686979e20bba11e3ffe831d793f47cc3fb3747e1f3",
+          "size": 19436
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/circuit.py",
+          "sha256": "b372129770e90f440401222c9624163dcb3769c06fc1e9af94be3291a3abd715",
+          "size": 15000
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/circuit_model_ir.py",
+          "sha256": "7df0af72236a18e2de8c8e544d7ca15431ce15a94e87bf2501e92c73db146277",
+          "size": 12361
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/circuit_selection.py",
+          "sha256": "5daaeb8f708e5c745b41e00ceba5dabf4be6e8330a218276fe2ef8db9cef24a0",
+          "size": 13134
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/cli.py",
+          "sha256": "9840015ddd30ff844af32ed89c3ce199f6a4f311c0843dd7879de13e61658031",
+          "size": 53258
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/compilation_ir.py",
+          "sha256": "27a22476bcb5c833f65d1b17827d1fae0ba2f54fde4531ac02607d4f61988384",
+          "size": 155195
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/conditions.py",
+          "sha256": "fce1aabeb4a26df5f9a31845ae5cc635a07961bbc07299a30056f5e8a42171dc",
+          "size": 13645
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/constraints.py",
+          "sha256": "ace4d33164e2d72854aefa8fefa694b680a594682251c4160a2a8b4779e603d3",
+          "size": 6690
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/contracts.py",
+          "sha256": "f06cbe7b071db6b349dcbe8b087868439e150a8feeeca10c58ce37d24b92d04f",
+          "size": 10623
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/__init__.py",
+          "sha256": "df52c63e0b4081ac66803f10da1afe29803f4e695a1406340c380933be454589",
+          "size": 813
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/autoload.py",
+          "sha256": "ce2b43d6308296c3e33dddf9802e32bfb239653cf87bef73b8024ac2f5d45193",
+          "size": 18502
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/basis_tight_d.py",
+          "sha256": "9428384c1431af1740360dcd967771f4a1b2448f079ad297416b2694269aa64d",
+          "size": 104590
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/decompiler_thermo.py",
+          "sha256": "84c71435584317e77988ee418de67ddc54e16e198098921621fc4c53e4b6a04b",
+          "size": 9748
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/derived_evidence.py",
+          "sha256": "f788d88a939478214fa45a5086cd2815005e001c1ae7172b2f3cd19064318d19",
+          "size": 34526
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/eyring.py",
+          "sha256": "2d021cb59357b31b405541a239692f518c8d6857a4cd77d4f0937101d7bb1f28",
+          "size": 15760
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/fetch_open_data.py",
+          "sha256": "2385cb8b5ed361abb9a96d2d076eb59530ca824fe76422a2cb92ddc1a6657435",
+          "size": 7160
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/hazards.py",
+          "sha256": "b2bc9d9faf94a735e7ad08f85434e393b5a9df42c41c31552ca6be981d52d0a9",
+          "size": 36513
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/kinetics.py",
+          "sha256": "71d0f2d0e1a228cb7779df91f5a6cdf0594c7fac661cafb08d5ffd134b9b3de1",
+          "size": 15564
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/material_library.py",
+          "sha256": "c63d581c0476c5bfc28baac3d91010eba6b9dc7ee6f48fa98a1ab395006682a1",
+          "size": 30932
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/periodic_table.py",
+          "sha256": "ccf840128df12a89f1a73f158df221a946009e41a2dfc85a0de1d58da2f43721",
+          "size": 8323
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/phase_change.py",
+          "sha256": "2cd222d883f66bde5c577fd6e1ff3d6c6a58d198059f7a73920a261824c8e8fa",
+          "size": 10520
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/provider_snapshot.py",
+          "sha256": "183c27ef7c707a3c8b6af6fd34267f477d3afa89607f4f239b8961c8e71a2362",
+          "size": 3907
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/providers/__init__.py",
+          "sha256": "01b6a5113c1bfe521feeecd8f51ce759834bb72fd3d69d3e9c7c47b59f1e582d",
+          "size": 2809
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/providers/base.py",
+          "sha256": "b9072791b2f8fdbcb6592dc0cfb77548ed9e76afc3c7a12c447098b49488eca0",
+          "size": 3065
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/providers/bradley.py",
+          "sha256": "b508c098bb4b2125742ee376611ffa16e061125e1f1a0ef263a6c9e705d002b6",
+          "size": 4203
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/providers/nist_thermo.py",
+          "sha256": "bdfaa171a56ffcdc0528a7388a1c095f5db2e5808caf4fc209c224f57c775528",
+          "size": 10459
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/providers/pubchem.py",
+          "sha256": "8bfa58567da09605bd9d9aaea1a10b434325bd376d7fe572e58c9888104c1c61",
+          "size": 6636
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/providers/tempparse.py",
+          "sha256": "1ae3921251dc4cc54559e2747821f825e53f90ceb93482aa127ae8a63725b285",
+          "size": 3873
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/providers/wikidata.py",
+          "sha256": "bf3300d557634fab89f0df67afc5f08b1a524c47e1661f8d84fd994fdd3e360e",
+          "size": 5754
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/reagents.py",
+          "sha256": "e3cc5459f528db5917ec7454f3e36a6ff4dc626bee290e9a90a4fa09c282cd3c",
+          "size": 12789
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/reference.py",
+          "sha256": "20c2915bc594a183f3a79e4fd375af544b421696cb22b76f860011937b3acc85",
+          "size": 26973
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/stability.py",
+          "sha256": "f25f790cd5ed23a9499e4f0571521e4c6e0cbd1e5edb2433f3878270dee76040",
+          "size": 14275
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/thermo.py",
+          "sha256": "82522a49c54109a94b50830d71c7bde626e9def485af95ec2096d49887a63daf",
+          "size": 17561
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/thermo_extended.py",
+          "sha256": "0d4a7431ce04178963d505a8c73acc6f188678c1860c08720fe3016e56409281",
+          "size": 12578
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/data/thermo_groups.py",
+          "sha256": "08de7f0175888004adba55d3560895c470f5756770d06dbe02d2b2186c643ed1",
+          "size": 57160
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/decompiler.py",
+          "sha256": "51944b86c34736830805adf5bedf9a650836f847f35a41adaad845a3a3b71653",
+          "size": 50882
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/decompiler_boundary.py",
+          "sha256": "321c09e71bdf2656837671407df165847c71c3a11b8e079117c5ded91ca34288",
+          "size": 13963
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/decompiler_conditions.py",
+          "sha256": "3614ee1c296fb51256dec7ad792ca6ae86589a3857a163198726634fff4f4083",
+          "size": 75712
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/decompiler_mediated.py",
+          "sha256": "790650052e1990fb611d8ee6f0d592e1244cba439a72b861a32be5fb445d2711",
+          "size": 18957
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/decompiler_review.py",
+          "sha256": "566a888e966962ca3059cb476dfce25f627aa3b539537684ae2225b2f50c402b",
+          "size": 29944
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/depiction.py",
+          "sha256": "058dc4c9cfb5429a68be2617850001d08d9fd04d03662167bb9df4ac22aadc91",
+          "size": 5718
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/diagnosis.py",
+          "sha256": "86da65bffc32fcc0d2d418a2790f969a33b5f6d40cff4cef41367687ab5a66ec",
+          "size": 12728
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/diels_alder.py",
+          "sha256": "ccd599de9431086a2d59ead943889470e5726fc4982c964efd67b4dc895a7818",
+          "size": 71173
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/domain.py",
+          "sha256": "2096bf8dfd815a1bbe897b41632f3a3554456097ace15b47fe51513ea9460981",
+          "size": 22912
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/electrochemistry.py",
+          "sha256": "e21975c941c43e9bcbf65b49f114422cfbbfccc5882765e13c84f7963df746a6",
+          "size": 20956
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/evidence/README.md",
+          "sha256": "d0c2eece3042437e0e00aa8d5f286bd67752b194912a1925c527e6ea1a8b9051",
+          "size": 10563
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/evidence/__init__.py",
+          "sha256": "d35fcee29c9e8eb2ea35a980a2bc9fd5173459a07a0d0d2c7c29735d2ea9323c",
+          "size": 2599
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/evidence/__main__.py",
+          "sha256": "56d37401282280b5e0da83c2d88c93cc5556bebd42f6d6b7015a8bcf58d700e4",
+          "size": 183
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/evidence/auditor.py",
+          "sha256": "c0394f10bdd296018bf1ebae98b5ec03e542f10d32132ec64092703c430d17eb",
+          "size": 2364
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/evidence/certificate.py",
+          "sha256": "c974f043e096b05fdeacf794bda3300ee2b6f0481fe79c6e608e5d856e0299a9",
+          "size": 5988
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/evidence/cli.py",
+          "sha256": "c12bf9b602267ea7ef4558dfc10cb0aa41cb109c076e9575b263539b191ed8b1",
+          "size": 4640
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/evidence/example.py",
+          "sha256": "f53ab815bb4897f8559a8ee6602243b49d788e39d98e2bd6032520bc51daf7cc",
+          "size": 4417
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/evidence/manifest.schema.json",
+          "sha256": "09bbdb53c5a926af6ba57519a7b651ea6dd4586eba424fb898ef7a638b1e858e",
+          "size": 7200
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/evidence/manifest_io.py",
+          "sha256": "c39aa1e8cf3ee276b28c888e154e318063816e67533663487ca8e513d9a2e672",
+          "size": 11157
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/evidence/records.py",
+          "sha256": "60a246dcb00f94a16ac2d96e7cda808e45172c53b3e31745b1db76538af4f75e",
+          "size": 14119
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/evidence/rules.py",
+          "sha256": "273ae3a6c61669e59bc221ba276052cfa1ef2bd380c9377e37657a51e8cbb2b8",
+          "size": 12221
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/evidence_key.py",
+          "sha256": "befcb3ae83619f65965fd16a0926e87078b53527fce7e457998dc100da777298",
+          "size": 13400
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/__init__.py",
+          "sha256": "248c3896a34153f1f97adef0e335585639db0ae69d23f72c3d861b4e9b5f5164",
+          "size": 8662
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/__main__.py",
+          "sha256": "cdcd0ebfb44c43a82f917a04058a63950b28162224ab9cfa09f95341b7519759",
+          "size": 183
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/accounting.py",
+          "sha256": "1ea3e650107c4e0e327d86af6c7c700b2b5b7efc49d949caa67e08912d66c817",
+          "size": 9431
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/activator_ledger.py",
+          "sha256": "42a950a1e3c01d949d5ec3f0b7c13f08242e958fc3bb1af756ac113e48b1278a",
+          "size": 42341
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/affordability.py",
+          "sha256": "b5e0511b18acc91f112730c7932a6fd0d06c573fa10fd18a92ce3cd89ab29279",
+          "size": 34050
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/assembly.py",
+          "sha256": "11090b1009a5c9a9f0ab96a8f21de5f4272a948b54b8b0c9ee0186541a45f2a0",
+          "size": 8159
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/bond_enthalpy.py",
+          "sha256": "c3e4584e6546181b6f7059a78241b8840e2f297703883aa9951fe4055ba72b37",
+          "size": 13951
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/bucket.py",
+          "sha256": "17c26bb82ffe2fef7055e641b4880c47dfcf79fa962951d36b1b82d83240d5f6",
+          "size": 5522
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/catalyst_availability.py",
+          "sha256": "f0adafc8d823697b537154433321dc60c53c63cdb0892b39645248571eb34e5c",
+          "size": 19269
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/ceiling.py",
+          "sha256": "71be2ecb9e6ae8afaf0a5e219fbf3fb592a013ea83b8255aabe0b573843eeb79",
+          "size": 13111
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/classify.py",
+          "sha256": "aa893c280ff66b4c8b9a1da716d3126b52ad82598dd475fccce228d3f7eb66bb",
+          "size": 28298
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/cli.py",
+          "sha256": "fe03f952963489327150f84d043248ac480ae4043841106d273f689ab64ff830",
+          "size": 24834
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/collider_kinetics.py",
+          "sha256": "a041a7e25450863efbf68eb28bc96e5e208518fbc400e6f9f3323349936c4470",
+          "size": 24742
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/commodity_pricing.py",
+          "sha256": "6f1432cb28906bd8caf3bd41ae3ba588725edbc0a7b24adde47c24c5df508be4",
+          "size": 9764
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/compile.py",
+          "sha256": "159bffa5745415c4ff2f3c091bfda5f1ab71b496e023cd11ebd0b91c27786d00",
+          "size": 27058
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/composability.py",
+          "sha256": "7e0b46cb70a5e3bb16bcd008fe86cd2f49ff48662067314f692e18a6c2020c34",
+          "size": 36936
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/dag.py",
+          "sha256": "23dc384c9a34b277d5c4b634de367f2c5c2b7c54eeff7fc06e11d6fba4d6e714",
+          "size": 61290
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/drafter.py",
+          "sha256": "b859784c39597337e3134059727bc3504b79ada3beca82f8a2b57ade0f7bedc9",
+          "size": 62405
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/equilibrium.py",
+          "sha256": "1626525bfbe76b22af2c6708e9d8b700f4c2be48488ea3e006aad36523f39cfa",
+          "size": 23391
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/equipment.py",
+          "sha256": "7fe0b9237bbdf0cb60175b01eba1d2aa947f4fe4831fe21b6745cae9ce8f050d",
+          "size": 11751
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/event_search.py",
+          "sha256": "e4f6c90dcda2303c2c55a873d9cd5e604a59bdf6db87dc639a979c2164f43f7c",
+          "size": 39738
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/exact_lp.py",
+          "sha256": "903c87c939ddef3033a01f9087ef0f06e008c639af4dccdcf8d1c1d94f253d17",
+          "size": 5711
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/eyring.py",
+          "sha256": "fb56099447b12d1f150c037ca6538292aa811d4a75a90e9f7fa31bcab4a57961",
+          "size": 12528
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/feasibility.py",
+          "sha256": "d9933a82a6bce8655cbfb351476c9870408138df2e660c2d91e99c185ad67d08",
+          "size": 56899
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/formation.py",
+          "sha256": "80b8e8332af2a85f6b4a0059deb3a146f66a3e741f104b1cd3fe2f82aa68db47",
+          "size": 6128
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/functorial_physics.py",
+          "sha256": "73e6575df2d9dde80cd5c4f71f543a766fa884e9542a4107b107a00079620a2a",
+          "size": 9783
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/handling.py",
+          "sha256": "c4be6276c451f9d65e5e947afb509846dfe4f631d1ef6a94cf309829f2d3829c",
+          "size": 26094
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/kinetics.py",
+          "sha256": "df8490c7b799d8c2e0ca43723c2ab5076cfead454204509b5b325fdb7c87b472",
+          "size": 20015
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/meta_compile.py",
+          "sha256": "26c16bcc86e73a144c4be2391c5981e4ec399e79ce8e329a60e93dbdaf7f7f2d",
+          "size": 7733
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/order.py",
+          "sha256": "7e51312e13fb02ea8651817e8267ca6ab894920eef224cd31b639648964387f8",
+          "size": 8794
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/phase.py",
+          "sha256": "f903ca4fb58cb1f6688ff50eae71f38a9bb17f321af46f7a2c2cadfc9ee95e58",
+          "size": 3190
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/reaction_type_oracle.py",
+          "sha256": "85173f82dfe46bedfa23b518fc36400aaa9c632ea68bbed8b940184b37da5e3d",
+          "size": 144871
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/readiness.py",
+          "sha256": "20773f4800a5ced29c16bb0fb8783e4ea3754221abb8b7271fb542afe3c904dd",
+          "size": 22386
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/routes.py",
+          "sha256": "4d3918c8c090af5dee6a371f97c7dabc55e0e12fd6df7c10ccd48b89277cb911",
+          "size": 47468
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/selectivity.py",
+          "sha256": "d00d18b0b43092d69abfd551b1638fa80ab132003f90ef11b3f7d957002a0e01",
+          "size": 25347
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/sourcing.py",
+          "sha256": "75f17a4ba7aabbb0b764698511443f518865334bbec4dd9956fe5c2c686b165b",
+          "size": 10565
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/stability_horizon.py",
+          "sha256": "e380f2e84f02c637a8f6410b00e1498db84df929abbd653446ea6f6f88cc99fd",
+          "size": 13440
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/step.py",
+          "sha256": "cdcf6327018b6c0c0325532eb082235bc13bc5789dccbf5666021ed4b398e416",
+          "size": 21191
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/stock.py",
+          "sha256": "92b1c3428e4aded61dc779cc6853aeac1b68cbc60da58bbeb40969f896e078e5",
+          "size": 50592
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/experiment/units.py",
+          "sha256": "515af2ce95d33640fe8f2d9eefc30c02176713b40a97c63b553b390700e759d8",
+          "size": 9818
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/formula_expr.py",
+          "sha256": "93352af1dd5be965d67f1ba0d917149fd95967b24907fa2e1e3f8460bcd48dff",
+          "size": 37568
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/geometry.py",
+          "sha256": "8d800ac93b0a08091a831aa357d8473171e606505ae80abd842cc875643b16d0",
+          "size": 34435
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/graph_cli.py",
+          "sha256": "a53e40d31de7cf25ebe566dc879d592fc09d5be1ba366cfb0ced82b1c4bab57a",
+          "size": 9169
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/graph_projection.py",
+          "sha256": "80ad3d1de3892242d622f2c017592ff09a91c87f75625385b68846349da753a6",
+          "size": 63643
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/human_isotope.py",
+          "sha256": "9df27639e7754dafb24685a66b65dd07b3747f21fde6e43c592a3f33fc8499d2",
+          "size": 42844
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/human_isotope_domain.py",
+          "sha256": "e30b250e6dc7ef266aabc2e57fecfb1ca20cabef9a9cb0c920e95b941711b834",
+          "size": 30521
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/human_survival.py",
+          "sha256": "1a463293953e715cf3bed762ae770f3ada35986e5a3ce15d7b5ee83e741e7d9e",
+          "size": 35536
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/human_survival_domain.py",
+          "sha256": "9f88c7e4dce67f1faa62a14f0785727a21f759cf660760dcf362f154edc87288",
+          "size": 36452
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/identity.py",
+          "sha256": "b5be192ca255bdfeb4290d7fa0d51868a41a58e7ba34cfafd8e0207589cf7a20",
+          "size": 29944
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/identity_parse.py",
+          "sha256": "537e84fd5eea9f25906c19c0644d106619e721194b8b3167d435b07376f5a465",
+          "size": 43919
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/imine_condensation.py",
+          "sha256": "e950e0788eee065bca913317c3022cf76a38387e2a60e446a4e7de7acc50561d",
+          "size": 20588
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/intramolecular_condensation.py",
+          "sha256": "47232230123d74275cb40838f1d4ffe30416bb16f438c26bd1fe06e8db2db9d7",
+          "size": 26338
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/ising_lattice_gas.py",
+          "sha256": "5c66cc1e7749a4333522ac814d7e4d10acbda8ba0175325e8c314cfc16d45e81",
+          "size": 34909
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/ising_lattice_gas_domain.py",
+          "sha256": "d05bf03b6a0e3803855365c06b126337b42fc538dcf109e8f631b7a113dc3b49",
+          "size": 26203
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/lactonization_witness.py",
+          "sha256": "8b60d5d66a71ecdd141a32a7bd7c9e5f438c8fea61752c494af67f2966239a01",
+          "size": 20250
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/lateral_rewrite.py",
+          "sha256": "d3d37dc416821e2bb7798a745e4e844f79e864769498ab96d3d07b0a80f0669b",
+          "size": 23627
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/lateral_search.py",
+          "sha256": "71ebf2d2fc4e048c55327dc9c09cbd690f2183f19f1677ba54b76727b211e481",
+          "size": 11687
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/ledger.py",
+          "sha256": "e9a4d22a57316135d48e0b279268766018bf1ec905487834a3cfc67cd6c545e5",
+          "size": 47980
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/legacy.py",
+          "sha256": "bcb498fe177cfcddf6331809f83e4fb9174a986ce12b156dc5d7c783aaf18d01",
+          "size": 14634
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/legacy_v08.py",
+          "sha256": "7d2f0556f76b08192d5acb534f0cbe13b2a072a5c9ead638d0495c15966020c1",
+          "size": 10615
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/material_spec.py",
+          "sha256": "7e64239f77a93befde1da96238887d5495a21278617b101b2316e706e2e26cce",
+          "size": 21476
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/observation/__init__.py",
+          "sha256": "c8691b058a972f84026ed55b2789831b885f11c52f3918d8b033cff5156e74a4",
+          "size": 3065
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/observation/observability.py",
+          "sha256": "c9476d846a9b35d4e0e599ec2d5b61dfd4ee934795589b6d7f5cb541d91e56a2",
+          "size": 23833
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/observation/process_observation.py",
+          "sha256": "7f9cdaf7bf913a2c2c7b246dfe3c03bb1ce821a9a1dba44978b1a1fdb7a915b7",
+          "size": 38250
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/open_chem_diagram.py",
+          "sha256": "a1b2d8adf074a3a696a907aa7d3d2f570d173a4d27576c5843d3c9cbd5ffffd7",
+          "size": 33063
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/open_circuit_pipeline.py",
+          "sha256": "b225e76947912fd26103977dc910f4f533706482d472be664a563b372c377c76",
+          "size": 17483
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/open_core.py",
+          "sha256": "a0b73402c8baef1ea08e27346f497346d69d3de15cdad8321be45d395f25f6e8",
+          "size": 29207
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/open_diagram.py",
+          "sha256": "8f964ec17e62353f80464662d17ff6f25cef42661d3b6b64b86cf5149dfe68d6",
+          "size": 25866
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/open_resistor_diagram.py",
+          "sha256": "fcb70d77cc414eb0a62f963ee85d80bede42901376bcc2d6f9de2bfc9ec9d009",
+          "size": 10765
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/oracle/__init__.py",
+          "sha256": "afab4635e441c9829bd4a326619eb74ed48ec1b9b841f69b50906f05ef425797",
+          "size": 3089
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/oracle/base.py",
+          "sha256": "e071ade4cd223e307f75cccef5777e9cc849307c99aeb211bc0f3b62ba4d70ec",
+          "size": 24942
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/oracle/caching.py",
+          "sha256": "2d6b8bb02aa1fbe667aed1a28441c5bfdf331e43071f0696f2bbf9fd38ffc715",
+          "size": 6334
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/oracle/heuristic.py",
+          "sha256": "e65173af599e237bb4e79b6fa68e1c577982d84fb060e1407c7797cd441f8e4f",
+          "size": 9381
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/oracle/persistent.py",
+          "sha256": "833cd9708f17e8643e8811a6b99a940f2bef18d93380b27ac1d30d10063001e1",
+          "size": 25976
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/oracle/photon.py",
+          "sha256": "41303835b77b3d82f2eece825ed3450d353c8af220d05cd377900b1b0bd860cd",
+          "size": 9195
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/oracle/pyscf_oracle.py",
+          "sha256": "2bec47a4b5c20fce6a4f9b4e6f84e5c8a959ea171a707ba90ab55c1875069b8b",
+          "size": 72997
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/pathway.py",
+          "sha256": "425b8f4b0d5bd371239275114c73e25da4e5869389cddc2475a72eb538104191",
+          "size": 19131
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/pericyclic_selection.py",
+          "sha256": "87fa7c67f198faafcefb00f4433af3270a4e77a51fd309f6f9afbb001e63e09c",
+          "size": 8006
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/plan.py",
+          "sha256": "b5a82b9f7094a4f29c7c735e07e41c6bfdb0851ff089abcbeadc7a048c2fd362",
+          "size": 21401
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/procedure_evidence.py",
+          "sha256": "741bb557f8e034a74e9a85d5c2bdd04d72c18296d0a2767341768433031644e4",
+          "size": 28257
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/process_constraints.py",
+          "sha256": "ff51eb65a9e34f4eaa2031e56709de8aafa1770fb9a96cc661b9b002d6a10289",
+          "size": 32393
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/program.py",
+          "sha256": "926a89c78f7a6874f0070d0844c3d98feeda0d39b50b1c5684ded6b1bed353e3",
+          "size": 124015
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/provenance.py",
+          "sha256": "660708bce72fb4b3ce3708fccce1469e37ba389dbffec9a948bc1d36f1f89a60",
+          "size": 2245
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/radius1_environment.py",
+          "sha256": "46e78d5d010b0ea68d59c3a1fb962ddd49eb428bfee6dd913e9fcdcfead3f0ac",
+          "size": 5550
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/reaction_center.py",
+          "sha256": "fed27c76f157f47111bc4accbc90c7a67b39a7163f4297912aa362384ca7b1f5",
+          "size": 10148
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/redox_displacement.py",
+          "sha256": "a4cb8b1020ff447f19250f32e2a57692ad494b79685dead6682a9f19bf0c4e47",
+          "size": 23576
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/resistive_dc.py",
+          "sha256": "e1d742d2a511ed367eefe61e7014450e013e06edcc2207b8ad109007cc8ca49b",
+          "size": 32887
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/resistive_dc_schema.py",
+          "sha256": "1352e2a1b34ae873c5657e63543cc476351e0a452489ff40747492371ca00503",
+          "size": 25777
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/resistive_dc_verifier.py",
+          "sha256": "b5fd6ed185c532796e6ba388584be6e306ce9d8bb07b740c6c340dd058345bd1",
+          "size": 40122
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/rigidity.py",
+          "sha256": "5abcbb6b3037c96e985ff5825e2cea96e95ee2858d4754c108395ee3b2a2316d",
+          "size": 38732
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/rlc_ac.py",
+          "sha256": "8e7483526b94a25f7e1a0520bcb6e33628c02e377270108fe01cfc0999bec1e3",
+          "size": 41719
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/rlc_ac_circuit.py",
+          "sha256": "9a1fbc010150eec178a9c75b03e7f42104355924e98dfa06d12b54a6f7abb29e",
+          "size": 17982
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/rlc_ac_schema.py",
+          "sha256": "23b1efb6b39aed116c1cc871ca7ca8864fe0d97b61ebeb121a3a8c0000e2081e",
+          "size": 25049
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/rlc_ac_verifier.py",
+          "sha256": "c75a9ab0fda11d2eca8473ea8cdc40ee9d3583ec1d12226111b2e761117f2af7",
+          "size": 45472
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/rule_calculus.py",
+          "sha256": "d7c50c1abf2f84b7621c2939a37b1d1e331aadfdd2a2b8a232dd21fc3fc2a4a8",
+          "size": 13738
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/rule_calculus_bridge.py",
+          "sha256": "30e69833f3563ebfe5dcfb4bc9ee689631acb173179b260694674521954a0505",
+          "size": 9695
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/rule_semantics.py",
+          "sha256": "aecf510fd047720cbb4885b8ac0a4dabe0e1918bd796f7c8fbf37b60d554cd5f",
+          "size": 9626
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/runtime_registry.py",
+          "sha256": "b415b89ef3a91c7bddc724ad3c36709e1c541d773080a5aa946ded1d7f00e3fe",
+          "size": 20321
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/search.py",
+          "sha256": "38872474027d06a434481790cac4fcb9849542a1afee940bbb9ccdcd02528ea9",
+          "size": 19476
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/service.py",
+          "sha256": "559578aaae6b4c4fc45724e2a92b050ed2c3d59e8d1930d5ef891fb829c7e5f3",
+          "size": 468701
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/smiles.py",
+          "sha256": "6f9521f6c91de65f32917ba01145b194bf4f85073fc4300c09985d6eb0d99cba",
+          "size": 158436
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/stoichiometry.py",
+          "sha256": "382b5cca4cfdde94e5ab55368257b6d25ce68de70066a9c3645e689a3b341e96",
+          "size": 45772
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/store.py",
+          "sha256": "7cd86e5c2a80f1e95de61ff083a8bb7c634c9ceba1bd363198c19ff7576be32e",
+          "size": 10638
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/stream_disposition.py",
+          "sha256": "7a40ffc40a147e3450b550cf2d7340b9c4e43b08cd28b5dc488107ee7579b594",
+          "size": 22193
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/structure.py",
+          "sha256": "8d044a61db08d606c920ebf771da30efaa0a1803475062cdef7d35b3fc17ee2f",
+          "size": 32695
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/structure_descent.py",
+          "sha256": "e6b1d9339aaec9fee1d2ffe3940f01843cd954134ad7cb18d8a239eef33b82e7",
+          "size": 110692
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/structure_ir.py",
+          "sha256": "972c3ac5162e6ed75a98e81af7cca8de6cb9d67f914e75e431e53c0af604dc3d",
+          "size": 22533
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/thermo.py",
+          "sha256": "d129ab24b2bd1f61421a94871599b7595a195e0839ad30c98d4e2978e84a7427",
+          "size": 9405
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/thermo_entropy.py",
+          "sha256": "362cc60a21a5356e2da4b6d4f06ca936be60af83c1109659b6976f47f1484344",
+          "size": 16235
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/transform_provider.py",
+          "sha256": "44a33a088f6f1e14b7afd924f9eceddfdb9a3464cf158ab05b81e10bb41f93a4",
+          "size": 28144
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/transform_registry.py",
+          "sha256": "60e6fb5537c49d8ae7962fc6ecdd75ff4dd7e37fcb4dabac5791b4eb8c767a71",
+          "size": 3310
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/transport_integrity.py",
+          "sha256": "34fa92bfb90baf2b5f8e318d3eedb77911087835f1b511737dcf011ca19aeaa4",
+          "size": 10508
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/transport_ledger.py",
+          "sha256": "7e6a0a81b96e731e261aa07ab2984f97194accc4041da134718eeebf9a3cd0ce",
+          "size": 24201
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/verification.py",
+          "sha256": "2bb92c3ae3c5c26eed3c8913dc04745c815c361c2782b1ca3ec9ae9c7cc11da3",
+          "size": 80023
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/water_wave.py",
+          "sha256": "01d72d58174c75835efb64989a275b9af593c410cfab38e5aa0963cb64f086d8",
+          "size": 38221
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/water_wave_continuous.py",
+          "sha256": "f825463c590e32a490facacf743c8740275afd6f557d65566da1663becf4ca18",
+          "size": 36879
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/water_wave_continuous_domain.py",
+          "sha256": "cf9b58b302b7c47f74885ef6bddd855ecb2e2a86eb90e2e83201af27b7d6344b",
+          "size": 28677
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/water_wave_continuous_verifier.py",
+          "sha256": "442a2db94ce4a49ad8b5448ac123df26282eadfbd413fc6daf95b849ddc7251f",
+          "size": 25663
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/water_wave_domain.py",
+          "sha256": "9cb4b4bc3adb4eb4af3a6ea3012a2d934fd1d2e6c2c19d73cc4c8c6ff472b9b8",
+          "size": 14897
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/water_wave_validation.py",
+          "sha256": "511bea94cc441f3505f3a0e57bbd710f9da3cf3758c532ca00e5673fa97e3dc2",
+          "size": 29702
+        },
+        {
+          "path": "smartchem-1.6.1/smartchem/water_wave_validation_domain.py",
+          "sha256": "d0dd0c57d49440d94b6b281e23bbe0e756d7ba981bbcf34cd3f90a0bebe714f9",
+          "size": 21957
+        }
+      ],
+      "sha256": "daf32e5149f4085d3064d21ffbf7bbdfa1736b3d3f82741082f7e4fa5ef9f670",
+      "size": 1538283
+    }
+  },
+  "commit": "1f195f485dfa8fab83a336981827fe34c3922435",
+  "source_date_epoch": 1797573086,
+  "wheel_generator": "setuptools (84.2.1)"
+}

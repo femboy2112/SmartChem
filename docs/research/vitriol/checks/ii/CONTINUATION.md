@@ -659,3 +659,13 @@ For any merge, use the exact reviewed head, fetch the actual main
 commit, compare trees, repeat production, science and applicable
 installation checks, and add the new receipts. Never merge the combined
 preview as one PR. Reproduce past records from their corresponding source.
+
+## Packaging addendum
+
+[Tag reproduction, fresh matrix runs and independent member comparison](build/current/README.md)
+cover main 1f195f4 and starter b32332f. The follow-up checks are preserved
+on the research branch. [PR #192](https://github.com/femboy2112/SmartChem/pull/192)
+uses the prior evidence snapshot 30345bd and its refreshed documentation
+head is 72fa6f8e2fbafca3b099ec05c372870a80216149. Check its
+[hosted workflow](https://github.com/femboy2112/SmartChem/actions/runs/50238434517)
+separately before integration.

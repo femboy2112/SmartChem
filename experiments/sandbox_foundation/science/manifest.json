@@ -12,5 +12,5 @@
     "experiments/sandbox_foundation/tests/test_xxv_open_calcite.py"
   ],
   "expected_executed": 72,
-  "sandbox_expected_executed": 1539
+  "sandbox_expected_executed": 1562
 }

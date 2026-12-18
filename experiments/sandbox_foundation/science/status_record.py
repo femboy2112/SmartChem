@@ -40,7 +40,8 @@ import platform
 import re
 import subprocess
 import sys
-from pathlib import Path, PurePosixPath
+from decimal import Decimal, InvalidOperation
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 from experiments.sandbox_foundation.science.check_junit import JunitError, junit_summary, violations
 
@@ -118,7 +119,7 @@ def production_lane(runs_path, head_sha, run_commit) -> dict:
 def _git(repo, *args, binary: bool = False):
     """Run git read-only; None if git itself could not be run."""
     try:
-        return subprocess.run(["git", *args], cwd=repo, capture_output=True, text=not binary, timeout=60)
+        return subprocess.run(["git", "--no-replace-objects", *args], cwd=repo, capture_output=True, text=not binary, timeout=60)
     except (OSError, ValueError, subprocess.SubprocessError):
         return None
 
@@ -184,14 +185,16 @@ def _object(blob: bytes | None) -> dict:
 
     def finite_float(token):
         value = float(token)
-        if not math.isfinite(value):
+        # Only admit decimals that survive the reader's float/JSON round trip.
+        # Otherwise two different commitments can compare equal, even across zero.
+        if not math.isfinite(value) or Decimal(token) != Decimal(str(value)):
             raise ValueError(token)
         return value
 
     try:
         obj = json.loads(blob.decode("utf-8"), object_pairs_hook=unique, parse_constant=nonfinite,
                          parse_float=finite_float) if blob else None
-    except (ValueError, RecursionError):
+    except (ValueError, RecursionError, InvalidOperation):
         return {}
     return obj if isinstance(obj, dict) else {}
 
@@ -213,7 +216,7 @@ def _registration(commit, registry_rel, entry, repo):
     return None
 
 
-def _receipt_problems(entry, pending, blob, repo, additions):
+def _receipt_problems(entry, pending, blob, repo, revisions):
     """Use the XXV runner's existing field names. A matching file hash cannot confer a different verdict."""
     path = pending.get("preregistration_path")
     frozen = git_blob_at(entry["prereg_commit"], path, repo) if _safe_rel_path(path) else None
@@ -249,7 +252,7 @@ def _receipt_problems(entry, pending, blob, repo, additions):
         if (type(value) not in (int, float) or (key == "u_2sigma" and value < 0)
                 or type(measurement.get(key)) is not type(value) or measurement[key] != value):
             return [f"missing or inconsistent measured {key}"]
-    for rev in additions:
+    for rev in revisions:
         if git_blob_at(rev, entry["evidence"], repo) != blob:
             return [f"published evidence changed since {rev}"]
         for source, raw in sources.items():
@@ -259,7 +262,8 @@ def _receipt_problems(entry, pending, blob, repo, additions):
     if (not isinstance(rule, dict) or not rule or
             json.dumps(rule, sort_keys=True) != json.dumps(report.get("verdict_rule"), sort_keys=True)):
         return ["receipt disagrees with preregistered verdict rule"]
-    if report.get("tier") != entry.get("tier") or report.get("verdict") != entry["outcome"]:
+    if (rules.get("tier") != entry.get("tier") or report.get("tier") != entry.get("tier")
+            or report.get("verdict") != entry["outcome"]):
         return ["receipt tier or verdict disagrees with registry"]
     declared, observed = rules.get("controls"), report.get("controls")
     if (report.get("controls_all_as_expected") is not True or not isinstance(declared, list) or not declared
@@ -333,7 +337,13 @@ def verify_holdout_entry(e: dict, run_full: str, repo=REPO, registry_rel=None) -
             probs.append(f"prereg_commit {pre} is not a strict ancestor of evidence-adding commit(s) {late} "
                          f"(the result was not committed after the preregistration)")
     if not probs:
-        probs.extend(_receipt_problems(e, pending, blob, repo, adds))
+        # An addition alone cannot attest immutability. A later edit can
+        # introduce a FAIL and a second edit erase it without an add.
+        revisions = _path_commits(run_full, ev, "AMDT", repo)
+        if not revisions or not set(adds).issubset(revisions):
+            probs.append("cannot establish complete evidence history")
+        else:
+            probs.extend(_receipt_problems(e, pending, blob, repo, revisions))
     return probs
 
 
@@ -437,37 +447,104 @@ def _environment() -> dict:
             "platform": platform.platform(), "distributions": vers}
 
 
+def _report_directory(value):
+    """Check paths lexically. Archived reports can come from other hosts."""
+    if type(value) is not str or "\0" in value:
+        return None
+    path = PurePosixPath(value) if value.startswith("/") else PureWindowsPath(value)
+    return path if path.is_absolute() and str(path) == value and ".." not in path.parts else None
+
+
 def _pinned_bytes_problem(hashes):
-    """None iff the pinned-bytes report is present, ok == true, and checked the installed solver too."""
+    """Validate the full verify_hashes report against this checkout's pins.
+
+    The report can establish internal consistency only. Never read any path
+    supplied in it or substitute a digest supplied by the report for a pin.
+    """
     if hashes is None:
         return "PINNED_BYTES_REPORT_ABSENT"
-    if not isinstance(hashes, dict) or hashes.get("ok") is not True:
+    if type(hashes) is not dict or hashes.get("ok") is not True:
         return "PINNED_BYTES_NOT_VERIFIED"
     inst = hashes.get("installed")
-    if not (isinstance(inst, dict) and inst.get("checked") is True):
+    if type(inst) is not dict or inst.get("checked") is not True:
         return "PINNED_BYTES_INSTALLED_SOLVER_NOT_CHECKED"
-    return None
+    if (set(hashes) != {"root", "installed", "files", "ok"}
+            or set(inst) != {"checked", "package_dir", "version", "version_ok"}
+            or inst["version_ok"] is not True or type(hashes["files"]) is not list):
+        return "PINNED_BYTES_REPORT_INCONSISTENT"
+    try:
+        expected = _object((HERE / "expected_hashes.json").read_bytes())
+    except OSError:
+        return "PINNED_BYTES_EXPECTATIONS_UNAVAILABLE"
+    installed = expected.get("installed_phreeqpython")
+    if (expected.get("schema") != "smartchem-science-hashes/1" or type(installed) is not dict
+            or installed.get("distribution") != "phreeqpython"
+            or type(installed.get("version")) is not str or not installed["version"]
+            or inst["version"] != installed["version"]):
+        return "PINNED_BYTES_SOLVER_VERSION_UNVERIFIED"
+    root = _report_directory(hashes["root"])
+    package = _report_directory(inst["package_dir"])
+    if not root or not package or package.name != installed["distribution"]:
+        return "PINNED_BYTES_SCOPE_MISMATCH"
+    required = {}
+    for prefix, base, pins in (("", root, expected.get("vendored")),
+                               ("installed:", package, installed.get("files"))):
+        if type(pins) is not dict or not pins:
+            return "PINNED_BYTES_EMPTY_SCOPE"
+        for rel, digest in pins.items():
+            if (not _safe_rel_path(rel) or ":" in rel or type(digest) is not str
+                    or not _SHA256_64.fullmatch(digest)):
+                return "PINNED_BYTES_INVALID_EXPECTATION"
+            required[prefix + rel] = (str(base / rel), digest)
+    for row in hashes["files"]:
+        if (type(row) is not dict or set(row) != {"pinned_as", "path", "expected", "actual", "ok", "problem"}
+                or type(row["pinned_as"]) is not str or row["ok"] is not True or row["problem"] is not None):
+            return "PINNED_BYTES_INVALID_ROW"
+        target = required.pop(row["pinned_as"], None)
+        if (target is None or row["path"] != target[0]
+                or row["expected"] != target[1] or row["actual"] != target[1]):
+            return "PINNED_BYTES_ROW_MISMATCH"
+    return "PINNED_BYTES_INCOMPLETE" if required else None
+
+
+def _live_lane(science_junit, manifest, hashes):
+    """An alternate manifest may raise the floor but cannot change the designated scope."""
+    authority = _object(MANIFEST.read_bytes())
+    tests, floor = manifest.get("tests"), manifest.get("expected_executed")
+    selected, minimum = authority.get("tests"), authority.get("expected_executed")
+    if (manifest.get("schema") != "smartchem-science-manifest/1" or authority.get("schema") != manifest["schema"]
+            or type(floor) is not int or type(minimum) is not int or not floor >= minimum > 0
+            or type(tests) is not list or not tests or type(selected) is not list
+            or not all(_safe_rel_path(t) for t in tests + selected)
+            or len(set(tests)) != len(tests) or sorted(tests) != sorted(selected)):
+        return {"status": UNVERIFIED, "reason": "LIVE_MANIFEST_SCOPE_MISMATCH"}
+    lane = junit_lane(science_junit, floor, tests)
+    if lane["status"] == PASS:
+        problem = _pinned_bytes_problem(hashes)
+        if problem:
+            return dict(lane, status=UNVERIFIED, reason=problem)
+    return lane
 
 
 def build_receipt(*, run_commit, science_junit=None, sandbox_junit=None, production_runs=None,
                   production_head_sha=None, hashes_report=None, manifest=MANIFEST, registry=REGISTRY,
                   repo=REPO) -> dict:
-    man = json.loads(Path(manifest).read_text())
+    manifest_bytes = Path(manifest).read_bytes()
+    man = json.loads(manifest_bytes)
     hashes = None
     if hashes_report is not None:
         try:
-            hashes = json.loads(Path(hashes_report).read_text())
+            hashes = _object(Path(hashes_report).read_bytes())
+            if not hashes:
+                raise ValueError("expected an unambiguous nonempty JSON report")
         except (OSError, ValueError) as exc:
             hashes = {"ok": False, "problem": f"HASH_REPORT_UNREADABLE: {exc}"}
     lanes = {
         "production_compat": production_lane(production_runs, production_head_sha, run_commit),
         "sandbox_numerical": junit_lane(sandbox_junit, int(man["sandbox_expected_executed"])),
-        "live_reference_solver": junit_lane(science_junit, int(man["expected_executed"]), man["tests"]),
+        "live_reference_solver": _live_lane(science_junit, _object(manifest_bytes), hashes),
         "measured_validation": measured_lane(registry, run_commit, repo),
     }
-    pin_problem = _pinned_bytes_problem(hashes)
-    if pin_problem and lanes["live_reference_solver"]["status"] == PASS:
-        lanes["live_reference_solver"] = dict(lanes["live_reference_solver"], status=UNVERIFIED, reason=pin_problem)
     return {
         "schema": "smartchem-science-receipt/1",
         "run_commit": run_commit,
@@ -476,7 +553,7 @@ def build_receipt(*, run_commit, science_junit=None, sandbox_junit=None, product
                                                   "GITHUB_EVENT_NAME", "GITHUB_REF", "GITHUB_SHA")},
         "environment": _environment(),
         "pinned_bytes": hashes,
-        "science_tests": man["tests"],
+        "science_tests": man.get("tests", []),
         "lanes": lanes,
         "non_implication": "Lanes are independent. production/sandbox/live-reference PASS never implies "
                            "measured_validation; live-reference agreement is MODEL-vs-MODEL, not measurement.",

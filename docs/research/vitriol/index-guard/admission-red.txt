@@ -1,0 +1,49 @@
+..FFFFFFFFF                                                              [100%]
+=================================== FAILURES ===================================
+______ test_integer_conservation_without_a_float_execution_basis[coupled] ______
+experiments/sandbox_foundation/tests/test_vii_derived_admission.py:41: in test_integer_conservation_without_a_float_execution_basis
+    with pytest.raises(gk.ExecutionBasisError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ExecutionBasisError
+_______ test_integer_conservation_without_a_float_execution_basis[green] _______
+experiments/sandbox_foundation/tests/test_vii_derived_admission.py:41: in test_integer_conservation_without_a_float_execution_basis
+    with pytest.raises(gk.ExecutionBasisError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ExecutionBasisError
+________ test_stale_integer_cache_cannot_license_a_rounded_basis[flag] _________
+experiments/sandbox_foundation/tests/test_vii_derived_admission.py:53: in test_stale_integer_cache_cannot_license_a_rounded_basis
+    with pytest.raises(gk.StaleCertificateError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+_______ test_stale_integer_cache_cannot_license_a_rounded_basis[matrix] ________
+experiments/sandbox_foundation/tests/test_vii_derived_admission.py:54: in test_stale_integer_cache_cannot_license_a_rounded_basis
+    system.integrate(stock["v"], duration=1.0)
+experiments/sandbox_foundation/general_kernel.py:990: in integrate
+    raise ExecutionBasisError(
+E   experiments.sandbox_foundation.general_kernel.ExecutionBasisError: this model carries a coefficient with |coeff| > 2**53: the symbolic conservation certificate holds, but the float64 execution basis cannot represent it exactly, so the integrated trajectory would diverge from the certified model. Refusing to integrate (XVIII-2).
+________ test_stale_integer_cache_cannot_license_a_rounded_basis[both] _________
+experiments/sandbox_foundation/tests/test_vii_derived_admission.py:53: in test_stale_integer_cache_cannot_license_a_rounded_basis
+    with pytest.raises(gk.StaleCertificateError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+_____ test_removing_a_restriction_cannot_certify_an_extension[False-False] _____
+experiments/sandbox_foundation/tests/test_vii_derived_admission.py:104: in test_removing_a_restriction_cannot_certify_an_extension
+    with pytest.raises(gk.StaleCertificateError, match="authority"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+_____ test_removing_a_restriction_cannot_certify_an_extension[False-True] ______
+experiments/sandbox_foundation/tests/test_vii_derived_admission.py:104: in test_removing_a_restriction_cannot_certify_an_extension
+    with pytest.raises(gk.StaleCertificateError, match="authority"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+_____ test_removing_a_restriction_cannot_certify_an_extension[True-False] ______
+experiments/sandbox_foundation/tests/test_vii_derived_admission.py:104: in test_removing_a_restriction_cannot_certify_an_extension
+    with pytest.raises(gk.StaleCertificateError, match="authority"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+______ test_removing_a_restriction_cannot_certify_an_extension[True-True] ______
+experiments/sandbox_foundation/tests/test_vii_derived_admission.py:104: in test_removing_a_restriction_cannot_certify_an_extension
+    with pytest.raises(gk.StaleCertificateError, match="authority"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+9 failed, 2 passed in 0.88s

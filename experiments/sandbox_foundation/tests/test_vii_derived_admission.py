@@ -140,3 +140,16 @@ def test_matching_matrix_bytes_cannot_substitute_other_array_operations(matrix):
     assert system._compute_certificate() == system._model_certificate
     with pytest.raises(gk.StaleCertificateError):
         system.component_amounts(stock["v"])
+
+
+def test_coupled_receipt_rechecks_restrictions_after_the_last_rate_call():
+    class Callback(_Rate):
+        def evaluate(self, reaction, concentrations):
+            world._uncertified_rate_laws = ()
+            return super().evaluate(reaction, concentrations)
+
+    reaction = gk.Reaction("step", ((iso.X1, -1), (iso.X2, 1)), Callback())
+    world = CoupledWorld([Compartment("v", gk.ChemicalSystem([iso.X1, iso.X2], [reaction]))])
+    assert world._uncertified_rate_laws
+    with pytest.raises(gk.StaleCertificateError, match="authority"):
+        world.integrate({"v": {iso.X1: 1.0}}, duration=1.0, n_steps=1)

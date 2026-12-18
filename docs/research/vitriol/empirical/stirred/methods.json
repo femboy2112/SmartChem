@@ -1,0 +1,16 @@
+{
+  "pins_verified": 19,
+  "mostr_nominal_report_seconds": 2,
+  "mostr_export_window": "v.windowPeriod",
+  "mostr_v3_trial_archive_verified": false,
+  "loughborough_rtd_docx_emf_images": 3,
+  "eth_paper_reports_triplicates": true,
+  "eth_figure_5a_temperature_columns": 3,
+  "nist_steady_duct_method": true,
+  "park_fan_halted": true,
+  "du_sensor_positions": [
+    "center",
+    "return"
+  ],
+  "holdout_scored": false
+}

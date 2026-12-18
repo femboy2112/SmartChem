@@ -134,3 +134,20 @@ are kept under install/8a78a6f. See the [illustrated tour](../../../../../experi
 Both are review-only comparisons. Once their dependencies qualify and
 land, retarget to protected main, refresh the exact tree and repeat
 validation. Never substitute a temporary branch for a protected merge.
+
+### Independent composition and install matrix
+
+The [isolated workbench run](bench-smoke.log) tested 213ae8e, without
+the later ensemble journal. It passed all 28 selected tests and all
+eight Chromium workflows. The [runner](bench-smoke.sh) assumes the
+pinned checkout as working directory, a development environment with
+Playwright at /workspace/venv and a chromium executable on PATH. The
+workbench writes screenshots one directory above that checkout. An
+expected 422 or 409 response in an adverse probe cannot certify a
+successful solve. The tests also require the corresponding valid controls.
+
+The [matrix for 8a78a6f](build/8a78a6f/install_matrix.md) tested both
+wheel and sdist with Python 3.10, 3.11, 3.12 and 3.13. All eight matched
+the source implementation digest. Two builds at this same head matched
+[byte for byte](build/8a78a6f/sha256). The archives exercise packaging
+on the existing version only. No candidate tag or package was published.

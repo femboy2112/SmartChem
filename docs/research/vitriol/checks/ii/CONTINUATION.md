@@ -417,3 +417,15 @@ The [#205 cache trial](pr205/pull_request-ci-50190428979-trees.txt)
 completed all nine CI jobs. Check the head and contribution base
 again before merging any stack. A pass follows a tree and its inputs,
 never the PR number alone.
+
+### Audit at 04:20 UTC
+
+[Green](artifacts/50205186202.json), [compiler stock](artifacts/50203520139.json)
+and [workbench](artifacts/50207357409.json) science runs passed on
+7b99b0b, 88ab02f and 672e526 respectively, with 1,751, 1,913 and
+2,089 sandbox tests including 79 designated cases. [The early
+Playground run](artifacts/50209711715.json) passed 2,349 tests while
+still lacking the 18 formula discriminators. Require 68aeb46 for the
+updated PR. The nine [checks for #207](pr207/pull_request-ci-50193983910-trees.txt)
+agree with its science merge tree. The branch is a draft based on
+a proof composition, and requires a new comparison on integration.

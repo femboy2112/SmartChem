@@ -1,0 +1,62 @@
+HTTP server base
+43ebaf95fb36c9c05365d83e1e31d4574a8aac71
+Provider overlay
+195c00cee5b812bccd8adcec7e3537ffa44b18a5
+Browser overlay
+e11469aaed21a19808de9f0f469ff3d85157feae
+f55b7c714ef4ab0aac347c35d3c6ada8f9576cff8d0e8bf2507b01654d4a3b4b  experiments/vitriol/server.py
+0c5dd1b1ccffee2f067b65d32ae8b2731222a55a62a02857790ebcb83de6c2d3  experiments/vitriol/worker.py
+f094c50f1e0a10d4604146c13d7617c598f3b93c205399dc5a233416b82f804c  experiments/vitriol/field.py
+269bb240e504928b7b36a252a1b5abc8885ff8b8b4e0a8b5b90f307376a4023e  experiments/vitriol/field_restart.py
+ea59f91307776f7463d59fa5afbf1fc975a207ca6a3f5d8f499239fb1e6497a1  experiments/vitriol/restart_e2e.py
+0e352718e08b487ac99f7aaf64d7165735ba86aa356594b9a29e2959ac70303c  experiments/vitriol/web/field.js
+1b99857c54128d458f7003b06417d52c2cde089897faf3c756c1f0ebceb79366  experiments/vitriol/web/field.html
+9251a1718215c6e8d79830852a030b5c13ad6eeda1cc91c97d8ffba9a35f8562  experiments/vitriol/web/restart.js
+Python 3.12.14
+Version 1.66.0
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m experiments.vitriol.restart_e2e --screenshots ../restart-shots
+Chromium 156.0.8078.79
+127.0.0.1 - - [18/Dec/2026 00:07:08] "GET /field HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:08] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:08] "GET /field.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:08] "GET /field.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:08] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:08] "GET /restart.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:09] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:14] "GET /api/field-example HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:24] "POST /api/field-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:28] "POST /api/field-advance HTTP/1.1" 200 -
+paused 1 2059157f92f82cd5fb420994c1ee83e64eb3eb4fbff76a15f074f160deee6320 3317 bytes
+127.0.0.1 - - [18/Dec/2026 00:07:32] "GET /field HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:32] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:32] "GET /field.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:32] "GET /field.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:32] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:32] "GET /restart.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:33] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:35] "GET /api/field-example HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:42] "POST /api/field-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:44] "POST /api/field-verify HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:48] "POST /api/field-advance HTTP/1.1" 200 -
+paused 2 040a07e3c9ade19b5a273378095f3efe14c754c9bc2fdb5f376dad606492c7fa 5337 bytes
+127.0.0.1 - - [18/Dec/2026 00:07:49] "GET /field HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:49] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:49] "GET /field.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:49] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:49] "GET /field.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:49] "GET /restart.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:49] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:51] "GET /api/field-example HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:56] "POST /api/field-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:07:56] "POST /api/field-advance HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 00:07:58] "POST /api/field-verify HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:08:00] "POST /api/field-verify HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:08:02] "POST /api/field-verify HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 00:08:04] "POST /api/field-verify HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 00:08:07] "POST /api/field-verify HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 00:08:09] "POST /api/field-verify HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 00:08:13] "POST /api/field-advance HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:08:16] "POST /api/field-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:08:18] "GET /api/field-aqueous HTTP/1.1" 200 -
+complete 199983ba3bab3ba77bfbb5c93e66d60bc929001de7eaf0a25c82df7d990e1504 41770 bytes
+Stage recovery controls passed.

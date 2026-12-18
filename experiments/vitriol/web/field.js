@@ -883,6 +883,7 @@ function integralReport() {
   $('integral').hidden = editing || !isTracer(spec());
   $('integral-report').hidden = $('integral-download').hidden = !b;
   $('integral-selection').hidden = !complete;
+  $('integral-download').textContent = complete ? 'Export intervals' : 'Export receipt';
   $('integral-receipt').textContent = integral?.raw || '';
   $('integral-status').textContent = '';
   $('integral-frame').replaceChildren();
@@ -890,7 +891,7 @@ function integralReport() {
   if (!b) return;
   $('integral-status').classList.toggle('caution', !complete);
   $('integral-status').textContent = complete ?
-    'ENCLOSED · ' + b.steps.length + ' steps · Unsplit reference · Empirically unverified · Uncertainty unknown' :
+    'ENCLOSED · ' + b.steps.length + ' steps · Unsplit reference · Empirically unverified · Parameter uncertainty unknown' :
     b.status + ' · ' + b.reason + ' · No step bounds available';
   if (!complete) return;
   frames().forEach(f => $('integral-frame').add(new Option(

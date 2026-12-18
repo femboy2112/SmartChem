@@ -386,3 +386,34 @@ git diff --exit-code d2c1353 1eaf2a4 -- ':(exclude)**/*.md' ':(exclude)docs/**'
 git archive --format=zip --prefix=SmartChem-lab-1eaf2a4/ 1eaf2a4 > SmartChem-lab-1eaf2a4.zip
 sha256sum -c docs/research/vitriol/checks/ii/install/1eaf2a4/SmartChem-lab-1eaf2a4.sha256
 ```
+
+## Stale candidate caught before integration
+
+At 03:34 UTC on 18 December the API showed #200 as clean with a
+potential merge 804c2b4787a79a30f0b77dde24b6b756b92ce9b2.
+The [previous test merge](pr200/pull_request-ci-50187303154-trees.txt)
+used 7a40676 and a138867. Git advertised the actual base branch as
+7b99b0b057b817a66d6346e67206aac09f8ba783. The old result cannot
+authorize a merge. Head 47a8153ef01dde76613cc0e2446a7f00ec3368dc
+contains 7b99b0b and passed [71 local controls](bounds-basis.log)
+on the new combination. The proposed merge was refreshed to
+9b266dcdc58034d1fc9bf07906b44e166959ad34. Require its actual hosted
+tree, fresh branch tips, all checks and review before merging.
+Preview 9a7092a620bf1682fba8474472566a597bc3d229 incorporates the new
+ancestry without changing its parent's file tree.
+
+```bash
+python -m pytest -rs -q experiments/sandbox_foundation/tests/test_{calcite_basis_receipts,green_endpoint,principia_green,vii_affine_trajectory,xxv_calcite_live_phreeqc}.py
+git diff --exit-code 9a7092a^ 9a7092a
+```
+
+### Further hosted checks
+
+Fresh PR science passed on the [metrology correction](artifacts/50205113931.json),
+[world compiler](artifacts/50203327729.json) and
+[integrated amounts](artifacts/50203419273.json). These cover 1,708,
+1,875 and 1,986 cases respectively, each including 79 designated checks.
+The [#205 cache trial](pr205/pull_request-ci-50190428979-trees.txt)
+completed all nine CI jobs. Check the head and contribution base
+again before merging any stack. A pass follows a tree and its inputs,
+never the PR number alone.

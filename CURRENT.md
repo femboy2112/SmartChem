@@ -11,9 +11,12 @@ Run the [Workbench](experiments/vitriol/README.md) from source with
 start with carbonate exchange and compare the activity models.
 
 For a first experiment, download the separate
-[research preview](https://github.com/femboy2112/SmartChem/archive/1eaf2a41c524b81d8e6e5caa5e7ada656055d7c4.zip)
-and follow the [illustrated Simple mode guide](https://github.com/femboy2112/SmartChem/blob/1eaf2a41c524b81d8e6e5caa5e7ada656055d7c4/docs/research/vitriol/playground/README.md).
-Open `/play` on that checkout. Warm a glass of sugar water, separate the
+[research preview](https://github.com/femboy2112/SmartChem/archive/b32332f6b1a4e4de4b99b27a47f5af5d691456f1.zip)
+and follow the [illustrated Simple mode guide](https://github.com/femboy2112/SmartChem/blob/b32332f6b1a4e4de4b99b27a47f5af5d691456f1/docs/research/vitriol/playground/README.md).
+On Linux with Python 3.12 and venv installed, open a terminal in
+the extracted preview, run `bash play.sh` and open
+[Simple mode](http://127.0.0.1:8765/play).
+Warm a glass of sugar water, separate the
 liquid from the crystals and try different changes on either portion.
 Use **Explore paths** to follow a formal transformation and see which
 other molecules it requires. Formal paths carry no synthesis instructions

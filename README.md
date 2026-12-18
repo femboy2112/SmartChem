@@ -118,6 +118,12 @@ The core needs only `numpy` and `scipy`. The PySCF quantum-chemistry backend is 
 
 ## Virtual laboratory from source
 
+To start in **Simple mode**, [download the research preview](https://github.com/femboy2112/SmartChem/archive/b32332f6b1a4e4de4b99b27a47f5af5d691456f1.zip).
+On Linux with Python 3.12 and venv, run `bash play.sh` in the extracted
+folder. Visit [the Playground](http://127.0.0.1:8765/play).
+Warm and separate a sugar solution, or pick **Explore paths** to see
+the other molecules in a formal transformation. [Starter files and scope](CURRENT.md#explore-the-virtual-laboratory).
+
 Use the [local workbench](experiments/vitriol/README.md) in an installed
 source checkout. Run `python -m experiments.vitriol serve` and open
 http://127.0.0.1:8765/. Compare model predictions and replay saved

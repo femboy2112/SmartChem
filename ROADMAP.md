@@ -1,5 +1,13 @@
 # SmartChem roadmap
 
+## VITRIOL II · 2026-12-18
+
+[The continuation charter](docs/research/OPERATION_VITRIOL_II_2_STABLE_3_BETA.md)
+and [live acceptance matrix](docs/research/vitriol/checks/ii/gates.json)
+keep the stable 2.0 and spatial beta gates separate. [Try the laboratory](CURRENT.md#explore-the-virtual-laboratory)
+from a pinned checkout. The software has model and replay controls.
+Independent physical qualification remains open.
+
 ## VITRIOL · 2026-12-17
 
 The [1.6.1 maintenance change](docs/research/vitriol/V0_1_6_1.md) addresses

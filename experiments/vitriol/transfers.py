@@ -164,20 +164,23 @@ def _observe(s, world, event, frame):
     n = len(integral)
     cells = {c.name: i for i, c in enumerate(world.compartments)}
     external, ports = [F(0)] * n, []
-    difference = F(0)
+    sent_external = [F(0)] * n
+    difference = rounding = F(0)
     for port, old, new in zip(world.boundaries, acc, updated, strict=True):
         i = cells[port.compartment]
         q = F(float(new)) - F(float(old))
         estimate = port.rate * dt if port.mode == "feed" else -port.k_transfer * float(integral[i, 0]) / volume
         external[i] += q
-        difference = max(difference, abs(q - F(estimate)))
+        sent_external[i] += F(float(q))
+        rounding = max(rounding, abs(q - F(float(q))))
+        difference = max(difference, abs(q - F(estimate)), abs(F(float(q)) - F(estimate)))
         ports.append({"name": port.name, "mode": port.mode, "cell": i, "species": port.species.name,
                       "start_mol": float(old), "end_mol": float(new),
                       "transfer_mol": float(q), "dense_estimate_mol": estimate})
     faces = [{**{k: f[k] for k in ("tail", "head", "state")}, "transfer_mol": {}, "dense_estimate_mol": {}}
              for f in frame["faces"]]
     active = [(f["tail"], f["head"]) for f in faces if f["state"] in ("OPEN", "VALVE_OPEN")]
-    imbalance = local = cycle = rounding = F(0)
+    imbalance = local = cycle = F(0)
     for j, name in enumerate(field.SPECIES):
         k = s["conductance_L_s"].get(name, 0)
         edges = active if k else []
@@ -186,6 +189,8 @@ def _observe(s, world, event, frame):
         flows, defects = _lift(raw, edges)
         imbalance = max(imbalance, max(map(abs, defects)))
         exact, sent = raw.copy(), raw.copy()
+        if j == 0:
+            sent = [x + port - ext for x, port, ext in zip(raw, sent_external, external, strict=True)]
         serialized = {}
         for (a, b), q in zip(edges, flows, strict=True):
             exact[a] -= q
@@ -240,6 +245,10 @@ def history(spec, record):
         world = _Witness(native.compartments, native.interfaces, native.boundaries, temperature_K=native.temperature_K)
         if native._world_certificate != world._world_certificate:
             raise ValueError("replay world differs from native world")
+        expected = [(field.grid.cell_name(cell), name) for cell in geometry.cells() for name in field.SPECIES]
+        if ([(key, sp.name) for key, sp in world._slots] != expected or world._has_equilibrium
+                or world.bulk_exchanges or any(face.partition != 1 for face in world.interfaces)):
+            raise ValueError("unsupported tracer slot or transport basis")
         y = world._pack(state)
         _check_sample(y, next(frames))
         acc = np.zeros(len(world.boundaries))
@@ -257,7 +266,12 @@ def history(spec, record):
             steps.append(step)
             summed += sum(F(port["transfer_mol"]) for port in step["ports"])
         original = fresh["result"]["ledgers"][index]["external_mol"]
-        if float(sum(map(float, acc), 0.)).hex() != float(original).hex() or abs(summed - F(original)) > _LOCAL:
+        # Match the kernel's per-port accumulation order. Python 3.12+
+        # sum(float_iterable) may round differently by using compensation.
+        native_sum = 0.
+        for value in acc:
+            native_sum += float(value)
+        if native_sum.hex() != float(original).hex() or abs(summed - F(original)) > _LOCAL:
             raise ValueError("native stage external accumulator mismatch")
         diagnostics.append({"stage": index, "world_sha256": world._world_certificate,
                             "external_mol": original, "external_difference_mol": _upper(abs(summed - F(original)))})

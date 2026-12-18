@@ -1,0 +1,24 @@
+MATCH 12 documents in 6 groups
+REFUSED empty inventory
+REFUSED extra source
+REFUSED echtermeyer.xml
+REFUSED martinez.json
+REFUSED martinez.pdf
+REFUSED nbs.pdf
+REFUSED oliver-davis.xml
+REFUSED rudolph.xml
+REFUSED rwth.xml
+REFUSED sage-item.xml
+REFUSED sit-meta.json
+REFUSED sit-supplement.pdf
+REFUSED sit.pdf
+REFUSED sit.xml
+REFUSED version
+REFUSED is_retracted
+REFUSED media_urls
+REFUSED transfer count across methods
+REFUSED remove count
+REFUSED zero initial volume
+CHECKED shared scale invariance and dependence on initial volume
+REFUSED zero sensitivity
+CHECKED two distinct fractions with one signal ratio when sensitivity is unknown

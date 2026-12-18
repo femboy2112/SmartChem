@@ -1,0 +1,236 @@
+{
+  "environment": {
+    "distributions": {
+      "numpy": "2.5.5",
+      "periodictable": "2.1.0",
+      "phreeqpython": "1.6.2",
+      "pyparsing": "3.3.3",
+      "pytest": "9.2.0",
+      "scipy": "1.18.1"
+    },
+    "implementation": "CPython",
+    "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+    "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]"
+  },
+  "github": {
+    "GITHUB_EVENT_NAME": "pull_request",
+    "GITHUB_REF": "refs/pull/189/merge",
+    "GITHUB_REPOSITORY": "femboy2112/SmartChem",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "50183625427",
+    "GITHUB_SHA": "595b1566e18aa392fb65ad958a1ce9fdf1e4d774"
+  },
+  "lanes": {
+    "live_reference_solver": {
+      "counts": {
+        "errors": 0,
+        "executed": 79,
+        "failures": 0,
+        "passed": 79,
+        "skipped": 0,
+        "tests": 79
+      },
+      "duplicate_cases": [],
+      "expected_executed": 72,
+      "failed_cases": [],
+      "junit": "/home/runner/work/SmartChem/SmartChem/science-out/science-junit.xml",
+      "reason": "ALL_EXECUTED_NO_SKIP",
+      "skipped_cases": [],
+      "status": "PASS"
+    },
+    "measured_validation": {
+      "n_entries": 1,
+      "qualified_entries": [],
+      "reason": "NO_QUALIFIED_PREREGISTERED_PASS",
+      "registry": "/home/runner/work/SmartChem/SmartChem/experiments/sandbox_foundation/holdouts/REGISTRY.json",
+      "registry_sha256": "c792a66a5821b98be4c1edaecf92aa3e584b3eea5f60df66509697256f2328f2",
+      "run_commit_resolved": "595b1566e18aa392fb65ad958a1ce9fdf1e4d774",
+      "status": "UNVERIFIED"
+    },
+    "production_compat": {
+      "head_sha": "8539869085427916b2b2d388a0349cb96f58b27e",
+      "reason": "PRODUCTION_HEAD_SHA_IS_NOT_THE_RUN_COMMIT (the lanes must describe one commit)",
+      "run_commit": "595b1566e18aa392fb65ad958a1ce9fdf1e4d774",
+      "status": "NOT_EVALUATED"
+    },
+    "sandbox_numerical": {
+      "counts": {
+        "errors": 0,
+        "executed": 1672,
+        "failures": 0,
+        "passed": 1672,
+        "skipped": 0,
+        "tests": 1672
+      },
+      "duplicate_cases": [],
+      "expected_executed": 1539,
+      "failed_cases": [],
+      "junit": "/home/runner/work/SmartChem/SmartChem/science-out/sandbox-junit.xml",
+      "reason": "ALL_EXECUTED_NO_SKIP",
+      "skipped_cases": [],
+      "status": "PASS"
+    }
+  },
+  "non_implication": "Lanes are independent. production/sandbox/live-reference PASS never implies measured_validation; live-reference agreement is MODEL-vs-MODEL, not measurement.",
+  "pinned_bytes": {
+    "files": [
+      {
+        "actual": "4a48bf5c357b3da3084606a5e322426c3ab1e969dd1c86f9c62a3a7995836ca3",
+        "expected": "4a48bf5c357b3da3084606a5e322426c3ab1e969dd1c86f9c62a3a7995836ca3",
+        "ok": true,
+        "path": "/home/runner/work/SmartChem/SmartChem/experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat",
+        "pinned_as": "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat",
+        "problem": null
+      },
+      {
+        "actual": "37030159157d390b2a26b7d1bb71f8ac8a6b73c9f3a80a96d1d642978a59b54a",
+        "expected": "37030159157d390b2a26b7d1bb71f8ac8a6b73c9f3a80a96d1d642978a59b54a",
+        "ok": true,
+        "path": "/home/runner/work/SmartChem/SmartChem/experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_---.dat",
+        "pinned_as": "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_---.dat",
+        "problem": null
+      },
+      {
+        "actual": "b4586e90971c03ec34282a84091c3d1f4bd0659ffcd1796c10341d12624767c8",
+        "expected": "b4586e90971c03ec34282a84091c3d1f4bd0659ffcd1796c10341d12624767c8",
+        "ok": true,
+        "path": "/home/runner/work/SmartChem/SmartChem/experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_--C.dat",
+        "pinned_as": "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_--C.dat",
+        "problem": null
+      },
+      {
+        "actual": "385cd5ffa799553431f05d95b0272de083a3ac6157bfeb1b13a7950065db441c",
+        "expected": "385cd5ffa799553431f05d95b0272de083a3ac6157bfeb1b13a7950065db441c",
+        "ok": true,
+        "path": "/home/runner/work/SmartChem/SmartChem/experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat",
+        "pinned_as": "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat",
+        "problem": null
+      },
+      {
+        "actual": "b8f536cfe59a4c644c63e327d5eab96e7f74de2e477cf027d39db0d39d157fbd",
+        "expected": "b8f536cfe59a4c644c63e327d5eab96e7f74de2e477cf027d39db0d39d157fbd",
+        "ok": true,
+        "path": "/home/runner/work/SmartChem/SmartChem/experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-BC.dat",
+        "pinned_as": "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-BC.dat",
+        "problem": null
+      },
+      {
+        "actual": "6ada9d3f17bd1a101b446ed5eb67cb520bd923e842f3b0547a5261f3493a3082",
+        "expected": "6ada9d3f17bd1a101b446ed5eb67cb520bd923e842f3b0547a5261f3493a3082",
+        "ok": true,
+        "path": "/home/runner/work/SmartChem/SmartChem/experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A--.dat",
+        "pinned_as": "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A--.dat",
+        "problem": null
+      },
+      {
+        "actual": "4cde6150809cd33770c3ec9e93ca322ba843551e2d8ade4b1e25cd0a92f6d26f",
+        "expected": "4cde6150809cd33770c3ec9e93ca322ba843551e2d8ade4b1e25cd0a92f6d26f",
+        "ok": true,
+        "path": "/home/runner/work/SmartChem/SmartChem/experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A-C.dat",
+        "pinned_as": "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A-C.dat",
+        "problem": null
+      },
+      {
+        "actual": "073f52da2ac44aac1d7d42456c6af2777d7cdf51456e43c000a67abc5a087bc6",
+        "expected": "073f52da2ac44aac1d7d42456c6af2777d7cdf51456e43c000a67abc5a087bc6",
+        "ok": true,
+        "path": "/home/runner/work/SmartChem/SmartChem/experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_AB-.dat",
+        "pinned_as": "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_AB-.dat",
+        "problem": null
+      },
+      {
+        "actual": "4a48bf5c357b3da3084606a5e322426c3ab1e969dd1c86f9c62a3a7995836ca3",
+        "expected": "4a48bf5c357b3da3084606a5e322426c3ab1e969dd1c86f9c62a3a7995836ca3",
+        "ok": true,
+        "path": "/home/runner/work/SmartChem/SmartChem/experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_ABC.dat",
+        "pinned_as": "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_ABC.dat",
+        "problem": null
+      },
+      {
+        "actual": "6ada9d3f17bd1a101b446ed5eb67cb520bd923e842f3b0547a5261f3493a3082",
+        "expected": "6ada9d3f17bd1a101b446ed5eb67cb520bd923e842f3b0547a5261f3493a3082",
+        "ok": true,
+        "path": "/home/runner/work/SmartChem/SmartChem/experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.nopairs.dat",
+        "pinned_as": "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.nopairs.dat",
+        "problem": null
+      },
+      {
+        "actual": "eb5051704fad461c4e5325721afc7b9025fad7c2906f72ed48ae182aa2c1a5c9",
+        "expected": "eb5051704fad461c4e5325721afc7b9025fad7c2906f72ed48ae182aa2c1a5c9",
+        "ok": true,
+        "path": "/home/runner/work/SmartChem/SmartChem/experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/db/pitzer.dat",
+        "pinned_as": "experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/db/pitzer.dat",
+        "problem": null
+      },
+      {
+        "actual": "6bb5ebc1d0ecca0e921c13a2241d05d3a3333b142d1d740b2ed03a786442bdf5",
+        "expected": "6bb5ebc1d0ecca0e921c13a2241d05d3a3333b142d1d740b2ed03a786442bdf5",
+        "ok": true,
+        "path": "/home/runner/work/SmartChem/SmartChem/experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/phreeqc.dat",
+        "pinned_as": "experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/phreeqc.dat",
+        "problem": null
+      },
+      {
+        "actual": "1c4de8335cd87b4227ffe562a838c485669801273a8e43d4724b834d51aa61f4",
+        "expected": "1c4de8335cd87b4227ffe562a838c485669801273a8e43d4724b834d51aa61f4",
+        "ok": true,
+        "path": "/home/runner/work/SmartChem/SmartChem/experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/wateq4f_PWN.dat",
+        "pinned_as": "experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/wateq4f_PWN.dat",
+        "problem": null
+      },
+      {
+        "actual": "6bb5ebc1d0ecca0e921c13a2241d05d3a3333b142d1d740b2ed03a786442bdf5",
+        "expected": "6bb5ebc1d0ecca0e921c13a2241d05d3a3333b142d1d740b2ed03a786442bdf5",
+        "ok": true,
+        "path": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/phreeqpython/database/phreeqc.dat",
+        "pinned_as": "installed:database/phreeqc.dat",
+        "problem": null
+      },
+      {
+        "actual": "eb5051704fad461c4e5325721afc7b9025fad7c2906f72ed48ae182aa2c1a5c9",
+        "expected": "eb5051704fad461c4e5325721afc7b9025fad7c2906f72ed48ae182aa2c1a5c9",
+        "ok": true,
+        "path": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/phreeqpython/database/pitzer.dat",
+        "pinned_as": "installed:database/pitzer.dat",
+        "problem": null
+      },
+      {
+        "actual": "877129acf06a6927950ac974567cb5183d640a739980f3660ca2a8f288fcf698",
+        "expected": "877129acf06a6927950ac974567cb5183d640a739980f3660ca2a8f288fcf698",
+        "ok": true,
+        "path": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/phreeqpython/database/vitens.dat",
+        "pinned_as": "installed:database/vitens.dat",
+        "problem": null
+      },
+      {
+        "actual": "1c4de8335cd87b4227ffe562a838c485669801273a8e43d4724b834d51aa61f4",
+        "expected": "1c4de8335cd87b4227ffe562a838c485669801273a8e43d4724b834d51aa61f4",
+        "ok": true,
+        "path": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/phreeqpython/database/wateq4f_PWN.dat",
+        "pinned_as": "installed:database/wateq4f_PWN.dat",
+        "problem": null
+      }
+    ],
+    "installed": {
+      "checked": true,
+      "package_dir": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/phreeqpython",
+      "version": "1.6.2",
+      "version_ok": true
+    },
+    "ok": true,
+    "root": "/home/runner/work/SmartChem/SmartChem"
+  },
+  "production_head_sha": "8539869085427916b2b2d388a0349cb96f58b27e",
+  "run_commit": "595b1566e18aa392fb65ad958a1ce9fdf1e4d774",
+  "schema": "smartchem-science-receipt/1",
+  "science_tests": [
+    "experiments/sandbox_foundation/tests/test_ammonia_phreeqc_benchmark_xv.py",
+    "experiments/sandbox_foundation/tests/test_xxi_s6_na_pair_ablation.py",
+    "experiments/sandbox_foundation/tests/test_xxii_s6_factorial.py",
+    "experiments/sandbox_foundation/tests/test_xxiv_pitzer_anomaly.py",
+    "experiments/sandbox_foundation/tests/test_xxv_calcite_live_phreeqc.py",
+    "experiments/sandbox_foundation/tests/test_xxi_s4_three_comparators.py",
+    "experiments/sandbox_foundation/tests/test_xx_s5_unit_convention.py",
+    "experiments/sandbox_foundation/tests/test_xxv_open_calcite.py"
+  ]
+}

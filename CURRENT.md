@@ -9,8 +9,11 @@
 Run the [Workbench](experiments/vitriol/README.md) from source with
 `python -m experiments.vitriol serve`. At http://127.0.0.1:8765/
 start with carbonate exchange and compare the activity models.
-The [combined research preview](https://github.com/femboy2112/SmartChem/tree/2728f7ec8a24e4e56cb6c8edb9c669c494696346)
-also has a spatial grid editor and a second formal provider.
+The [combined research preview](https://github.com/femboy2112/SmartChem/tree/8a78a6f17ca88c3fc910fd90f050d5804c9c2424)
+adds a composer for user-defined stocks and schedules, a second formal
+provider, tracer stage recovery and a signed transfer inspector. Open
+`/create` on that checkout to draft a system and `/field` to inspect it.
+The standalone heat model is at `/heat`.
 The [execution ledger](docs/research/vitriol/STATUS.md) distinguishes
 the sources, their checks and limitations. The 1.x package excludes
 these experiments. Independent physical validation remains unverified.

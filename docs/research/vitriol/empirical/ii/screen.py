@@ -21,9 +21,9 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def verified_bytes(cache, fetch):
-    pins = json.loads(Path(__file__).with_name("sources.json").read_bytes())
-    require(set(pins) == SOURCES, "source inventory changed")
+def verified_bytes(cache, fetch, *, manifest="sources.json", names=SOURCES):
+    pins = json.loads(Path(__file__).with_name(manifest).read_bytes())
+    require(set(pins) == names, "source inventory changed")
     if fetch:
         cache.mkdir(parents=True, exist_ok=True)
     verified = {}

@@ -1,0 +1,20 @@
+b3e3bed915dc0b53876d1779856a461883322aeb
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+No broken requirements found.
+numpy==2.5.5
+scipy==1.18.1
+# Editable install with no version control (smartchem==1.6.1)
+-e /workspace/vii/fresh-b3e3bed/source
+b6c19f3c2a937514b1bdaaa2b544bc60e6f8e7756d8685f3f93e3c5adbb0704e
+170651bfa55235404e06ce7d2c1209966a094689e0dfca21bc5c264f690ece15  /workspace/vii/fresh-b3e3bed/exchange.json
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+No broken requirements found.
+CLI complete
+1f4d56a706a8d1c73d9f65fbeff0461841381187f11b67e51b3654b728e27ef2  copy/prefix-0001.json
+96104777c302ef129a81fbce17c87411fd85938fc29a54366ba73dba4d22cbcf  copy/prefix-0002.json
+b077c63905c41390fc501e909e1122f9e237c8ee803f448a2eb0fe5f82f74ab7  copy/prefix-0003.json
+Resumed, replayed and uninterrupted outputs match. Standalone exchange matches.

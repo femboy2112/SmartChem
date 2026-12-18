@@ -1,6 +1,6 @@
 # VITRIOL execution ledger
 
-**17 December 2026** · [Charter](../OPERATION_VITRIOL_2_0.md) ·
+**18 December 2026** · [Charter](../OPERATION_VITRIOL_2_0.md) ·
 [Launch](../OPERATION_VITRIOL_ASTRA_LAUNCH.md) ·
 [Stable contract](../../../COMPATIBILITY.md) ·
 [Earlier runs and donor coordinates](EARLY_RUNS.md)
@@ -19,18 +19,21 @@ The lab is an experimental source checkout. The 1.x releases exclude it.
 [Older VITRIOL I queue](checks/queue/RESUME.md)
 
 Main includes #191 at af3590cf013ec903324f9d5c9a84cf851390fae4.
-The following new tools are **source-preview research**. Reproduce the first
-combined checkpoint at [a889031](https://github.com/femboy2112/SmartChem/tree/a889031826f91b390bdf511bd9c5aed910e20d41).
-Full integrated qualification remains pending. The [donor differential](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/provider/DONORS.md)
-preserves outstanding work on #183 and #184. No wholesale research merge.
+Use the [source preview](https://github.com/femboy2112/SmartChem/tree/8a78a6f17ca88c3fc910fd90f050d5804c9c2424)
+for the new capabilities. Its [evidence register](checks/ii/CONTINUATION.md)
+distinguishes dates, trees, controls and outstanding checks. Preserve
+[donor boundaries](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/provider/DONORS.md) and the [earlier checkpoint](checks/ii/first-checkpoint.json).
+The research branch must never be merged as a unit.
 
 | Capability | Reproduction and limit |
 |---|---|
-| Formal identity and inventory | [Second provider](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/provider/README.md) and [#199](https://github.com/femboy2112/SmartChem/pull/199). Two locations and exact marked inverse witnesses. Unknown phase, feasibility, rate and map uniqueness. |
-| Spatial experiments | [Switched fields](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/field/README.md), [scene editor](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/scene/README.md), [closed aqueous projection](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/instrument/README.md). Build a grid and inspect each sampled cell and oriented face. Isothermal. |
-| Accuracy | [Piecewise-affine proof](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/trajectory/README.md) and [sampled tracer bounds](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/trajectory/field.md). No continuum, empirical or pH guarantee. |
-| Restart | [Private Linux journal](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/recovery/README.md) for complete vitriol/1 members. No mid-step restart. |
-| Empirical | [New source-family checks](empirical/ii/README.md). No eligible holdout, no scoring. |
+| Formal identity and inventory | [Second formal provider](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/provider/README.md) in #199. The [donor cache trial](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/cache/README.md) preserves slower cases and leaves the direct default. |
+| Custom experiments | [Build a liquid field](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/composer/README.md) or [use Python and CLI](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/world/README.md). The registry permits four families. [Transfer a verified input](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/bridge-ui/README.md) in #206. The [catalog benchmark](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/catalog/README.md) covers only shipped declarations. |
+| Spatial | [Fields](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/field/README.md), [scene editor](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/scene/README.md), [sealed liquids](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/instrument/README.md), [heat](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/thermal/README.md) and [transfer inspector](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/transfers/ui.md). Step amounts are reconstructed. Heat diffusion runs separately. |
+| Numerical accuracy | [Switched affine proof](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/trajectory/README.md), [tracer controls](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/trajectory/field.md) and [nonlinear pH checks](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/acidity/README.md). These checks concern the selected equations. |
+| Recovery | [Linux journal](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/recovery/README.md) between members and [switched tracer checkpoints](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/field-restart/README.md) between complete stages. |
+| Empirical | [ThermoML and oxygen](empirical/ii/README.md), [acetate and calibration](empirical/standards/README.md), [liquid diffusion](empirical/transport/README.md). No eligible measured holdout, no fitting or scoring. |
+| Evidence integrity | [False passes and repairs](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/hostile-integrity/README.md) and [input challenges](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/hostile/SCOPE.md). #189 and #196 need fresh checks on the repaired commits. |
 
 ## Run the lab
 
@@ -105,15 +108,15 @@ validation unverified.
   series from #194 and is now based on main.
 - **V3 and V4.** [#188](https://github.com/femboy2112/SmartChem/pull/188)
   at `196f9bbddc705418de44e55d4f57291b501e47fa` adds
-  [Green and Schur checks](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/green.md) and a bounded neutral affine endpoint
+  [Green and Schur checks](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/green.md) and a bounded neutral affine endpoint
   calculation. Those bounds do not extend to the nonlinear lab demos.
   [#193](https://github.com/femboy2112/SmartChem/pull/193) at
   `421a6ce88d7d523088526472744672675ddeadfa` supplies the stand-alone
-  [freshwater oxygen interval calculation](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/air/README.md). The 315
+  [freshwater oxygen interval calculation](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/air/README.md). The 315
   synthetic rectangles check arithmetic, without measured validation.
 - **V3 evidence.** [#189](https://github.com/femboy2112/SmartChem/pull/189)
   at `6ab81638f36d5425f3b1e90d91b8727f98bb58df` hardens the
-  [study registry](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/science-guard/README.md). [Calcite screen](empirical/README.md)
+  [study registry](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/science-guard/README.md). [Calcite screen](empirical/README.md)
   · [Oxygen](empirical/oxygen/OXYGEN.md) · [ACT methods and seven source pins](empirical/oxygen/act/ACT.md).
   No new held-out values were scored. The Guidone comparison remains tier W.
   Helm lacks sufficient independent gas and processing records. The ACT
@@ -124,7 +127,7 @@ validation unverified.
   controls, thresholds and independent groups before scoring.
 - **V4 search.** [#190](https://github.com/femboy2112/SmartChem/pull/190)
   at `ca6cba6859f2ec2bcf4bac90f41dfe3f80122442` adds
-  [bounded reuse and observation](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/economy.md). On b9220b5 the
+  [bounded reuse and observation](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/economy.md). On b9220b5 the
   [joint batch](checks/lab161/marked.txt) passed [108 cases](checks/lab161/marked.xml)
   with zero skips. The [timed comparison](checks/lab161/marked-index.json)
   preserved the result hash and all 463 witnesses at 9,840 attempts. Median
@@ -152,11 +155,11 @@ validation unverified.
   There is no cloud dispatcher.
 - **V3 follow-up.** [#196](https://github.com/femboy2112/SmartChem/pull/196)
   at `a0f1648b263f00b23c3f9e29287c3b7c347ed4fa` checks complete reference
-  outputs and provenance notes. [Mutation evidence](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/integrity/README.md)
+  outputs and provenance notes. [Mutation evidence](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/integrity/README.md)
   · [PR check](checks/integrity161/pr-science.json) · [Direct science](checks/integrity161/direct-science-logs.json).
   [#197](https://github.com/femboy2112/SmartChem/pull/197) at
   `2caa31d3e270f9091504c596914eeb9810b0ed3e` propagates the actual
-  standard-state basis on calcite phase receipts. [Two-mode comparison](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/basis/README.md)
+  standard-state basis on calcite phase receipts. [Two-mode comparison](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/basis/README.md)
   · [PR check](checks/basis161/pr-science.json) · [Direct science](checks/basis161/direct-science-logs.json).
   The old records require their own runtime. [Matched frames and
   changed receipt fields](checks/combined161/transition.json). Neither
@@ -164,7 +167,7 @@ validation unverified.
 
 ## Pending convergence
 
-- Review #189 and the combined #196 on af3590c. Both science lanes passed.
+- Review #189 and the combined #196 on af3590c. Older green jobs are superseded.
   Check protected CI, test-merge trees, freshness and main again before merging.
 - #197 and #188 share a tested kernel. #188 includes #197. Keep the joint
   [comparison](checks/ii/compare.txt) and repeat after the base changes.
@@ -186,13 +189,13 @@ before each run and retain every new failure.
 | HISTORY | PARTIAL | Joint prefix controls in two locations. Extend to additional typed boundaries. |
 | COMPAT | PARTIAL | #186. Repeat release-to-wheel verification after every source or version change. Test the draft migration policy on independent installations. |
 | SEARCH | PARTIAL | Direct enumeration and truncation parity on two sources. Verify combined distribution. |
-| MODEL | PARTIAL | #191. Exercise schedule boundaries across every supported regime, including valid and out-of-domain alternatives. |
-| NUM | PARTIAL | Switched sampled affine bounds. Require nonlinear and spatial controls for wider regimes. |
+| MODEL | PARTIAL | Four admitted world families in #204. Check stock projection, valve schedules and refusal across additional independent systems. |
+| NUM | PARTIAL | Intermediate switched enclosures and two nonlinear pH checks. Test wide intervals, nonlinear coupling and failure to enclose on larger stages. |
 | BAL | PARTIAL | #188, #191. Separate ledgered species, inferred solvent, charge approximations, projection and numerical corrections. |
-| EMP | UNVERIFIED | Independent eligibility remains unresolved. Preserve the weak calcite verdict and screen new primary records before preregistration. |
-| EVID | PARTIAL | #189, #191. Audit independence and recompute the verdict. A content digest alone cannot authenticate authorship. |
-| WORK | PARTIAL | #190. Retain slower cases. Check interrupted checkpoint restoration and memory on target hardware. No cloud dispatcher qualification. |
-| UI | PARTIAL | Workbench, spatial and compiler workflows in Chromium. Cross-host restart and independent user reproduction pending. |
+| EMP | UNVERIFIED | No eligible measured family. Obtain the full method, independent calibration and replicate uncertainty for acetate or liquid transport before registration. |
+| EVID | PARTIAL | #189 and #196 repaired twelve false passes and a local Git replacement. Bind live reports to independently verified artifact provenance and recompute verdicts. |
+| WORK | PARTIAL | #190 and #205 include pressure, cold and slower cases. #201 covers journal recovery. Repeat on the target CPU under memory limits. |
+| UI | PARTIAL | Workflows in Chromium include custom stocks, native replay and stage recovery. Independent user trials and cross-host restoration pending. |
 | RELEASE | BLOCKED | V6 requires its own evidence. Run complete batched core, optional backend, fresh matrix and science on the final candidate and merged main. Confirm reproducibility again at versioned source. |
 | REVIEW | PARTIAL | Recheck all adversarial controls on the final combination. Independent implementations here often share declarations and parsers. |
 
@@ -215,10 +218,10 @@ matrix and genuine independent measurements in the claimed regimes.
 |---|---|---|
 | S-BASE | BLOCKED | Require qualified stable 2.0 and compatibility replay. |
 | S-GEOM | PARTIAL | Check dimensional geometry end to end with rendering, units, topology and event sides. |
-| S-MASS | PARTIAL | Extend the exact solid and reference cycle controls to independently audited per-step actual face ledgers. |
-| S-NUM | PARTIAL | Switched tracer enclosures, refinement and noncommutation tested. Qualify nonlinear projection scope. |
-| S-PHYS | PARTIAL | Independent review of bulk mixing and local speciation. No empirical spatial or thermal qualification. |
-| S-UI | PARTIAL | Verify joint source, rendering, signed traces and portable checkpoint restoration. |
-| S-WORK | PARTIAL | Measure full interactive budget, cancellation and restart with independent workload controls. |
+| S-MASS | PARTIAL | #203 signed transfers reconstruct split flows. Require independently recorded native integrals and coupled monolithic support. |
+| S-NUM | PARTIAL | Test propagated pH bounds beyond the current sealed field and require continuum limits on every claimed geometry. |
+| S-PHYS | PARTIAL | Bulk mixing, fixed-temperature speciation and separate heat diffusion only. No independent spatial measurement or coupled thermal law. |
+| S-UI | PARTIAL | Interactive trace inspection, checkpoints and thermal scene in the preview. Test cross-platform portability and unsupported-law refusals. |
+| S-WORK | PARTIAL | Stage restart tested. Check recovery at finer boundaries and the worst interactive budget on the target CPU. |
 | S-EVID | PARTIAL | Review full provenance and untrusted input across every surface. |
 | S-RELEASE | BLOCKED | All preceding gates plus fresh installations, regressions and exact candidate checks required. |

@@ -122,7 +122,7 @@ main. The draft was downloaded and matched locally before publication.
 
 After publication all four [downloaded files](downloaded161.txt) again
 matched the verified exports, including the manifest. The independent
-member comparison passed. A [clean 3.12 install from the public URL](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/checks/versioned/public161-url.log)
+member comparison passed. A [clean 3.12 install from the public URL](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/checks/versioned/public161-url.log)
 and [isolated run](public161.txt) confirmed the version, 25 recognizers,
 absence of experimental modules, dependencies and all six replay probes.
 

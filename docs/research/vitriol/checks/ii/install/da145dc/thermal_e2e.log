@@ -1,0 +1,28 @@
+Chromium 156.0.8078.79
+127.0.0.1 - - [18/Dec/2026 00:23:22] "GET /heat HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:23:22] "GET /heat.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:23:22] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:23:22] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:23:22] "GET /heat.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:23:22] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:23:23] "GET /api/thermal-example HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:23:25] "POST /api/thermal-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:23:28] "POST /api/thermal-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:23:37] "POST /api/thermal-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:23:42] "POST /api/thermal-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 00:23:43] "POST /api/thermal-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 00:23:45] "POST /api/thermal-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 00:23:46] "POST /api/thermal-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 00:23:48] "POST /api/thermal-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 00:23:50] "GET /heat HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:23:50] "GET /heat.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:23:50] "GET /heat.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:23:50] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:23:50] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:23:51] "GET /api/thermal-example HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:23:51] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:23:53] "POST /api/thermal-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:24:01] "POST /api/thermal-replay HTTP/1.1" 200 -
+example 15143 bytes 91f974f540b37758a91886cee02c8c946a679b59905bdfcc7f178db09aab42c9
+custom 12400 bytes e2893786bec0979c022e02f42929e6433b25557f6305300e957433056e530395
+Thermal browser controls passed.

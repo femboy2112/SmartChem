@@ -1,0 +1,27 @@
+{
+  "sources_verified": [
+    "labasque.pdf",
+    "minke.pdf",
+    "oregon.json",
+    "pai.xml",
+    "pensieri.xml",
+    "salvetat.pdf",
+    "usgs.pdf"
+  ],
+  "current_memo_passages_sha256": {
+    "A2": "fc0ffbb78b696d514cf7458d283a09a35f90612b21befd2801a63ca9cb06f881",
+    "A4_from_Benson_Krause_heading": "3e946f46690b9710eb1c2c3728dd981172c0b71e8b3a065a0fd3eb3711fc3c4f"
+  },
+  "labasque_samples_from_one_tank": 30,
+  "pai_absorbance_replicates": 6,
+  "pensieri_seawater_samples_per_step": 5,
+  "salvetat_gases": [
+    "oxygen",
+    "nitrogen"
+  ],
+  "minke_protocol": "triplicates",
+  "oregon_do_table_mentions": 2,
+  "holdout_scored": false,
+  "historical_memo_sha256": "3e1c50979cbaadbf88bf832e7a3e14e30b883a438f0e6f50082fec01254eec12",
+  "historical_passages_match": true
+}

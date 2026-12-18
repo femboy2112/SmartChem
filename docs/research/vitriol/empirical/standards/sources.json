@@ -1,0 +1,74 @@
+{
+  "echtermeyer.xml": {
+    "bytes": 6106,
+    "group": "echtermeyer",
+    "sha256": "8505066b22e48dc1f7346aee06744973bd5b744c00fcf492402e606b626d1a1d",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=33107761&retmode=xml"
+  },
+  "martinez.json": {
+    "bytes": 6197,
+    "group": "martinez",
+    "sha256": "209ee9764e6a081213c7a2f2018512af8e0317b833ba99e40b03942495e39f49",
+    "url": "https://api.figshare.com/v2/articles/6943769/versions/1"
+  },
+  "martinez.pdf": {
+    "bytes": 1308428,
+    "group": "martinez",
+    "sha256": "fd4ff3fc0957181de14f621a8c9bbddf4d9c33b0032283604b36d34e3e97a52a",
+    "url": "https://minio.scielo.br/documentstore/1678-7064/3hCRZZx6fGQbgc4wwvHdpGL/7c60a826b38f6a92e3eae602a490c99494b8059c.pdf"
+  },
+  "nbs.pdf": {
+    "bytes": 12287615,
+    "group": "bates",
+    "sha256": "94f4dd4e12349d7ebe268d4782367c2ad2f29d8105a4e674b71a1fdbbe052337",
+    "url": "https://nvlpubs.nist.gov/nistpubs/jres/30/jresv30n5p347_A1b.pdf"
+  },
+  "oliver-davis.xml": {
+    "bytes": 3523,
+    "group": "oliver-davis",
+    "sha256": "e04a4f38d73de1bbb8e6c1d567f28645042b2e9f986dfd3d9649b3ae373c8dcd",
+    "url": "https://api.crossref.org/works/10.1139/v73-106/transform/application/vnd.crossref.unixref+xml"
+  },
+  "rudolph.xml": {
+    "bytes": 5103,
+    "group": "rudolph",
+    "sha256": "db1b38278dd84f20e6502e8c765a2aa88820f378da06a4d07576a5c25f73739d",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18259623&retmode=xml"
+  },
+  "rwth.xml": {
+    "bytes": 3780,
+    "group": "echtermeyer",
+    "sha256": "37c63fd2cfe23ac2ee2cfda084d173fc69343f65d1a66b60c3785ec569a8a0eb",
+    "url": "https://api.datacite.org/application/vnd.datacite.datacite+xml/10.18154/rwth-2024-01177"
+  },
+  "sage-item.xml": {
+    "bytes": 2234,
+    "group": "echtermeyer",
+    "sha256": "157697778b89bbd82ad52cd0447aab8548700680929daa27ab4f257a701931d8",
+    "url": "https://api.datacite.org/application/vnd.datacite.datacite+xml/10.25384/sage.13337502.v1"
+  },
+  "sit-meta.json": {
+    "bytes": 1468,
+    "group": "sit",
+    "sha256": "7277f045d6993f5133649de33fe897db82247459fdf53a729d23ac0e06bff508",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10390803.1/PMC10390803.1.json"
+  },
+  "sit-supplement.pdf": {
+    "bytes": 414771,
+    "group": "sit",
+    "sha256": "42975b8fc8f71065ab8ce388d8fda14036d114df77f264686b82859ef8cf3d35",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10390803.1/RA-013-D2RA07944E-s001.pdf"
+  },
+  "sit.pdf": {
+    "bytes": 1890247,
+    "group": "sit",
+    "sha256": "ad22e8d4021061f0d05ff6a1eb123b365a60e662eb2505963e781dec297a867b",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10390803.1/PMC10390803.1.pdf"
+  },
+  "sit.xml": {
+    "bytes": 121358,
+    "group": "sit",
+    "sha256": "e330c95f18d2f224587a8ff1260e1da7e04296af774b98dc949333268c83628f",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10390803.1/PMC10390803.1.xml"
+  }
+}

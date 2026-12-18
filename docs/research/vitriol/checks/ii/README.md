@@ -25,7 +25,7 @@ Earlier checks on #190, #192 and #197 predate the new lab base.
   each passed 1,681 sandbox and 88 overlapping designated tests.
 - [#197](basis-tests.txt) passed 145 focused tests.
   [#188 with #197](green-basis-tests.txt) passed 231. Four warnings each.
-  [Criteria](kernel-spec.md), [record pins](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/checks/ii/kernel_probe.log) and
+  [Criteria](kernel-spec.md), [record pins](kernel_probe.log) and
   [field-by-field comparison](compare.txt) cover all 77 sampled frames.
   No amount, pH, time, phase or per-frame numeric output changed. The
   updated calcite source domain, unit labels, provenance, standard state
@@ -33,13 +33,13 @@ Earlier checks on #190, #192 and #197 predate the new lab base.
   attempts with retained pins failed. No relabelling of older experiments.
 - [#190](economy-tests.txt), [#193](air-tests.txt) and
   [#199](provider-updated.txt) passed 108, 34 and 116 focused checks
-  respectively. The [compiler workflow](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/checks/ii/provider-e2e.log) used the
+  respectively. The [compiler workflow](provider-e2e.log) used the
   385931b instrument overlay, a8dbf26 field and d948a9a provider on
   the preceding preview, with real Chromium. The 422 responses are
   missing stock and a forged round-trip flag.
-- [Tracer bounds route](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/checks/ii/bounds-route.log) passed after [initial
-  refusal](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/checks/ii/bounds-route-red.log). Scientific scope and costs appear
-  in the [switched enclosure report](https://github.com/femboy2112/SmartChem/blob/2728f7ec8a24e4e56cb6c8edb9c669c494696346/docs/research/vitriol/trajectory/field.md).
+- [Tracer bounds route](bounds-route.log) passed after [initial
+  refusal](bounds-route-red.log). Scientific scope and costs appear
+  in the [switched enclosure report](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/trajectory/field.md).
 
 To repeat the comparison use a fresh directory as RECEIPTS, one checkout
 per commit in the listed order, the identical Python 3.12 environment,

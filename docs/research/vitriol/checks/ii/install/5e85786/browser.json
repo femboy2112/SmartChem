@@ -1,0 +1,13 @@
+{
+  "browser": "156.0.8078.79",
+  "initial": "b6c19f3c2a937514b1bdaaa2b544bc60e6f8e7756d8685f3f93e3c5adbb0704e",
+  "fork": "19c919c9592880c3e944d91bf2a5fa29a7b32c31493f74a2c83096c6698af362",
+  "screens": [
+    "workbench.png",
+    "comparison.png",
+    "comparison-mobile.png",
+    "graph.png",
+    "mobile.png"
+  ],
+  "javascript_errors": []
+}

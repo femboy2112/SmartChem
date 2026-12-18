@@ -21,6 +21,9 @@ A [separate ThermoML audit](THERMOML.md) screens 11,923 paired
 publication records, checks evaluator provenance and identifies two
 additional primary-method leads for review.
 
+The [freshwater oxygen follow-up](FRESHWATER.md) checks additional
+primary papers, instrument calibrations and both USGS memo versions.
+
 ## Strongest unresolved transport lead
 
 [Bangert, Browncross and Omar (2026)](https://doi.org/10.1016/j.ohx.2026.e00776),

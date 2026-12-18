@@ -1,0 +1,18 @@
+{
+  "atwal.json": {
+    "sha256": "a88c076e9a45c864d03744a7eb106bfb512145c64529e4ccee3dd945aa10e158",
+    "url": "https://api.datacite.org/dois/10.14288/1.0059032"
+  },
+  "hamada.xml": {
+    "sha256": "7ab47c3dc45eb06717cc3aad49662750284cace983273f790d30c26682e40c48",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9849178.1/PMC9849178.1.xml"
+  },
+  "ju.pdf": {
+    "sha256": "9a345ec9975e428adbe30fd50179e33f72aa4adf5b0bf1ca155b84fb65e28795",
+    "url": "https://arxiv.org/pdf/1709.01595v1"
+  },
+  "meng.xml": {
+    "sha256": "8f62463804445dbcdd167796a417adc48eb07fe302a95c56a0466dd7d9f029ef",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6105602.1/PMC6105602.1.xml"
+  }
+}

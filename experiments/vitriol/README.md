@@ -29,7 +29,10 @@ tracer draft. [Save a checkpoint and resume](../../docs/research/vitriol/field-r
 at a valve switch. Inspect a face in the completed field and compare
 instantaneous flux (mol/s) to [reconstructed net transfers](../../docs/research/vitriol/transfers/ui.md)
 (mol). The reconstruction uses the declared subflows. Simultaneous
-monolithic reaction and transport are outside its scope. On equilibrated
+monolithic reaction and transport are outside its scope. For that case
+the [integrals command](../../docs/research/vitriol/integrals/README.md)
+encloses the independent unsplit model amounts, including gross forward and
+reverse conversion. The solver did not store these amounts. On equilibrated
 liquids choose **Check pH bounds**. The [two checks](../../docs/research/vitriol/acidity/README.md)
 separate local numerical error at the reported amounts from propagated
 transport error. They do not measure physical error.
@@ -46,6 +49,11 @@ makes no feasibility or physical prediction. The [Linux recovery guide](../../do
 covers pinned multi-experiment plans and journal migration.
 
 ## First run
+
+An [offline setup](../../docs/research/vitriol/offline/README.md) is
+available on CPython 3.12 for Linux x86-64 with a prefilled wheel cache.
+For a connected installation from the trusted source checkout, use the
+commands below.
 
 From a checkout containing this directory, use CPython 3.12 and a fresh environment.
 

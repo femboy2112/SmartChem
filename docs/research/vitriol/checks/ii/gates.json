@@ -1,26 +1,27 @@
 {
   "schema": "vitriol-acceptance/1",
   "main": "db64c038d0ce705f4f36d0aa2bd28f1e88380ff2",
-  "preview": "8a78a6f17ca88c3fc910fd90f050d5804c9c2424",
+  "preview": "870a44f0abdb16f3d174865664fc69c8feb3fb62",
   "pr_heads": {
-    "188": "7a4067663c30484de78cec9d79084a14e167d770",
+    "188": "7b99b0b057b817a66d6346e67206aac09f8ba783",
     "189": "d23f2d70f8220cf8d715d8698ced9cff6b6bdc17",
     "190": "f598aa2a00d73a617be53a7c6d0b7832510924ad",
     "191": "8f4829744fd1d3546e5acf660743e48c37957d83",
     "193": "b07cf722a9e42197eb7ed5ad1c3b311249e27d87",
     "196": "c7fb9f3c5f61e1c4cdfdbd15c73d602fc0b168a1",
-    "197": "3237f1385b0332edc49c0af63d7bc5fa91af383f",
+    "197": "c966e56b5089f4a9814004dfc2d1c6ec055ba128",
     "198": "dc4e886107612079f63e946b350e1d193763a4b3",
     "199": "a08e891bf512e2401e575a8b515f9adb810d82f6",
     "200": "a13886765f5ca0047400cf6a0dca8eec3e29a462",
     "201": "98cae87926b316b381795a5dfa603dce842f6711",
     "202": "47da18f6bdb84b6942ab9297e3a91d55cb52dc03",
     "203": "e3c3e7c0f4c8951fb37fa081e2410238230d85fb",
-    "204": "1aa3e4f92b73687d65fa670677332d2155e5cea8",
+    "204": "ab240845a9713f788d70273c03bedc91cfb76750",
     "205": "66db09cf617a6526e5e2eca43720b81eba4dcbf8",
-    "206": "e94af73be6196b3e07cafa79c280a36ab1210c1e",
+    "206": "88ab02f6756de9ab91bedc06da871156943f752c",
     "207": "d190e00654d9918d77e13e6b5e27268d83cf36f2",
-    "208": "213ae8eebd329df2339558c791d3fdc0e50a67ac"
+    "208": "213ae8eebd329df2339558c791d3fdc0e50a67ac",
+    "209": "8b34d6775701678b38feddb182bb69e99f0c52f2"
   },
   "release": "1.6.1",
   "alpha": "BLOCKED",
@@ -60,7 +61,7 @@
     },
     "EMP": {
       "status": "UNVERIFIED",
-      "next_check": "No eligible measured family. Obtain the full method, independent calibration and replicate uncertainty for acetate or liquid transport before registration."
+      "next_check": "No eligible measured family. Obtain full protocol, independent parameter sources and replicates with uncertainty. For MOSTR require an authenticated run manifest and sensor aggregation chain."
     },
     "EVID": {
       "status": "PARTIAL",
@@ -72,7 +73,7 @@
     },
     "UI": {
       "status": "PARTIAL",
-      "next_check": "Workflows in Chromium include custom stocks, native replay and stage recovery. Independent user trials and cross-host restoration pending."
+      "next_check": "Offline cache and same-host replay verified on Linux x86-64. Require independent user, cross-host and supported-distribution trials."
     },
     "RELEASE": {
       "status": "BLOCKED",
@@ -94,7 +95,7 @@
     },
     "S-MASS": {
       "status": "PARTIAL",
-      "next_check": "#203 signed transfers reconstruct split flows. Require independently recorded native integrals and coupled monolithic support."
+      "next_check": "#203 reconstructs separate subflows and #209 encloses continuous model channel integrals. Compare these with independently recorded native solver channel accumulations under a new solver contract."
     },
     "S-NUM": {
       "status": "PARTIAL",

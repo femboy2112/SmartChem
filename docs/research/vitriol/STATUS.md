@@ -20,21 +20,29 @@ The lab is an experimental source checkout. The 1.x releases exclude it.
 
 Main includes the browser workbench (#191) and [journal recovery](recovery/README.md)
 (#201) at db64c038d0ce705f4f36d0aa2bd28f1e88380ff2. See the [merge record](checks/ii/CONTINUATION.md#recovery-merge-and-guard-refresh).
-Use the [source preview](https://github.com/femboy2112/SmartChem/tree/8a78a6f17ca88c3fc910fd90f050d5804c9c2424)
+Use the [source preview](https://github.com/femboy2112/SmartChem/tree/870a44f0abdb16f3d174865664fc69c8feb3fb62)
 for the new capabilities. Its [evidence register](checks/ii/CONTINUATION.md)
 distinguishes dates, trees, controls and outstanding checks. Preserve
 [donor boundaries](provider/DONORS.md) and the [earlier checkpoint](checks/ii/first-checkpoint.json).
 The research branch must never be merged as a unit.
 
+[Recent source changes](checks/ii/metrology/README.md) affect historical
+record digests. For replay keep the original checkout, environment and
+trusted pins. For a new execution, independently review the imported
+declaration, validate it again and preserve the new record separately.
+The [illustrated tour](../../../experiments/vitriol/TOUR.md) shows
+the earlier interface. Measurements and release claims remain gated.
+
 | Capability | Reproduction and limit |
 |---|---|
 | Formal identity and inventory | [Second formal provider](provider/README.md) in #199. The [donor cache trial](cache/README.md) preserves slower cases and leaves the direct default. |
 | Custom experiments | [Build a liquid field](composer/README.md) or [use Python and CLI](world/README.md). The registry permits four families. [Transfer a verified input](bridge-ui/README.md) in #206. The [catalog benchmark](catalog/README.md) covers only shipped declarations. |
-| Spatial | [Fields](field/README.md), [scene editor](scene/README.md), [sealed liquids](instrument/README.md), [heat](thermal/README.md) and [transfer inspector](transfers/ui.md). Step amounts are reconstructed. Heat diffusion runs separately. |
+| Spatial | [Fields](field/README.md), [scene editor](scene/README.md), [sealed liquids](instrument/README.md), [heat](thermal/README.md) and [transfer inspector](transfers/ui.md). Split-step amounts are reconstructed. [Independent model integrals](integrals/README.md) also cover simultaneous reaction and transport. Heat diffusion runs separately. |
 | Numerical accuracy | [Switched affine proof](trajectory/README.md), [tracer controls](trajectory/field.md) and [nonlinear pH checks](acidity/README.md). These checks concern the selected equations. |
 | Recovery | [Linux journal](recovery/README.md) between members and [switched tracer checkpoints](field-restart/README.md) between complete stages. |
-| Empirical | [ThermoML and oxygen](empirical/ii/README.md), [acetate and calibration](empirical/standards/README.md), [liquid diffusion](empirical/transport/README.md). No eligible measured holdout, no fitting or scoring. |
-| Evidence integrity | [False passes and repairs](hostile-integrity/README.md) and [input challenges](hostile/SCOPE.md). #189 and #196 need fresh checks on the repaired commits. |
+| Runtime | [Offline dependency cache](offline/README.md), source-only Linux, Python 3.12. The wheel still excludes experiments. |
+| Empirical | [ThermoML and oxygen](empirical/ii/README.md), [acetate and calibration](empirical/standards/README.md), [liquid diffusion](empirical/transport/README.md) and [stirred systems](empirical/stirred/README.md). No eligible measured holdout, no fitting or scoring. |
+| Evidence integrity | [False passes and repairs](hostile-integrity/README.md) and [input challenges](hostile/SCOPE.md), [child receipt substitution](child-bindings/README.md) and [the corrected reference units](metrology/README.md). #189 and #196 need fresh checks on the repaired commits. |
 
 ## Run the lab
 

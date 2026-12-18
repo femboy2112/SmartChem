@@ -437,6 +437,29 @@
     }
   },
   {
+    "run": 50192958281,
+    "head": "e94af73be6196b3e07cafa79c280a36ab1210c1e",
+    "checkout": "b0c1a41b1f53ae1d4c90263b974931c595046afd",
+    "event": "pull_request",
+    "sandbox": 1891,
+    "designated": 79,
+    "pins": 17,
+    "measured": "UNVERIFIED",
+    "production": "NOT_EVALUATED",
+    "digest": "sha256:2df592614b6681f983e5df7d7216a7d9a194389ebf2dc97f401f69e5ac406270",
+    "rejections": {
+      "missing": "artifact file membership",
+      "skip": "non-pass or unrecognized case",
+      "duplicate": "missing or duplicate testcase",
+      "swapped": "different case membership",
+      "checkout": "incorrect receipt identity",
+      "omitted": "incorrect pin inventory",
+      "version": "installed version",
+      "substituted": "incorrect pin inventory",
+      "inflated": "suite count or floor"
+    }
+  },
+  {
     "run": 50193983945,
     "head": "d190e00654d9918d77e13e6b5e27268d83cf36f2",
     "checkout": "58b1151cbe4b692b9b742f4c632891c01ae02368",

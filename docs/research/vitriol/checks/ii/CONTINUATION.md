@@ -208,3 +208,35 @@ The earlier [branch #189](artifacts/50191245563.json) and
 [matching tree](pr207/pull_request-science-50193983945-trees.txt) passed
 1,972 sandbox cases including 79 designated tests. No metrology,
 nested binding or integral follow-ups are covered by that older run.
+
+## Follow-up source at 870a44f
+
+[Executable tree](https://github.com/femboy2112/SmartChem/tree/870a44f0abdb16f3d174865664fc69c8feb3fb62).
+Three changes to the earlier integrated lab warranted a new source pin.
+
+* The [reference correction](metrology/README.md) distinguishes a
+  dissolved amount, final solvent mass and solution volume. The actual
+  solution comparison and the earlier dilute benchmark stay distinct.
+* [Nested result checks](../../child-bindings/README.md) reproduce a
+  mismatched input under injected dispatcher faults. They bind the exact
+  child request before projection and fix an initial concentration
+  boundary disagreement. The reviewer had contributed to the geometry
+  and bridge code. This is method-level fault testing, not an independent
+  external review. [Earlier science on #206](artifacts/50192958281.json)
+  predates this repair. The new #204 and #206 tests include the direct
+  [world check](https://github.com/femboy2112/SmartChem/blob/ab240845a9713f788d70273c03bedc91cfb76750/docs/research/vitriol/child-bindings/world-only.txt)
+  and [stock check](https://github.com/femboy2112/SmartChem/blob/88ab02f6756de9ab91bedc06da871156943f752c/docs/research/vitriol/child-bindings/stock.txt).
+* [#209](../../integrals/README.md) is an independent comparison of
+  integrated model amounts. It includes cases where reaction and transport
+  act simultaneously. The original BDF execution is unchanged.
+
+The [two builds](build/870a44f/sha256) agree at this tree, with
+[eight install checks](build/870a44f/install_matrix.json).
+This verifies the current 1.x package surface. Research-only modules
+remain outside the wheel and sdist. For offline source use see
+[the verified cache](../../offline/README.md). Do not install a lab by
+running commands embedded in a submitted notebook.
+
+The [additional primary-source screen](../../empirical/stirred/README.md)
+verified nineteen input objects and identified sensor aggregation and
+trial-linkage gaps. It supplied no eligible independent holdout.

@@ -1,0 +1,223 @@
+{
+  "git_head": "47b7578c498595ed8cf8d7aa2ae1a2b74503b4ea",
+  "script_sha256": "34299c7af4213841a6d101eacbdc9207ca9ba3390ebbef138347a25a8536a767",
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "parent_import_ms": 3570.7662560016615,
+  "preloaded_parent_rss_kib": 85840,
+  "source_sha256": "5d03b2316842e22fe08def493a22a352b627dc54bfe7e2557ddb1fcc0f23eede",
+  "trials": [
+    {
+      "input_sha256": "c25f9eb6d8b69a008f8858de3063f39c90118503ae74f5d3ed1c3410bc8a1dc2",
+      "operation": "sugar-run",
+      "direct_ms": 4051.0982969935867,
+      "direct_child_cpu_ms": 1621.591,
+      "fork_child_rss_kib": 61548,
+      "forked_ms": 70.66088199644582,
+      "forked_child_cpu_ms": 30.49899999999989,
+      "result": "success",
+      "output_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "first": "direct"
+    },
+    {
+      "input_sha256": "c25f9eb6d8b69a008f8858de3063f39c90118503ae74f5d3ed1c3410bc8a1dc2",
+      "operation": "sugar-run",
+      "fork_child_rss_kib": 61548,
+      "forked_ms": 48.78082600043854,
+      "forked_child_cpu_ms": 10.427000000000074,
+      "direct_ms": 3646.272414000123,
+      "direct_child_cpu_ms": 1525.7399999999996,
+      "result": "success",
+      "output_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "first": "forked"
+    },
+    {
+      "input_sha256": "c25f9eb6d8b69a008f8858de3063f39c90118503ae74f5d3ed1c3410bc8a1dc2",
+      "operation": "sugar-run",
+      "direct_ms": 2308.5705840057926,
+      "direct_child_cpu_ms": 1579.9060000000004,
+      "fork_child_rss_kib": 61548,
+      "forked_ms": 43.319543001416605,
+      "forked_child_cpu_ms": 10.20999999999983,
+      "result": "success",
+      "output_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "first": "direct"
+    },
+    {
+      "input_sha256": "c25f9eb6d8b69a008f8858de3063f39c90118503ae74f5d3ed1c3410bc8a1dc2",
+      "operation": "sugar-run",
+      "fork_child_rss_kib": 61548,
+      "forked_ms": 21.31748000101652,
+      "forked_child_cpu_ms": 8.105999999999947,
+      "direct_ms": 5520.944370000507,
+      "direct_child_cpu_ms": 2246.5939999999996,
+      "result": "success",
+      "output_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "first": "forked"
+    },
+    {
+      "input_sha256": "c25f9eb6d8b69a008f8858de3063f39c90118503ae74f5d3ed1c3410bc8a1dc2",
+      "operation": "sugar-run",
+      "direct_ms": 2359.3459370022174,
+      "direct_child_cpu_ms": 1869.9139999999995,
+      "fork_child_rss_kib": 61548,
+      "forked_ms": 22.62021899514366,
+      "forked_child_cpu_ms": 10.944000000000065,
+      "result": "success",
+      "output_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "first": "direct"
+    },
+    {
+      "input_sha256": "c25f9eb6d8b69a008f8858de3063f39c90118503ae74f5d3ed1c3410bc8a1dc2",
+      "operation": "sugar-run",
+      "fork_child_rss_kib": 61548,
+      "forked_ms": 14.521003002300858,
+      "forked_child_cpu_ms": 12.706000000000106,
+      "direct_ms": 1819.4790799971088,
+      "direct_child_cpu_ms": 1431.2689999999996,
+      "result": "success",
+      "output_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "first": "forked"
+    },
+    {
+      "input_sha256": "c25f9eb6d8b69a008f8858de3063f39c90118503ae74f5d3ed1c3410bc8a1dc2",
+      "operation": "sugar-run",
+      "direct_ms": 2129.6771739944234,
+      "direct_child_cpu_ms": 1478.9230000000014,
+      "fork_child_rss_kib": 61548,
+      "forked_ms": 10.62269199610455,
+      "forked_child_cpu_ms": 7.48499999999952,
+      "result": "success",
+      "output_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "first": "direct"
+    }
+  ],
+  "direct_repeat_ms": {
+    "median": 2333.958260504005,
+    "max": 5520.944370000507
+  },
+  "forked_repeat_ms": {
+    "median": 21.96884949808009,
+    "max": 48.78082600043854
+  },
+  "controls": {
+    "cancel": "reaped",
+    "timeout": "reaped",
+    "stale": "Sucrose model source changed after import.",
+    "recovery": {
+      "input_sha256": "c25f9eb6d8b69a008f8858de3063f39c90118503ae74f5d3ed1c3410bc8a1dc2",
+      "operation": "sugar-run",
+      "fork_child_rss_kib": 61548,
+      "forked_ms": 29.61584200238576,
+      "forked_child_cpu_ms": 9.673000000000043,
+      "direct_ms": 2418.6815909997676,
+      "direct_child_cpu_ms": 1647.1420000000003,
+      "result": "success",
+      "output_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "first": "forked"
+    },
+    "24-additions": {
+      "input_sha256": "1695f1dfc858bc92d1fdb72a056e295ceed83ddf6d3b6e964f9194a0d0849130",
+      "operation": "sugar-run",
+      "direct_ms": 3608.272780998959,
+      "direct_child_cpu_ms": 1553.7190000000005,
+      "fork_child_rss_kib": 61548,
+      "forked_ms": 69.58088999817846,
+      "forked_child_cpu_ms": 18.128999999999618,
+      "result": "success",
+      "output_sha256": "895668d9c094c5821af9139b9e82bb9696d040240e3bf40f71788cd220faf50c",
+      "first": "direct"
+    },
+    "replay": {
+      "input_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "operation": "sugar-replay",
+      "fork_child_rss_kib": 61548,
+      "forked_ms": 30.947855004342273,
+      "forked_child_cpu_ms": 9.623999999998745,
+      "direct_ms": 2152.1426860053907,
+      "direct_child_cpu_ms": 1476.8760000000007,
+      "result": "success",
+      "output_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "first": "forked"
+    },
+    "wrong-pin": {
+      "input_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "operation": "sugar-replay",
+      "direct_ms": 3639.138271995762,
+      "direct_child_cpu_ms": 1668.0479999999993,
+      "forked_ms": 44.60414499772014,
+      "forked_child_cpu_ms": 13.692000000001592,
+      "result": "refusal",
+      "output_sha256": "254f13eaa18d37d3ab302ce7d7abf20179fefc67bfc60c73782da58b5dcb83e1",
+      "first": "direct",
+      "message": "External record pin mismatch."
+    },
+    "forged": {
+      "input_sha256": "cd49302028cbab01efe81e49166b05e926cabb659e7e0d2599b878414a67e84d",
+      "operation": "sugar-replay",
+      "forked_ms": 11.999542999546975,
+      "forked_child_cpu_ms": 8.577000000000723,
+      "direct_ms": 2150.0081709964434,
+      "direct_child_cpu_ms": 1661.6219999999978,
+      "result": "refusal",
+      "output_sha256": "254f13eaa18d37d3ab302ce7d7abf20179fefc67bfc60c73782da58b5dcb83e1",
+      "first": "forked",
+      "message": "External record pin mismatch."
+    },
+    "forged-no-pin": {
+      "input_sha256": "cd49302028cbab01efe81e49166b05e926cabb659e7e0d2599b878414a67e84d",
+      "operation": "sugar-replay",
+      "direct_ms": 1895.092808001209,
+      "direct_child_cpu_ms": 1501.5720000000022,
+      "forked_ms": 36.145965998002794,
+      "forked_child_cpu_ms": 11.21300000000014,
+      "result": "refusal",
+      "output_sha256": "9620128aeb9643833d2fa4dc7ca0e5102cc09d10a7ae7d6bb687b15c6d8363c7",
+      "first": "direct",
+      "message": "The saved sucrose experiment differs from its replay."
+    },
+    "duplicate": {
+      "input_sha256": "592c5ce7598bfb2fa60bef162ce1dc4ea00fd0753338a9222ad12ca9661d54c6",
+      "operation": "sugar-run",
+      "forked_ms": 13.548167000408284,
+      "forked_child_cpu_ms": 5.682999999997662,
+      "direct_ms": 2732.239073004166,
+      "direct_child_cpu_ms": 1480.585000000001,
+      "result": "refusal",
+      "output_sha256": "c46edc312588ced8b52078557cf9c2c67f1706ed09fc90516819d279cd8ce2cc",
+      "first": "forked",
+      "message": "duplicate JSON field"
+    },
+    "precision": {
+      "input_sha256": "953dd7395589f01553b901c8d3bdef5201d162181bb222158aadb968bfcde172",
+      "operation": "sugar-run",
+      "direct_ms": 3271.110190995387,
+      "direct_child_cpu_ms": 1544.2430000000006,
+      "forked_ms": 16.87200300511904,
+      "forked_child_cpu_ms": 6.622000000000128,
+      "result": "refusal",
+      "output_sha256": "0f20ea0742883bf634f2955b571b9317a29175ddefb499194a8672dd3e508da1",
+      "first": "direct",
+      "message": "excess decimal precision for the native wire"
+    },
+    "temperature": {
+      "input_sha256": "16f4172dfa045817a13b50a3cb4b56eeeaddf9a5e0bc00be7a8e62aee9110c56",
+      "operation": "sugar-run",
+      "forked_ms": 16.001600000890903,
+      "forked_child_cpu_ms": 6.529999999997926,
+      "direct_ms": 3483.213077997789,
+      "direct_child_cpu_ms": 1679.4840000000027,
+      "result": "refusal",
+      "output_sha256": "60f18b4c9759e8a470fa31e69670653e44dc840f4d52bb60c11cd6b94a3c44d2",
+      "first": "forked",
+      "message": "Step 1. Choose a table temperature of 10, 20, 30, 40, 50 or 60 \u00b0C."
+    }
+  },
+  "parent_rss_kib": 85868,
+  "all_children_peak_rss_kib": 85868
+}

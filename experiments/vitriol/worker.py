@@ -97,15 +97,20 @@ def declaration(operation):
     return result
 
 
-def main():
+def limit_resources(*, cpu=True):
     if sys.platform == "linux":
         import resource
 
         for kind, maximum in ((resource.RLIMIT_CPU, 50), (resource.RLIMIT_AS, 2 << 30)):
+            if not cpu and kind == resource.RLIMIT_CPU:
+                continue
             soft, hard = resource.getrlimit(kind)
             limit = maximum if soft == resource.RLIM_INFINITY else min(soft, maximum)
             resource.setrlimit(kind, (limit, hard))
 
+
+def main():
+    limit_resources()
     from . import core, field, instrument, world
 
     operation = sys.argv[1]
@@ -232,9 +237,14 @@ def main():
     sys.stdout.buffer.write(core.encode(result))
 
 
-if __name__ == "__main__":
+def entry():
     try:
         main()
+        return 0
     except (ValueError, ArithmeticError, RuntimeError) as error:
         sys.stdout.write(json.dumps({"error": str(error)[:300]}))
-        sys.exit(2)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(entry())

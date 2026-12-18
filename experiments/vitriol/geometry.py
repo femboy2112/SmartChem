@@ -94,6 +94,7 @@ def _prepare(spec):
         if d["A"] != d["B"]:
             raise ValueError("liquid fields require equal bulk diffusivities")
         instrument._transport(compiled)
+        instrument._check_initial(compiled, volume)
 
     # A field uses rounded k and V separately. Report their effective rate
     # as a rational quotient, excluding rounding during the later integration.
@@ -146,7 +147,7 @@ def run(spec: dict) -> dict:
     source = _source()
     if source != _IMPORTED:
         raise ValueError("geometry source changed after import")
-    child = instrument.run(compiled)
+    child = instrument._child(compiled, instrument.run)
     if _source() != source:
         raise ValueError("source changed during execution")
     checks = child["verification"]

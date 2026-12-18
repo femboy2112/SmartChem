@@ -13,5 +13,5 @@
     "experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py"
   ],
   "expected_executed": 88,
-  "sandbox_expected_executed": 1571
+  "sandbox_expected_executed": 1594
 }

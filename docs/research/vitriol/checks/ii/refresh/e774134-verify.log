@@ -1,0 +1,89 @@
+e7741341e18e685af81294154412469ab7681726 62a758d28f5d308c8c832997b1fc9ca62a0cd727 9f5c131c25c7b4011792cc92e390e831d633625e
+Python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+No broken requirements found.
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_---.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_--C.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-BC.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A--.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A-C.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_AB-.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_ABC.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.nopairs.dat
+OK   experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/db/pitzer.dat
+OK   experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/phreeqc.dat
+OK   experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/wateq4f_PWN.dat
+OK   installed:database/phreeqc.dat
+OK   installed:database/pitzer.dat
+OK   installed:database/vitens.dat
+OK   installed:database/wateq4f_PWN.dat
+kernel_nominal -0.0012219743425966976869101639495505610436292556599
+kernel_phreeqc_effective_constants -0.0012793204606376976869101639495505610436292556599
+{
+  "assume_unit_volume": "REJECTED",
+  "correct": "ACCEPTED",
+  "initial_water_mass": "REJECTED",
+  "label_amount_as_molality": "REJECTED",
+  "mass_instead_of_volume": "REJECTED",
+  "stale_species": "REJECTED",
+  "substitute_dilute_factor": "REJECTED",
+  "substitute_solution_density": "REJECTED",
+  "wrong_frozen_amount": "REJECTED"
+}
+experiments/sandbox_foundation/tests/test_calcite_basis_receipts.py
+experiments/sandbox_foundation/tests/test_xxv_calcite_live_phreeqc.py
+experiments/sandbox_foundation/tests/test_xxiii_s4_solid_equilibrium.py
+experiments/sandbox_foundation/tests/test_xxv_standard_state_verdict.py
+experiments/sandbox_foundation/tests/test_xxiv_standard_state.py
+experiments/sandbox_foundation/tests/test_xxiv_sim_api_general.py
+experiments/sandbox_foundation/tests/test_xxiv_p0_certification.py
+experiments/sandbox_foundation/tests/test_sim_api_v2alpha.py
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py
+experiments/sandbox_foundation/tests/test_xxv_science_status.py
+experiments/sandbox_foundation/tests/test_vitriol_lab.py
+experiments/sandbox_foundation/tests/test_vitriol_server.py
+experiments/sandbox_foundation/tests/test_vii_restart_cli.py
+experiments/sandbox_foundation/tests/test_vii_restart_journal.py
+experiments/sandbox_foundation/tests/test_vii_restart_sources.py
+........................................................................ [ 23%]
+........................................................................ [ 46%]
+........................................................................ [ 69%]
+........................................................................ [ 92%]
+........................                                                 [100%]
+=============================== warnings summary ===============================
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:357: RuntimeWarning: overflow encountered in multiply
+    h_new = (y[ind] + new_factor * y_scale[ind]) - y[ind]
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:326: RuntimeWarning: overflow encountered in multiply
+    h = (y + factor * y_scale) - y
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:356: RuntimeWarning: overflow encountered in multiply
+    new_factor = NUM_JAC_FACTOR_INCREASE * factor[ind]
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:378: RuntimeWarning: overflow encountered in multiply
+    factor[max_diff < NUM_JAC_DIFF_SMALL * scale] *= NUM_JAC_FACTOR_INCREASE
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+312 passed, 4 warnings in 165.10s (0:02:45)
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_---.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_--C.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-BC.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A--.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A-C.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_AB-.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_ABC.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.nopairs.dat
+OK   experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/db/pitzer.dat
+OK   experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/phreeqc.dat
+OK   experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/wateq4f_PWN.dat
+OK   installed:database/phreeqc.dat
+OK   installed:database/pitzer.dat
+OK   installed:database/vitens.dat
+OK   installed:database/wateq4f_PWN.dat

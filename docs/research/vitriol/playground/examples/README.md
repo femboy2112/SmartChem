@@ -41,7 +41,7 @@ when saving experiments.
 [Browser requests](examples-http.log) · [Check script](check.py)
 
 Verified with the editable source installation at
-d2c13533b979eb1127de2e36455e18ab99a0969d. The script is a developer
+c08cc116722c2f9f5e5c110f5dfc9ad8e1a28671. The script is a developer
 check, separate from opening a JSON file. It compares Python output,
 CLI execution and pinned replay, starts the real server on loopback
 and verifies both execution modes in Chromium, including changing the
@@ -53,3 +53,6 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m docs.research.vitriol.playgro
 ```
 
 The optional `--generate` switch creates files only if absent.
+
+The earlier files remain [with their original source](https://github.com/femboy2112/SmartChem/tree/1eaf2a41c524b81d8e6e5caa5e7ada656055d7c4/docs/research/vitriol/playground/examples).
+The [comparison](../../checks/ii/refresh/starter-diff.log) lists every changed field. Use a matching checkout to replay a saved record.

@@ -122,10 +122,11 @@ function inks(s) {
 function brush() {
   const key = $('ink').value;
   const inbound = key === 'inlet_mol_s', outbound = key === 'outlet_L_s';
-  const max = inbound ? .001 : outbound ? 1 : isTracer(draft) ? .1 : .025 * draft.cell_volume_L;
+  const max = inbound ? .001 : outbound ? 1 : isTracer(draft) ? .1 : .05;
   const unit = inbound ? 'mol/s' : outbound ? 'L/s' : 'mol';
   $('amount-label').textContent = (inbound || outbound ? 'Rate' : 'Amount') + ` (${unit})`;
   $('amount').max = max;
+  if (!isTracer(draft)) return 'Set a cell in mol. Zero clears it. Each total is limited to 0.025 mol/L at the declared volume.';
   return `Set a cell to the chosen value. Zero clears it. Maximum ${fmt(max)} ${unit}.`;
 }
 
@@ -241,11 +242,24 @@ function inputValue(element) {
   return n;
 }
 
+// Compare the same round-tripping decimal amounts as the worker. A
+// binary64 product of 0.025 and the volume can round either way.
+function overLiquidLimit(amount, volume) {
+  const [a, i] = decimal(String(amount)).split('e');
+  const [v, j] = decimal(String(volume)).split('e');
+  const base = Math.min(i, j);
+  return 40n * BigInt(a) * 10n ** BigInt(i - base) > BigInt(v) * 10n ** BigInt(j - base);
+}
+
 function valid(ids) {
   for (const el of ids) {
     const n = inputValue(el);
     if (n !== null && n > 0 && n < 1e-8) {
       el.setCustomValidity('The smallest supported nonzero value is 1e-8.');
+    }
+    if (el.id === 'amount' && n > 0 && !isTracer(draft) && draft.cell_volume_L > 0 &&
+        overLiquidLimit(n, draft.cell_volume_L)) {
+      el.setCustomValidity('Each analytical total is limited to 0.025 mol/L.');
     }
     if (!el.checkValidity()) {
       const parent = el.closest('details');

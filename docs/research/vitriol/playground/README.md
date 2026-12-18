@@ -132,3 +132,19 @@ python -m experiments.vitriol.play_e2e --screenshots captures
 ```
 
 The last command requires Playwright and Chromium on PATH.
+
+### Element symbols and names
+
+Try `CH3COOH`, then change the first `O` to lowercase in `CH3CoOH`.
+The second spelling contains cobalt. It shows an atom count and clears
+the acid's paths. This example illustrates the parser and makes no claim
+about the existence of that compound. Element symbols are case-sensitive,
+even in condensed formulas. Ordinary names like `Water` and `water` still
+match the same card. Use `formula:` for a formula and `name:` for a name.
+
+[18 discriminators](alias-red.log) failed against the earlier 7e4aa75,
+including inappropriate matches, missing formula recognition and the
+wrong match category. At 7dcfbd497ea8fb669ba8efe9ff84e327495ae469,
+[all 278 targeted tests](alias-test.log) passed. The discovery source
+pin changed. Keep old records together with their original software.
+Recheck the query under the corrected lookup before relying on a match.

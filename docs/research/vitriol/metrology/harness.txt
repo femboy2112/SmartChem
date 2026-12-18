@@ -1,0 +1,56 @@
+{
+  "agreement_nominal": {
+    "Ca_total_rel_diff": 0.0029803385399369553,
+    "pH_diff": 6.239456787149322e-05,
+    "I_rel_diff": 0.0032315937228777347
+  },
+  "agreement_phreeqc_effective": {
+    "Ca_total_rel_diff": 0.0030425880042488362,
+    "pH_diff": 5.0484498306246905e-06,
+    "I_rel_diff": 0.0031695214004472394
+  },
+  "steady_state": {
+    "Ca_last_step": 0.00012300896033886222,
+    "rel_change_last_step": 2.8543704137600434e-06,
+    "duration_s": 6000.0
+  },
+  "phase_charge": {
+    "solid_species": [
+      "CaCO3(s)"
+    ],
+    "solid_charge": [
+      0
+    ],
+    "max_abs_net_charge_mol": 1.6049096280518563e-18,
+    "ionic_strength_in_domain": true
+  }
+}
+{
+  "wateq4f_log_k": -0.548,
+  "target_m_gamma": 0.5321082592667942,
+  "davies_saturation_molality_pure_water": 0.7086489643216545,
+  "davies_I_at_saturation": 0.7086489643216545,
+  "measured_bulk_solubility_M": 1.2,
+  "measured_uncertainty_M": 0.15,
+  "measured_source": "Aqueous solubility of NaHCO3 at ~25 C: ~9.6 g/100 mL (20 C)-10.3 g/100 mL (25 C) (CRC Handbook / PubChem CID 516892) with MW 84.007 g/mol -> ~1.14-1.23 mol/L.",
+  "disagreement_factor_measured_over_davies": 1.6933630900719445,
+  "disagreement_factor_range_over_measured_unc": [
+    1.4816927038129515,
+    1.9050334763309373
+  ],
+  "note": "molality (Davies solve) vs molarity (repo solubility) differ by a few % at ~1 M; far smaller than the factor",
+  "guarded_run": {
+    "refused": true,
+    "error": "OutOfDomainError",
+    "verdict": "OUT_OF_DOMAIN",
+    "ionic_strength": 0.10259546005271944,
+    "ionic_strength_max": 0.1,
+    "message": "ionic strength 0.102595 mol/L exceeds the declared Davies-activity domain 0.1 mol/L: refusing to evaluate the solid-equilibrium law out of domain"
+  },
+  "unguarded_counterfactual_I_max_5": {
+    "steady_Na_M": 0.7086489643216561,
+    "vs_measured_S": 1.2,
+    "factor_vs_measured": 1.6933630900719405,
+    "label": "COUNTERFACTUAL ONLY -- shows what a hand-raised domain would silently predict; not a result"
+  }
+}

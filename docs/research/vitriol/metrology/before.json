@@ -1,0 +1,76 @@
+{
+  "database_sha256": "6bb5ebc1d0ecca0e921c13a2241d05d3a3333b142d1d740b2ed03a786442bdf5",
+  "phreeqpython": "1.6.2",
+  "raw_deck": [
+    {
+      "Ca(mol/kgw)": 0.00012300708953416823,
+      "mass_kgw": 0.999998494686005,
+      "si_Calcite": 0.0,
+      "volume_L": 1.0029635747491912
+    },
+    {
+      "Ca(mol/kgw)": 0.00012300708953900204,
+      "mass_kgw": 1.9999969893720095,
+      "si_Calcite": 0.0,
+      "volume_L": 2.0059271494998017
+    }
+  ],
+  "reference": {
+    "Ca_total_molal": 0.00012300690436987488,
+    "Ca_total_molar_via_density": 0.0001226449515608429,
+    "I_molal": 0.00038559536058028516,
+    "SI_calcite": 0.0,
+    "database": "phreeqc.dat (phreeqpython)",
+    "density_kg_per_L": 0.9970574594094036,
+    "pH": 9.906810965465372,
+    "species_molal": {
+      "CO2": 2.2757044499266045e-08,
+      "CO3-2": 3.378839555734399e-05,
+      "Ca+2": 0.00011718174899712539,
+      "CaCO3": 5.5643574282089814e-06,
+      "CaHCO3+": 1.1419646568355611e-07,
+      "CaOH+": 1.4678664315032776e-07,
+      "H+": 1.2666442666423856e-10,
+      "HCO3-": 8.351738303842794e-05,
+      "OH-": 8.353165013098161e-05
+    }
+  },
+  "scaling": [
+    {
+      "Ca_mol": 0.00012300690436987488,
+      "Ca_mol_per_L": 0.00012264344136389492,
+      "Ca_mol_per_kgw": 0.00012300708953416823,
+      "SI_calcite": 0.0,
+      "solution_density_kg_per_L": 0.9970574594094036,
+      "solution_volume_L": 1.0029635747491912,
+      "species_Ca_mol": 0.00012300690436987488,
+      "species_Ca_mol_per_kgw": 0.00012300708953416826,
+      "water_final_kg": 0.999998494686005,
+      "water_initial_kg": 1
+    },
+    {
+      "Ca_mol": 0.00024601380874941727,
+      "Ca_mol_per_L": 0.00012264344136862762,
+      "Ca_mol_per_kgw": 0.00012300708953900204,
+      "SI_calcite": 0.0,
+      "solution_density_kg_per_L": 0.997057459408698,
+      "solution_volume_L": 2.0059271494998017,
+      "species_Ca_mol": 0.00024601380874941727,
+      "species_Ca_mol_per_kgw": 0.000123007089539002,
+      "water_final_kg": 1.9999969893720095,
+      "water_initial_kg": 2
+    },
+    {
+      "Ca_mol": 0.000492027617726422,
+      "Ca_mol_per_L": 0.00012264344142538864,
+      "Ca_mol_per_kgw": 0.00012300708959593295,
+      "SI_calcite": 0.0,
+      "solution_density_kg_per_L": 0.9970574594086887,
+      "solution_volume_L": 4.011854298998548,
+      "species_Ca_mol": 0.000492027617726422,
+      "species_Ca_mol_per_kgw": 0.00012300708959593298,
+      "water_final_kg": 3.999993978742914,
+      "water_initial_kg": 4
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[
+  "F                                                                        [100%]\n",
+  "=================================== FAILURES ===================================\n",
+  "______________ test_live_phreeqc_reproduces_the_frozen_reference _______________\n",
+  "experiments/sandbox_foundation/tests/test_xxv_calcite_live_phreeqc.py:82: in test_live_phreeqc_reproduces_the_frozen_reference\n",
+  "    assert ref[\"Ca_total_molal\"] == pytest.approx(molality, rel=1e-10, abs=0)\n",
+  "E   assert 0.00012300690436987488 == 0.00012300708...6826 \u00b1 1.2e-14\n",
+  "E     \n",
+  "E     comparison failed\n",
+  "E     Obtained: 0.00012300690436987488\n",
+  "E     Expected: 0.00012300708953416826 \u00b1 1.2e-14\n",
+  "=========================== short test summary info ============================\n",
+  "FAILED experiments/sandbox_foundation/tests/test_xxv_calcite_live_phreeqc.py::test_live_phreeqc_reproduces_the_frozen_reference\n",
+  "1 failed in 1.42s\n"
+]

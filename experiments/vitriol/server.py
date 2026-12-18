@@ -11,13 +11,15 @@ import sys
 import tempfile
 import threading
 import time
+from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from .core import LIMIT
+from .core import LIMIT, decode
 
 WEB = Path(__file__).parent / "web"
 ASSETS = {
+    "/restart.js": ("restart.js", "text/javascript"),
     "/heat": ("heat.html", "text/html"),
     "/heat.js": ("heat.js", "text/javascript"),
     "/heat.css": ("heat.css", "text/css"),
@@ -81,6 +83,9 @@ class LabServer(ThreadingHTTPServer):
     def __init__(self, port):
         self.slots = threading.BoundedSemaphore(8)
         self.jobs = threading.BoundedSemaphore(1)
+        # Only the single job holder mutates this cache. An evicted or copied
+        # checkpoint can recover by replaying its prefix with field-verify.
+        self.pauses = deque(maxlen=128)
         super().__init__(("127.0.0.1", port), Handler)
 
     def process_request(self, request, client_address):
@@ -142,7 +147,29 @@ class Handler(BaseHTTPRequestHandler):
         if not self.server.jobs.acquire(timeout=0.5):
             return self._error(429, "A computation is already in progress.")
         try:
-            self._reply(200, execute(operation, data, cancelled=self._gone))
+            pin = None
+            if operation == "field-advance":
+                request = decode(data)
+                if "resume" in request:
+                    pin = request.get("pin")
+                    if (
+                        set(request) != {"resume", "pin"}
+                        or type(pin) is not str
+                        or pin not in self.server.pauses
+                        or type(request["resume"]) is not str
+                    ):
+                        raise ValueError(
+                            "untrusted pause. Open the saved progress to verify it again."
+                        )
+                    data = request["resume"].encode("utf-8")
+            output = execute(operation, data, pin=pin, cancelled=self._gone)
+            if operation in ("field-advance", "field-verify"):
+                progress = decode(output)
+                if progress["status"] == "PAUSED":
+                    digest = progress["sha256"]
+                    if digest not in self.server.pauses:
+                        self.server.pauses.append(digest)
+            self._reply(200, output)
         except (InterruptedError, ConnectionError):
             return
         except ValueError as exc:
@@ -185,6 +212,8 @@ class Handler(BaseHTTPRequestHandler):
             "/api/world-open",
             "/api/world-replay",
             "/api/field-run",
+            "/api/field-advance",
+            "/api/field-verify",
             "/api/field-bound",
             "/api/field-replay",
         ):

@@ -32,6 +32,36 @@ def graphs():
     return variants
 
 
+def _progress(operation, raw, pin):
+    """A server-issued prefix may resume. Unknown files must be reproduced."""
+    from . import core, field_restart, world
+
+    if operation == "field-verify":
+        progress = field_restart.read_progress(raw)
+        checkpoint = progress["checkpoint"]
+        verified = field_restart.verify(checkpoint["spec"], core.encode(checkpoint))
+        if verified != progress["sha256"]:
+            raise ValueError("checkpoint replay pin mismatch")
+        return progress
+    if pin is not None:
+        previous = field_restart.read_progress(raw, expected_sha256=pin)
+        checkpoint = previous["checkpoint"]
+        raw = core.encode(
+            {"spec": checkpoint["spec"], "stages": 1, "checkpoint": checkpoint}
+        )
+    else:
+        request = world.decode(raw)
+        core._fields(request, "spec stages checkpoint")
+        if request["checkpoint"] is not None or request["stages"] != 1:
+            raise ValueError("start with one stage and no prefix")
+    out = field_restart.dispatch(raw, expected_sha256=pin)
+    if out["status"] == "COMPLETE":
+        out["record_json"] = core.encode(out.pop("record")).decode("ascii")
+        if len(core.encode(out)) > core.LIMIT:
+            raise ValueError("completed progress exceeds one MiB")
+    return out
+
+
 def main():
     if sys.platform == "linux":
         import resource
@@ -55,7 +85,13 @@ def main():
         )
         sys.stdout.buffer.write(provider.encode(result))
         return
-    if operation.startswith("thermal-"):
+    if operation in ("field-advance", "field-verify"):
+        result = _progress(
+            operation,
+            sys.stdin.buffer.read(core.LIMIT + 1),
+            sys.argv[2] if len(sys.argv) == 3 else None,
+        )
+    elif operation.startswith("thermal-"):
         from . import thermal
 
         if operation == "thermal-example":

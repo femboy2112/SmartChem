@@ -166,3 +166,27 @@ the same directory, with the manifest and expected hashes at 8a78a6f.
 The successful [earlier #196 CI job set](pr196/pull_request-ci-50183627959-logs.json)
 targeted 9cc85c2. The [earlier #189 jobs](pr189/pull_request-ci-50183625547-logs.json)
 targeted 8539869. They cannot discharge a5e771a or 1b8b9d1.
+
+## Recovery merge and guard refresh
+
+[PR #201](https://github.com/femboy2112/SmartChem/pull/201)
+landed as [db64c03](pr201/merged.txt). The [CI checkout](pr201/pull_request-ci-50187360145-trees.txt),
+[science checkout](pr201/pull_request-science-50187360258-trees.txt),
+proposed commit and merged commit all have tree
+8da4b8931a4fd8908433edeb1954fed9ed020cf1. [Nine CI jobs](pr201/pull_request-ci-50187360145-logs.json)
+passed. The [science receipt](artifacts/50187360258.json) has 1,697
+sandbox cases including 79 designated cases and no skips. The regular
+core jobs each skipped 88, PySCF skipped 51 and each ordinary sandbox
+job skipped 11. The initial review applied the seven protected contexts.
+The administration endpoint was unavailable to the installation. The
+public main branch protection listing, current PR status, all jobs and
+both actual checkouts were independently checked. No override was used.
+
+The merge advances main, so the next pair needs fresh checks. 1b8b9d1
+passed [PR science](artifacts/50191147446.json), and a5e771a passed
+[its direct branch run](artifacts/50191241383.json), but both now have
+successors. The refreshed [#189 controls](guard-db64.txt) ran 90 cases
+on d23f2d7. The [#196 composition](integrity-db64.txt) ran 104 on c7fb9f3.
+These overlap. The new base changes no scientific verifier code.
+Preview merge 14d5590858a8c45c05428e219b03e32a0be33256 records the
+same ancestry with exactly the existing preview tree, checked by Git.

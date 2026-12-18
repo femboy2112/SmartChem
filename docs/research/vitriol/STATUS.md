@@ -18,7 +18,8 @@ The lab is an experimental source checkout. The 1.x releases exclude it.
 [Integration checks](checks/ii/README.md) · [Machine-readable gates](checks/ii/gates.json) ·
 [Older VITRIOL I queue](checks/queue/RESUME.md)
 
-Main includes #191 at af3590cf013ec903324f9d5c9a84cf851390fae4.
+Main includes the browser workbench (#191) and [journal recovery](recovery/README.md)
+(#201) at db64c038d0ce705f4f36d0aa2bd28f1e88380ff2. See the [merge record](checks/ii/CONTINUATION.md#recovery-merge-and-guard-refresh).
 Use the [source preview](https://github.com/femboy2112/SmartChem/tree/8a78a6f17ca88c3fc910fd90f050d5804c9c2424)
 for the new capabilities. Its [evidence register](checks/ii/CONTINUATION.md)
 distinguishes dates, trees, controls and outstanding checks. Preserve
@@ -167,11 +168,11 @@ validation unverified.
 
 ## Pending convergence
 
-- Review #189 and the combined #196 on af3590c. Older green jobs are superseded.
+- Review #189 and the combined #196 on db64c03. Older green jobs are superseded.
   Check protected CI, test-merge trees, freshness and main again before merging.
 - #197 and #188 share a tested kernel. #188 includes #197. Keep the joint
   [comparison](checks/ii/compare.txt) and repeat after the base changes.
-- #193, #190 and #198 are refreshed on the same lab base. Use #192 for
+- Refresh #193, #190 and #198 when preceding work lands. Use #192 for
   the consolidated ledger. Confirm every required job before integration.
 - Preserve #116 and the 115-difference historical record. No 2.0 release,
   3.0 designation or public package compatibility guarantee follows here.

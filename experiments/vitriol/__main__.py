@@ -29,7 +29,11 @@ def main():
         "family", choices=("calcite", "exchange", "tracer", "acetate")
     )
     commands.add_parser("thermal-example", help="a standalone heat diffusion control")
+    commands.add_parser("bridge-example", help="formal input for one admitted aqueous stock")
     for command in (
+        "bridge-run",
+        "bridge-replay",
+        "bridge-open",
         "thermal-run",
         "thermal-replay",
         "world-run",

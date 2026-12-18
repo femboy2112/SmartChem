@@ -1,0 +1,7 @@
+Python 3.12.14 RDKit 2026.09.3
+verification {'disposition': 'DRAFT_ONLY', 'empirical': 'UNVERIFIED', 'mechanism': 'NO_MODEL', 'record_sha256': 'b68118b5f0acbab24574862885e196411d30bd1c0f3ea2dde51154cc22b2d0ad', 'request_sha256': 'ecb18968a05c5f3937b271641e36b82776e585365e0f5b71bb90acb6bb68b6fa', 'schema': 'vitriol-bridge/1', 'source_sha256': '8adca2c9cb96bfef7e8fe187b01f22d60b0a9676d95fa2283300d9d2090cbc54', 'uncertainty': 'UNKNOWN', 'world_sha256': '6326f83cc1e1cc17bd7671675f1bf2bd719dcd325aca3546151ca59143e36d5d'}
+acetic_acid [('C', None, 0), ('C', None, 0), ('O', None, 0), ('O', None, 0), ('H', None, 0), ('H', None, 0), ('H', None, 0), ('H', None, 0)] [[0, 1, 1.0], [0, 4, 1.0], [0, 5, 1.0], [0, 6, 1.0], [1, 2, 2.0], [1, 3, 1.0], [3, 7, 1.0]]
+water [('O', None, 0), ('H', None, 0), ('H', None, 0)] [[0, 1, 1.0], [0, 2, 1.0]]
+acetate [('C', None, 0), ('C', None, 0), ('O', None, 0), ('O', None, -1), ('H', None, 0), ('H', None, 0), ('H', None, 0)] [[0, 1, 1.0], [0, 4, 1.0], [0, 5, 1.0], [0, 6, 1.0], [1, 2, 2.0], [1, 3, 1.0]]
+hydronium [('O', None, 1), ('H', None, 0), ('H', None, 0), ('H', None, 0)] [[0, 1, 1.0], [0, 2, 1.0], [0, 3, 1.0]]
+PASS [0, 1, 2, 3, 4, 5, 6, 10, 7, 8, 9] [0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0] [[3, 7, 1.0, 0], [7, 8, 0, 1.0]]

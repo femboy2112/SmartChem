@@ -1,0 +1,71 @@
+{
+  "checkpoint_bytes": 3046,
+  "checkpoint_sha256": "ea02443a9bac2f225fbad292b8fc59c8165ebd6e8f0aa9708d9837a794144e45",
+  "identical_native_bytes": 13622,
+  "measurements": {
+    "first_two": {
+      "affine_reference_stages": [],
+      "cpu_us": 171348,
+      "elapsed_us": 411856,
+      "kernel_steps_by_call": [
+        2,
+        3
+      ],
+      "peak_rss_kib": 101392
+    },
+    "independent_prefix_replay": {
+      "affine_reference_stages": [],
+      "cpu_us": 217057,
+      "elapsed_us": 579086,
+      "kernel_steps_by_call": [
+        2,
+        3
+      ],
+      "peak_rss_kib": 101392
+    },
+    "trusted_resume": {
+      "affine_reference_stages": [
+        "stage0",
+        "stage1",
+        "stage2"
+      ],
+      "cpu_us": 108541,
+      "elapsed_us": 278534,
+      "kernel_steps_by_call": [
+        1
+      ],
+      "peak_rss_kib": 101392
+    },
+    "uninterrupted": {
+      "affine_reference_stages": [
+        "stage0",
+        "stage1",
+        "stage2"
+      ],
+      "cpu_us": 196244,
+      "elapsed_us": 402073,
+      "kernel_steps_by_call": [
+        2,
+        3,
+        1
+      ],
+      "peak_rss_kib": 101264
+    }
+  },
+  "native_wire_sha256": "89e587ce7e7918e4cd4dcb48d4ffb9af7612ef85129b5d31b60a646abf44a89b",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "restart_sha256": "269bb240e504928b7b36a252a1b5abc8885ff8b8b4e0a8b5b90f307376a4023e",
+  "runtime": {
+    "numpy": "2.5.5",
+    "python": "3.12.14",
+    "scipy": "1.18.1",
+    "smartchem": "1.6.1"
+  },
+  "source_sha256": "9b54ce3fb67fbd89d02ddc70bc5e96d392175c593f07e0aeb2790233acb4711c",
+  "spec_sha256": "d96566669ac99650d7ac0519e2e2dfa65c73298beea5c0865f7cf29c9e6b5d55",
+  "threads": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}

@@ -468,3 +468,15 @@ The [#211 hosted science run](artifacts/50213296857.json) passed
 is identical by tree to the selective 8a01674. The optional runner
 still requires the separate production checks. Do not apply this count
 to the larger combined research branch.
+
+## Completed post-merge verification of db64c03
+
+[CI 50201250656](main-db64c03/push-ci-50201250656.json) concluded
+successfully. [The nine job extracts](main-db64c03/push-ci-50201250656-logs.json)
+identify db64c038d0ce705f4f36d0aa2bd28f1e88380ff2. CPython 3.10 and
+3.12 each passed 8,315 and skipped 88. PySCF passed 8,356 and skipped
+51. The two sandbox jobs each passed 1,651 and skipped 11. All four
+wheel jobs passed. [Science 50201263226](artifacts/50201263226.json)
+separately passed 1,697 including 79 designated cases, zero skips.
+These totals overlap and use different dependencies. No new version,
+measured qualification or accuracy tier follows.

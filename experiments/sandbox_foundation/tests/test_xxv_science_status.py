@@ -48,7 +48,16 @@ def _registry(tmp_path, entries):
 
 def _hashes_ok(tmp_path):
     p = tmp_path / "hashes-ok.json"
-    p.write_text(json.dumps({"ok": True, "installed": {"checked": True}, "files": [{"ok": True}]}))
+    expected = json.loads(vh.EXPECTED.read_bytes())
+    solver = expected["installed_phreeqpython"]
+    package = tmp_path / solver["distribution"]
+    rows = [{"pinned_as": prefix + rel, "path": str(base / rel), "expected": digest,
+             "actual": digest, "ok": True, "problem": None}
+            for prefix, base, pins in (("", tmp_path, expected["vendored"]), ("installed:", package, solver["files"]))
+            for rel, digest in pins.items()]
+    p.write_text(json.dumps({"ok": True, "root": str(tmp_path), "files": rows,
+                             "installed": {"checked": True, "package_dir": str(package),
+                                           "version": solver["version"], "version_ok": True}}))
     return p
 
 

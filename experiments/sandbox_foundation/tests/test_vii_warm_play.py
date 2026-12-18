@@ -127,3 +127,18 @@ def test_crash_disables_warm_path_and_preserves_next_http_request():
         finally:
             lab.shutdown()
             thread.join()
+
+
+def test_connection_reset_is_a_disconnect(monkeypatch):
+    from types import SimpleNamespace
+    from threading import Event
+
+    def reset(*args):
+        raise ConnectionResetError()
+
+    peer = SimpleNamespace(
+        connection=SimpleNamespace(recv=reset),
+        server=SimpleNamespace(closing=Event()),
+    )
+    monkeypatch.setattr(server.select, "select", lambda *args: ([1], [], []))
+    assert server.Handler._gone(peer)

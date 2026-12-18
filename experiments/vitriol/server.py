@@ -157,10 +157,13 @@ class Handler(BaseHTTPRequestHandler):
         )
 
     def _gone(self):
-        return self.server.closing.is_set() or bool(
-            select.select([self.connection], [], [], 0)[0]
-            and not self.connection.recv(1, socket.MSG_PEEK)
-        )
+        try:
+            return self.server.closing.is_set() or bool(
+                select.select([self.connection], [], [], 0)[0]
+                and not self.connection.recv(1, socket.MSG_PEEK)
+            )
+        except ConnectionError:
+            return True
 
     def _job(self, operation, data=b""):
         if not self.server.jobs.acquire(timeout=0.5):

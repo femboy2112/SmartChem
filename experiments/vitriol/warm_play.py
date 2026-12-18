@@ -106,6 +106,10 @@ class WarmPlay:
                 answer = result.read(limit + 1)
                 if not answer or len(answer) > limit:
                     raise RuntimeError("invalid warm result size")
+                if cancelled():
+                    raise InterruptedError("computation cancelled")
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("time budget exhausted, incomplete")
                 self.completed += 1
                 return reply[0], answer
         except (InterruptedError, TimeoutError):
@@ -124,7 +128,7 @@ def _sources():
     return {
         file: hashlib.sha256(Path(file).read_bytes()).digest()
         for name, module in tuple(sys.modules.items())
-        if name.split(".")[0] in ("smartchem", "experiments")
+        if (name == "__main__" or name.split(".")[0] in ("smartchem", "experiments"))
         and (file := getattr(module, "__file__", None))
     }
 
@@ -200,6 +204,19 @@ def _serve(channel):
                 or _sources() != pins
             ):
                 return
+            # The formula reader loads the structure library. Keep that cost
+            # off the two-glass path. Import trusted code only, never a query.
+            if (
+                not operation.startswith("sugar-")
+                and "smartchem.experiment" not in sys.modules
+            ):
+                from importlib import import_module
+
+                import_module("smartchem.experiment")
+                expanded = _sources()
+                if not pins.items() <= expanded.items():
+                    return
+                pins = expanded
             code = _one(channel, operation, files)
             if code not in (0, 2) or _sources() != pins:
                 return

@@ -71,7 +71,21 @@ def test_post_bytes_and_errors():
                     with pytest.raises(ValueError) as refused:
                         server.execute(operation, bad)
                     assert json.loads(data)["error"] == str(refused.value)
-            assert send(lab.server_port, "sugar-run", b"x" * (core.LIMIT + 1))[0] == 413
+            # The server must reject an excessive declaration *before*
+            # reading a body. Sending one races its close with sendall.
+            with closing(
+                HTTPConnection("127.0.0.1", lab.server_port, timeout=5)
+            ) as conn:
+                conn.request(
+                    "POST",
+                    "/api/sugar-run",
+                    headers={
+                        "Content-Type": "application/json",
+                        "Content-Length": str(core.LIMIT + 1),
+                        "X-Vitriol": "1",
+                    },
+                )
+                assert conn.getresponse().status == 413
             assert send(lab.server_port, "sugar-shell", b"{}")[0] == 404
             assert lab.warm.completed == 12
         finally:
@@ -130,8 +144,8 @@ def test_crash_disables_warm_path_and_preserves_next_http_request():
 
 
 def test_connection_reset_is_a_disconnect(monkeypatch):
-    from types import SimpleNamespace
     from threading import Event
+    from types import SimpleNamespace
 
     def reset(*args):
         raise ConnectionResetError()

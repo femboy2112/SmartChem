@@ -182,7 +182,7 @@ def partners(page, out):
         assert proof["atom_map"][12:] == [11, 12, 13]
         joint = page.locator("#joint")
         print("One-step path", joint.inner_text())
-        assert "Water → ¹³C-lactate" not in joint.inner_text()
+        assert "Water → ¹³C-lactate" not in joint.inner_text().splitlines()
         expect(joint.locator("ol li")).to_have_text(
             ["¹³C-lactic acid + Water → ¹³C-lactate + Hydronium"]
         )

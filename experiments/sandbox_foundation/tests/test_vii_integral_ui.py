@@ -32,7 +32,7 @@ def test_interval_cli_matches_python_and_rejects_wrong_pin(pair):
     assert expected["status"] == "ENCLOSED"
     ok = subprocess.run([*args, pin], input=raw, capture_output=True, check=True)
     assert ok.stdout == core.encode(expected) + b"\n"
-    bad = subprocess.run([*args, "f" * 64], input=raw, capture_output=True)
+    bad = subprocess.run([*args, "f" * 64], input=raw, capture_output=True, check=False)
     assert bad.returncode == 2 and not bad.stdout and b"pin mismatch" in bad.stderr
 
 

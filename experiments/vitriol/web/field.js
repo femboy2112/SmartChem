@@ -7,7 +7,7 @@ const $ = id => document.getElementById(id);
 const all = selector => document.querySelectorAll(selector);
 const LIMIT = 1 << 20;
 const PREFIX = 'vitriol.field.1:';
-let draft, run, baseline, bound, acidity, transfers, editing = true;
+let draft, run, baseline, bound, acidity, transfers, integral, editing = true;
 let tool = 'inspect', index = 0, cell = 0, face, clock, job;
 const isTracer = spec => spec.model === 'tracer';
 const idOf = record => record.data.verification.record_sha256;
@@ -71,10 +71,11 @@ function controls() {
   $('cancel').hidden = !job;
   for (const id of ['open', 'book', 'draft']) $(id).disabled = !!job || !draft;
   for (const id of ['record', 'fork', 'replay', 'save', 'export', 'unpin', 'bound-check', 'bound-download', 'acidity-check', 'acidity-download',
-    'transfer-check', 'transfer-download']) $(id).disabled = !!job || !run;
+    'transfer-check', 'transfer-download', 'integral-check', 'integral-download']) $(id).disabled = !!job || !run;
   $('edit').inert = !!job;
   $('grid').inert = !!job;
   $('timeline').inert = !!job;
+  $('integral-selection').inert = !!job;
   $('metric').disabled = !!job;
 }
 
@@ -829,6 +830,147 @@ $('transfer-check').onclick = async () => {
 $('transfer-cancel').onclick = () => job?.abort();
 $('transfer-download').onclick = () => download(transfers.raw, 'spatial-transfers');
 
+// A second, independent observation of the same run. Integrate the unsplit
+// model, including reactions. Never add these amounts to the solver record.
+const channels = {
+  A_to_B: 'A → B', B_to_A: 'B → A', S_to_A: 'S → A', in_A: 'A source', out_A: 'A exit'
+};
+
+function intervalValid(pair) {
+  return Array.isArray(pair) && pair.length === 2 && pair.every(Number.isFinite) && pair[0] <= pair[1];
+}
+
+function integralStepMatches(step, f) {
+  if (step.stage !== f.stage || step.step !== f.step ||
+      step.cells_mol?.length !== spec().nx * spec().ny || step.faces_mol?.length !== f.faces.length) return false;
+  return step.cells_mol.every((c, i) => c.cell === i && Object.keys(channels).every(key =>
+    intervalValid(c[key]) && (key === 'out_A' ? c[key][1] <= 0 : c[key][0] >= 0))) &&
+    step.faces_mol.every((e, i) =>
+      ['tail','head','state'].every(k => e[k] === f.faces[i][k]) &&
+      ['A','B'].every(k => intervalValid(e[k]) &&
+        (['OPEN','VALVE_OPEN'].includes(e.state) || e[k].every(x => x === 0))));
+}
+
+async function checkIntegral({data: b, raw}) {
+  const v = run.data.verification;
+  const digest = x => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x);
+  if (b.schema !== 'vitriol-field-integrals/1' || b.record_sha256 !== v.record_sha256 ||
+      b.spec_sha256 !== v.spec_sha256 || b.field_source_sha256 !== v.source_sha256 ||
+      b.model_sha256 !== v.model_sha256 || !digest(b.source_sha256) ||
+      !digest(b.certificate_sha256) || b.uncertainty !== 'UNKNOWN' || b.empirical !== 'UNVERIFIED' ||
+      !Array.isArray(b.steps) || !Number.isSafeInteger(b.products) || b.products < 0) {
+    throw Error('Step amounts do not match this tracer record.');
+  }
+  // In core.encode's sorted ASCII wire, certificate_sha256 is first.
+  // Hash the remaining bytes in place. Stringifying would change floats.
+  const prefix = '{"certificate_sha256":"' + b.certificate_sha256 + '",';
+  if (!raw.startsWith(prefix)) throw Error('Expected canonical step amount bytes.');
+  const bytes = new TextEncoder().encode('{' + raw.slice(prefix.length));
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  if (Array.from(hash, n => n.toString(16).padStart(2, '0')).join('') !== b.certificate_sha256) {
+    throw Error('Step amount receipt digest mismatch.');
+  }
+  const ends = frames().filter(f => f.side !== 'START');
+  if (b.status === 'INCOMPLETE_REFERENCE' && !b.steps.length && typeof b.reason === 'string') return;
+  if (b.status !== 'ENCLOSED' || b.steps.length !== ends.length ||
+      !ends.every((f, i) => integralStepMatches(b.steps[i], f))) {
+    throw Error('Invalid step chronology, channel intervals or coverage.');
+  }
+}
+
+function integralReport() {
+  const b = integral?.data, complete = b?.status === 'ENCLOSED';
+  $('integral').hidden = editing || !isTracer(spec());
+  $('integral-report').hidden = $('integral-download').hidden = !b;
+  $('integral-selection').hidden = !complete;
+  $('integral-receipt').textContent = integral?.raw || '';
+  $('integral-status').textContent = '';
+  $('integral-frame').replaceChildren();
+  $('integral-target').replaceChildren();
+  if (!b) return;
+  $('integral-status').classList.toggle('caution', !complete);
+  $('integral-status').textContent = complete ?
+    'ENCLOSED · ' + b.steps.length + ' steps · Unsplit reference · Empirically unverified · Uncertainty unknown' :
+    b.status + ' · ' + b.reason + ' · No step bounds available';
+  if (!complete) return;
+  frames().forEach(f => $('integral-frame').add(new Option(
+    'Frame ' + f.index + ' · Stage ' + (f.stage+1) + ' ' + f.side, f.index)));
+  spec().initial_mol.A.forEach((_, i) => $('integral-target').add(new Option('Cell ' + i, i)));
+  frames()[0].faces.forEach(({tail, head}) => $('integral-target').add(
+    new Option('Face ' + tail + ' → ' + head, tail + '-' + head)));
+}
+
+function integralRow(name, [lo, hi]) {
+  // The order of a face is a sign convention. Infer movement only for
+  // a strictly signed interval. Show the full round-tripping endpoints.
+  const uncertain = lo <= 0 && hi >= 0 && (lo !== 0 || hi !== 0);
+  const direction = uncertain ? 'Includes zero' : lo === 0 && hi === 0 ? 'Zero' :
+    face ? (lo > 0 ? face : [...face].reverse()).join(' → ') :
+    name === 'A exit' ? 'Out of cell' : name === 'A source' ? 'Into cell' : 'As named';
+  const row = elem('tr'), body = $('integral-values');
+  row.append(elem('td', name), elem('td', direction, uncertain ? 'uncertain' : ''),
+    elem('td', String(lo)), elem('td', String(hi)));
+  const headers = body.closest('table').tHead.rows[0].cells;
+  for (const td of row.cells) td.dataset.label = headers[td.cellIndex].textContent;
+  body.append(row);
+}
+
+function integralSample(f) {
+  $('integral-values').replaceChildren();
+  $('integral-key').textContent = $('integral-position').textContent = '';
+  $('integral-step').hidden = true;
+  if (!f || integral?.data.status !== 'ENCLOSED') return;
+  $('integral-frame').value = index;
+  $('integral-target').value = face ? face.join('-') : cell;
+  if (f.side === 'START') {
+    $('integral-position').textContent = 'No step ends at this stage start. Choose a later frame.';
+    return;
+  }
+  const step = integral.data.steps[f.step-1];
+  $('integral-step').hidden = false;
+  $('integral-position').textContent = 'Step ' + f.step + ' · ' + fmt(frames()[index-1].time_s, 7) +
+    ' to ' + fmt(f.time_s, 7) + ' s';
+  if (face) {
+    const edge = step.faces_mol.find(e => sameFace(face, [e.tail,e.head]));
+    $('integral-position').textContent += ' · ' + edge.state;
+    for (const key of ['A','B']) integralRow('Net ' + key, edge[key]);
+    $('integral-key').textContent = 'Positive from cell ' + edge.tail + ' to cell ' + edge.head +
+      '. An interval including zero gives no definite direction.';
+  } else {
+    for (const [key, label] of Object.entries(channels)) integralRow(label, step.cells_mol[cell][key]);
+    $('integral-key').textContent = 'Reaction amounts are one-way totals. Exits are negative. ‘Includes zero’ leaves movement unresolved.';
+  }
+}
+
+$('integral-frame').onchange = () => { pause(); index = Number($('integral-frame').value); draw(); };
+$('integral-target').onchange = () => {
+  pause();
+  const location = $('integral-target').value.split('-').map(Number);
+  if (location.length === 1) selectCell(location[0]);
+  else selectFace(location);
+};
+$('integral-check').onclick = async () => {
+  integral = null;
+  integralReport();
+  integralSample(frame());
+  $('integral-cancel').hidden = false;
+  $('integral-check').textContent = 'Checking…';
+  await work('Replaying and checking the unsplit tracer equations…', async () => {
+    const response = await request('integrals', run.raw);
+    await checkIntegral(response);
+    job.signal.throwIfAborted();
+    integral = response;
+    integralReport();
+    integralSample(frame());
+    return response.data.status === 'ENCLOSED' ?
+      'Step bounds ready. Choose a recorded frame and a cell or face.' : 'Reference incomplete. No step bounds available.';
+  });
+  $('integral-cancel').hidden = true;
+  $('integral-check').textContent = 'Bound step amounts';
+};
+$('integral-cancel').onclick = () => job?.abort();
+$('integral-download').onclick = () => download(integral.raw, 'spatial-step-amounts');
+
 function draw() {
   const s = spec(), f = frame(), q = quantities()[$('metric').value];
   const values = q.values(f);
@@ -847,6 +989,7 @@ function draw() {
   drawGrid(q, values);
   inspect(q, values[cell]);
   transferSample(f);
+  integralSample(f);
 }
 
 function audit() {
@@ -895,7 +1038,7 @@ function show(asDraft) {
   pause();
   const previous = editing, metric = $('metric').value;
   editing = asDraft;
-  if (editing) { bound = null; acidity = null; transfers = null; }
+  if (editing) { bound = null; acidity = null; transfers = null; integral = null; }
   $('draft').setAttribute('aria-pressed', editing);
   $('record').setAttribute('aria-pressed', !editing);
   $('edit').hidden = !editing;
@@ -916,6 +1059,7 @@ function show(asDraft) {
     [k, q.unit ? `${q.label} (${q.unit})` : q.label])), previous === editing ? metric : null);
   boundPanel();
   acidityPanel();
+  integralReport();
   if (editing) tools();
   else {
     $('frame').max = frames().length-1;
@@ -929,6 +1073,7 @@ function accept(next, position) {
   bound = null;
   acidity = null;
   transfers = null;
+  integral = null;
   const rejected = baseline && !aligned(baseline);
   if (rejected) baseline = null;
   index = position ?? frames().length-1;

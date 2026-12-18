@@ -181,7 +181,13 @@ def main():
             spec = obj if operation == "field-run" else obj.get("spec")
             if type(spec) is not dict or spec.get("schema") != field.SCHEMA:
                 raise ValueError("expected a field experiment")
-        if operation in ("field-bound", "field-acidity", "field-transfers"):
+        if operation == "field-integrals":
+            from . import integrals
+
+            result = integrals.certificate(
+                spec, obj, expected_sha256=sys.argv[2] if len(sys.argv) == 3 else None
+            )
+        elif operation in ("field-bound", "field-acidity", "field-transfers"):
             from . import aqueous_certificate, field_bound, transfers
 
             certificate = {

@@ -323,3 +323,29 @@ completed against an older main, and completed CI for
 [#204](pr204/pull_request-ci-50190352122-trees.txt) and
 [#206](pr206/pull_request-ci-50192958305-trees.txt)
 does not test their corrected heads.
+
+### Verification after the alias fix
+
+[cb988ff](local/cb988ff/science-cb988ff.log) passed 2,496 sandbox
+tests before the discrimination failure was identified.
+[b345ae9](local/b345ae9/science-b345ae9.log) passed 2,514, including 88
+live-reference and history checks, four warnings, zero skips.
+[Installation](build/b345ae9/install_matrix.json) exercised the wheel and
+sdist on 3.10 through 3.13. The [two builds](build/b345ae9/sha256) in
+each revision match exactly. Their commit-derived timestamps differ
+between revisions. An [independent inventory](build/compare_members.py)
+compared the actual archives to their pinned hashes and manifests,
+then compared the sorted member names, lengths and SHA-256s. All
+[203 wheel and 210 sdist files](build/members.json) match across the
+change. This is a research rebuild of the current version. No new
+package was published. To repeat, pass one build root per revision
+with its head file and clean one/ and two/ output directories.
+
+On the current base db64c03, both [branch](artifacts/50201411466.json)
+and [PR merge](artifacts/50201414998.json) science passed for #189.
+The corresponding #196 [branch](artifacts/50201407591.json) and
+[PR merge](artifacts/50201415007.json) passed. The
+[offline reconciliation](recheck-latest.json) checks the artifacts
+and rejects nine mutations per run. Verify production jobs and live
+base state independently. The earlier production runs covering the
+old guards cannot authorize the updated code.

@@ -1,0 +1,12 @@
+Current source
+5845f46251bd6d3103808eee11a10ae7fa607923
+Reference source
+870a44f0abdb16f3d174865664fc69c8feb3fb62
+Reference record pin 4cac72c144eeec99c51083c7ad07e1a1fc9e2520febfe80d51faa09c9e11fd36
+9733fedc8a94604b0a13dd750fffe0d8b85c85146c3635b2920d7919cf633b52  ../fresh-870a44f/tracer.json
+9733fedc8a94604b0a13dd750fffe0d8b85c85146c3635b2920d7919cf633b52  /tmp/tmp.AkgMrWSTbA/replay.json
+98da38cee93a60736c5d50eedfae5839a2609a03ddcd4247e5b9b2234ef2162b  ../fresh-870a44f/transfers.json
+98da38cee93a60736c5d50eedfae5839a2609a03ddcd4247e5b9b2234ef2162b  /tmp/tmp.AkgMrWSTbA/transfers.json
+e675d2bff3715e36759c901c7733fa9115871d33d4c4a39952b1927c18ad1de3  ../fresh-870a44f/channel-integrals.json
+e675d2bff3715e36759c901c7733fa9115871d33d4c4a39952b1927c18ad1de3  /tmp/tmp.AkgMrWSTbA/integrals.json
+All three output pairs agree byte for byte.

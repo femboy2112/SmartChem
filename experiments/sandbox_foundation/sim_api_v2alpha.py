@@ -285,9 +285,9 @@ class _UnifiedBuilder:
                 "detail": "PHREEQC acetate/carbonate benchmarks (model-vs-model)"}}
 
 
-#: model-vs-model Ca residuals vs PHREEQC recorded in XXIV-2B (constants_mode='nominal', the XXIII-S4 scenario);
-#: re-measured live by tests/test_xxv_calcite_live_phreeqc.py in the science workflow
-_RECORDED_CA_REL_DIFF = {"converted_to_molar": -7.1e-5, "as_tabulated_molal": 2.98e-3}
+#: XXIV dilute metric, corrected final-water molality (docs/research/vitriol/metrology).
+#: Rounded model comparisons for the nominal XXIII-S4 benchmark only.
+_RECORDED_CA_REL_DIFF = {"converted_to_molar": -7.173e-5, "as_tabulated_molal": 2.977e-3}
 
 
 @dataclass(frozen=True)
@@ -298,7 +298,7 @@ class CalciteParams:
 
     XXV-1: new scenarios default to the source-consistent molar basis.  'as_tabulated_molal' stays executable for
     replay of XXIII/XXIV receipts, and every such result is labelled LEGACY_REPLAY_BASIS_MISMATCH (not formula-domain
-    valid).  The XXIII harness's own default is unchanged, so its committed JSON still replays bit-identically."""
+    valid).  The XXIII kernel default and archived JSON are preserved. New reference output uses explicit final water mass."""
     k_diss_molpLps: float = 1.0e-6
     kf_fast: float = 1.0e8
     constants_mode: str = "nominal"            # nominal (tabulated log_k) | phreeqc_effective (-analytic at 25 C)
@@ -422,7 +422,7 @@ class _CalciteBuilder:
         h = _calcite_harness()
         return {"calcite_evidence_identity": {
             "databases": sorted([pth.name, sha] for pth, sha in h.DB_SHA256.items()),
-            "claim": "model-vs-model verification against PHREEQC on the SAME constants; NOT empirical validation",
+            "claim": "model comparison with PHREEQC using shared database sources, without empirical validation",
             # XXV-1: the verdict and the params-derived rungs are hashed, so relabelling them moves the evidence digest
             "standard_state_basis": params.standard_state_basis,
             "standard_state_verdict": standard_state_verdict(params).value,
@@ -456,11 +456,13 @@ class _CalciteBuilder:
         else:
             ok = verdict is StandardStateVerdict.SOURCE_CONSISTENT_MOLAR
             ref = {"holds": ok, "kind": "MODEL_VS_MODEL",
-                   "reason": "AGREES_WITH_REFERENCE_SAME_CONSTANTS" if ok else verdict.value,
+                   "reason": "AGREES_WITH_REFERENCE_XXIII_S4" if ok else verdict.value,
+                   "scope": "RECORDED_XXIII_S4_BENCHMARK",
+                   "metric": "Ca(mol/L) / (PHREEQC Ca(mol/kg final water) * 0.997047 kg/L) - 1",
                    "recorded_Ca_rel_diff": _RECORDED_CA_REL_DIFF[basis],
-                   "detail": "PHREEQC (phreeqc.dat, the SAME constants) on the XXIII-S4 scenario (calcite in CO2-free "
-                             "water, 25 C); recorded, not re-run per spec" +
-                             ("" if ok else "; the +0.30% gap is the basis mismatch, not chemistry")}
+                   "detail": "Recorded PHREEQC comparison for calcite in CO2-free water at 25 C, "
+                             "using the dilute pure-water factor. Other scenarios require separate comparisons" +
+                             ("." if ok else ". Legacy replay uses mismatched standard states.")}
         return {_adm.WITHIN_DECLARED_FORMULA_DOMAIN: domain, _adm.COMPARED_TO_REFERENCE_IMPLEMENTATION: ref}
 
     def component_totals(self, state) -> dict:

@@ -33,6 +33,7 @@ def isolated():
 
 def child(operation, pin, request, answer, pause):
     # Both descriptors and operation names are created internally. No user CLI.
+    exit_code = 30
     try:
         os.dup2(request.fileno(), 0)
         os.dup2(answer.fileno(), 1)
@@ -52,9 +53,9 @@ def child(operation, pin, request, answer, pause):
             limit = resource.getrlimit(kind)[0]
             require(0 <= limit <= ceiling, "worker limit absent")
         sys.stdout.flush()
-        os._exit(code)
-    except BaseException:
-        os._exit(30)
+        exit_code = code
+    finally:
+        os._exit(exit_code)
 
 
 def forked(operation, raw, *, pin=None, pause=False, cancel=False, timeout=60):
@@ -110,6 +111,7 @@ def paired(op, raw, ordinal, pin=None, refusal=False):
     outputs = {}
     order = ["direct", "forked"] if ordinal % 2 == 0 else ["forked", "direct"]
     for mode in order:
+        before = resource.getrusage(resource.RUSAGE_CHILDREN)
         start = CLOCK()
         try:
             if mode == "direct":
@@ -120,6 +122,10 @@ def paired(op, raw, ordinal, pin=None, refusal=False):
         except ValueError as error:
             outputs[mode] = ("refusal", str(error).encode())
         data[mode + "_ms"] = (CLOCK() - start) * 1000
+        after = resource.getrusage(resource.RUSAGE_CHILDREN)
+        data[mode + "_child_cpu_ms"] = 1000 * (
+            after.ru_utime - before.ru_utime + after.ru_stime - before.ru_stime
+        )
     require(outputs["forked"] == outputs["direct"], "outcome mismatch")
     result, answer = outputs["direct"]
     require((result == "refusal") == refusal, "wrong verdict")
@@ -209,20 +215,31 @@ def main():
             ("replay", "sugar-replay", receipt, pin, False),
             ("wrong-pin", "sugar-replay", receipt, "0" * 64, True),
             ("forged", "sugar-replay", core.encode(record), fake_pin, True),
+            ("forged-no-pin", "sugar-replay", core.encode(record), None, True),
             ("duplicate", "sugar-run", b'{"water_g":50,' + raw[1:], None, True),
             (
                 "precision",
                 "sugar-run",
-                raw.replace(b"50", b"50.000000000000001"),
+                raw.replace(b'"value":50', b'"value":50.000000000000001'),
                 None,
                 True,
             ),
-            ("temperature", "sugar-run", raw.replace(b"50", b"51"), None, True),
+            (
+                "temperature",
+                "sugar-run",
+                raw.replace(b'"value":50', b'"value":51'),
+                None,
+                True,
+            ),
         )
     ):
         result, actual = paired(op, request, i + 7, trusted, reject)
         if label in ("recovery", "replay"):
             require(actual == receipt, "different outputs after interruptions")
+        if label == "forged-no-pin":
+            require(
+                "differs from its replay" in result["message"], "wrong forgery refusal"
+            )
         output["controls"][label] = result
     output["parent_rss_kib"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     output["all_children_peak_rss_kib"] = resource.getrusage(

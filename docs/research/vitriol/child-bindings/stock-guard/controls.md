@@ -18,3 +18,10 @@ software fault injection. No file or Python interpreter attack is assumed.
    submitted request.
 4. Keep the valid pair independently admissible and replayable, distinguished
    by external pins. Confirm both CLI replay and the earlier endpoint controls.
+
+## Follow-up at 67b6f9202d6ba42aa11ecd07e4fb01bb8582025e
+
+An additional exploratory fault changed just the returned native B array.
+Keep the original declaration unchanged and require refusal on a substituted
+native amount at cell 11, an altered bicarbonate target or an altered exact
+molar quantity. Apply this to direct compilation and the draft bridge.

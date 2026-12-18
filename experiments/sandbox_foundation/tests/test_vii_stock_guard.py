@@ -109,3 +109,27 @@ def test_both_declarations_are_legitimate_and_distinct():
         pins.add(checks["record_sha256"])
         assert bridge.replay(result, checks["record_sha256"]) == result
     assert len(pins) == 2
+
+
+@pytest.mark.parametrize("route", ["compile", "stock"])
+@pytest.mark.parametrize("field", ["native", "bindings", "quantities"])
+def test_declaration_alone_cannot_authorize_a_changed_plan(monkeypatch, route, field):
+    admit = world._require
+
+    def damaged(s):
+        decision, plan = admit(s)
+        _, native, _, bindings, quantities = plan
+        if field == "native":
+            native["initial_mol"]["B"][11] /= 2
+        elif field == "bindings":
+            bindings["bicarbonate"]["targets"] = ["A"]
+        else:
+            quantities[-1]["exact_mol"] = "1/400"
+        return decision, plan
+
+    monkeypatch.setattr(world, "_require", damaged)
+    with pytest.raises(ValueError, match="world admission"):
+        if route == "compile":
+            world.compile_spec(_request()["world"])
+        else:
+            bridge.run(_request())

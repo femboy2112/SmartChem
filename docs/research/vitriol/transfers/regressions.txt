@@ -1,0 +1,38 @@
+855a9bdfd79978ecd2bbc7d927fa9be87c67a089
+x86_64
+OPENBLAS_NUM_THREADS=1
+OMP_NUM_THREADS=1
+ruff 0.17.7
+All checks passed!
+Python 3.12.14 NumPy 2.5.5 SciPy 1.18.1 pytest 9.2.0
+OOM-safe suite runner
+  interpreter : /workspace/venv/bin/python
+  files       : 2 (0 heavy solo, 2 chunked @ 10)
+  logs + xml  : /tmp/smartchem_suite.79E0f9
+
+[batch   1] test_vii_transfers.py +1 more            ok    77 passed in 37.44s
+
+=== aggregate (from junit xml) ===
+  collected : 77
+  passed    : 77
+  failed    : 0
+  errors    : 0
+  skipped   : 0
+
+SUITE GREEN. logs in /tmp/smartchem_suite.79E0f9
+Python 3.10.22 NumPy 2.2.6 SciPy 1.15.3 pytest 9.2.0
+OOM-safe suite runner
+  interpreter : /workspace/scratch/green/check310/bin/python
+  files       : 2 (0 heavy solo, 2 chunked @ 10)
+  logs + xml  : /tmp/smartchem_suite.2I9bzm
+
+[batch   1] test_vii_transfers.py +1 more            ok    77 passed in 26.05s
+
+=== aggregate (from junit xml) ===
+  collected : 77
+  passed    : 77
+  failed    : 0
+  errors    : 0
+  skipped   : 0
+
+SUITE GREEN. logs in /tmp/smartchem_suite.2I9bzm

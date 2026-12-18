@@ -1,0 +1,12 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________ test_an_untrusted_pause_requires_replay_on_a_new_server ____________
+experiments/sandbox_foundation/tests/test_vii_progress.py:50: in test_an_untrusted_pause_requires_replay_on_a_new_server
+    assert status == 200, progress
+E   AssertionError: {'error': 'Unknown operation.'}
+E   assert 404 == 200
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [18/Dec/2026 00:03:03] "POST /api/field-advance HTTP/1.1" 404 -
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vii_progress.py::test_an_untrusted_pause_requires_replay_on_a_new_server
+1 failed in 4.54s

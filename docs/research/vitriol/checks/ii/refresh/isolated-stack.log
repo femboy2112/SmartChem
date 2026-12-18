@@ -1,0 +1,16 @@
+9b0e80686e75e7ba010057a4dccbabdb09b8d17c
+Python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+experiments/sandbox_foundation/tests/test_vii_bridge.py
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py
+experiments/sandbox_foundation/tests/test_vii_geometry.py
+experiments/sandbox_foundation/tests/test_vii_instrument.py
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py
+experiments/sandbox_foundation/tests/test_vii_stock_interface.py
+experiments/sandbox_foundation/tests/test_vii_world.py
+experiments/sandbox_foundation/tests/test_vii_world_hostile.py
+experiments/sandbox_foundation/tests/test_vii_field_restart.py
+........................................................................ [ 33%]
+........................................................................ [ 66%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+217 passed in 114.86s (0:01:54)

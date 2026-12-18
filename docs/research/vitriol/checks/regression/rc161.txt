@@ -1,0 +1,56 @@
+OOM-safe suite runner
+  interpreter : /workspace/rcqc/bin/python
+  files       : 357 (6 heavy solo, 351 chunked @ 10)
+  logs + xml  : /workspace/scratch/suite-rc161
+
+[batch   1] test_resonance_actual_work.py [heavy/solo] ok    2 passed in 20.09s
+[batch   2] test_resonance_cost.py [heavy/solo]      ok    5 passed in 14.36s
+[batch   3] test_resonance_identity.py [heavy/solo]  ok    10 passed in 8.48s
+[batch   4] test_routes.py [heavy/solo]              ok    64 passed in 376.21s (0:06:16)
+[batch   5] test_structure_descent.py [heavy/solo]   ok    56 passed in 39.11s
+[batch   6] test_synthesize_provider.py [heavy/solo] ok    30 passed in 111.99s (0:01:51)
+[batch   7] test_accounting.py +9 more               ok    427 passed, 13 skipped in 41.51s
+[batch   8] test_autoload.py +9 more                 ok    189 passed, 3 warnings in 10.04s
+[batch   9] test_caffeine_registered.py +9 more      ok    138 passed, 6 skipped in 108.27s (0:01:48)
+[batch  10] test_cip_charge_aware_kekulizer.py +9 more ok    217 passed, 6 skipped in 27.91s
+[batch  11] test_cip_ring_aux_rules.py +9 more       ok    109 passed, 7 skipped in 25.02s
+[batch  12] test_claisen_condensation_115.py +9 more ok    272 passed in 44.06s
+[batch  13] test_closed_shell_scope.py +9 more       ok    302 passed in 137.01s (0:02:17)
+[batch  14] test_coproduct_producer_registry_xxvi.py +9 more ok    114 passed in 10.78s
+[batch  15] test_dag_thermo_rollup.py +9 more        ok    221 passed in 3.87s
+[batch  16] test_diels_alder_oracle.py +9 more       ok    231 passed, 1 warning in 7.18s
+[batch  17] test_equilibrium_extent.py +9 more       ok    112 passed in 26.62s
+[batch  18] test_evidence_golden.py +9 more          ok    132 passed in 8.48s
+[batch  19] test_eyring.py +9 more                   ok    450 passed, 14 skipped in 183.62s (0:03:03)
+[batch  20] test_handling.py +9 more                 ok    147 passed in 23.00s
+[batch  21] test_hydrogenation_recognizer_114.py +9 more ok    234 passed in 23.68s
+[batch  22] test_ionic_descent.py +9 more            ok    124 passed in 19.73s
+[batch  23] test_item5_dag_phase_aware_ranking.py +9 more ok    121 passed in 27.51s
+[batch  24] test_laws.py +9 more                     ok    226 passed in 17.60s
+[batch  25] test_nist_thermo.py +9 more              ok    182 passed in 11.29s
+[batch  26] test_order.py +9 more                    ok    187 passed in 18.95s
+[batch  27] test_phase.py +9 more                    ok    142 passed in 405.28s (0:06:45)
+[batch  28] test_poor_man_n_methylation_recognizer.py +9 more ok    121 passed in 818.93s (0:13:38)
+[batch  29] test_procedure_material_use.py +9 more   ok    335 passed in 27.82s
+[batch  30] test_providers.py +9 more                ok    184 passed in 9.51s
+[batch  31] test_resistive_dc_verifier.py +9 more    ok    199 passed in 31.10s
+[batch  32] test_rule_semantics.py +9 more           ok    272 passed in 18.92s
+[batch  33] test_smiles.py +9 more                   ok    218 passed in 12.57s
+[batch  34] test_stoichiometry.py +9 more            ok    242 passed, 3 skipped in 25.21s
+[batch  35] test_thermo_entropy.py +9 more           ok    331 passed in 18.41s
+[batch  36] test_units_audit.py +9 more              ok    114 passed in 18.78s
+[batch  37] test_v0_8_readiness_core.py +9 more      ok    664 passed in 234.44s (0:03:54)
+[batch  38] test_v0_9_5_loader_laws.py +9 more       ok    389 passed, 1 skipped in 35.60s
+[batch  39] test_v0_9_capability_core.py +9 more     ok    214 passed in 183.34s (0:03:03)
+[batch  40] test_v0_9_round_v_material_source_map.py +9 more ok    424 passed in 146.02s (0:02:26)
+[batch  41] test_v1_0_public_contract.py +9 more     ok    134 passed in 18.99s
+[batch  42] test_xx_s10_lactonization_witness.py +0 more ok    41 passed in 1.90s
+
+=== aggregate (from junit xml) ===
+  collected : 8376
+  passed    : 8326
+  failed    : 0
+  errors    : 0
+  skipped   : 50
+
+SUITE GREEN. logs in /workspace/scratch/suite-rc161

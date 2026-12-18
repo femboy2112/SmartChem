@@ -1,0 +1,23 @@
+SmartChem-lab-b32332f.zip 3012884391b5268769c6f88c5990afddeb89c9c45a7a35b50d59345690340d9e
+public-b32332f.zip ecbfb22f163a7e9fd73abf7d8ce558f610f49850ca3155e945da3b1e5a9709c5
+3088 paths and payloads agree
+156.0.8078.79
+Simple mode at http://127.0.0.1:8765/play first run
+127.0.0.1 - - [18/Dec/2026 06:07:42] "GET /play HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:42] "GET /play.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:42] "GET /play.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:42] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:42] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:45] "GET /api/play-catalog HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:46] "POST /api/sugar-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:48] "POST /api/sugar-run HTTP/1.1" 200 -
+Simple mode at http://127.0.0.1:8765/play offline
+127.0.0.1 - - [18/Dec/2026 06:07:50] "GET /play HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:50] "GET /play.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:50] "GET /play.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:50] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:50] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:52] "GET /api/play-catalog HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:53] "POST /api/sugar-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:54] "POST /api/sugar-run HTTP/1.1" 200 -
+Both launches passed on the downloaded copy

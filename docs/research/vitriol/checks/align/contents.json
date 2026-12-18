@@ -1,0 +1,22 @@
+{
+  "heads": [
+    "e53a3e4c7c01f2d900f6646f562d17fd9e1e36c6",
+    "f0ee7163ee69c28acb1a1696d673ba2191963ecc"
+  ],
+  "builds_per_head": 2,
+  "algorithm": "SHA256 of compact sorted JSON mapping archive file name to lowercase SHA256 hex of contents. Excludes timestamps, modes and directories.",
+  "results": [
+    {
+      "kind": "wheel",
+      "file_names_and_contents_equal": true,
+      "files": 203,
+      "member_manifest_sha256": "7356c2c63090ad869a555dc16a47d07a1cc01c96ba9eb6607532cd0108eb50c9"
+    },
+    {
+      "kind": "sdist",
+      "file_names_and_contents_equal": true,
+      "files": 210,
+      "member_manifest_sha256": "02e498a54f9285aace99144b373775c630482f79cfdd0e5811ec501088b901f0"
+    }
+  ]
+}

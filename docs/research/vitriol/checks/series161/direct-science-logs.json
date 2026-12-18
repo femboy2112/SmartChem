@@ -1,0 +1,16 @@
+{
+  "runid": 50105857942,
+  "jobs": [
+    {
+      "name": "Live reference solver + history guards (CPython 3.12)",
+      "id": 154489479840,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-17T16:49:58.3588559Z 182c961cc979992a065f91bf3877f7ccfb06c484",
+        "2026-12-17T16:49:58.5415016Z 182c961cc979992a065f91bf3877f7ccfb06c484",
+        "2026-12-17T16:50:48.7340032Z 79 passed, 4 warnings in 35.06s",
+        "2026-12-17T17:00:35.9540439Z 1644 passed, 4 warnings in 586.68s (0:09:46)"
+      ]
+    }
+  ]
+}

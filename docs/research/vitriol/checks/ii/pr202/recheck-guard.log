@@ -1,0 +1,7 @@
+0a78ccb5e4babc3622ae3a6cfe603d5ce4fafcd7 f6ee26da3c27c219bf13d1666b34e62fed33688d
+manifest_guard: FAIL -- 3 unjustified drop(s); /tmp/tmp.7yMqHDh8sG/absent must be committed in this change and mention each verbatim: expected_executed: 88 -> 72 | sandbox_expected_executed: 1594 -> 1539 | experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py
+UNJUSTIFIED expected_executed lowered 88 -> 72
+UNJUSTIFIED sandbox_expected_executed lowered 1594 -> 1539
+UNJUSTIFIED designated test file removed: experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py
+96143d5c091f8d8a1f6e11d5a5add0d5d0784e22 c162267ac4ce3323dbdbc66a91c6ba76dc058d77
+manifest_guard: OK -- no count dropped and no designated file removed without justification

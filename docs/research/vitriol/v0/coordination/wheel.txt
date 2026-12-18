@@ -1,0 +1,7 @@
+acetal new wire verified and equal stale readiness refused
+alkyl new wire verified and equal verified old wire
+ether new wire verified and equal verified old wire
+mixed acyl new wire verified and equal stale readiness refused
+reversed caps new wire verified and equal stale readiness refused
+undercoordinated new wire verified and equal stale readiness refused
+e53a3e4c7c01f2d900f6646f562d17fd9e1e36c6 9e383647f98d1d3e4f2a8b31bec96fba0e12405a2c1d9be69daa2bc2bad009d3

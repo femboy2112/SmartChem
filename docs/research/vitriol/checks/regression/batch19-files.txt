@@ -1,0 +1,10 @@
+tests/test_eyring.py
+tests/test_feasibility.py
+tests/test_findings.py
+tests/test_formation.py
+tests/test_formula_expr.py
+tests/test_functor.py
+tests/test_functorial_physics.py
+tests/test_geometry.py
+tests/test_graph_projection.py
+tests/test_graph_workbench_honesty_wave_a.py

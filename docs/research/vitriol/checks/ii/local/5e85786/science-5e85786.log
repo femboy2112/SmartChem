@@ -1,0 +1,153 @@
+5e857865b34c472caa3df637c384e6e1b9cb45e4
+No broken requirements found.
+1.6.2
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/PREREGISTRATION.md
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/PREREGISTRATION_FACTORIAL.md
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/S6B_FACTORIAL_VERDICT.md
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/S6_NA_PAIR_ABLATION_NOTES.md
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_---.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_--C.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-BC.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A--.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A-C.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_AB-.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_ABC.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.nopairs.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/result_s6_na_pair_ablation.json
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/result_s6b_factorial.json
+OK   experiments/sandbox_foundation/benchmarks/measured_buffers_xxiii/CONVENTION_BRIDGE_VERDICT.md
+OK   experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/db/pitzer.dat
+OK   experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/result_pitzer_anomaly_xxiv.json
+OK   experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/phreeqc.dat
+OK   experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/wateq4f_PWN.dat
+OK   installed:database/phreeqc.dat
+OK   installed:database/pitzer.dat
+OK   installed:database/vitens.dat
+OK   installed:database/wateq4f_PWN.dat
+........................................................................ [ 81%]
+................                                                         [100%]
+=============================== warnings summary ===============================
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:357: RuntimeWarning: overflow encountered in multiply
+    h_new = (y[ind] + new_factor * y_scale[ind]) - y[ind]
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:326: RuntimeWarning: overflow encountered in multiply
+    h = (y + factor * y_scale) - y
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:356: RuntimeWarning: overflow encountered in multiply
+    new_factor = NUM_JAC_FACTOR_INCREASE * factor[ind]
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:378: RuntimeWarning: overflow encountered in multiply
+    factor[max_diff < NUM_JAC_DIFF_SMALL * scale] *= NUM_JAC_FACTOR_INCREASE
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+88 passed, 4 warnings in 34.75s
+{
+  "summary": {
+    "tests": 88,
+    "executed": 88,
+    "passed": 88,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "expected_executed": 88,
+  "violations": []
+}
+........................................................................ [  3%]
+........................................................................ [  6%]
+........................................................................ [ 10%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 24%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+........................................................................ [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+........................................................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+.........                                                                [100%]
+=============================== warnings summary ===============================
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:357: RuntimeWarning: overflow encountered in multiply
+    h_new = (y[ind] + new_factor * y_scale[ind]) - y[ind]
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:326: RuntimeWarning: overflow encountered in multiply
+    h = (y + factor * y_scale) - y
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:356: RuntimeWarning: overflow encountered in multiply
+    new_factor = NUM_JAC_FACTOR_INCREASE * factor[ind]
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:378: RuntimeWarning: overflow encountered in multiply
+    factor[max_diff < NUM_JAC_DIFF_SMALL * scale] *= NUM_JAC_FACTOR_INCREASE
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2097 passed, 4 warnings in 1106.49s (0:18:26)
+{
+  "summary": {
+    "tests": 2097,
+    "executed": 2097,
+    "passed": 2097,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "expected_executed": 1571,
+  "violations": []
+}
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/PREREGISTRATION.md
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/PREREGISTRATION_FACTORIAL.md
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/S6B_FACTORIAL_VERDICT.md
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/S6_NA_PAIR_ABLATION_NOTES.md
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_---.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_--C.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-BC.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A--.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A-C.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_AB-.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_ABC.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.nopairs.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/result_s6_na_pair_ablation.json
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/result_s6b_factorial.json
+OK   experiments/sandbox_foundation/benchmarks/measured_buffers_xxiii/CONVENTION_BRIDGE_VERDICT.md
+OK   experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/db/pitzer.dat
+OK   experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/result_pitzer_anomaly_xxiv.json
+OK   experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/phreeqc.dat
+OK   experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/wateq4f_PWN.dat
+OK   installed:database/phreeqc.dat
+OK   installed:database/pitzer.dat
+OK   installed:database/vitens.dat
+OK   installed:database/wateq4f_PWN.dat
+{
+  "production_compat": "NOT_EVALUATED",
+  "sandbox_numerical": "PASS",
+  "live_reference_solver": "PASS",
+  "measured_validation": "UNVERIFIED"
+}

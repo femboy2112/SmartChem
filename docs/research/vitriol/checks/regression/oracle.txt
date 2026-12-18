@@ -1,0 +1,55 @@
+OOM-safe suite runner
+  interpreter : /workspace/production/bin/python
+  files       : 356 (6 heavy solo, 350 chunked @ 10)
+  logs + xml  : /workspace/scratch/suite-oracle
+
+[batch   1] test_resonance_actual_work.py [heavy/solo] ok    2 passed in 45.62s
+[batch   2] test_resonance_cost.py [heavy/solo]      ok    5 passed in 35.08s
+[batch   3] test_resonance_identity.py [heavy/solo]  ok    10 passed in 30.77s
+[batch   4] test_routes.py [heavy/solo]              ok    64 passed in 997.53s (0:16:37)
+[batch   5] test_structure_descent.py [heavy/solo]   ok    56 passed in 74.09s (0:01:14)
+[batch   6] test_synthesize_provider.py [heavy/solo] ok    30 passed in 201.94s (0:03:21)
+[batch   7] test_accounting.py +9 more               ok    427 passed, 13 skipped in 38.91s
+[batch   8] test_autoload.py +9 more                 ok    168 passed, 21 skipped in 7.03s
+[batch   9] test_caffeine_registered.py +9 more      ok    138 passed, 6 skipped in 118.06s (0:01:58)
+[batch  10] test_cip_charge_aware_kekulizer.py +9 more ok    217 passed, 6 skipped in 43.78s
+[batch  11] test_cip_ring_aux_rules.py +9 more       ok    109 passed, 7 skipped in 39.78s
+[batch  12] test_claisen_condensation_115.py +9 more ok    272 passed in 69.89s (0:01:09)
+[batch  13] test_closed_shell_scope.py +9 more       ok    302 passed in 325.37s (0:05:25)
+[batch  14] test_coproduct_producer_registry_xxvi.py +9 more ok    114 passed in 13.13s
+[batch  15] test_dag_thermo_rollup.py +9 more        ok    221 passed in 4.91s
+[batch  16] test_diels_alder_oracle.py +9 more       ok    216 passed, 15 skipped in 6.54s
+[batch  17] test_equilibrium_extent.py +9 more       ok    107 passed, 1 skipped in 30.05s
+[batch  18] test_evidence_golden.py +9 more          ok    132 passed in 11.49s
+[batch  19] test_eyring.py +9 more                   ok    450 passed, 14 skipped in 288.27s (0:04:48)
+[batch  20] test_handling.py +9 more                 ok    147 passed in 53.72s
+[batch  21] test_hydrogenation_recognizer_114.py +9 more ok    234 passed in 61.01s (0:01:01)
+[batch  22] test_ionic_descent.py +9 more            ok    124 passed in 28.79s
+[batch  23] test_item5_dag_phase_aware_ranking.py +9 more ok    121 passed in 43.27s
+[batch  24] test_laws.py +9 more                     ok    226 passed in 22.07s
+[batch  25] test_nist_thermo.py +9 more              ok    182 passed in 14.33s
+[batch  26] test_order.py +9 more                    ok    176 passed in 14.63s
+[batch  27] test_phase_change.py +9 more             ok    151 passed in 1379.60s (0:22:59)
+[batch  28] test_poor_man_out_of_center_recognizer_defer.py +9 more ok    122 passed in 590.29s (0:09:50)
+[batch  29] test_process_constraints.py +9 more      ok    338 passed in 53.66s
+[batch  30] test_radius1_environment_106.py +9 more  ok    209 passed in 12.08s
+[batch  31] test_review_v2_integration.py +9 more    ok    169 passed in 35.59s
+[batch  32] test_runtime_registry.py +9 more         ok    310 passed in 17.03s
+[batch  33] test_sn2_recognition_probe.py +9 more    ok    237 passed in 15.78s
+[batch  34] test_store.py +9 more                    ok    202 passed, 3 skipped in 29.48s
+[batch  35] test_thermo_extended.py +9 more          ok    315 passed in 20.81s
+[batch  36] test_usgs_commodity_seed.py +9 more      ok    120 passed in 21.99s
+[batch  37] test_v0_8_readiness_transport.py +9 more ok    680 passed in 314.02s (0:05:14)
+[batch  38] test_v0_9_5_material_identity.py +9 more ok    379 passed, 1 skipped in 46.75s
+[batch  39] test_v0_9_capability_fit_positive.py +9 more ok    192 passed in 148.15s (0:02:28)
+[batch  40] test_v0_9_round_v_material_spec_authoring.py +9 more ok    429 passed in 172.42s (0:02:52)
+[batch  41] test_v1_0_version_transition.py +9 more  ok    167 passed in 23.49s
+
+=== aggregate (from junit xml) ===
+  collected : 8357
+  passed    : 8270
+  failed    : 0
+  errors    : 0
+  skipped   : 87
+
+SUITE GREEN. logs in /workspace/scratch/suite-oracle

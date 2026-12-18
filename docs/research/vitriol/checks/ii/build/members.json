@@ -1,0 +1,62 @@
+[
+  {
+    "archive_hashes": {
+      "SHA256SUMS": "4951a20a828cd39fcdf51d0c46defc5c82ff3faa35f36bc6fc57dfd767e0964c",
+      "release_manifest.json": "24559423262e67adca6cc293d0a2ed15b795547edab60765adb818d443ae476e",
+      "smartchem-1.6.1-py3-none-any.whl": "6672c1b0cfd1f7fffd737b8068dd781626064159486ba898741a13c902dff027",
+      "smartchem-1.6.1.tar.gz": "7d8971be7cda266448f85e0b863c716b749df2ab6a67db6abedac63f103e6b8b"
+    },
+    "commit": "cb988ffc1b1e0871261419ebdacb75bf615afa68",
+    "member_lists": {
+      "smartchem-1.6.1-py3-none-any.whl": {
+        "files": 203,
+        "payload_sha256": "1e3163ebaa5c39d8c60b65bcd642eb974476ba0862ebdfc96514944ae29c8c76"
+      },
+      "smartchem-1.6.1.tar.gz": {
+        "files": 210,
+        "payload_sha256": "b634e77bf02be7e178a5c55551a8f3501c11bb7f9a2ef3a7f47094aa18ba4a58"
+      }
+    },
+    "source_date_epoch": 1797560693
+  },
+  {
+    "archive_hashes": {
+      "SHA256SUMS": "26d48e7dee9369ea53d4538c9e45482a419a81aa79270ca31010b6da4f745ec2",
+      "release_manifest.json": "29dbdce8c1491437d13b47f591c992ead1b74e3b4fc23758a8f481fc1ef04887",
+      "smartchem-1.6.1-py3-none-any.whl": "db9c704f43818592f9f5f08ce9283813148dfee02911de243368fbf5a17dd59d",
+      "smartchem-1.6.1.tar.gz": "38d0d8b188423fe7a9a87b24532f159f25c43df4c00b4f27c33080eb9d49bc7a"
+    },
+    "commit": "b345ae9c3ccf629e860bdec5d09477cada1ae3a8",
+    "member_lists": {
+      "smartchem-1.6.1-py3-none-any.whl": {
+        "files": 203,
+        "payload_sha256": "1e3163ebaa5c39d8c60b65bcd642eb974476ba0862ebdfc96514944ae29c8c76"
+      },
+      "smartchem-1.6.1.tar.gz": {
+        "files": 210,
+        "payload_sha256": "b634e77bf02be7e178a5c55551a8f3501c11bb7f9a2ef3a7f47094aa18ba4a58"
+      }
+    },
+    "source_date_epoch": 1797561177
+  },
+  {
+    "archive_hashes": {
+      "SHA256SUMS": "97fd98acadf277929f5fc2d8a2af8df3b2f384adb239078f51e35d787095d6a7",
+      "release_manifest.json": "b68ded9c50324d945a11765b50773372ac124079ae0b73ea5b0b435604c9b881",
+      "smartchem-1.6.1-py3-none-any.whl": "04625282cedadf332eff59a28aba9f3b302137c3aa37394711086962ca8cc51a",
+      "smartchem-1.6.1.tar.gz": "e0323b3705c41202ef704f274c26e5ccef1be9a8d8f86a7f4413a5e73263c602"
+    },
+    "commit": "d2c13533b979eb1127de2e36455e18ab99a0969d",
+    "member_lists": {
+      "smartchem-1.6.1-py3-none-any.whl": {
+        "files": 203,
+        "payload_sha256": "1e3163ebaa5c39d8c60b65bcd642eb974476ba0862ebdfc96514944ae29c8c76"
+      },
+      "smartchem-1.6.1.tar.gz": {
+        "files": 210,
+        "payload_sha256": "b634e77bf02be7e178a5c55551a8f3501c11bb7f9a2ef3a7f47094aa18ba4a58"
+      }
+    },
+    "source_date_epoch": 1797562398
+  }
+]

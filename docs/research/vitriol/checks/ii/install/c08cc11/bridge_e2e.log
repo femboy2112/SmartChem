@@ -1,0 +1,38 @@
+Chromium 156.0.8078.79
+127.0.0.1 - - [18/Dec/2026 06:01:10] "GET /create HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:01:10] "GET /create.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:01:10] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:01:10] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:01:10] "GET /create.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:01:11] "GET /api/world-catalog HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:01:11] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:01:13] "POST /api/bridge-run HTTP/1.1" 200 -
+NO_MODEL 96900fdaeed28cb03b3f3b1f4e180815fa6d3ccce44f22e70856848a6d77d9df
+127.0.0.1 - - [18/Dec/2026 06:01:16] "POST /api/bridge-run HTTP/1.1" 200 -
+ADMITTED 2adf16fb28a7fc886aa860dfa0e9a1f45c7e5ac63f4482fd9c97665a3b469af2
+127.0.0.1 - - [18/Dec/2026 06:01:18] "POST /api/bridge-run HTTP/1.1" 200 -
+ADMITTED 0cdde7bee06ac9b2140acee0bc86004a743ff17bdb56c5a831cafbace035158b
+127.0.0.1 - - [18/Dec/2026 06:01:21] "POST /api/bridge-run HTTP/1.1" 200 -
+ADMITTED f94e92579d60c894194a91ce124c1d2da98a587ff851c997e536407b9c77c02b
+127.0.0.1 - - [18/Dec/2026 06:01:26] "POST /api/world-check HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:01:30] "POST /api/world-run HTTP/1.1" 200 -
+acetate dac1e33e9e199f4f3e488ca714df1718e47fad37c1cf8eef1751d104afc3b48f 106537 bytes
+127.0.0.1 - - [18/Dec/2026 06:01:33] "GET /create HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:01:33] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:01:33] "GET /create.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:01:33] "GET /create.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:01:33] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:01:33] "GET /api/world-catalog HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:01:33] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:01:37] "POST /api/bridge-run HTTP/1.1" 200 -
+NO_MODEL 4ff3f61b59a92ddfc9405ac2482de2e731cce236a652549040701d664b404db4
+127.0.0.1 - - [18/Dec/2026 06:01:42] "POST /api/bridge-run HTTP/1.1" 200 -
+ADMITTED 930bedff4e7b63817b0214bf5abd658a8af80e4c677d99550e4dea902d06a9c4
+127.0.0.1 - - [18/Dec/2026 06:01:47] "POST /api/bridge-run HTTP/1.1" 200 -
+ADMITTED e72d73444716e90294e65a78652c9833053e043625afb7d13ad69e41b2bb55e0
+127.0.0.1 - - [18/Dec/2026 06:01:50] "POST /api/bridge-run HTTP/1.1" 200 -
+ADMITTED e72d73444716e90294e65a78652c9833053e043625afb7d13ad69e41b2bb55e0
+127.0.0.1 - - [18/Dec/2026 06:01:55] "POST /api/world-check HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:02:00] "POST /api/world-run HTTP/1.1" 200 -
+exchange 9b5c5a21cfedebae0c97efd0c10fbb8cbf30cf8f0fccd74b53644e3b60f1a3ef 55486 bytes
+Stock transfer and independent world checks passed.

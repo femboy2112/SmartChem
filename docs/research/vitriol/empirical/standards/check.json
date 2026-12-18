@@ -1,0 +1,34 @@
+{
+  "document_groups": [
+    "bates",
+    "echtermeyer",
+    "martinez",
+    "oliver-davis",
+    "rudolph",
+    "sit"
+  ],
+  "scope": "documentary checks only",
+  "scored": false,
+  "sit": {
+    "archived_media_count": 8,
+    "documented_method": "potentiometry",
+    "independent_preparation_count_verified": false,
+    "linked_uncertainty_budget_verified": false,
+    "reported_replication": "triplicate",
+    "sample": "SI Fig. S1b, 25 mM acetic acid"
+  },
+  "sources": {
+    "echtermeyer.xml": "8505066b22e48dc1f7346aee06744973bd5b744c00fcf492402e606b626d1a1d",
+    "martinez.json": "209ee9764e6a081213c7a2f2018512af8e0317b833ba99e40b03942495e39f49",
+    "martinez.pdf": "fd4ff3fc0957181de14f621a8c9bbddf4d9c33b0032283604b36d34e3e97a52a",
+    "nbs.pdf": "94f4dd4e12349d7ebe268d4782367c2ad2f29d8105a4e674b71a1fdbbe052337",
+    "oliver-davis.xml": "e04a4f38d73de1bbb8e6c1d567f28645042b2e9f986dfd3d9649b3ae373c8dcd",
+    "rudolph.xml": "db1b38278dd84f20e6502e8c765a2aa88820f378da06a4d07576a5c25f73739d",
+    "rwth.xml": "37c63fd2cfe23ac2ee2cfda084d173fc69343f65d1a66b60c3785ec569a8a0eb",
+    "sage-item.xml": "157697778b89bbd82ad52cd0447aab8548700680929daa27ab4f257a701931d8",
+    "sit-meta.json": "7277f045d6993f5133649de33fe897db82247459fdf53a729d23ac0e06bff508",
+    "sit-supplement.pdf": "42975b8fc8f71065ab8ce388d8fda14036d114df77f264686b82859ef8cf3d35",
+    "sit.pdf": "ad22e8d4021061f0d05ff6a1eb123b365a60e662eb2505963e781dec297a867b",
+    "sit.xml": "e330c95f18d2f224587a8ff1260e1da7e04296af774b98dc949333268c83628f"
+  }
+}

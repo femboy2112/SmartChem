@@ -1,0 +1,170 @@
+{
+  "all_subsequent_rows_equal_main": true,
+  "released_to_main": [
+    {
+      "after": {
+        "admitted": false,
+        "blocked": true,
+        "digest": "063ba24395cd880d8dcdf645ac3e91d1a439c88a7bcee20cd51523f85ff95001",
+        "fit_status": "UNKNOWN",
+        "ranked_readiness": "FORMAL_CANDIDATE",
+        "recognition": null,
+        "recognizer_error": false
+      },
+      "before": {
+        "admitted": false,
+        "blocked": false,
+        "digest": "063ba24395cd880d8dcdf645ac3e91d1a439c88a7bcee20cd51523f85ff95001",
+        "fit_status": "UNKNOWN",
+        "ranked_readiness": "REACTION_VOUCHED",
+        "recognition": "etherification (dehydrative, R-OH + R'-OH -> ether + water)",
+        "recognizer_error": false
+      },
+      "case": "dimethoxymethane",
+      "grammar": "CAPPED_SCISSION_LINEAR",
+      "result_digest_changed": true
+    },
+    {
+      "after": {
+        "admitted": false,
+        "blocked": true,
+        "digest": "129509f9b40968968c1bebadb33afc03d4b055b9400b80fc9b87e6c41d773116",
+        "fit_status": "UNKNOWN",
+        "ranked_readiness": "FORMAL_CANDIDATE",
+        "recognition": null,
+        "recognizer_error": false
+      },
+      "before": {
+        "admitted": false,
+        "blocked": false,
+        "digest": "129509f9b40968968c1bebadb33afc03d4b055b9400b80fc9b87e6c41d773116",
+        "fit_status": "UNKNOWN",
+        "ranked_readiness": "REACTION_VOUCHED",
+        "recognition": "etherification (dehydrative, R-OH + R'-OH -> ether + water)",
+        "recognizer_error": false
+      },
+      "case": "acetaldehyde acetal",
+      "grammar": "CAPPED_SCISSION_LINEAR",
+      "result_digest_changed": true
+    },
+    {
+      "after": {
+        "admitted": false,
+        "blocked": true,
+        "digest": "ad26c2f1e2779a8141a0ba2e7f6c46026be34080582091ed106e14648cf9b9fd",
+        "fit_status": "UNKNOWN",
+        "ranked_readiness": "FORMAL_CANDIDATE",
+        "recognition": null,
+        "recognizer_error": false
+      },
+      "before": {
+        "admitted": false,
+        "blocked": false,
+        "digest": "ad26c2f1e2779a8141a0ba2e7f6c46026be34080582091ed106e14648cf9b9fd",
+        "fit_status": "UNKNOWN",
+        "ranked_readiness": "REACTION_VOUCHED",
+        "recognition": "etherification (dehydrative, R-OH + R'-OH -> ether + water)",
+        "recognizer_error": false
+      },
+      "case": "trimethyl orthoformate",
+      "grammar": "CAPPED_SCISSION_LINEAR",
+      "result_digest_changed": true
+    },
+    {
+      "after": {
+        "admitted": false,
+        "blocked": true,
+        "digest": "4f1f0601095548771708e1f02f558350f1db1072c0f104947c56a775ac891f4f",
+        "fit_status": "UNKNOWN",
+        "ranked_readiness": null,
+        "recognition": null,
+        "recognizer_error": false
+      },
+      "before": {
+        "admitted": false,
+        "blocked": false,
+        "digest": "4f1f0601095548771708e1f02f558350f1db1072c0f104947c56a775ac891f4f",
+        "fit_status": "UNKNOWN",
+        "ranked_readiness": null,
+        "recognition": "etherification (dehydrative, R-OH + R'-OH -> ether + water)",
+        "recognizer_error": false
+      },
+      "case": "dimethoxymethane",
+      "grammar": "CAPPED_SCISSION_CONVERGENT",
+      "result_digest_changed": false
+    },
+    {
+      "after": {
+        "admitted": false,
+        "blocked": true,
+        "digest": "2b9f79934b4eb4f9de36fe7b2782c3ca80dc128b03ad02e0be03369ef2157923",
+        "fit_status": "UNKNOWN",
+        "ranked_readiness": null,
+        "recognition": null,
+        "recognizer_error": false
+      },
+      "before": {
+        "admitted": false,
+        "blocked": false,
+        "digest": "2b9f79934b4eb4f9de36fe7b2782c3ca80dc128b03ad02e0be03369ef2157923",
+        "fit_status": "UNKNOWN",
+        "ranked_readiness": null,
+        "recognition": "etherification (dehydrative, R-OH + R'-OH -> ether + water)",
+        "recognizer_error": false
+      },
+      "case": "acetaldehyde acetal",
+      "grammar": "CAPPED_SCISSION_CONVERGENT",
+      "result_digest_changed": false
+    },
+    {
+      "after": {
+        "admitted": false,
+        "blocked": true,
+        "digest": "43af95cb47810061be8f9fb6ead3f931dbbec12547ce7b2e4289a94c10c37c53",
+        "fit_status": "UNKNOWN",
+        "ranked_readiness": null,
+        "recognition": null,
+        "recognizer_error": false
+      },
+      "before": {
+        "admitted": false,
+        "blocked": false,
+        "digest": "43af95cb47810061be8f9fb6ead3f931dbbec12547ce7b2e4289a94c10c37c53",
+        "fit_status": "UNKNOWN",
+        "ranked_readiness": null,
+        "recognition": "etherification (dehydrative, R-OH + R'-OH -> ether + water)",
+        "recognizer_error": false
+      },
+      "case": "trimethyl orthoformate",
+      "grammar": "CAPPED_SCISSION_CONVERGENT",
+      "result_digest_changed": false
+    }
+  ],
+  "runs": [
+    {
+      "rows": 28,
+      "sha": "ac8bdde03893da8522efba04929da3fe29aa62a1",
+      "sha256": "a4dacde6117f6e3decd349c5382c2a9c63b8050a0fe30c22f74dc3f61519aeb3"
+    },
+    {
+      "rows": 28,
+      "sha": "b4209dd4e2e71fa907e9037be2da56263d3ff11c",
+      "sha256": "b5ae37fb26f4daffc487768518d6f7f9b7e31972d74e8481d9406c8157054727"
+    },
+    {
+      "rows": 28,
+      "sha": "a3cdb09b9f83c7cf1529879c00e2a466428a2030",
+      "sha256": "d7b4a131dc5c12fcfd7dc3f7216bdc19f13fa2466f81a7f446f276f9255fb28b"
+    },
+    {
+      "rows": 28,
+      "sha": "a3c1b2f83d8e9ac29df604e4afcb9fa0b3c0054c",
+      "sha256": "495397be443dd274e0c440d63d5ad261281a0a7fe59237f53ca3e46a95b4c40e"
+    },
+    {
+      "rows": 28,
+      "sha": "ba8a0bb30fe6025c87c815ae866c67a97e42eb36",
+      "sha256": "c665102d650614b6650bc6d1738216d26350008571d3cd8566644efc7ff25177"
+    }
+  ]
+}

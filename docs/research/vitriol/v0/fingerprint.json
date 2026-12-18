@@ -1,0 +1,22 @@
+{
+  "command": "python experiments/v0_9_5_baseline_freeze.py --check --quick --dump OUTPUT",
+  "normalization": "Sorted compact JSON excluding top-level timings and receipts, same exclusions as v0_9_5_baseline_freeze.py:412. The historic comparison exits nonzero.",
+  "samples": [
+    {
+      "head": "b4209dd4e2e71fa907e9037be2da56263d3ff11c",
+      "raw_sha256": "833e190cf0b394aef709dd0c7d4e84edaa2546acc7d6ebb33be37a218295678c",
+      "normalized_sha256": "3919bd48067d489468080e860750c17f24a2ff718c1bb522a6ec9ed5508cdcde",
+      "archived_differences": 115,
+      "summary": "115 DRIFTED KEY(S) (15 service cases, 15 refusals, 15 legacy fixtures, 12 human renders)"
+    },
+    {
+      "head": "b15fc1c69b86effa4ccdf31ecce37e07f3515996",
+      "raw_sha256": "b4dd1afd6ac0410f89746d4e950fee274200b431f77e0acbf691bc9e70cc4771",
+      "normalized_sha256": "3919bd48067d489468080e860750c17f24a2ff718c1bb522a6ec9ed5508cdcde",
+      "archived_differences": 115,
+      "summary": "115 DRIFTED KEY(S) (15 service cases, 15 refusals, 15 legacy fixtures, 12 human renders)"
+    }
+  ],
+  "new_drift_keys": 0,
+  "identical_archived_drift": true
+}

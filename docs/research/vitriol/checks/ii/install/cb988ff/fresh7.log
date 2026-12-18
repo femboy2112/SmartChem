@@ -1,0 +1,30 @@
+cb988ffc1b1e0871261419ebdacb75bf615afa68
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+No broken requirements found.
+numpy==2.5.5
+scipy==1.18.1
+# Editable install with no version control (smartchem==1.6.1)
+-e /workspace/vii/fresh-cb988ff/source
+0ade356150e4c8f92a4aef22d941cc4a69a9f1fde945008f2ae7a80ab4d379cc
+0840bd0c879e280322c891293af99ee4a0cdcd7cd034b1fd4869ecc3aa153b73  /workspace/vii/fresh-cb988ff/exchange.json
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+No broken requirements found.
+CLI complete
+0da475a856591400466ee7763ea3ee11a527e7c5559482f8e6494c8aa0b22b46  copy/prefix-0001.json
+150002490f7f5ed6d519ca234a1191c50c99200429f73c8926369e4b8c72e31c  copy/prefix-0002.json
+1a5db0121af1cfd3c91e8d40cc9bcdb6c6a3fdf10123d6f96951d208e1776878  copy/prefix-0003.json
+Resumed, replayed and uninterrupted outputs match. Standalone exchange matches.
+Monolithic and Strang reference channel intervals match across all 12 steps
+input matches previous installed output
+exchange matches previous installed output
+worldrec matches previous installed output
+thermal matches previous installed output
+tracer matches previous installed output
+transfers matches previous installed output
+bound matches previous installed output
+channel-integrals matches previous installed output
+acidity matches previous installed output

@@ -1,0 +1,28 @@
+Obtaining file:///workspace/scratch/checked-both161/source
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Collecting numpy>=1.24 (from smartchem==1.6.1)
+  Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting scipy>=1.10 (from smartchem==1.6.1)
+  Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+Building wheels for collected packages: smartchem
+  Building editable for smartchem (pyproject.toml): started
+  Building editable for smartchem (pyproject.toml): finished with status 'done'
+  Created wheel for smartchem: filename=smartchem-1.6.1-0.editable-py3-none-any.whl size=13439 sha256=5044c6cda64e3c3dc2eed41564c320637efa45dda81d2156737e867d6e1cbaac
+  Stored in directory: /tmp/pip-ephem-wheel-cache-1nljwk6v/wheels/ca/75/a3/0e0d9462c6cd9085a41491eeff66ae0ae0892197db35a19ef8
+Successfully built smartchem
+Installing collected packages: numpy, scipy, smartchem
+Successfully installed numpy-2.5.5 scipy-1.18.1 smartchem-1.6.1
+No broken requirements found.
+numpy==2.5.5
+scipy==1.18.1
+# Editable install with no version control (smartchem==1.6.1)
+-e /workspace/scratch/checked-both161/source

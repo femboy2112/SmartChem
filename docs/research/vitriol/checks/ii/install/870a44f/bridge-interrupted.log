@@ -1,0 +1,16 @@
+Chromium 156.0.8078.79
+127.0.0.1 - - [18/Dec/2026 01:47:10] "GET /create HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:47:10] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:47:10] "GET /create.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:47:10] "GET /create.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:47:10] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:47:11] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:47:11] "GET /api/world-catalog HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:47:16] "POST /api/bridge-run HTTP/1.1" 200 -
+NO_MODEL 26f76b1e792d85fa3cff344294a0f696678e9baeee184920f833c41d582d04c6
+127.0.0.1 - - [18/Dec/2026 01:47:25] "POST /api/bridge-run HTTP/1.1" 200 -
+ADMITTED 486548be4f681eeaa9f3d8539f12181ae28fa818c9b6210f035a179ed6c22e93
+127.0.0.1 - - [18/Dec/2026 01:47:30] "POST /api/bridge-run HTTP/1.1" 200 -
+ADMITTED 34d530457408bf90782b919d58c73e4f9f8d4df930da28bb00f4971da620cb9b
+127.0.0.1 - - [18/Dec/2026 01:47:36] "POST /api/bridge-run HTTP/1.1" 200 -
+ADMITTED 4f7bfadf08fd48130ffedec733ee60f7cb091d4c674f884987a02060822899ac

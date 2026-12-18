@@ -4,6 +4,30 @@
 > Maintenance line **1.6.1**. Check [GitHub releases](https://github.com/femboy2112/SmartChem/releases) for published builds. For the stability contract see
 > [COMPATIBILITY.md](COMPATIBILITY.md); for the stage map see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## Explore the virtual laboratory
+
+Run the [Workbench](experiments/vitriol/README.md) from source with
+`python -m experiments.vitriol serve`. At http://127.0.0.1:8765/
+start with carbonate exchange and compare the activity models.
+
+For a first experiment, download the separate
+[research preview](https://github.com/femboy2112/SmartChem/archive/b32332f6b1a4e4de4b99b27a47f5af5d691456f1.zip)
+and follow the [illustrated Simple mode guide](https://github.com/femboy2112/SmartChem/blob/b32332f6b1a4e4de4b99b27a47f5af5d691456f1/docs/research/vitriol/playground/README.md).
+On Linux with Python 3.12 and venv installed, open a terminal in
+the extracted preview, run `bash play.sh` and open
+[Simple mode](http://127.0.0.1:8765/play).
+Warm a glass of sugar water, separate the
+liquid from the crystals and try different changes on either portion.
+Use **Explore paths** to follow a formal transformation and see which
+other molecules it requires. Formal paths carry no synthesis instructions
+or feasibility claims.
+
+In that same preview, open `/create` for custom stock and schedules,
+`/field` to inspect spatial transfers and `/heat` for a separate heat model.
+The [execution ledger](docs/research/vitriol/STATUS.md) distinguishes
+the sources, their checks and limitations. The 1.x package excludes
+these experiments. Independent physical validation remains unverified.
+
 ## What works in the 1.6 line
 
 SmartChem is a bidirectional **chemical compiler** with an honest verifier:
@@ -115,7 +139,7 @@ transport → verification**, each owning one authority, the digest it stamps, h
 
 ## Detailed records
 
-- [docs/research/OPERATION_XXV_HANDOFF.md](docs/research/OPERATION_XXV_HANDOFF.md) — the current research handoff (2.0-alpha status, tier-W holdout, open controls).
+- [docs/research/OPERATION_XXV_HANDOFF.md](docs/research/OPERATION_XXV_HANDOFF.md) — the XXV handoff (2.0-alpha status, tier-W holdout, open controls).
 - [docs/research/V1_7_DEHYDRATION_DEFER.md](docs/research/V1_7_DEHYDRATION_DEFER.md) — why 1.7.0 dehydration is deferred.
 - [docs/research/POST_3_0_LIBGIBSON_SYNTHESIS_EXPLORER_ROADMAP.md](docs/research/POST_3_0_LIBGIBSON_SYNTHESIS_EXPLORER_ROADMAP.md) — the planned post-3.0 explorer.
 - [ROADMAP.md](ROADMAP.md) — ranked next steps (see the **QUEUE** section).

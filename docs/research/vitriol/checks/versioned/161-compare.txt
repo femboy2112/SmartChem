@@ -1,0 +1,43 @@
+====================================================================================================
+VERSION TRANSITION  1.6.0  ->  1.6.1
+====================================================================================================
+
+EXPECTED moves (29):
+  MOVED  _global.cli_version_banner
+  MOVED  _global.implementation_digest
+  MOVED  _global.package_version
+  MOVED  cases.aspirin.response_payload.compilation_ir.tool_version
+  MOVED  cases.aspirin.response_payload.result_digest
+  MOVED  cases.aspirin@poor-man.response_payload.compilation_ir.tool_version
+  MOVED  cases.aspirin@poor-man.response_payload.result_digest
+  MOVED  cases.bromine_smiles.response_payload.compilation_ir.tool_version
+  MOVED  cases.bromine_smiles.response_payload.result_digest
+  MOVED  cases.decompile_paracetamol.response_payload.compilation_ir.tool_version
+  MOVED  cases.decompile_paracetamol.response_payload.result_digest
+  MOVED  cases.diels_alder_control.response_payload.compilation_ir.tool_version
+  MOVED  cases.diels_alder_control.response_payload.result_digest
+  MOVED  cases.methyl_acetate.response_payload.compilation_ir.tool_version
+  MOVED  cases.methyl_acetate.response_payload.result_digest
+  MOVED  cases.methyl_acetate@poor-man.response_payload.compilation_ir.tool_version
+  MOVED  cases.methyl_acetate@poor-man.response_payload.result_digest
+  MOVED  cases.methyl_acetate@research-lab.response_payload.compilation_ir.tool_version
+  MOVED  cases.methyl_acetate@research-lab.response_payload.result_digest
+  MOVED  cases.methyl_acetate_dag.response_payload.compilation_ir.tool_version
+  MOVED  cases.methyl_acetate_dag.response_payload.result_digest
+  MOVED  cases.methyl_salicylate.response_payload.compilation_ir.tool_version
+  MOVED  cases.methyl_salicylate.response_payload.result_digest
+  MOVED  cases.paracetamol.response_payload.compilation_ir.tool_version
+  MOVED  cases.paracetamol.response_payload.result_digest
+  MOVED  cases.paracetamol@research-lab.response_payload.compilation_ir.tool_version
+  MOVED  cases.paracetamol@research-lab.response_payload.result_digest
+  MOVED  cases.paracetamol_incomplete.response_payload.compilation_ir.tool_version
+  MOVED  cases.paracetamol_incomplete.response_payload.result_digest
+
+UNEXPECTED moves (0)  -- MUST be zero:
+
+bump-took-effect:
+  YES  implementation_digest moved
+  YES  a tool_version moved
+  YES  a result_digest moved
+
+VERSION TRANSITION PROVEN: only the declared tool-version-bound fields moved.

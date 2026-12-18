@@ -1,0 +1,18 @@
+{
+  "sources_verified": [
+    "atwal.json",
+    "hamada.xml",
+    "ju.pdf",
+    "meng.xml"
+  ],
+  "source_mutations_refused": 4,
+  "hamada_tracer_labels": [
+    "methyl blue dye",
+    "Methylene Blue Dye"
+  ],
+  "hamada_no_flux_profile_fit": true,
+  "meng_error_function_method": true,
+  "ju_dilute_tracer_established": false,
+  "atwal_metadata_only": true,
+  "holdout_scored": false
+}

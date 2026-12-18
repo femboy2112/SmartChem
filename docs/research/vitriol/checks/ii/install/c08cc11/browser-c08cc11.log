@@ -1,0 +1,19 @@
+Fri Dec 18 05:59:07 UTC 2026 play_e2e
+Playground passed 156.0.8078.79 including joint paths
+Fri Dec 18 06:01:08 UTC 2026 bridge_e2e
+Stock transfer and independent world checks passed.
+Fri Dec 18 06:02:03 UTC 2026 world_e2e
+Composer browser controls passed.
+Fri Dec 18 06:03:28 UTC 2026 e2e
+Fri Dec 18 06:04:48 UTC 2026 field_e2e
+Spatial browser controls passed.
+Fri Dec 18 06:06:28 UTC 2026 transfers_e2e
+Signed transfer inspector passed.
+Fri Dec 18 06:07:23 UTC 2026 integrals_e2e
+Step amount inspector passed.
+Fri Dec 18 06:08:07 UTC 2026 restart_e2e
+Stage recovery controls passed.
+Fri Dec 18 06:08:56 UTC 2026 thermal_e2e
+Thermal browser controls passed.
+Fri Dec 18 06:09:24 UTC 2026 provider_e2e
+desktop and mobile, both registries, file parity, inverse, bounded search, refusal and mutation passed

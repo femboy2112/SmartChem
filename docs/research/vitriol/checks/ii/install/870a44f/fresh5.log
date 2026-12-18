@@ -1,0 +1,21 @@
+870a44f0abdb16f3d174865664fc69c8feb3fb62
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+No broken requirements found.
+numpy==2.5.5
+scipy==1.18.1
+# Editable install with no version control (smartchem==1.6.1)
+-e /workspace/vii/fresh-870a44f/source
+0ade356150e4c8f92a4aef22d941cc4a69a9f1fde945008f2ae7a80ab4d379cc
+0840bd0c879e280322c891293af99ee4a0cdcd7cd034b1fd4869ecc3aa153b73  /workspace/vii/fresh-870a44f/exchange.json
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+No broken requirements found.
+CLI complete
+6437318109c058fa56aa885c76dac42c35975d9058075cb84e81ff42aa435bf4  copy/prefix-0001.json
+3146a6af63ec85e5f7b3d4fa767c1485a62b35b85c99e6728d16413b5e6ba051  copy/prefix-0002.json
+b547ab1e8da8390ef49d5eb0a8030ede2d89fa7455c9799616ffa2db320f9719  copy/prefix-0003.json
+Resumed, replayed and uninterrupted outputs match. Standalone exchange matches.
+Monolithic and Strang reference channel intervals match across all 12 steps

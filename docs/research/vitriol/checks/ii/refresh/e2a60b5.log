@@ -1,0 +1,95 @@
+e2a60b515c545d40ee15126cef66d2f0d26c9c32 6ef9694f7bef73a1575f21070945cc74fa54c32b 47a8153ef01dde76613cc0e2446a7f00ec3368dc 27a5ada67fad2dcd820e0ae5fbbddacd9a6a636d
+Python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+No broken requirements found.
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/PREREGISTRATION.md
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/PREREGISTRATION_FACTORIAL.md
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/S6B_FACTORIAL_VERDICT.md
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/S6_NA_PAIR_ABLATION_NOTES.md
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_---.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_--C.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-BC.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A--.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A-C.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_AB-.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_ABC.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.nopairs.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/result_s6_na_pair_ablation.json
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/result_s6b_factorial.json
+OK   experiments/sandbox_foundation/benchmarks/measured_buffers_xxiii/CONVENTION_BRIDGE_VERDICT.md
+OK   experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/db/pitzer.dat
+OK   experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/result_pitzer_anomaly_xxiv.json
+OK   experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/phreeqc.dat
+OK   experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/wateq4f_PWN.dat
+OK   installed:database/phreeqc.dat
+OK   installed:database/pitzer.dat
+OK   installed:database/vitens.dat
+OK   installed:database/wateq4f_PWN.dat
+........................................................................ [ 81%]
+................                                                         [100%]
+=============================== warnings summary ===============================
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:357: RuntimeWarning: overflow encountered in multiply
+    h_new = (y[ind] + new_factor * y_scale[ind]) - y[ind]
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:326: RuntimeWarning: overflow encountered in multiply
+    h = (y + factor * y_scale) - y
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:356: RuntimeWarning: overflow encountered in multiply
+    new_factor = NUM_JAC_FACTOR_INCREASE * factor[ind]
+
+experiments/sandbox_foundation/tests/test_xxv_open_calcite.py::test_steady_state_independent_of_kinetic_scales
+  /workspace/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:378: RuntimeWarning: overflow encountered in multiply
+    factor[max_diff < NUM_JAC_DIFF_SMALL * scale] *= NUM_JAC_FACTOR_INCREASE
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+88 passed, 4 warnings in 48.95s
+{
+  "summary": {
+    "tests": 88,
+    "executed": 88,
+    "passed": 88,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "expected_executed": 88,
+  "violations": []
+}
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py
+experiments/sandbox_foundation/tests/test_vii_derived_admission.py
+experiments/sandbox_foundation/tests/test_green_endpoint.py
+experiments/sandbox_foundation/tests/test_principia_green.py
+experiments/sandbox_foundation/tests/test_xxiii_s4_solid_equilibrium.py
+experiments/sandbox_foundation/tests/test_vii_affine_trajectory.py
+........................................................................ [ 52%]
+................................................................         [100%]
+136 passed in 42.62s
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/PREREGISTRATION.md
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/PREREGISTRATION_FACTORIAL.md
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/S6B_FACTORIAL_VERDICT.md
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/S6_NA_PAIR_ABLATION_NOTES.md
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_---.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_--C.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_-BC.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A--.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_A-C.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_AB-.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_ABC.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.nopairs.dat
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/result_s6_na_pair_ablation.json
+OK   experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/result_s6b_factorial.json
+OK   experiments/sandbox_foundation/benchmarks/measured_buffers_xxiii/CONVENTION_BRIDGE_VERDICT.md
+OK   experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/db/pitzer.dat
+OK   experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/result_pitzer_anomaly_xxiv.json
+OK   experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/phreeqc.dat
+OK   experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/wateq4f_PWN.dat
+OK   installed:database/phreeqc.dat
+OK   installed:database/pitzer.dat
+OK   installed:database/vitens.dat
+OK   installed:database/wateq4f_PWN.dat

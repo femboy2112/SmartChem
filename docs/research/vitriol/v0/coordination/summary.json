@@ -1,0 +1,279 @@
+{
+  "domain": "Public depth-one linear recompile, explicit stock, commodities disabled. Syntactic recognition only.",
+  "versions": {
+    "old": "ac8bdde03893da8522efba04929da3fe29aa62a1",
+    "new": "b15fc1c69b86effa4ccdf31ecce37e07f3515996",
+    "fixed": "e53a3e4c7c01f2d900f6646f562d17fd9e1e36c6"
+  },
+  "policy": {
+    "expected_request_digest": "each current request semantic digest",
+    "require_reexecution": true,
+    "require_canonical_transport": true
+  },
+  "script_hashes": {
+    "review.py": "efec7895704b716054dcae4dda89542ba0c286f024798c1e13fd70c53bf84920",
+    "fixed.py": "a11e88f93ae19dec16b2f1ad608d8ea8c59a5364c9a90e5209f991eb6de58316",
+    "scope.py": "90225f3bd70a4f7ac5f57d55f30efc83fa827f63b7b9d05017c91d87e895cac5"
+  },
+  "logs": {
+    "red.txt": "76c3cd185f0cff76acb48923ef184914b107f55fab4f644b1249c1f0ced77b6b",
+    "green.txt": "2097a07376526e5a833a61b22d43a1f452f94fc886f7c1d8fa4d9313a9148550",
+    "old.jsonl": "4b134d497798adb2831bb3120379061d0556e06b358c251679cd6fd3ec4e7d20",
+    "new.jsonl": "ea90883438db06b8985ce5ef4a1377fa5364f5139330201d879f14d19971f586",
+    "fixed.jsonl": "5a89bcd2a21727205376ff0e8692a9800d48cc0ab78b9ff481456e9cc9030696"
+  },
+  "cross_version": [
+    {
+      "case": "hemiaminal",
+      "target_smiles": "CNCOC",
+      "stock_smiles": [
+        "CNCO",
+        "CO"
+      ],
+      "semantic_digest": "363f7bff8a4fc5a6ef163ba04404a1e440a80a3f4888b507f53922e9b7ce8c4f",
+      "search": "PARTIAL_CANDIDATE_SET",
+      "candidate_digest": "3f99ebbfce1923423e0808de9d744a1588c9a6d80cce7478e325019e3005df63",
+      "readiness": {
+        "old": "REACTION_VOUCHED",
+        "new": "FORMAL_CANDIDATE",
+        "fixed": "FORMAL_CANDIDATE"
+      },
+      "released_payload_against_fixed": "refused: ranked route 3f99ebbfce1923423e0808de9d744a1588c9a6d80cce7478e325019e3005df63 claims a readiness (tier REACTIO",
+      "all_local_verified": true
+    },
+    {
+      "case": "thioacetal",
+      "target_smiles": "CSCOC",
+      "stock_smiles": [
+        "CSCO",
+        "CO"
+      ],
+      "semantic_digest": "dbd98e51fe383c1fe2515a702e81958bf25afc72fade68dc94fcffad344f7a4e",
+      "search": "PARTIAL_CANDIDATE_SET",
+      "candidate_digest": "94926d0f5f437d593d75a78bbe1e16463f82bda9ad1fdc8435a43bf38acbbc6d",
+      "readiness": {
+        "old": "REACTION_VOUCHED",
+        "new": "FORMAL_CANDIDATE",
+        "fixed": "FORMAL_CANDIDATE"
+      },
+      "released_payload_against_fixed": "refused: ranked route 94926d0f5f437d593d75a78bbe1e16463f82bda9ad1fdc8435a43bf38acbbc6d claims a readiness (tier REACTIO",
+      "all_local_verified": true
+    },
+    {
+      "case": "ketal",
+      "target_smiles": "COC(C)(C)OC",
+      "stock_smiles": [
+        "COC(C)(C)O",
+        "CO"
+      ],
+      "semantic_digest": "2a11436ef8a7542b47829875d37475e2e35d2e679fb03b31c22a7f3d011bd001",
+      "search": "PARTIAL_CANDIDATE_SET",
+      "candidate_digest": "f40e08cd45484462548a35368f5150130c40543f1655a29cd93f3f70786cec80",
+      "readiness": {
+        "old": "REACTION_VOUCHED",
+        "new": "FORMAL_CANDIDATE",
+        "fixed": "FORMAL_CANDIDATE"
+      },
+      "released_payload_against_fixed": "refused: ranked route f40e08cd45484462548a35368f5150130c40543f1655a29cd93f3f70786cec80 claims a readiness (tier REACTIO",
+      "all_local_verified": true
+    },
+    {
+      "case": "spectator",
+      "target_smiles": "COCCOC(C)OC",
+      "stock_smiles": [
+        "OCCOC(C)OC",
+        "CO"
+      ],
+      "semantic_digest": "a9cfd974557b9ebc33f6ddbc0993603e090b367a93910f1cf25806be3ac025d1",
+      "search": "PARTIAL_CANDIDATE_SET",
+      "candidate_digest": "c2700276cbe7b392c89a968150d97e0b41e46cc7fa244251217dc1cffccd3201",
+      "readiness": {
+        "old": "REACTION_VOUCHED",
+        "new": "REACTION_VOUCHED",
+        "fixed": "REACTION_VOUCHED"
+      },
+      "released_payload_against_fixed": "legacy accepted",
+      "all_local_verified": true
+    },
+    {
+      "case": "allylic",
+      "target_smiles": "C=CCOP(=O)(O)O",
+      "stock_smiles": [
+        "C=CCO",
+        "OP(=O)(O)O"
+      ],
+      "semantic_digest": "967b824a4db4cadba6ae24a0199ca409c114bb2cd4b41a31cd9bf19e780e9e87",
+      "search": "COMPLETE_CANDIDATE_SET",
+      "candidate_digest": "8a30c45a4981ee093aa05df3d1bf231ce64ee59512dcd77bbe34f6a9faf01f83",
+      "readiness": {
+        "old": "REACTION_VOUCHED",
+        "new": "REACTION_VOUCHED",
+        "fixed": "REACTION_VOUCHED"
+      },
+      "released_payload_against_fixed": "legacy accepted",
+      "all_local_verified": true
+    },
+    {
+      "case": "acyl",
+      "target_smiles": "O=CO[P](=O)(O)O",
+      "stock_smiles": [
+        "O=CO",
+        "OP(=O)(O)O"
+      ],
+      "semantic_digest": "c8b8e8686e664fba6cdcb6bca28151bf97ed3982cd267cd0a4fd842f9c057933",
+      "search": "COMPLETE_CANDIDATE_SET",
+      "candidate_digest": "45c3fea58381bd44441b110b992b7c92592639751f557ce075b8e54c9b2dd8a6",
+      "readiness": {
+        "old": "REACTION_VOUCHED",
+        "new": "FORMAL_CANDIDATE",
+        "fixed": "FORMAL_CANDIDATE"
+      },
+      "released_payload_against_fixed": "refused: ranked route 45c3fea58381bd44441b110b992b7c92592639751f557ce075b8e54c9b2dd8a6 claims a readiness (tier REACTIO",
+      "all_local_verified": true
+    },
+    {
+      "case": "geminal",
+      "target_smiles": "NCC(O)OP(=O)(O)O",
+      "stock_smiles": [
+        "NCC(O)O",
+        "OP(=O)(O)O"
+      ],
+      "semantic_digest": "0ba1f642fe858476343ba2a48717323f196b3f300b2f27a4b11fef311b0af933",
+      "search": "COMPLETE_CANDIDATE_SET",
+      "candidate_digest": "886f823e37628b4cecdf7872618bf1da90672e0214cd5f82b7b9644c0f5e1d63",
+      "readiness": {
+        "old": "REACTION_VOUCHED",
+        "new": "FORMAL_CANDIDATE",
+        "fixed": "FORMAL_CANDIDATE"
+      },
+      "released_payload_against_fixed": "refused: ranked route 886f823e37628b4cecdf7872618bf1da90672e0214cd5f82b7b9644c0f5e1d63 claims a readiness (tier REACTIO",
+      "all_local_verified": true
+    },
+    {
+      "case": "alpha-halo",
+      "target_smiles": "FCOP(=O)(O)O",
+      "stock_smiles": [
+        "FCO",
+        "OP(=O)(O)O"
+      ],
+      "semantic_digest": "7b71d3d3d41d495557529ed543ab5a399c3f1f922fe105d13ab85f61b3504ecf",
+      "search": "COMPLETE_CANDIDATE_SET",
+      "candidate_digest": "4c49c107d16658d0f6a1db469170cdd9054e0658e1d181ff15e6377cb94e8d5d",
+      "readiness": {
+        "old": "REACTION_VOUCHED",
+        "new": "FORMAL_CANDIDATE",
+        "fixed": "FORMAL_CANDIDATE"
+      },
+      "released_payload_against_fixed": "refused: ranked route 4c49c107d16658d0f6a1db469170cdd9054e0658e1d181ff15e6377cb94e8d5d claims a readiness (tier REACTIO",
+      "all_local_verified": true
+    },
+    {
+      "case": "penta",
+      "target_smiles": "O=P(O)(O)OCCN(C)(C)(C)C",
+      "stock_smiles": [
+        "OCCN(C)(C)(C)C",
+        "OP(=O)(O)O"
+      ],
+      "semantic_digest": "bf3ae3087c289f5c47443690e35ee5088888ee1dd07ef70bfaf754c5e59a934a",
+      "search": "COMPLETE_CANDIDATE_SET",
+      "candidate_digest": "fd47db0cd86522ebe13ed44c69e721078bdd911467a45935b1df7a393c52bbc6",
+      "readiness": {
+        "old": "REACTION_VOUCHED",
+        "new": "REACTION_VOUCHED",
+        "fixed": "FORMAL_CANDIDATE"
+      },
+      "released_payload_against_fixed": "refused: ranked route fd47db0cd86522ebe13ed44c69e721078bdd911467a45935b1df7a393c52bbc6 claims a readiness (tier REACTIO",
+      "all_local_verified": true
+    },
+    {
+      "case": "peroxy",
+      "target_smiles": "CCOP(=O)(O)OO",
+      "stock_smiles": [
+        "CCO",
+        "OP(=O)(O)OO"
+      ],
+      "semantic_digest": "042ca0b4f4182f15b388675824f79ca286e5f3639ce1be95e10e36f5fbeff3c5",
+      "search": "COMPLETE_CANDIDATE_SET",
+      "candidate_digest": "beee443aea29ea5388f79bfababee2aa6c6d24f1f999445c80fb877d1eb083e0",
+      "readiness": {
+        "old": "REACTION_VOUCHED",
+        "new": "REACTION_VOUCHED",
+        "fixed": "FORMAL_CANDIDATE"
+      },
+      "released_payload_against_fixed": "refused: ranked route beee443aea29ea5388f79bfababee2aa6c6d24f1f999445c80fb877d1eb083e0 claims a readiness (tier REACTIO",
+      "all_local_verified": true
+    },
+    {
+      "case": "hydrated",
+      "target_smiles": "CCOP(=O)(O)O",
+      "stock_smiles": [
+        "CCO",
+        "OP(=O)(O)O"
+      ],
+      "semantic_digest": "64a600e1212725221267054083e8faedd521865185cd97d7454f78abc848d253",
+      "search": "COMPLETE_CANDIDATE_SET",
+      "candidate_digest": "1e35e9374412cb7c24930828d8348d2a879d01b319143aed3311bda2b43e037c",
+      "readiness": {
+        "old": "REACTION_VOUCHED",
+        "new": "REACTION_VOUCHED",
+        "fixed": "REACTION_VOUCHED"
+      },
+      "released_payload_against_fixed": "legacy accepted",
+      "all_local_verified": true
+    },
+    {
+      "case": "swapped",
+      "target_smiles": "CCOP(=O)(O)O",
+      "stock_smiles": [
+        "CCOO",
+        "[PH](=O)(O)O"
+      ],
+      "semantic_digest": "adf03cf50b5827f2272cb7ab764d4c8ae50914ec9312f1fdf089f7c9db1c8419",
+      "search": "COMPLETE_CANDIDATE_SET",
+      "candidate_digest": "7dad46dccbfaefa70c41c27f224cebfddd411d7e9d88fae9be4959b9785e34a1",
+      "readiness": {
+        "old": "REACTION_VOUCHED",
+        "new": "FORMAL_CANDIDATE",
+        "fixed": "FORMAL_CANDIDATE"
+      },
+      "released_payload_against_fixed": "refused: ranked route 7dad46dccbfaefa70c41c27f224cebfddd411d7e9d88fae9be4959b9785e34a1 claims a readiness (tier REACTIO",
+      "all_local_verified": true
+    },
+    {
+      "case": "wrongO",
+      "target_smiles": "CCOP(=O)(O)[O]",
+      "stock_smiles": [
+        "CCO",
+        "OP(=O)(O)[O]"
+      ],
+      "semantic_digest": "dd03852593faf993a4b26e64b5c571c1f68eabae18d71bd0a5a868eb06e3d257",
+      "search": "COMPLETE_CANDIDATE_SET",
+      "candidate_digest": "6ab1180ba3c4b199c7813d4ee5531dc3c75755268d5a2e8baa2c2a0d24c44af9",
+      "readiness": {
+        "old": "REACTION_VOUCHED",
+        "new": "FORMAL_CANDIDATE",
+        "fixed": "FORMAL_CANDIDATE"
+      },
+      "released_payload_against_fixed": "refused: ranked route 6ab1180ba3c4b199c7813d4ee5531dc3c75755268d5a2e8baa2c2a0d24c44af9 claims a readiness (tier REACTIO",
+      "all_local_verified": true
+    },
+    {
+      "case": "zwitterion",
+      "target_smiles": "O=P(O)(O)OCC[N+](C)(C)CC(=O)[O-]",
+      "stock_smiles": [
+        "OCC[N+](C)(C)CC(=O)[O-]",
+        "OP(=O)(O)O"
+      ],
+      "semantic_digest": "01a50e8537cc1ac0475eaf0ed58ec20ba1dbeba9daff630a7a4296dc6afdba69",
+      "search": "COMPLETE_CANDIDATE_SET",
+      "candidate_digest": "b833c69c6826182ffa33501af4051755e54076c619641aa0b5fe085e24f225bc",
+      "readiness": {
+        "old": "REACTION_VOUCHED",
+        "new": "FORMAL_CANDIDATE",
+        "fixed": "FORMAL_CANDIDATE"
+      },
+      "released_payload_against_fixed": "refused: ranked route b833c69c6826182ffa33501af4051755e54076c619641aa0b5fe085e24f225bc claims a readiness (tier REACTIO",
+      "all_local_verified": true
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "PMC10339722.xml": {
+    "sha256": "3232532fe53ce4742163c4cc1fc9c40c7d818eb787ffab1816932607eeda68e6",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10339722.1/PMC10339722.1.xml"
+  },
+  "PMC13141772.xml": {
+    "sha256": "ec19b12b1550e28e7f3be8f816b4af0507d3392b867b08c5bf641c3909d8c6a0",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13141772.1/PMC13141772.1.xml"
+  },
+  "PMC13196060.xml": {
+    "sha256": "fa18ca9e8a0f3cfe296275c080ee63bce18dde4e2f502a31055c071897b731d3",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13196060.1/PMC13196060.1.xml"
+  },
+  "PMC6508632.xml": {
+    "sha256": "91a10dbaf74ab1c6a0407cd651b5f40f14103b87d3fbc3bbde62099de7ce6c81",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6508632.1/PMC6508632.1.xml"
+  },
+  "PMC9603591.xml": {
+    "sha256": "92716244dd75dcc5b4e25494de536cc8213caec1a48d94ee38582b279e5806f3",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9603591.1/PMC9603591.1.xml"
+  },
+  "du.json": {
+    "sha256": "9275c0c2e251d9412ae08c2549326683f981547b7884c7fb1ce172a7425c08eb",
+    "url": "https://api.figshare.com/v2/articles/23593067"
+  },
+  "eth.json": {
+    "sha256": "48c9ae8b2853ab36d80612dfb6a70e75e00d9f4d23a85189a3cf0183da008e61",
+    "url": "https://api.datacite.org/dois/10.3929/ethz-c-000799375"
+  },
+  "eth5.xlsx": {
+    "sha256": "622a65a88b0b6bf101bb1248a1164665014f4473aa67c96bb133cb97ba309583",
+    "url": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/6b5bfced-28fb-4f03-a84c-d2b995a85918/content"
+  },
+  "lboro-rights.json": {
+    "sha256": "e670c665490f2019420f9e36a17982a4f19a0e0e99159f3feb8f36dabdba9d4d",
+    "url": "https://api.figshare.com/v2/articles/9240605"
+  },
+  "lboro-rights.pdf": {
+    "sha256": "48968b1f1de75f0385e3141971bbe6b53a5da63a67e8830ac11b975545f8e828",
+    "url": "https://ndownloader.figshare.com/files/16823102"
+  },
+  "lboro.json": {
+    "sha256": "d99fa3fa99da8908fa4d346ef937a11aec906a3d669cf47505e22107d0f69a3e",
+    "url": "https://api.figshare.com/v2/articles/6429194"
+  },
+  "mostr.json": {
+    "sha256": "440ed32c4a3d1e140c4fa392123f106e04386d425c40807e90f58b77616ac380",
+    "url": "https://api.datacite.org/dois/10.17632/z24ggxmg5f.3"
+  },
+  "rig-ConductSensor.cpp": {
+    "sha256": "f7916258a6183c470753c3e52fff62ad1deb9619885d1af7d00327462f4ced24",
+    "url": "https://raw.githubusercontent.com/University-of-Sheffield-MEE/Modular-Open-Source-Stirred-Tank-Reactor/15a0531035935a25fea1933e6cbb161a348f63ce/microcontroller/src/tasks/ConductSensor.cpp"
+  },
+  "rig-FlowSensor.cpp": {
+    "sha256": "fe4eaa243fbd319c7481e4fe0f7c930b1d2d81777b876c526259fa5a3a039c39",
+    "url": "https://raw.githubusercontent.com/University-of-Sheffield-MEE/Modular-Open-Source-Stirred-Tank-Reactor/15a0531035935a25fea1933e6cbb161a348f63ce/microcontroller/src/tasks/FlowSensor.cpp"
+  },
+  "rig-HomeAssistant.cpp": {
+    "sha256": "1c77cf7fe16d5ff05261dfbae859ad9d6690e6a60cfb17f962bc5e4bfcad1b55",
+    "url": "https://raw.githubusercontent.com/University-of-Sheffield-MEE/Modular-Open-Source-Stirred-Tank-Reactor/15a0531035935a25fea1933e6cbb161a348f63ce/microcontroller/src/tasks/HomeAssistant.cpp"
+  },
+  "rig-LICENSE": {
+    "sha256": "6eb02cd9918f961ca5ddfa22bc15979f5ef4a9650b32b5346e53d9236b0c9c84",
+    "url": "https://raw.githubusercontent.com/University-of-Sheffield-MEE/Modular-Open-Source-Stirred-Tank-Reactor/15a0531035935a25fea1933e6cbb161a348f63ce/LICENSE"
+  },
+  "rig-main.cpp": {
+    "sha256": "4e40ad2cf25253be32b9985c338e531f6b35a1f7118ebb107fd07005c26422de",
+    "url": "https://raw.githubusercontent.com/University-of-Sheffield-MEE/Modular-Open-Source-Stirred-Tank-Reactor/15a0531035935a25fea1933e6cbb161a348f63ce/microcontroller/src/main.cpp"
+  },
+  "rig-mostr.json": {
+    "sha256": "3708c54fe7da14d85d6baecf10794d1ff9848d0f0f6c1f76a8cdac22a44d136d",
+    "url": "https://raw.githubusercontent.com/University-of-Sheffield-MEE/Modular-Open-Source-Stirred-Tank-Reactor/15a0531035935a25fea1933e6cbb161a348f63ce/infrastructure/grafana/dashboards/mostr.json"
+  },
+  "rtd.docx": {
+    "sha256": "30a5a071344c27d9f9d7a42edf61942eb99d859b56d5615790544658263c2742",
+    "url": "https://ndownloader.figshare.com/files/13612217"
+  }
+}

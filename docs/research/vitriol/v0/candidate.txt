@@ -1,0 +1,16 @@
+OOM-safe suite runner
+  interpreter : /workspace/venv/bin/python
+  files       : 7 (0 heavy solo, 7 chunked @ 4)
+  logs + xml  : /workspace/scratch/v0prod-suite
+
+[batch   1] test_oxoacid_valence.py +3 more          ok    59 passed in 46.89s
+[batch   2] test_condensation_water.py +2 more       ok    21 passed in 24.62s
+
+=== aggregate (from junit xml) ===
+  collected : 80
+  passed    : 80
+  failed    : 0
+  errors    : 0
+  skipped   : 0
+
+SUITE GREEN. logs in /workspace/scratch/v0prod-suite

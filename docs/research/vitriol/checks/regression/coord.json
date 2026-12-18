@@ -1,0 +1,355 @@
+{
+  "batches": 42,
+  "counts": {
+    "passed": 8326,
+    "skipped": 50
+  },
+  "python": "Python 3.12.14",
+  "sha256": {
+    "batch_001.xml": "2f6af1608b7ddf73da13dee81cfcbbda308b9b49f38e4a9f36970cbb64028e07",
+    "batch_002.xml": "2a23fa1479a2eee6364d634adfa2310d68a30282b2630d6c2ed2aeeb85b46f2d",
+    "batch_003.xml": "5809ac9938af0b06e8a63561a62e85d5705bfcfa855282376d09b3d8ad70e284",
+    "batch_004.xml": "82bab55bfe3a2b03a347b5273fdc806d2a3b6aeb41e4238bf0e8df354d0e56c3",
+    "batch_005.xml": "5ab0561acca5002fd1fa25a318454ce42f6ac32c1d5c973532f49e7be83b61bf",
+    "batch_006.xml": "893b972d1d3d0d8598f7f446e3566f4f4796d7e4e950018da6e172b1a1e15081",
+    "batch_007.xml": "66fde4d83432f415bafd15b68ff62845823fb81d85448177283d6004972bbec6",
+    "batch_008.xml": "f9ff1dba8de6a848bb65c120314f81db2ef99212d3b9753451aa7857d984f5e1",
+    "batch_009.xml": "bed1a43871d692b84265185826d5b192275520e2c95c5a18a0307ba104cea0b2",
+    "batch_010.xml": "08e0bdcbe196d7da2d41a16bf4aace5b085ba816a95232b411c7a52e29d715d8",
+    "batch_011.xml": "52fb90b7ec4873c9f45000407a91ba507d6d8549a5668e1930187acfaac3dacd",
+    "batch_012.xml": "1f780c3506a445bd2ef021dd59ae6ed7dd2b4a9ca692a1ff2aaa67ddd7df3ec6",
+    "batch_013.xml": "1f73362bc6e34b1bf7c992f56850a97567af81be8fb5219d031bc342c4a4fc9f",
+    "batch_014.xml": "639768bd5a80d5bec94135c26bf7eba8f5ec1d0aeb066991e6bc71ea91b419fa",
+    "batch_015.xml": "50e1e62437df3a0c2693be279abacdb798f7ead337183c88471c58e6f2367b83",
+    "batch_016.xml": "600459f3166ddbc579dc0cc73bab22efd335c4095ac2cfd2d979496a481b290f",
+    "batch_017.xml": "fe3916879f1dfa6314018a22a536c52b25765485dc69a73a33ff16965b165ecb",
+    "batch_018.xml": "025274e9567eee572f53dea905f52435a806be06d6246d772f831677337f2e66",
+    "batch_019.xml": "21e105b4a1918948cc641cf5419ddb0452e1fecb4512e815459d5774beb174d7",
+    "batch_020.xml": "20b666ce04b1794ed3df68ceb16eef92797f34cf218e8a0ec6a6e6fe7b2693a6",
+    "batch_021.xml": "ed97253c7ce5ec715d5758d76c5dd5544f64490db7a1ed860b300fbc98322e60",
+    "batch_022.xml": "1d1afe00230becfdd4f9d767d28cb410c33eac29a02141d35f27091fa968bf7e",
+    "batch_023.xml": "c11bc93bc59da8bc27128a4fa330ed592c4a7d8e951391c5ec2acb18a1647ad8",
+    "batch_024.xml": "3d21519464318ded1ce54683b2109c5efe0fa5c53578ce37e72ed7ce3aa17d2c",
+    "batch_025.xml": "c09ac491f5b77673f24552755f5cdf4be525fbfd8291c3d4e4f0d7074c6620f7",
+    "batch_026.xml": "42ece35262b433f60c83b32d4211b3ae84e18b0902f698221924731c183fc551",
+    "batch_027.xml": "65d6f728c614712991551752fc3b30d332a62e14beecd0a3c085dceb73087251",
+    "batch_028.xml": "4d782ee04fc72d43f2732a65c6fdc28f3304fc34e56a11e44a7786df0dece553",
+    "batch_029.xml": "303bab3bbcc64efac821d054c8f0a0b1889cc849a65858f6c5b171045ef06b61",
+    "batch_030.xml": "d19ceb09dbfd2c228a7973e28d323c50215f49f65d1400d8aa82a6fc2dedd0a6",
+    "batch_031.xml": "48702d1cd0a261302e52a23ef3016318b72286ec2aeb319eab77c353a633d2d9",
+    "batch_032.xml": "0e2da0198d70f2344b7a9497c0d997d6babd2194c87d9a57e454857901fe0114",
+    "batch_033.xml": "babea7c8ad18d3e91b36296305faa327da29b51684c5e2f33c1021115f443e81",
+    "batch_034.xml": "831c8c564d1e367704c6c943392a7c6b709b85cabfe79f945a658915fd14d374",
+    "batch_035.xml": "e1f9f34c1adb61f8c3f8466ee86f5ed9f40ab7b8d70dc5eb2adce167483f3ccf",
+    "batch_036.xml": "ba644e4e3196d47f0287a068040937fd29727b255246f4c477afa9968b3d465d",
+    "batch_037.xml": "c3a1359eb745e6e5e8d471a73cf1427e07ce6031e532370ac9af57adbc2f071c",
+    "batch_038.xml": "dad7aa1ff7975f1e73024b4202110c689163d1eeebc4b521e8d742c0981eec1a",
+    "batch_039.xml": "32d41259d0bed270a1e7772f5d21ffc2837bdbdf1eab7d37dcb49150c8d221f9",
+    "batch_040.xml": "0bce3c437e62b954f5c734d1a6aaa383076acd8a106843e5b93cfba013f2dd28",
+    "batch_041.xml": "b1dfc7833c3204a041d22387f0be150d331758633b9084786c9b74d8bd67175f",
+    "batch_042.xml": "b81ab0978dde1e32dfc1bc1c4c13845022426cdc752ae193308685d58365a2e4"
+  },
+  "skips": [
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_nonterminal_exocyclic_pi_seam_is_consistent_with_rdkit[N=c1cccc[nH]1]",
+      "location": "/workspace/coord/tests/test_aromatic_carbonyl_kekulizer.py:89: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_nonterminal_exocyclic_pi_seam_is_consistent_with_rdkit[c1cc[nH]c(=NN=Cc2ccccc2)c1]",
+      "location": "/workspace/coord/tests/test_aromatic_carbonyl_kekulizer.py:89: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_nonterminal_exocyclic_pi_seam_is_consistent_with_rdkit[O=c1[nH]c(=NC)cc[nH]1]",
+      "location": "/workspace/coord/tests/test_aromatic_carbonyl_kekulizer.py:89: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[caffeine]",
+      "location": "/workspace/coord/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[theophylline]",
+      "location": "/workspace/coord/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[theobromine]",
+      "location": "/workspace/coord/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[xanthine]",
+      "location": "/workspace/coord/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[guanine]",
+      "location": "/workspace/coord/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[uracil]",
+      "location": "/workspace/coord/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[cytosine]",
+      "location": "/workspace/coord/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[thymine]",
+      "location": "/workspace/coord/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[hypoxanthine]",
+      "location": "/workspace/coord/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_007.xml",
+      "case": "tests.test_aromatic_carbonyl_kekulizer.test_family_member_is_the_true_compound_by_inchikey[tropone]",
+      "location": "/workspace/coord/tests/test_aromatic_carbonyl_kekulizer.py:108: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_009.xml",
+      "case": "tests.test_caffeine_registered.test_registered_structure_matches_rdkit_inchikey[caffeine]",
+      "location": "/workspace/coord/tests/test_caffeine_registered.py:127: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_009.xml",
+      "case": "tests.test_caffeine_registered.test_registered_structure_matches_rdkit_inchikey[theophylline]",
+      "location": "/workspace/coord/tests/test_caffeine_registered.py:127: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_009.xml",
+      "case": "tests.test_caffeine_registered.test_registered_structure_matches_rdkit_inchikey[theobromine]",
+      "location": "/workspace/coord/tests/test_caffeine_registered.py:127: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_009.xml",
+      "case": "tests.test_caffeine_registered.test_registered_structure_matches_rdkit_inchikey[xanthine]",
+      "location": "/workspace/coord/tests/test_caffeine_registered.py:127: could not import 'rdkit.Chem': No module named 'rdkit'",
+      "reason": "could not import 'rdkit.Chem': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_009.xml",
+      "case": "tests.test_chem_differential_fuzzer.test_generative_campaign_finds_nothing_when_rdkit_present",
+      "location": "/workspace/coord/tests/test_chem_differential_fuzzer.py:33: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_009.xml",
+      "case": "tests.test_cip_aromatic_fused.test_rdkit_cross_check_reproduces_the_sweep_when_available",
+      "location": "/workspace/coord/tests/test_cip_aromatic_fused.py:53: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_010.xml",
+      "case": "tests.test_cip_charge_aware_kekulizer.test_rdkit_cross_check_zero_mislabels",
+      "location": "/workspace/coord/tests/test_cip_charge_aware_kekulizer.py:108: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_010.xml",
+      "case": "tests.test_cip_charged_ring.test_rdkit_cross_check_zero_mislabels",
+      "location": "/workspace/coord/tests/test_cip_charged_ring.py:97: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_010.xml",
+      "case": "tests.test_cip_conjugated_carbonyl.test_rdkit_cross_check_zero_mislabels",
+      "location": "/workspace/coord/tests/test_cip_conjugated_carbonyl.py:75: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_010.xml",
+      "case": "tests.test_cip_exocyclic_ring.test_rdkit_cross_check_reproduces_the_sweep_when_available",
+      "location": "/workspace/coord/tests/test_cip_exocyclic_ring.py:66: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_010.xml",
+      "case": "tests.test_cip_localized_ring.test_rdkit_cross_check_reproduces_the_sweep_when_available",
+      "location": "/workspace/coord/tests/test_cip_localized_ring.py:80: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_010.xml",
+      "case": "tests.test_cip_per_atom_oracle.test_rdkit_per_atom_cross_check",
+      "location": "/workspace/coord/tests/test_cip_per_atom_oracle.py:29: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_011.xml",
+      "case": "tests.test_cip_ring_aux_rules.test_rdkit_randomized_equivalents_when_available",
+      "location": "/workspace/coord/tests/test_cip_ring_aux_rules.py:33: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_011.xml",
+      "case": "tests.test_cip_ring_centre.test_rdkit_cross_check_confirms_the_consumer_when_available",
+      "location": "/workspace/coord/tests/test_cip_ring_centre.py:47: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_011.xml",
+      "case": "tests.test_cip_ring_vs_ring.test_rdkit_cross_check_reproduces_the_all_kind_holdout_when_available",
+      "location": "/workspace/coord/tests/test_cip_ring_vs_ring.py:33: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_011.xml",
+      "case": "tests.test_cip_rule1b_consumer.test_rdkit_cross_check_reproduces_both_sweeps_when_available",
+      "location": "/workspace/coord/tests/test_cip_rule1b_consumer.py:63: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_011.xml",
+      "case": "tests.test_cip_rule3_ez.test_rdkit_cross_check_reproduces_the_sweep_when_available",
+      "location": "/workspace/coord/tests/test_cip_rule3_ez.py:55: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_011.xml",
+      "case": "tests.test_cip_rule6_consumer.test_rdkit_cross_check_zero_mislabels",
+      "location": "/workspace/coord/tests/test_cip_rule6_consumer.py:49: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_011.xml",
+      "case": "tests.test_cip_target_relative_rules.test_rdkit_cross_check_zero_mismatch",
+      "location": "/workspace/coord/tests/test_cip_target_relative_rules.py:48: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_findings.TestF5EnergiesAreMeasured.test_ccsdt_cbs_reaches_chemical_accuracy_on_co",
+      "location": "/workspace/coord/tests/test_findings.py:256: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestAgainstARealWavefunction.test_water_relaxes_to_the_known_hartree_fock_geometry",
+      "location": "/workspace/coord/tests/test_geometry.py:863: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestAgainstARealWavefunction.test_the_vibrational_analysis_agrees_with_pyscf_exactly",
+      "location": "/workspace/coord/tests/test_geometry.py:870: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestAgainstARealWavefunction.test_polyatomic_geometry_is_computable_but_energy_remains_unvalidated",
+      "location": "/workspace/coord/tests/test_geometry.py:893: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestAgainstARealWavefunction.test_a_polyatomic_is_declined_without_a_gradient_capable_tier",
+      "location": "/workspace/coord/tests/test_geometry.py:907: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestAgainstARealWavefunction.test_a_cbs_request_cannot_serve_as_the_geometry_tier",
+      "location": "/workspace/coord/tests/test_geometry.py:918: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestAgainstARealWavefunction.test_unvalidated_polyatomic_zpe_is_not_published_as_an_estimate",
+      "location": "/workspace/coord/tests/test_geometry.py:929: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestAgainstARealWavefunction.test_unvalidated_derived_diatomic_path_is_not_published",
+      "location": "/workspace/coord/tests/test_geometry.py:943: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestAgainstARealWavefunction.test_a_symmetric_seed_that_lands_on_a_saddle_is_descended_from",
+      "location": "/workspace/coord/tests/test_geometry.py:964: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestAgainstARealWavefunction.test_water_is_certified_a_minimum_not_a_saddle",
+      "location": "/workspace/coord/tests/test_geometry.py:997: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestTheGuessDoesNotMoveTheAnswer.test_a_warm_start_lands_on_the_same_energy_as_a_cold_one",
+      "location": "/workspace/coord/tests/test_geometry.py:1098: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestTheGuessDoesNotMoveTheAnswer.test_a_guess_for_a_different_molecule_is_ignored_not_broadcast",
+      "location": "/workspace/coord/tests/test_geometry.py:1110: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestTheRetryFromAFailedGuessStartsClean.test_a_poisoning_guess_is_survived_rather_than_inherited",
+      "location": "/workspace/coord/tests/test_geometry.py:1139: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_019.xml",
+      "case": "tests.test_geometry.TestTheRetryFromAFailedGuessStartsClean.test_the_species_the_broken_retry_cost_now_relaxes",
+      "location": "/workspace/coord/tests/test_geometry.py:1151: needs --runslow (real oracle calls)",
+      "reason": "needs --runslow (real oracle calls)"
+    },
+    {
+      "batch": "batch_034.xml",
+      "case": "tests.test_synthesis_scheme.test_depiction_draws_real_structures_from_the_engine_graph",
+      "location": "/workspace/coord/tests/test_synthesis_scheme.py:250: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_034.xml",
+      "case": "tests.test_synthesis_scheme.test_depiction_never_draws_two_constitutional_isomers_the_same",
+      "location": "/workspace/coord/tests/test_synthesis_scheme.py:261: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_034.xml",
+      "case": "tests.test_synthesis_scheme.test_depiction_bridge_builds_a_valence_legal_mol_or_none",
+      "location": "/workspace/coord/tests/test_synthesis_scheme.py:279: could not import 'rdkit': No module named 'rdkit'",
+      "reason": "could not import 'rdkit': No module named 'rdkit'"
+    },
+    {
+      "batch": "batch_038.xml",
+      "case": "tests.test_v0_9_5_verification_core.test_predicted_work_on_lane_b_payload_files",
+      "location": "/workspace/coord/tests/test_v0_9_5_verification_core.py:324: Lane B scratch payloads absent",
+      "reason": "Lane B scratch payloads absent"
+    }
+  ],
+  "source": "e53a3e4c7c01f2d900f6646f562d17fd9e1e36c6"
+}

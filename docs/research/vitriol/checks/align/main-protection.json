@@ -1,0 +1,48 @@
+{
+    "commit": "3244262f2965c1fb240971c691e11ca226f75642",
+    "protection": {
+        "enabled": true,
+        "required_status_checks": {
+            "checks": [
+                {
+                    "app_id": 15368,
+                    "context": "test (3.10)"
+                },
+                {
+                    "app_id": 15368,
+                    "context": "test (3.12)"
+                },
+                {
+                    "app_id": 15368,
+                    "context": "Wheel install matrix (3.10)"
+                },
+                {
+                    "app_id": 15368,
+                    "context": "Wheel install matrix (3.11)"
+                },
+                {
+                    "app_id": 15368,
+                    "context": "Wheel install matrix (3.12)"
+                },
+                {
+                    "app_id": 15368,
+                    "context": "Wheel install matrix (3.13)"
+                },
+                {
+                    "app_id": 15368,
+                    "context": "Optional PySCF backend (smoke)"
+                }
+            ],
+            "contexts": [
+                "test (3.10)",
+                "test (3.12)",
+                "Wheel install matrix (3.10)",
+                "Wheel install matrix (3.11)",
+                "Wheel install matrix (3.12)",
+                "Wheel install matrix (3.13)",
+                "Optional PySCF backend (smoke)"
+            ],
+            "enforcement_level": "non_admins"
+        }
+    }
+}

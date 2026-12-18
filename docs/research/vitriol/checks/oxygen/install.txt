@@ -1,0 +1,53 @@
+926d0cbfec4c599d6a0f088cc152b2953fadd977
+501e4d3e2988e97d9fbc7527c2c65000b2dec0b9fba84dad302b70f0715dab18  SmartChem.zip
+Obtaining file:///workspace/scratch/installed-926d0cb/SmartChem
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Collecting numpy>=1.24 (from smartchem==1.6.0)
+  Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting scipy>=1.10 (from smartchem==1.6.0)
+  Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+Building wheels for collected packages: smartchem
+  Building editable for smartchem (pyproject.toml): started
+  Building editable for smartchem (pyproject.toml): finished with status 'done'
+  Created wheel for smartchem: filename=smartchem-1.6.0-0.editable-py3-none-any.whl size=13195 sha256=bd851fd11639b98f60b62cbcfa5365aa00511b776dbfad5105a0029e376fc470
+  Stored in directory: /tmp/pip-ephem-wheel-cache-xkib4bmh/wheels/f4/a2/3b/819862175e837952e446273f5f8d5f7ae557328b837adcdc4a
+Successfully built smartchem
+Installing collected packages: numpy, scipy, smartchem
+Successfully installed numpy-2.5.5 scipy-1.18.1 smartchem-1.6.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+No broken requirements found.
+Pinned CLI exchange record and replay both match.
+Oxygen interval example matches.
+Collecting playwright
+  Using cached playwright-1.66.0-py3-none-manylinux1_x86_64.whl.metadata (3.9 kB)
+Collecting greenlet<4.0.0,>=3.1.1 (from playwright)
+  Using cached greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Using cached playwright-1.66.0-py3-none-manylinux1_x86_64.whl (54.5 MB)
+Using cached greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+Installing collected packages: greenlet, playwright
+Successfully installed greenlet-3.5.6 playwright-1.66.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+{
+  "browser": "156.0.8078.79",
+  "initial": "9ce1ec4e69e8f5653e14162bd022221580baa239f56c79c46bdecb4970f2ec85",
+  "fork": "1dde6f5e52d94aa315ea0ba47be79ca7cead4850da24c0cdffd4cda306d55595",
+  "screens": [
+    "workbench.png",
+    "graph.png",
+    "mobile.png"
+  ],
+  "javascript_errors": []
+}

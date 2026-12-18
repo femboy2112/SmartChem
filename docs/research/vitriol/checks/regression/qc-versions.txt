@@ -1,0 +1,13 @@
+h5py==3.16.0
+hypothesis==6.177.1
+iniconfig==2.3.1
+numpy==2.5.5
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+pyscf==2.15.1
+pytest==9.2.0
+scipy==1.18.1
+setuptools==84.2.1
+-e git+https://github.com/femboy2112/SmartChem.git@e53a3e4c7c01f2d900f6646f562d17fd9e1e36c6#egg=smartchem&subdirectory=../../../coord
+sortedcontainers==2.4.0

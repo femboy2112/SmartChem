@@ -1,0 +1,13 @@
+build==1.6.1
+hypothesis==6.177.1
+iniconfig==2.3.1
+numpy==2.5.5
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+pyproject_hooks==1.3.3
+pytest==9.2.0
+scipy==1.18.1
+-e git+https://github.com/femboy2112/SmartChem.git@b4209dd4e2e71fa907e9037be2da56263d3ff11c#egg=smartchem&subdirectory=../../../baseline
+sortedcontainers==2.4.0
+wheel==0.48.0

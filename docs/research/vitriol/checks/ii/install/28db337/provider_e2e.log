@@ -1,0 +1,25 @@
+127.0.0.1 - - [18/Dec/2026 02:15:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:32] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:32] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:32] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:32] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:33] "GET /api/demos HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:35] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:37] "GET /api/graph HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:39] "POST /api/formal-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:40] "POST /api/formal-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:43] "POST /api/formal-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:45] "POST /api/formal-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:47] "POST /api/formal-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:50] "POST /api/formal-run HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 02:15:50] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:51] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:51] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:51] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:51] "GET /api/demos HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:51] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:55] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:15:59] "GET /api/graph HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:16:01] "POST /api/formal-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:16:05] "POST /api/formal-replay HTTP/1.1" 422 -
+desktop and mobile, both registries, file parity, inverse, bounded search, refusal and mutation passed

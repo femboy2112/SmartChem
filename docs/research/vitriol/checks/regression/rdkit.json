@@ -1,0 +1,13 @@
+{
+  "batches": 2,
+  "counts": {
+    "passed": 171
+  },
+  "python": "Python 3.12.14",
+  "sha256": {
+    "batch_001.xml": "6a56b07312cc321505bed31295b32b75a8c05eb753250810f08259023f6becc2",
+    "batch_002.xml": "aa80bce8b757a88ef0df4a1a302e282c1c2e32a74cd1947e9931f5426a4eb649"
+  },
+  "skips": [],
+  "source": "f0ee7163ee69c28acb1a1696d673ba2191963ecc"
+}

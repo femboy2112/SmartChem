@@ -1,0 +1,88 @@
+{
+  "10.25607/obp-361": {
+    "url": "https://repository.oceanbestpractices.org/server9/api/core/bitstreams/b7be313e-c6b1-42e5-9924-413e4ea23f94/content",
+    "sha256": "df289ef1cd9e03bc8aabd4dce82a9a0434e95c54371634d0cca955ea0a6a7631",
+    "method_anchors": {
+      "5": [
+        "logged hourly"
+      ],
+      "6": [
+        "20.9 % oxygen",
+        "three replicates"
+      ]
+    }
+  },
+  "10.25607/obp-374": {
+    "url": "https://repository.oceanbestpractices.org/server9/api/core/bitstreams/491cfc7a-0641-43a2-9b92-f9410eac90ac/content",
+    "sha256": "6223fc5f50b391a6dd6401aad1c3b985591a5cc1fad5218b20e6df0724fa276e",
+    "method_anchors": {
+      "4": [
+        "air saturated bathwater"
+      ]
+    }
+  },
+  "10.25607/obp-361.2": {
+    "url": "https://repository.oceanbestpractices.org/server9/api/core/bitstreams/3c87d4ba-86ef-41fe-8dba-b7c988bd04c3/content",
+    "sha256": "cf0b1c671f47d3ec79499dfa7707b7b9a201e969e76c41385a04d43e05f14c0b",
+    "method_anchors": {
+      "5": [
+        "logged hourly"
+      ],
+      "7": [
+        "saturated air conditions"
+      ],
+      "14": [
+        "store it permanently"
+      ]
+    }
+  },
+  "10.25607/obp-295": {
+    "url": "https://repository.oceanbestpractices.org/server9/api/core/bitstreams/1419b026-488c-4a12-a091-c45078f4c3c1/content",
+    "sha256": "04eacd2159744a644cda4530c5194ca06a0eaa347ee78c9ad4816155feee0f82",
+    "method_anchors": {
+      "6": [
+        "logged hourly"
+      ],
+      "7": [
+        "compressed gases",
+        "6 timepoints"
+      ],
+      "8": [
+        "open to the atmosphere"
+      ],
+      "11": [
+        "Winkler titration"
+      ]
+    }
+  },
+  "10.25607/obp-298": {
+    "url": "https://repository.oceanbestpractices.org/server9/api/core/bitstreams/f29a036e-ca16-4b25-b87b-0aa66d6dfecc/content",
+    "sha256": "2df6d0c68a7452e04209823d8c6b574e5f85f6ab264223ae3dec68bf2c3c02f4",
+    "method_anchors": {
+      "6": [
+        "logged hourly"
+      ],
+      "8": [
+        "open to the atmosphere"
+      ]
+    }
+  },
+  "10.1371/journal.pone.0264083": {
+    "url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0264083&type=printable",
+    "sha256": "ddb6f70567e7edca1d170fb06509b524cc708539a219cf7fcb876419c418d2dc",
+    "method_anchors": {
+      "4": [
+        "Air-saturated pure water"
+      ]
+    }
+  },
+  "10.1186/s40645-026-00864-1": {
+    "url": "https://link.springer.com/content/pdf/10.1186/s40645-026-00864-1.pdf",
+    "sha256": "327692173e6a68cd3f285f8b5f388a98f79e703ae0359143fd2c57f17ecc17d4",
+    "method_anchors": {
+      "6": [
+        "bottle blank"
+      ]
+    }
+  }
+}

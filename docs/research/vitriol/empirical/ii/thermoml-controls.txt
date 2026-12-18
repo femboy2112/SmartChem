@@ -1,0 +1,6 @@
+unknown bytes refused before parsing
+binary fixture indexed with unknown evaluator
+numeric changes masked without affecting the inventory
+omitted uncertainty detected
+unrecognized structural identity excluded
+third component excluded

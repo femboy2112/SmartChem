@@ -1,0 +1,7 @@
+Original targeted run at 8a78a6f17ca88c3fc910fd90f050d5804c9c2424
+...................                                                      [100%]
+19 passed in 5.63s
+
+Post-interruption repeat in same worktree, one CPU at nice 15 under contention
+...................                                                      [100%]
+19 passed in 93.90s (0:01:33)

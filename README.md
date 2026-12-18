@@ -93,7 +93,7 @@ positive-frequency passive-RLC interpretations.
 
 ## Install
 
-Use the wheel from [GitHub releases](https://github.com/femboy2112/SmartChem/releases). Once the 1.6.1 assets are available, install with the following command.
+Use the wheel from [GitHub releases](https://github.com/femboy2112/SmartChem/releases). Install the 1.6.1 wheel with the following command.
 
 ```bash
 pip install https://github.com/femboy2112/SmartChem/releases/download/v1.6.1/smartchem-1.6.1-py3-none-any.whl
@@ -115,6 +115,20 @@ pip install -e '.[dev]'
 
 The core needs only `numpy` and `scipy`. The PySCF quantum-chemistry backend is an optional
 `qc` extra (`pip install -e '.[dev,qc]'`).
+
+## Virtual laboratory from source
+
+To start in **Simple mode**, [download the research preview](https://github.com/femboy2112/SmartChem/archive/b32332f6b1a4e4de4b99b27a47f5af5d691456f1.zip).
+On Linux with Python 3.12 and venv, run `bash play.sh` in the extracted
+folder. Visit [the Playground](http://127.0.0.1:8765/play).
+Warm and separate a sugar solution, or pick **Explore paths** to see
+the other molecules in a formal transformation. [Starter files and scope](CURRENT.md#explore-the-virtual-laboratory).
+
+Use the [local workbench](experiments/vitriol/README.md) in an installed
+source checkout. Run `python -m experiments.vitriol serve` and open
+http://127.0.0.1:8765/. Compare model predictions and replay saved
+experiments. The [VITRIOL ledger](docs/research/vitriol/STATUS.md)
+links the separate spatial research preview and the open empirical gates.
 
 ## Quickstart
 
@@ -259,12 +273,13 @@ SmartChem 1.6.1 recognizes **25 reaction classes** (17 at 1.0.0, 20 at 1.1.0, 24
 "alcohols" and an independent structural witness that cross-checks it). Every coverage step since
 1.0 kept the **stable 1.x machine semantics** — wire schema ids, `semantic_digest`, verdict
 vocabulary and route digests are byte-invariant; only the version-bound `result_digest` /
-`tool_version` / implementation digest move. The exact release gate — merged-`main` SHA, hosted CI
-run, full-suite counts and artifact SHA-256 — is recorded in
-[`V1_6_RELEASE_GATE.md`](docs/research/V1_6_RELEASE_GATE.md) (earlier releases:
-[`V1_1_RELEASE_GATE.md`](docs/research/V1_1_RELEASE_GATE.md),
-[`V1_5_RELEASE_PROGRAM.md`](docs/research/V1_5_RELEASE_PROGRAM.md)); the hosted CI runs seven
-required jobs:
+`tool_version` / implementation digest move. The [1.6.1 release receipt](docs/research/vitriol/checks/versioned/README.md#published-161)
+records the merged commit, hosted results, artifacts, installation and historical
+replay limits. [V1_6_RELEASE_GATE.md](docs/research/V1_6_RELEASE_GATE.md)
+documents 1.6.0. Earlier gates include
+[V1_1_RELEASE_GATE.md](docs/research/V1_1_RELEASE_GATE.md) and
+[V1_5_RELEASE_PROGRAM.md](docs/research/V1_5_RELEASE_PROGRAM.md).
+Seven hosted jobs are required on main.
 
 - `test (3.10)` and `test (3.12)` run the OOM-safe suite via `scripts/run_suite.sh` with the
   optional RDKit and PySCF backends **absent**;
@@ -272,8 +287,7 @@ required jobs:
   it byte-identical to source;
 - a PySCF smoke job runs with PySCF 2.14.0 **present**.
 
-The full-suite and PySCF-smoke counts for this release are recorded in
-[`V1_6_RELEASE_GATE.md`](docs/research/V1_6_RELEASE_GATE.md).
+See the [core and PySCF counts for 1.6.1](docs/research/vitriol/checks/versioned/merged-ci-logs.json).
 
 There are **no xfails** — the last strict xfail (parallel interchange) was discharged by
 PR #79. Skips are environment-honest and never reported as passed: RDKit-gated CIP checks

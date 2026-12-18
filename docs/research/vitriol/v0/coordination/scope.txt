@@ -1,0 +1,16 @@
+/workspace/prod
+b15fc1c69b86effa4ccdf31ecce37e07f3515996
+OCCN(C)(C)=O True ()
+OCC[N+](C)(C)[O-] False ()
+OCCN(C)C True ()
+OCCN=O True ()
+OCC[N+](=O)[O-] True ()
+OCCN(=O)=O True ()
+/workspace/coord
+e53a3e4c7c01f2d900f6646f562d17fd9e1e36c6
+OCCN(C)(C)=O False ()
+OCC[N+](C)(C)[O-] False ()
+OCCN(C)C True ()
+OCCN=O True ()
+OCC[N+](=O)[O-] True ()
+OCCN(=O)=O True ()

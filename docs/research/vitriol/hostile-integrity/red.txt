@@ -1,0 +1,32 @@
+.FFFF                                                                    [100%]
+=================================== FAILURES ===================================
+_______________ test_corrected_failure_between_identical_reports _______________
+docs/research/vitriol/hostile-integrity/challenge.py:26: in test_corrected_failure_between_identical_reports
+    assert lane["status"] != status.PASS, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-141/test_corrected_failure_between0/repo/holdouts/REGISTRY.json', 'n_entries...31fcc227a91e34e8ec34a3bf26c6d9c2b9e91944739ba', 'run_commit_resolved': 'cbf88e3031a76d66bad764f0fc3fd47d77cba313', ...}
+E   assert 'PASS' != 'PASS'
+E    +  where 'PASS' = status.PASS
+___________________ test_frozen_weak_tier_cannot_be_stripped ___________________
+docs/research/vitriol/hostile-integrity/challenge.py:32: in test_frozen_weak_tier_cannot_be_stripped
+    assert lane["status"] != status.PASS, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-141/test_frozen_weak_tier_cannot_b0/repo/holdouts/REGISTRY.json', 'n_entries...b4d624eff552586979b6c96c27f877f7b609e42544e7e', 'run_commit_resolved': 'f4b0f0e9df8bc778168bb4f2d2c21f1e8b7b52ff', ...}
+E   assert 'PASS' != 'PASS'
+E    +  where 'PASS' = status.PASS
+____________ test_negative_uncertainty_cannot_round_to_nonnegative _____________
+docs/research/vitriol/hostile-integrity/challenge.py:56: in test_negative_uncertainty_cannot_round_to_nonnegative
+    assert lane["status"] != status.PASS, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-141/test_negative_uncertainty_cann0/repo/holdouts/REGISTRY.json', 'n_entries...27cc780ce753e2b7c213b1feca285250c161645a98283', 'run_commit_resolved': '530cbf7e2c77722d540053c907f785a87c6fd102', ...}
+E   assert 'PASS' != 'PASS'
+E    +  where 'PASS' = status.PASS
+_____________________ test_contradictory_installed_report ______________________
+docs/research/vitriol/hostile-integrity/challenge.py:71: in test_contradictory_installed_report
+    assert outcome["status"] != status.PASS, outcome
+E   AssertionError: {'counts': {'tests': 88, 'executed': 88, 'passed': 88, 'failures': 0, ...}, 'expected_executed': 88, 'skipped_cases': [], 'failed_cases': [], ...}
+E   assert 'PASS' != 'PASS'
+E    +  where 'PASS' = status.PASS
+=========================== short test summary info ============================
+FAILED docs/research/vitriol/hostile-integrity/challenge.py::test_corrected_failure_between_identical_reports
+FAILED docs/research/vitriol/hostile-integrity/challenge.py::test_frozen_weak_tier_cannot_be_stripped
+FAILED docs/research/vitriol/hostile-integrity/challenge.py::test_negative_uncertainty_cannot_round_to_nonnegative
+FAILED docs/research/vitriol/hostile-integrity/challenge.py::test_contradictory_installed_report
+4 failed, 1 passed in 3.80s

@@ -63,3 +63,30 @@ leading statistics block with named leaf properties. A failure hidden
 in that block is separately challenged. It still rejects all seven
 mutations. The code change was limited to the independent reader. No
 test, counter or XML file was edited.
+
+## Two core-only installations
+
+At 8a78a6f17ca88c3fc910fd90f050d5804c9c2424 the
+[3.10.22 archive](prod8-310.zip) and [3.12.14 archive](prod8-312.zip)
+each account for the same 8,511 collected cases and one additional
+module-level skip for PySCF. Both report 8,425 passes and 87 skipped
+entries. The [independent recount](comparison.json) required identical
+per-case outcomes across interpreters and rejected all seven mutations
+on each. The legacy heuristic declined five of eleven benchmark items.
+
+An environment interruption ended the initial commands after 27 and
+35 complete XML batches respectively. Preserve the incomplete log in
+each archive. The [continuation command](resume-prod.sh) in the original
+environment reran each interrupted batch from its beginning and ran the
+remaining modules. [Packing](resume_pack.py) requires disjoint complete
+batch sets, checks the inventory head and passes the assembled reports
+to the independent reader. No partial batch contributes credit.
+
+The installed package sources, core tests, project metadata, scripts
+and workflows are unchanged through d2c1353. Recheck that statement
+with the following command. Experimental code changed. Repeat the
+entire suite on any versioned candidate before release.
+
+```bash
+git diff --exit-code 8a78a6f d2c1353 -- smartchem tests pyproject.toml scripts .github
+```

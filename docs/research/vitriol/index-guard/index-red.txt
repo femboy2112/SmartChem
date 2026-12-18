@@ -1,0 +1,98 @@
+.FFFFFFFFFF.F.FFFFFFFF                                                   [100%]
+=================================== FAILURES ===================================
+_____ test_a_stale_index_cannot_discard_or_relabel_a_hundred_moles[kernel] _____
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:70: in test_a_stale_index_cannot_discard_or_relabel_a_hundred_moles
+    with pytest.raises(StaleCertificateError, match="species index"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+______ test_a_stale_index_cannot_discard_or_relabel_a_hundred_moles[feed] ______
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:70: in test_a_stale_index_cannot_discard_or_relabel_a_hundred_moles
+    with pytest.raises(StaleCertificateError, match="species index"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+____ test_a_stale_index_cannot_discard_or_relabel_a_hundred_moles[coupled] _____
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:70: in test_a_stale_index_cannot_discard_or_relabel_a_hundred_moles
+    with pytest.raises(StaleCertificateError, match="species index"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+_ test_a_stale_index_cannot_discard_or_relabel_a_hundred_moles[kernel totals] __
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:70: in test_a_stale_index_cannot_discard_or_relabel_a_hundred_moles
+    with pytest.raises(StaleCertificateError, match="species index"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+__ test_a_stale_index_cannot_discard_or_relabel_a_hundred_moles[world totals] __
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:70: in test_a_stale_index_cannot_discard_or_relabel_a_hundred_moles
+    with pytest.raises(StaleCertificateError, match="species index"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+_____ test_a_stale_index_cannot_discard_or_relabel_a_hundred_moles[ledger] _____
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:70: in test_a_stale_index_cannot_discard_or_relabel_a_hundred_moles
+    with pytest.raises(StaleCertificateError, match="species index"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+_ test_a_stale_index_cannot_discard_or_relabel_a_hundred_moles[ledger replay] __
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:70: in test_a_stale_index_cannot_discard_or_relabel_a_hundred_moles
+    with pytest.raises(StaleCertificateError, match="species index"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+____ test_a_stale_index_cannot_discard_or_relabel_a_hundred_moles[endpoint] ____
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:70: in test_a_stale_index_cannot_discard_or_relabel_a_hundred_moles
+    with pytest.raises(StaleCertificateError, match="species index"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+_ test_a_stale_index_cannot_discard_or_relabel_a_hundred_moles[endpoint replay] _
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:70: in test_a_stale_index_cannot_discard_or_relabel_a_hundred_moles
+    with pytest.raises(StaleCertificateError, match="species index"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+_ test_derivation_requires_exact_positions_even_for_inert_species[missing-species] _
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:98: in test_derivation_requires_exact_positions_even_for_inert_species
+    with pytest.raises(StaleCertificateError, match="species index|slot map"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+_ test_derivation_requires_exact_positions_even_for_inert_species[swapped-species] _
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:98: in test_derivation_requires_exact_positions_even_for_inert_species
+    with pytest.raises(StaleCertificateError, match="species index|slot map"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+_ test_derivation_requires_exact_positions_even_for_inert_species[bool-species] _
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:98: in test_derivation_requires_exact_positions_even_for_inert_species
+    with pytest.raises(StaleCertificateError, match="species index|slot map"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+_ test_derivation_requires_exact_positions_even_for_inert_species[bool-slots] __
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:98: in test_derivation_requires_exact_positions_even_for_inert_species
+    with pytest.raises(StaleCertificateError, match="species index|slot map"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+_ test_derivation_requires_exact_positions_even_for_inert_species[float-species] _
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:98: in test_derivation_requires_exact_positions_even_for_inert_species
+    with pytest.raises(StaleCertificateError, match="species index|slot map"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+_ test_derivation_requires_exact_positions_even_for_inert_species[float-slots] _
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:98: in test_derivation_requires_exact_positions_even_for_inert_species
+    with pytest.raises(StaleCertificateError, match="species index|slot map"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+_ test_derivation_requires_exact_positions_even_for_inert_species[subclass-species] _
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:98: in test_derivation_requires_exact_positions_even_for_inert_species
+    with pytest.raises(StaleCertificateError, match="species index|slot map"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+_ test_derivation_requires_exact_positions_even_for_inert_species[subclass-slots] _
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:98: in test_derivation_requires_exact_positions_even_for_inert_species
+    with pytest.raises(StaleCertificateError, match="species index|slot map"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+_______ test_derived_layout_requires_plain_dimension_and_lookup[n_slots] _______
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:109: in test_derived_layout_requires_plain_dimension_and_lookup
+    with pytest.raises(StaleCertificateError, match="slot map"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+________ test_derived_layout_requires_plain_dimension_and_lookup[_comp] ________
+experiments/sandbox_foundation/tests/test_vii_inventory_index.py:109: in test_derived_layout_requires_plain_dimension_and_lookup
+    with pytest.raises(StaleCertificateError, match="slot map"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+19 failed, 3 passed in 1.20s

@@ -59,6 +59,28 @@
         </div>
         <p id="material-hint"></p>
         <div id="stocks"></div>
+        <details id="molecule" hidden>
+          <summary>From the compiler · acetic acid</summary>
+          <p>Acetic acid + water → acetate + hydronium</p>
+          <p>Check the atom map, then set one aqueous input from the left side. This replaces the selected acid stock. The model treats water as solvent. The arrow supplies no reaction law.</p>
+          <div class="trio">
+            <label>Location<select id="place"></select></label>
+            <label>Amount<input id="dose" value="8" inputmode="decimal" autocomplete="off"></label>
+            <label>Unit<select id="dose-unit"><option>mmol</option><option>mol</option><option value="umol">µmol</option></select></label>
+          </div>
+          <div class="actions">
+            <button id="preview-stock">Check stock transfer</button>
+            <button id="ask-law">Can this arrow give rates?</button>
+          </div>
+          <div id="handoff" hidden>
+            <p id="response" role="status"></p>
+            <details><summary>Atom map, projection and verification</summary><pre id="mapped"></pre></details>
+            <div class="actions">
+              <button id="use-stock" class="primary">Apply stock</button>
+              <button id="save-map">Export proof</button>
+            </div>
+          </div>
+        </details>
       </section>
       <section class="panel">
         <div class="row"><h2>Boundary schedule</h2><button class="link" id="add-stage">＋ Add stage</button></div>

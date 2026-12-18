@@ -113,10 +113,10 @@ function controls() {
   for (const id of ['open','replay','export','save']) $(id).disabled = !!job || !last;
   $('run').disabled = !!job || !accepted;
 }
-async function request(route, body) {
+async function request(route, body, group='world') {
   const opts = body === undefined ? {} : {method: 'POST', body,
     headers: {'X-Vitriol': '1', 'Content-Type': 'application/json'}};
-  const response = await fetch('/api/world-' + route, {...opts, signal: job.signal});
+  const response = await fetch('/api/' + group + '-' + route, {...opts, signal: job.signal});
   const raw = await response.text();
   if (new Blob([raw]).size > LIMIT) throw Error('Response exceeds the one MiB limit.');
   const data = JSON.parse(raw);
@@ -167,7 +167,65 @@ function map() {
     `${grid ? 'Spatial' : 'Workbench'} · ${draft.inventory.length} entries · ${draft.schedule.length} stages`;
 }
 
+// A formal receipt and the world record have different sources and pins.
+let handoff;
+function forgetHandoff() {
+  handoff = null;
+  $('handoff').hidden = true;
+  $('mapped').textContent = $('response').textContent = '';
+}
+function stockPanel() {
+  forgetHandoff();
+  const acid = family().materials.acid;
+  $('molecule').hidden = !acid;
+  if (!acid) return;
+  const at = isField() ? Array.from({length: draft.system.nx * draft.system.ny}, (_,i) => i)
+                       : [acid.compartment];
+  const old = $('place').value;
+  options($('place'),at,at.find(i => String(i) === old) ?? at[0],
+          i => (isField() ? 'Cell ' : 'Vessel ') + i);
+}
+for (const key of ['place','dose','dose-unit']) $(key).oninput = forgetHandoff;
+function transfer(operation) {
+  forgetHandoff();
+  return work('Checking the molecular input…',async () => {
+    const {identity,phase} = family().materials.acid;
+    const at = isField() ? Number($('place').value) : $('place').value;
+    const amount = exactNumber($('dose').value.trim());
+    if (amount === null) throw Error('Use a finite stock amount without decimal rounding.');
+    const stock = {identity,phase,at,amount,unit:$('dose-unit').value};
+    const body = JSON.stringify({schema:'vitriol-bridge/1',operation,
+      initial:{acetic_acid:1,water:1},stock,world:draft});
+    const reply = await request('run',body,'bridge');
+    const ok = reply.data.decision === 'ADMITTED';
+    if ((!ok && reply.data.decision !== 'NO_MODEL') || ok !== !!reply.data.world) {
+      throw Error('Invalid transfer decision.');
+    }
+    const unit = names[stock.unit];
+    $('response').textContent = ok ?
+      'Verified input · ' + amount + ' ' + unit + ' at ' + at + '. Review before applying. No experiment has run.' :
+      'NO_MODEL · An atom map cannot supply rates. Your draft is unchanged.';
+    $('use-stock').hidden = !ok;
+    $('mapped').textContent = JSON.stringify(reply.data,null,2);
+    $('handoff').hidden = false;
+    handoff = reply;
+    return '';
+  });
+}
+$('preview-stock').onclick = () => transfer('set_acid_stock');
+$('ask-law').onclick = () => transfer('infer_rates');
+$('use-stock').onclick = () => {
+  if (!handoff?.data.world || job) return;
+  draft = structuredClone(handoff.data.world);
+  render();
+  message('Acid stock updated. Check the full world before running.');
+};
+$('save-map').onclick = () => {
+  if (handoff) download('handoff',handoff);
+};
+
 function changed() {
+  stockPanel();
   accepted = null;
   $('status').className = 'badge';
   $('status').textContent = 'Unchecked';
@@ -369,7 +427,7 @@ $('model').onchange = () => { draft.model = $('model').value; changed(); };
 $('scheme').onchange = () => { draft.system.scheme = $('scheme').value; changed(); };
 
 $('check').onclick = () => {
-  for (const field of document.querySelectorAll('#editor input:not(#nx):not(#ny)')) {
+  for (const field of document.querySelectorAll('#editor input:not(#nx):not(#ny):not(#dose)')) {
     if (!field.checkValidity()) {
       const parent = field.closest('details');
       if (parent) parent.open = true;
@@ -460,13 +518,14 @@ $('save').onclick = () => {
     message('Storage unavailable. Export the result to keep it.',true);
   }
 };
-$('export').onclick = () => {
+$('export').onclick = () => download('world',last);
+function download(prefix,record) {
   const link = el('a');
-  link.download = 'world-'+identity(last).slice(0,12)+'.json';
-  link.href = URL.createObjectURL(new Blob([last.raw],{type:'application/json'}));
+  link.download = prefix+'-'+identity(record).slice(0,12)+'.json';
+  link.href = URL.createObjectURL(new Blob([record.raw],{type:'application/json'}));
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href),1000);
-};
+}
 $('book').onclick = () => {
   try {
     $('saved').replaceChildren();

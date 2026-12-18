@@ -122,6 +122,25 @@ def main():
             sys.stdin.buffer.read(core.LIMIT + 1),
             sys.argv[2] if len(sys.argv) == 3 else None,
         )
+    elif operation.startswith("bridge-"):
+        from . import bridge
+
+        if operation == "bridge-example":
+            result = bridge.example()
+        else:
+            obj = world.decode(sys.stdin.buffer.read(core.LIMIT + 1))
+            if operation == "bridge-run":
+                result = bridge.run(obj)
+            elif operation in ("bridge-replay", "bridge-open"):
+                result = bridge.replay(
+                    obj, expected_sha256=sys.argv[2] if len(sys.argv) == 3 else None
+                )
+                if operation == "bridge-open":
+                    if result["decision"] != "ADMITTED":
+                        raise ValueError("NO_MODEL: no draft available")
+                    result = result["world"]
+            else:
+                raise ValueError("unknown bridge operation")
     elif operation.startswith("thermal-"):
         from . import thermal
 

@@ -1,0 +1,5 @@
+Verified 12 full files and the SSRN title tag
+Checked thesis equations, figure and shared names in the journal methods
+Chromatographic study cites the earlier paper. Two shared names. Zero bundles returned for each.
+Both specified DataCite queries returned zero matches
+Verified one temperature exclusion and two access controls

@@ -12,7 +12,7 @@ from contextlib import contextmanager
 from hashlib import sha256
 from http.client import HTTPConnection
 from pathlib import Path
-from threading import Event, Thread
+from threading import Event, Thread, get_native_id
 
 from experiments.vitriol import core, discover, discover_plan, server, sugar
 
@@ -169,16 +169,40 @@ def sample_transient(lab, mode, case, other_pid):
     stop = Event()
     samples = []
 
-    def watch():
-        while not stop.wait(0.002):
-            for file in Path(f"/proc/{target}/task").glob("*/children"):
+    proc = Path("/proc")
+    native = (proc / str(target) / "task" / str(target) / "children").exists()
+    initial = set() if native else set(os.listdir(proc))
+
+    def candidates():
+        if native:
+            for file in (proc / str(target) / "task").glob("*/children"):
                 try:
-                    for pid in file.read_text().split():
-                        if mode == "direct" and int(pid) == other_pid:
-                            continue
-                        if "VmRSS" in (usage := memory(pid)):
-                            samples.append(usage["VmRSS"])
+                    yield from file.read_text().split()
                 except (ProcessLookupError, FileNotFoundError):
+                    continue
+        else:
+            # Some Linux hosts omit task/children. Recent PIDs are a hint
+            # for short jobs only. Verify parentage on every sample and
+            # fall back to new proc entries if the hint misses.
+            tid = get_native_id()
+            yield from (str(i) for i in range(tid + 1, tid + 17))
+            yield from (pid for pid in set(os.listdir(proc)) - initial if pid.isdigit())
+
+    def watch():
+        selected = None
+        while not stop.wait(0.002):
+            for pid in [selected] if selected else candidates():
+                if int(pid) == other_pid:
+                    continue
+                try:
+                    stat = (proc / pid / "stat").read_bytes().rsplit(b")", 1)[1].split()
+                    if int(stat[1]) != target:
+                        continue
+                    selected = pid
+                    if "VmRSS" in (usage := memory(pid)):
+                        samples.append(usage["VmRSS"])
+                    break
+                except (ProcessLookupError, FileNotFoundError, PermissionError):
                     continue
 
     op, body, expected = case
@@ -189,7 +213,11 @@ def sample_transient(lab, mode, case, other_pid):
     finally:
         stop.set()
         thread.join()
-    return {"samples": len(samples), "largest_rss_kib": max(samples, default=None)}
+    return {
+        "method": "task/children" if native else "proc/stat parent check",
+        "samples": len(samples),
+        "largest_rss_kib": max(samples, default=None),
+    }
 
 
 def main():

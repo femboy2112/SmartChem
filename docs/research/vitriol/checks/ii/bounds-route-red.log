@@ -1,0 +1,15 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________ test_numerical_receipt_bound_to_raw_tracer __________________
+experiments/sandbox_foundation/tests/test_vii_instrument.py:184: in test_numerical_receipt_bound_to_raw_tracer
+    receipt = core.decode(server.execute("field-bound", data, pin=pin))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/vitriol/server.py:45: in execute
+    return _supervise(cmd, stream, env, deadline, cancelled)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/vitriol/server.py:66: in _supervise
+    raise ValueError(json.loads(output)["error"])
+E   ValueError: unknown operation
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vii_instrument.py::test_numerical_receipt_bound_to_raw_tracer
+1 failed, 25 deselected in 7.88s

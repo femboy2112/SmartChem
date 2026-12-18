@@ -11,9 +11,18 @@ python -m pip install -e .
 python -m experiments.vitriol serve
 ```
 
-Open **http://127.0.0.1:8765/**. Start with **Carbonate exchange**. Save a run, fork it, change Davies to Ideal and compare the pH traces. **Export comparison** saves both records for replay. In **Compiler**, take the water out of stock and check which of two formal paths remains. The laboratory offers three bounded computer experiments. Parameters include assumptions and the independent measured validation gate remains open.
+Visit **http://127.0.0.1:8765/create**. Choose **Equilibrated liquids**,
+then edit a cell's inventory or its boundary schedule. **Check inputs**
+explains admission or refusal. **Run experiment** records a complete world.
+Choose **Open in Spatial** to inspect its cells and pH. These are model
+predictions. No physical equipment is connected. The independent
+measurement gate remains open.
 
-[Lab guide and CLI](experiments/vitriol/README.md) · [Sample run and verification](docs/research/vitriol/checks/combined161/README.md) · [Compiler view](docs/research/vitriol/checks/combined161/graph.png)
+[Illustrated tour](experiments/vitriol/TOUR.md) ·
+[Lab guide and CLI](experiments/vitriol/README.md) ·
+[Compiler to stock](docs/research/vitriol/bridge-ui/README.md) ·
+[Signed transport](docs/research/vitriol/transfers/ui.md) ·
+[Source checks](docs/research/vitriol/checks/ii/CONTINUATION.md)
 
 [Pause and resume a series](docs/research/vitriol/ensemble.md) · [Replay across revisions](docs/research/vitriol/simulation-compatibility.md) · [Oxygen model and assumptions](docs/research/vitriol/air/README.md)
 

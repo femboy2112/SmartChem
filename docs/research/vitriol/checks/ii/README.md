@@ -1,5 +1,7 @@
 # VITRIOL II integration record
 
+[Latest checkpoint and handoff](CONTINUATION.md#verified-laboratory-checkpoint) · [Download checks](install/b32332f/README.md)
+
 The baseline for this round was f7b264a5ae30d5595d3f9f2f91961368dcb2a54e.
 The [continuation](../../../OPERATION_VITRIOL_II_2_STABLE_3_BETA.md)
 at 15729f34f3dcf14b93f4f31ea1ca541a284b3b89 defines acceptance.

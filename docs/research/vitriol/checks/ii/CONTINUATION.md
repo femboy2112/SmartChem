@@ -1,11 +1,12 @@
 # VITRIOL II · execution record
 
+Start at the [verified laboratory checkpoint](#verified-laboratory-checkpoint) and [resumption steps](#resume-from-the-checked-sources).
 The [machine ledger](gates.json) names each integration head. It does
 not grant any release. The [first head set](first-checkpoint.json) and
 [initial integration record](README.md) remain available for comparison.
 PR numbers map to https://github.com/femboy2112/SmartChem/pulls.
-The baseline precedes #191. The only new main integration at this
-checkpoint is af3590c, including the workbench and #194.
+The baseline precedes #191. The first checkpoint covered af3590c, including the workbench and #194.
+Later sections record #201, #189 and #196.
 
 ## Review before merge
 
@@ -581,3 +582,80 @@ Review #206 against ab24084 first. #204's previous candidate based on
 47da18f omits #203 and the new main. After updating #204 require a
 new test merge, its ordered parents, all nine hosted jobs, the distinct
 science job and verification of the actual merge.
+
+## Older spatial science failure
+
+[Run 50224318326](https://github.com/femboy2112/SmartChem/actions/runs/50224318326)
+for #202 failed the manifest guard. [Steps and outcomes](pr202/science-50224318326-jobs.json)
+and [job extracts](pr202/science-50224318326-failed.log) show that 1,837 sandbox
+passes did not satisfy the separate gate. The designated lane skipped
+after the failure. Retain the red result.
+
+The [original checkout](pr202/science-50224318326-trees.txt) combined
+db64c03 with 0a78ccb. The workflow reads the tracking branch at runtime.
+By job start, main included #196. The old candidate presented a lower
+designated count (72 versus 88), a lower sandbox floor (1,539 versus
+1,594) and omitted test_xxv_reference_integrity.py. The [two-head replay](pr202/recheck-guard.sh)
+against 1f195f4 reproduces [all three refusals](pr202/recheck-guard.log).
+The already refreshed 96143d5 uses a byte-identical manifest to 1f195f4,
+including the missing file. The new candidate 6b5932d has the expected
+parents and its tree equals the refreshed head. Recheck the [new science
+run](https://github.com/femboy2112/SmartChem/actions/runs/50237141121)
+and [CI](https://github.com/femboy2112/SmartChem/actions/runs/50237141117).
+No justification file or lower floor was used.
+
+[Draft #208](pr208/pull_request-ci-50207357434-trees.txt) passed all
+nine CI jobs on 672e526. [Older #209](pr209/pull_request-ci-50203266127-trees.txt)
+passed on 64ceff2. Keep the latter separate from the current 8b34d67.
+The proof and UI drafts are comparisons on development bases.
+Both need rechecking with their actual dependencies before promotion.
+
+## Verified laboratory checkpoint
+
+[Public starter](install/b32332f/README.md) · [download](https://github.com/femboy2112/SmartChem/archive/b32332f6b1a4e4de4b99b27a47f5af5d691456f1.zip)
+· [capability and acceptance ledger](../../STATUS.md)
+· [current heads, workflow IDs and URLs](queue-current.json).
+
+| Scope | Full local sandbox | Included designated cases | Scientific record |
+|---|---:|---:|---|
+| Merged 1f195f485dfa8fab83a336981827fe34c3922435 | [1,757](local/1f195f4/sandbox-junit.xml) | [88](local/1f195f4/science-junit.xml) | [Receipt](local/1f195f4/science-receipt.json) and [transcript](local/1f195f4/science-1f195f4.log) |
+| Combined d0a0e17b0eff771e01e302ebe68bb6e1e11fc083 | [2,595](local/d0a0e17/sandbox-junit.xml) | [88](local/d0a0e17/science-junit.xml) | [Receipt](local/d0a0e17/science-receipt.json) and [transcript](local/d0a0e17/science-d0a0e17.log) |
+
+Both JUnit sets have zero skips, failures or errors. Each full set
+contains every designated (class, name) pair. Each run emitted four
+SciPy overflow warnings during the open calcite kinetic-scale test.
+No warning filter was added. Numerical and live reference checks passed.
+Measured validation remains unverified. Production was outside these
+runs. Earlier production counts apply only to the code and environments
+listed in those runs. No milestone is advanced.
+
+The [installed archive](install/c08cc11/README.md) and public starter
+share the combined executable files. The latter adds current guide
+text. The [archive review](recheck-latest.json) covers the stored
+hosted science ZIPs, with no inference for a later PR head.
+
+## Resume from the checked sources
+
+1. Fetch the branches in [the snapshot](queue-current.json). Query #192
+   live because each ledger upload changes that head. Confirm main at
+   1f195f4 or identify its successor. Verify jobs 50235402362 and
+   50235417258 including logs, installed pins, science artifact and
+   negative controls before disposition of #166.
+2. Check #197 and its descendant #188, then #200 on #188. Use the
+   [four-tree comparison](refresh/README.md). Require matching parents,
+   the actual checkout tree, clean protection state, all CI and science.
+   Preserve #165's remaining obligations and the counterflow refusal.
+3. Independently check #190, #193, #199 and #202. Inspect #198 and the
+   cumulative #192 together, including the pinned charter. Check #206 on
+   #204 before updating #204 with #202. Treat #207–211 as development
+   comparisons until reviewed on their actual dependency bases. Recheck
+   complete browser paths and exported records at the integrated source.
+4. Reopen the [measurement screen](../../empirical/sucrose/lineage/README.md)
+   only with the missing protocol and replication evidence. Preregister
+   fresh eligible unseen measurements before evaluation. No observed run
+   supplies the alpha gate. Keep stable and spatial promotion disabled.
+
+For any merge, use the exact reviewed head, fetch the actual main
+commit, compare trees, repeat production, science and applicable
+installation checks, and add the new receipts. Never merge the combined
+preview as one PR. Reproduce past records from their corresponding source.

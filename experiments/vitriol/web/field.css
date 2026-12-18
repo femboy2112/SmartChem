@@ -167,3 +167,11 @@ fieldset { padding-inline: 16px }
 #bound-status, #sample-bound { color: var(--dark); font-weight: 580; overflow-wrap: anywhere }
 #bound-status.caution { color: #864615 }
 #sample-bound { margin-top: 5px; font-size: 12px }
+#acidity { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px }
+#acidity > * + *, #acidity-report > * + * { margin-top: 8px }
+#acidity-position { color: var(--ink); font-weight: 600 }
+#acidity-values article { background: var(--ground); padding: 10px; border-radius: 7px }
+#acidity-values p { margin-top: 5px; font-size: 12px }
+@media(max-width: 670px) {
+  #acidity-values { grid-template-columns: minmax(0, 1fr) }
+}

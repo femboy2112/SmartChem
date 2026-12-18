@@ -9,7 +9,7 @@ from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
 
-from . import core, field_bound, instrument
+from . import aqueous_certificate, core, field_bound, instrument
 from .server import LabServer
 
 
@@ -341,6 +341,86 @@ def hostile(page, raw, other):
     assert export(page) == raw
 
 
+def acidity_check(page, record, directory, stale=None):
+    """A pH claim belongs to one record, sample, cell and convention."""
+    from unittest.mock import patch
+
+    loc = page.locator
+    endpoint = "**/api/field-acidity"
+    if stale is None:
+        with page.expect_request(endpoint):
+            loc("#acidity-check").click()
+        loc("#acidity-cancel").click()
+        expect(loc("#notice")).to_contain_text("Cancelled")
+        expect(loc("#acidity-report")).to_be_hidden()
+        # An exhausted transport proof may still permit conditional bounds.
+        # Force this budget only in the local diagnostic fixture.
+        with patch.object(field_bound, "_LIMIT", 1):
+            partial = aqueous_certificate.certificate(record["spec"], record)
+        assert partial["conditional"]["status"] == "ENCLOSED"
+        assert partial["propagated"]["status"] == "INCOMPLETE_REFERENCE"
+        page.route(
+            endpoint,
+            lambda r: r.fulfill(
+                content_type="application/json", body=core.encode(partial)
+            ),
+            times=1,
+        )
+        loc("#acidity-check").click()
+        expect(loc("#conditional")).to_contain_text("ENCLOSED")
+        expect(loc("#propagated")).to_contain_text("No bound")
+        expect(loc("#propagated")).not_to_contain_text("Run maximum")
+    else:
+        page.route(
+            endpoint,
+            lambda r: r.fulfill(content_type="application/json", body=stale),
+            times=1,
+        )
+        loc("#acidity-check").click()
+        expect(loc("#failure")).to_contain_text("identity mismatch")
+        expect(loc("#acidity-report")).to_be_hidden()
+    with page.expect_response(endpoint) as response:
+        loc("#acidity-check").click()
+    assert response.value.ok
+    assert response.value.request.post_data_buffer == core.encode(record)
+    expect(loc("#acidity-report")).to_be_visible()
+    with page.expect_download() as saved:
+        loc("#acidity-download").click()
+    raw = saved.value.path().read_bytes()
+    certificate = aqueous_certificate.certificate(record["spec"], record)
+    assert raw == response.value.body() == core.encode(certificate)
+    assert certificate["record_sha256"] == record["verification"]["record_sha256"]
+    expect(loc("#acidity-scope")).to_contain_text(certificate["scope"])
+    for index, cell in [(4, 1), (5, 6), (len(record["result"]["frames"]) - 1, 6)]:
+        scrub(page, index)
+        loc(f"#cell-{cell}").click()
+        f = record["result"]["frames"][index]
+        expect(loc("#acidity-position")).to_contain_text(
+            f"Cell {cell} · Sample {index}"
+        )
+        expect(loc("#acidity-position")).to_contain_text(f["side"])
+        for key in ("conditional", "propagated"):
+            lane = certificate[key]
+            assert lane["status"] == "ENCLOSED", lane["reason"]
+            entry = lane["frames"][index]
+            card = loc("#" + key + " p")
+            assert float(card.nth(1).inner_text().split()[-1]) == lane["max_error_pH"]
+            assert (
+                float(card.nth(2).inner_text().split()[-1])
+                == entry["activity_error_pH"][cell]
+            )
+            assert (
+                float(card.nth(3).inner_text().split()[-1])
+                == entry["concentration_error_pH"][cell]
+            )
+    assert export(page) == core.encode(record)
+    print("acidity", certificate["certificate_sha256"], len(raw), "bytes", flush=True)
+    page.screenshot(
+        path=directory / (record["spec"]["model"] + "-pH.png"), full_page=True
+    )
+    return raw
+
+
 def aqueous(page, directory):
     loc = page.locator
     loc("#examples").click()
@@ -354,11 +434,14 @@ def aqueous(page, directory):
     ideal = run(page)
     expect(loc("#bound")).to_be_hidden()
     assert ideal["spec"]["initial_mol"]["A"][0] == 0.012
+    prior = acidity_check(page, ideal, directory)
     loc("#fork").click()
+    expect(loc("#acidity-report")).to_be_hidden()
     loc("#model").select_option("acetate-davies")
     davies = run(page)
     expect(loc("#bound-check")).to_be_hidden()
     assert davies["spec"] == {**ideal["spec"], "model": "acetate-davies"}
+    acidity_check(page, davies, directory, prior)
     sweep(page, davies, "pH", lambda f: f["aqueous"]["pH_activity"])
     loc("#cell-6").click()
     loc("#metric").select_option("pH")
@@ -471,6 +554,7 @@ def exercise(browser, url, out):
     page = visit(browser, url, 1390, errors)
     page.screenshot(path=out / "tracer.png", full_page=True)
     sample_rendering(page)
+    expect(page.locator("#acidity-check")).to_be_hidden()
     example = export(page)
     checked(example)
     page.locator("#replay").click()

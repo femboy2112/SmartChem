@@ -7,7 +7,7 @@ const $ = id => document.getElementById(id);
 const all = selector => document.querySelectorAll(selector);
 const LIMIT = 1 << 20;
 const PREFIX = 'vitriol.field.1:';
-let draft, run, baseline, bound, editing = true;
+let draft, run, baseline, bound, acidity, editing = true;
 let tool = 'inspect', index = 0, cell = 0, face, clock, job;
 const isTracer = spec => spec.model === 'tracer';
 const idOf = record => record.data.verification.record_sha256;
@@ -70,7 +70,7 @@ function controls() {
   $('run-label').textContent = !draft && !job ? 'Retry example' : 'Run draft';
   $('cancel').hidden = !job;
   for (const id of ['open', 'book', 'draft']) $(id).disabled = !!job || !draft;
-  for (const id of ['record', 'fork', 'replay', 'save', 'export', 'unpin', 'bound-check', 'bound-download']) $(id).disabled = !!job || !run;
+  for (const id of ['record', 'fork', 'replay', 'save', 'export', 'unpin', 'bound-check', 'bound-download', 'acidity-check', 'acidity-download']) $(id).disabled = !!job || !run;
   $('edit').inert = !!job;
   $('grid').inert = !!job;
   $('timeline').inert = !!job;
@@ -633,6 +633,80 @@ $('bound-check').onclick = async () => {
 };
 $('bound-cancel').onclick = () => job?.abort();
 
+// Conditional and propagated bounds are independent outcomes. Never
+// transfer a complete status or a tolerance between the two calculations.
+function attachAcidity(response) {
+  const b = response.data, v = run.data.verification;
+  if (b.schema !== 'vitriol-acidity-bound/1' || b.record_sha256 !== v.record_sha256 ||
+      b.spec_sha256 !== v.spec_sha256 || b.model_sha256 !== v.model_sha256 ||
+      b.transport_record_sha256 !== v.transport_record_sha256 || b.model !== spec().model) {
+    throw Error('pH certificate identity mismatch.');
+  }
+  const valid = n => Number.isFinite(n) && n >= 0;
+  const vector = a => a.length === spec().nx * spec().ny && a.every(valid);
+  for (const lane of [b.conditional,b.propagated]) {
+    if (lane.status === 'INCOMPLETE_REFERENCE' && lane.frames.length === 0 &&
+        lane.max_error_pH === null) continue;
+    if (lane.status !== 'ENCLOSED' || !valid(lane.max_error_pH) ||
+        lane.frames.length !== frames().length || !lane.frames.every((f,i) => {
+          const row = frames()[i];
+          return row.index === f.index && row.stage === f.stage &&
+            row.step === f.step && row.side === f.side &&
+            vector(f.activity_error_pH) && vector(f.concentration_error_pH);
+        })) throw Error('pH certificate frame mismatch.');
+  }
+  acidity = response;
+}
+
+function aciditySample() {
+  if (!acidity) return;
+  const f = frame();
+  $('acidity-position').textContent =
+    `Absolute pH error upper bounds · Cell ${cell} · Sample ${index} · Stage ${f.stage+1} ${f.side}`;
+  $('acidity-values').replaceChildren();
+  for (const key of ['conditional','propagated']) {
+    const lane = acidity.data[key], card = elem('article');
+    card.id = key;
+    card.append(elem('h4',key === 'conditional' ? 'Conditional' : 'Propagated'));
+    if (lane.status === 'ENCLOSED') {
+      const sample = lane.frames[index];
+      card.append(elem('p',lane.status,'good'),
+        elem('p','Run maximum · '+lane.max_error_pH),
+        elem('p','Activity pH · '+sample.activity_error_pH[cell]),
+        elem('p','Concentration pH · '+sample.concentration_error_pH[cell]));
+    } else {
+      card.append(elem('p',lane.status,'caution'),elem('p','No bound · '+lane.reason));
+    }
+    $('acidity-values').append(card);
+  }
+}
+
+function acidityPanel() {
+  $('acidity').hidden = editing || isTracer(spec());
+  $('acidity-report').hidden = $('acidity-download').hidden = !acidity;
+  $('acidity-values').replaceChildren();
+  $('acidity-receipt').textContent = acidity?.raw || '';
+  $('acidity-scope').textContent = acidity ?
+    `${acidity.data.scope} · Conditional tolerance ${acidity.data.conditional_tolerance_pH} pH · No propagated tolerance verdict` : '';
+  aciditySample();
+}
+
+$('acidity-check').onclick = async () => {
+  acidity = null;
+  acidityPanel();
+  $('acidity-cancel').hidden = false;
+  $('acidity-check').textContent = 'Checking…';
+  await work('Replaying the aqueous model and checking both pH conventions…', async () => {
+    attachAcidity(await request('acidity', run.raw));
+    acidityPanel();
+    return '';
+  });
+  $('acidity-cancel').hidden = true;
+  $('acidity-check').textContent = 'Check pH bounds';
+};
+$('acidity-cancel').onclick = () => job?.abort();
+$('acidity-download').onclick = () => download(acidity.raw, 'spatial-pH');
+
 function draw() {
   const s = spec(), f = frame(), q = quantities()[$('metric').value];
   const values = q.values(f);
@@ -641,6 +715,7 @@ function draw() {
     `Frame ${f.index} / ${frames().length-1}` : 'Draft · Initial inventory';
   if (f) {
     sampleBound();
+    aciditySample();
     $('frame').value = index;
     $('time').value = fmt(f.time_s,7) + ' s';
     $('event').textContent = `Stage ${f.stage+1} · ${f.side} · Step ${f.step} · ${s.scheme} · ${s.dt_s} s per step`;
@@ -697,7 +772,7 @@ function show(asDraft) {
   pause();
   const previous = editing, metric = $('metric').value;
   editing = asDraft;
-  if (editing) bound = null;
+  if (editing) { bound = null; acidity = null; }
   $('draft').setAttribute('aria-pressed', editing);
   $('record').setAttribute('aria-pressed', !editing);
   $('edit').hidden = !editing;
@@ -717,6 +792,7 @@ function show(asDraft) {
   listOptions($('metric'), Object.fromEntries(Object.entries(metrics).map(([k,q]) =>
     [k, q.unit ? `${q.label} (${q.unit})` : q.label])), previous === editing ? metric : null);
   boundPanel();
+  acidityPanel();
   if (editing) tools();
   else {
     $('frame').max = frames().length-1;
@@ -728,6 +804,7 @@ function show(asDraft) {
 function accept(next, position) {
   run = next;
   bound = null;
+  acidity = null;
   const rejected = baseline && !aligned(baseline);
   if (rejected) baseline = null;
   index = position ?? frames().length-1;

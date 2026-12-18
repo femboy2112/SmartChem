@@ -1,7 +1,7 @@
 {
   "schema": "vitriol-acceptance/1",
   "main": "db64c038d0ce705f4f36d0aa2bd28f1e88380ff2",
-  "preview": "b345ae9c3ccf629e860bdec5d09477cada1ae3a8",
+  "preview": "d2c13533b979eb1127de2e36455e18ab99a0969d",
   "pr_heads": {
     "188": "7b99b0b057b817a66d6346e67206aac09f8ba783",
     "189": "d23f2d70f8220cf8d715d8698ced9cff6b6bdc17",
@@ -22,7 +22,8 @@
     "207": "d190e00654d9918d77e13e6b5e27268d83cf36f2",
     "208": "672e526fa5c6c5d5863ef50ad3744aafbb586b77",
     "209": "8b34d6775701678b38feddb182bb69e99f0c52f2",
-    "210": "68aeb4697db568dd34ea204b42cbfc2cda24e308"
+    "210": "68aeb4697db568dd34ea204b42cbfc2cda24e308",
+    "211": "8a016743a094649982a9ed7684d491d032b72377"
   },
   "release": "1.6.1",
   "alpha": "BLOCKED",
@@ -70,7 +71,7 @@
     },
     "WORK": {
       "status": "PARTIAL",
-      "next_check": "#190 and #205 include pressure, cold and slower cases. #201 covers journal recovery. Repeat on the target CPU under memory limits."
+      "next_check": "#190 and #205 include pressure, cold and slower cases. #201 covers journal recovery. Repeat on the target CPU under memory limits. #211 loopback timings cover six repeats, with no independent laptop trial or total memory bound. Keep opt-in only."
     },
     "UI": {
       "status": "PARTIAL",
@@ -124,7 +125,7 @@
     }
   },
   "candidate": null,
-  "preview_tree": "b1160a7f47dbcdc31eec69357e5ff3203a199876",
+  "preview_tree": "6ab50e4544745fb1c6fcaf65da85c1ae1734d30f",
   "next_milestone": "2.0-alpha",
   "ladder": {
     "2.0-alpha": "BLOCKED",

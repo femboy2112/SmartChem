@@ -1,0 +1,44 @@
+FFFFFFFF.                                                                [100%]
+=================================== FAILURES ===================================
+_ test_required_reference_pin[carbonate_na_pair_s6/result_s6_na_pair_ablation.json] _
+experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py:29: in test_required_reference_pin
+    assert relative in pins
+E   AssertionError: assert 'experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/result_s6_na_pair_ablation.json' in {'experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat': '4a48bf5c357b3da3084606a5e322426c3...arbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat': '385cd5ffa799553431f05d95b0272de083a3ac6157bfeb1b13a7950065db441c', ...}
+_____ test_required_reference_pin[carbonate_na_pair_s6/PREREGISTRATION.md] _____
+experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py:29: in test_required_reference_pin
+    assert relative in pins
+E   AssertionError: assert 'experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/PREREGISTRATION.md' in {'experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat': '4a48bf5c357b3da3084606a5e322426c3...arbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat': '385cd5ffa799553431f05d95b0272de083a3ac6157bfeb1b13a7950065db441c', ...}
+_ test_required_reference_pin[carbonate_na_pair_s6/S6_NA_PAIR_ABLATION_NOTES.md] _
+experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py:29: in test_required_reference_pin
+    assert relative in pins
+E   AssertionError: assert 'experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/S6_NA_PAIR_ABLATION_NOTES.md' in {'experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat': '4a48bf5c357b3da3084606a5e322426c3...arbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat': '385cd5ffa799553431f05d95b0272de083a3ac6157bfeb1b13a7950065db441c', ...}
+_ test_required_reference_pin[carbonate_na_pair_s6/result_s6b_factorial.json] __
+experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py:29: in test_required_reference_pin
+    assert relative in pins
+E   AssertionError: assert 'experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/result_s6b_factorial.json' in {'experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat': '4a48bf5c357b3da3084606a5e322426c3...arbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat': '385cd5ffa799553431f05d95b0272de083a3ac6157bfeb1b13a7950065db441c', ...}
+_ test_required_reference_pin[carbonate_na_pair_s6/PREREGISTRATION_FACTORIAL.md] _
+experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py:29: in test_required_reference_pin
+    assert relative in pins
+E   AssertionError: assert 'experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/PREREGISTRATION_FACTORIAL.md' in {'experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat': '4a48bf5c357b3da3084606a5e322426c3...arbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat': '385cd5ffa799553431f05d95b0272de083a3ac6157bfeb1b13a7950065db441c', ...}
+__ test_required_reference_pin[carbonate_na_pair_s6/S6B_FACTORIAL_VERDICT.md] __
+experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py:29: in test_required_reference_pin
+    assert relative in pins
+E   AssertionError: assert 'experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/S6B_FACTORIAL_VERDICT.md' in {'experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat': '4a48bf5c357b3da3084606a5e322426c3...arbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat': '385cd5ffa799553431f05d95b0272de083a3ac6157bfeb1b13a7950065db441c', ...}
+_ test_required_reference_pin[pitzer_anomaly_xxiv/result_pitzer_anomaly_xxiv.json] _
+experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py:29: in test_required_reference_pin
+    assert relative in pins
+E   AssertionError: assert 'experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/result_pitzer_anomaly_xxiv.json' in {'experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat': '4a48bf5c357b3da3084606a5e322426c3...arbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat': '385cd5ffa799553431f05d95b0272de083a3ac6157bfeb1b13a7950065db441c', ...}
+_ test_required_reference_pin[measured_buffers_xxiii/CONVENTION_BRIDGE_VERDICT.md] _
+experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py:29: in test_required_reference_pin
+    assert relative in pins
+E   AssertionError: assert 'experiments/sandbox_foundation/benchmarks/measured_buffers_xxiii/CONVENTION_BRIDGE_VERDICT.md' in {'experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat': '4a48bf5c357b3da3084606a5e322426c3...arbonate_na_pair_s6/db/minteq.v4.fac_-B-.dat': '385cd5ffa799553431f05d95b0272de083a3ac6157bfeb1b13a7950065db441c', ...}
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py::test_required_reference_pin[carbonate_na_pair_s6/result_s6_na_pair_ablation.json]
+FAILED experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py::test_required_reference_pin[carbonate_na_pair_s6/PREREGISTRATION.md]
+FAILED experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py::test_required_reference_pin[carbonate_na_pair_s6/S6_NA_PAIR_ABLATION_NOTES.md]
+FAILED experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py::test_required_reference_pin[carbonate_na_pair_s6/result_s6b_factorial.json]
+FAILED experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py::test_required_reference_pin[carbonate_na_pair_s6/PREREGISTRATION_FACTORIAL.md]
+FAILED experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py::test_required_reference_pin[carbonate_na_pair_s6/S6B_FACTORIAL_VERDICT.md]
+FAILED experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py::test_required_reference_pin[pitzer_anomaly_xxiv/result_pitzer_anomaly_xxiv.json]
+FAILED experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py::test_required_reference_pin[measured_buffers_xxiii/CONVENTION_BRIDGE_VERDICT.md]
+8 failed, 1 passed in 0.23s

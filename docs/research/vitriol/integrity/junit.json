@@ -1,0 +1,12 @@
+{
+  "summary": {
+    "tests": 88,
+    "executed": 88,
+    "passed": 88,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "expected_executed": 88,
+  "violations": []
+}

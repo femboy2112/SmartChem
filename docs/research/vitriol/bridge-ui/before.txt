@@ -1,0 +1,5 @@
+474adda2da4e446d851e4e0858a0d9ad2104ee2c
+usage: __main__.py [-h]
+                   {serve,graph,demos,demo,field-example,field-aqueous,world-catalog,world-example,thermal-example,thermal-run,thermal-replay,field-transfers,field-acidity,world-run,world-check,world-open,world-replay,run,replay,field-run,field-replay,field-bound}
+                   ...
+__main__.py: error: argument operation: invalid choice: 'bridge-example' (choose from serve, graph, demos, demo, field-example, field-aqueous, world-catalog, world-example, thermal-example, thermal-run, thermal-replay, field-transfers, field-acidity, world-run, world-check, world-open, world-replay, run, replay, field-run, field-replay, field-bound)

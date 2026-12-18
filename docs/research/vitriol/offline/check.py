@@ -16,10 +16,12 @@ with LabServer(0) as server:
     try:
         for method, path, expected in [
             ("GET", "/create", 200), ("GET", "/api/world-catalog", 200),
-            ("POST", "/api/run", 200), ("POST", "/api/run", 403),
+            ("POST", "/api/run", 200), ("POST", "/api/run", 403), ("POST", "/api/run", 415),
         ]:
             conn = HTTPConnection(*server.server_address, timeout=75)
-            headers = {"X-Vitriol": "1"} if expected == 200 else {}
+            headers = {"X-Vitriol": "1"} if expected != 403 else {}
+            if expected != 415:
+                headers["Content-Type"] = "application/json"
             body = (base / "input.json").read_bytes() if method == "POST" else None
             conn.request(method, path, body, headers)
             reply = conn.getresponse()

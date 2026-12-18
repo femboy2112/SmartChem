@@ -635,40 +635,9 @@ class CoupledWorld:
         # temperature.  integrate() re-verifies it before advancing, so a post-construction mutation or rebind of ANY of
         # these (the coupled execution path reads compartment matrices / rate laws / interfaces directly, bypassing the
         # per-system integrate() guard) cannot silently execute a changed world under the stale certificate.
-        self._world_certificate = self._compute_world_certificate()
-
-        # XXI-2: enumerate the reactions whose rate law has NO bindable descriptor.  The world certificate marks each
-        # UNVERIFIABLE but cannot witness a mutation of its hidden parameters -- so a world holding one has NO certified
-        # execution identity.  integrate() consumes this: it REFUSES under require_certified_execution, floors the
-        # kinetic tier to UNVERIFIED regardless of the law's self-declared tier (a label is not a binding), and flags
-        # the receipt so the limitation cannot be hidden behind an otherwise-clean result.
-        self._uncertified_rate_laws = tuple(
-            (c.name, r.name, type(r.rate_law).__qualname__)
-            for c in self.compartments for r in c.system.reactions
-            if r.rate_law is not None and _descriptor_is_uncertified(_rate_law_descriptor(r.rate_law))
-        )
-        # XXIII-2: laws whose descriptor is bound only by a CALLER attestation (a plugin claim, not an audit).
-        self._attested_extension_laws = tuple(
-            (c.name, r.name, type(r.rate_law).__qualname__, rate_law_attestation(type(r.rate_law)))
-            for c in self.compartments for r in c.system.reactions
-            if r.rate_law is not None and _descriptor_is_attested(_rate_law_descriptor(r.rate_law))
-        )
-        # XXIII-2b (F2): equilibrium operators that bind none of their solve parameters -- the certificate cannot see
-        # them change, so the world gets the same treatment as for an UNVERIFIABLE rate law.
-        self._uncertified_equilibrium_operators = tuple(
-            (c.name, type(c.equilibrium.operator).__qualname__)
-            for c in self.compartments
-            if c.equilibrium is not None
-            and _equilibrium_operator_descriptor(c.equilibrium.operator)[:1] == [_UNVERIFIABLE_EQ_MARKER]
-        )
-        # XXIV-1A: operators bound only by a caller attestation (a claim, not an audit).
-        self._attested_equilibrium_operators = tuple(
-            (c.name, type(c.equilibrium.operator).__qualname__,
-             equilibrium_operator_attestation(type(c.equilibrium.operator)))
-            for c in self.compartments
-            if c.equilibrium is not None
-            and _equilibrium_operator_descriptor(c.equilibrium.operator)[:1] == [_ATTESTED_EQ_MARKER]
-        )
+        self._world_certificate, restrictions = self._execution_snapshot()
+        (self._uncertified_rate_laws, self._attested_extension_laws,
+         self._uncertified_equilibrium_operators, self._attested_equilibrium_operators) = restrictions
 
     # ---------------------------------------------------------------- XIX-1D world execution certificate
     def _equilibrium_descriptor(self, c: Compartment):
@@ -689,6 +658,9 @@ class CoupledWorld:
         }
 
     def _compute_world_certificate(self) -> str:
+        return self._execution_snapshot()[0]
+
+    def _execution_snapshot(self):
         """Hash the whole executable world: temperature, every compartment (name, volume, species order, the kernel
         ChemicalSystem's own XVIII-2 certificate, equilibrium descriptor), and every interface/boundary descriptor.
         The per-compartment kernel certificate binds that compartment's float E/N and species identity+order; this
@@ -722,7 +694,24 @@ class CoupledWorld:
                    "slots": [(cn, _species_key(sp)) for cn, sp in self._slots],
                    "compartments": comp, "interfaces": ifaces, "boundaries": bounds, "bulk_exchanges": bulk}
         blob = json.dumps(payload, sort_keys=True, default=str)
-        return hashlib.sha256(blob.encode()).hexdigest()
+        # Derive all four restrictions from the very descriptors used for the digest.
+        # An empty or stale cache must never promote an extension to an audited law.
+        opaque_laws, attested_laws, opaque_ops, attested_ops = [], [], [], []
+        for c, entry in zip(self.compartments, comp):
+            for reaction, desc in zip(c.system.reactions, entry["rate_laws"]):
+                if _descriptor_is_uncertified(desc):
+                    opaque_laws.append((c.name, reaction.name, desc[1]))
+                elif _descriptor_is_attested(desc):
+                    attested_laws.append((c.name, reaction.name, desc[1], desc[2]))
+            if entry["equilibrium"] is not None:
+                op = entry["equilibrium"]["operator_descriptor"]
+                if op[:1] == [_UNVERIFIABLE_EQ_MARKER]:
+                    opaque_ops.append((c.name, op[1]))
+                elif op[:1] == [_ATTESTED_EQ_MARKER]:
+                    attested_ops.append((c.name, op[1], op[2]))
+        return hashlib.sha256(blob.encode()).hexdigest(), (
+            tuple(opaque_laws), tuple(attested_laws), tuple(opaque_ops), tuple(attested_ops)
+        )
 
     def _verify_world_certificate(self) -> None:
         """XIX-1D: refuse to integrate if the live world no longer matches the certificate proven at construction.
@@ -731,11 +720,17 @@ class CoupledWorld:
         (operator / interface / boundary / temperature / species-order rebinds)."""
         for c in self.compartments:
             c.system._verify_certificate()                              # XVIII-2, now reached on the coupled path too
-        if self._compute_world_certificate() != self._world_certificate:
+        current, restrictions = self._execution_snapshot()
+        if current != self._world_certificate:
             raise StaleCertificateError(
                 "the coupled world's execution basis (compartments / interfaces / boundaries / operators / "
                 "temperature) no longer matches the certificate proven at construction; it was mutated afterward and "
                 "must not integrate under the stale world certificate (XIX-1D).")
+
+        cached = (self._uncertified_rate_laws, self._attested_extension_laws,
+                  self._uncertified_equilibrium_operators, self._attested_equilibrium_operators)
+        if any(type(items) is not tuple for items in cached) or cached != restrictions:
+            raise StaleCertificateError("cached authority restrictions disagree with the world descriptors")
 
         # The digest binds declarations. Rebuild the derived slot and component
         # caches before trusting the scale and membership of each material check.

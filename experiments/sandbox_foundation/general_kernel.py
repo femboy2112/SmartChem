@@ -799,6 +799,12 @@ def _matches_index(index, columns) -> bool:
     return True
 
 
+def _element_charge_rows(species, elements):
+    rows = [tuple(sp.count(element) for sp in species) for element in elements]
+    rows.append(tuple(sp.charge for sp in species))
+    return tuple(rows)
+
+
 class ChemicalSystem:
     """The general carrier: an ordered species list + declared reactions + a reactor volume, with the stoichiometric
     matrix N and the element-charge conservation matrix E built and the conservation law E N = 0 PROVEN (EXACTLY, in
@@ -826,13 +832,11 @@ class ChemicalSystem:
         self.component_labels = tuple(self.elements) + ("charge",)
         # the EXACT (unbounded-integer) authorities for the conservation proof, frozen as tuples of tuples so the
         # integer certificate itself cannot be rewritten in place after it is proven:
-        E_int = [[sp.count(el) for sp in self.species] for el in self.elements]
-        E_int.append([sp.charge for sp in self.species])                # the charge-conservation row
+        self._E_int = _element_charge_rows(self.species, self.elements)
         N_int = [[0] * len(self.reactions) for _ in self.species]
         for k, r in enumerate(self.reactions):
             for sp, coeff in r.stoich:
                 N_int[self._index[sp]][k] = coeff
-        self._E_int = tuple(tuple(row) for row in E_int)
         self._N_int = tuple(tuple(row) for row in N_int)
         self._assert_conservation()                                     # E N = 0 proven (exactly) BEFORE any numpy cast
         # XVIII-2: the SYMBOLIC model is valid for ANY balanced integer coefficients (XV-1A), but a coefficient with
@@ -942,8 +946,11 @@ class ChemicalSystem:
             # The hash binds the species and E. Check the cached names
             # independently so every E row keeps its declared meaning.
             elements = sorted({e for sp in self.species for e in sp.elements})
+            e_live = _element_charge_rows(self.species, elements)
             if (self.component_labels != (*elements, "charge") or "charge" in elements
-                    or any(not sp.composition for sp in self.species)):
+                    or any(not sp.composition for sp in self.species)
+                    or self.elements != elements or self._E_int != e_live
+                    or not np.array_equal(self.E, np.asarray(e_live, dtype=float))):
                 raise StaleCertificateError("component basis disagrees with the declared species")
         except StaleCertificateError:
             raise
@@ -963,6 +970,15 @@ class ChemicalSystem:
                 "the stored stoichiometric matrix N no longer equals the N re-derived from the current reactions; the "
                 "exact conservation proof covers a stoichiometry that is no longer the one declared -- refusing to "
                 "integrate (XXIII-2b).")
+        # Standalone, coupled and Green paths all verify this certificate before
+        # floating-point execution. Recheck the cached gate against the integer rows.
+        if self._float_exact is not self._is_float_exact():
+            raise StaleCertificateError("stale float execution flag for the certified integer matrices")
+        if not self._float_exact:                                       # XVIII-2: symbolic cert != numerically executable
+            raise ExecutionBasisError(
+                "this model carries a coefficient with |coeff| > 2**53: the symbolic conservation certificate holds, "
+                "but the float64 execution basis cannot represent it exactly, so the integrated trajectory would "
+                "diverge from the certified model. Refusing float execution (XVIII-2).")
 
     def component_amounts(self, amounts: dict) -> dict:
         """E n: the conserved element + charge totals of an inventory dict."""
@@ -986,11 +1002,6 @@ class ChemicalSystem:
         are VERIFIED on the trajectory (XV-1E) and the evidential tier is DERIVED from those checks, never the
         caller's word (``declared_kinetic_tier`` can only lower the admitted tier, never inflate it)."""
         self._verify_certificate()                                      # XVIII-2: never integrate under a stale certificate
-        if not self._float_exact:                                       # XVIII-2: symbolic cert != numerically executable
-            raise ExecutionBasisError(
-                "this model carries a coefficient with |coeff| > 2**53: the symbolic conservation certificate holds, "
-                "but the float64 execution basis cannot represent it exactly, so the integrated trajectory would "
-                "diverge from the certified model. Refusing to integrate (XVIII-2).")
         missing = [r.name for r in self.reactions if r.rate_law is RATE_UNKNOWN]
         if missing:
             raise MissingKineticsError(

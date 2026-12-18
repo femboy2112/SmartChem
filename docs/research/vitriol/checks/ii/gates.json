@@ -1,17 +1,23 @@
 {
   "schema": "vitriol-acceptance/1",
   "main": "af3590cf013ec903324f9d5c9a84cf851390fae4",
-  "preview": "a889031826f91b390bdf511bd9c5aed910e20d41",
+  "preview": "474adda2da4e446d851e4e0858a0d9ad2104ee2c",
   "pr_heads": {
     "188": "7a4067663c30484de78cec9d79084a14e167d770",
-    "189": "8539869085427916b2b2d388a0349cb96f58b27e",
+    "189": "1b8b9d181682266ac203c21cf823c377ae8cafea",
     "190": "f598aa2a00d73a617be53a7c6d0b7832510924ad",
     "191": "8f4829744fd1d3546e5acf660743e48c37957d83",
     "193": "b07cf722a9e42197eb7ed5ad1c3b311249e27d87",
-    "196": "9cc85c27d32a50db334a7852e7dbf04c4ae80b6f",
+    "196": "a5e771a071e6deda35c6c03a8f8c6844cea117f5",
     "197": "3237f1385b0332edc49c0af63d7bc5fa91af383f",
     "198": "dc4e886107612079f63e946b350e1d193763a4b3",
-    "199": "a08e891bf512e2401e575a8b515f9adb810d82f6"
+    "199": "a08e891bf512e2401e575a8b515f9adb810d82f6",
+    "200": "a13886765f5ca0047400cf6a0dca8eec3e29a462",
+    "201": "98cae87926b316b381795a5dfa603dce842f6711",
+    "202": "47da18f6bdb84b6942ab9297e3a91d55cb52dc03",
+    "203": "e3c3e7c0f4c8951fb37fa081e2410238230d85fb",
+    "204": "1aa3e4f92b73687d65fa670677332d2155e5cea8",
+    "205": "66db09cf617a6526e5e2eca43720b81eba4dcbf8"
   },
   "release": "1.6.1",
   "alpha": "BLOCKED",
@@ -39,11 +45,11 @@
     },
     "MODEL": {
       "status": "PARTIAL",
-      "next_check": "#191. Exercise schedule boundaries across every supported regime, including valid and out-of-domain alternatives."
+      "next_check": "Four admitted world families in #204. Check stock projection, valve schedules and refusal across additional independent systems."
     },
     "NUM": {
       "status": "PARTIAL",
-      "next_check": "Switched sampled affine bounds. Require nonlinear and spatial controls for wider regimes."
+      "next_check": "Intermediate switched enclosures and two nonlinear pH checks. Test wide intervals, nonlinear coupling and failure to enclose on larger stages."
     },
     "BAL": {
       "status": "PARTIAL",
@@ -51,19 +57,19 @@
     },
     "EMP": {
       "status": "UNVERIFIED",
-      "next_check": "Independent eligibility remains unresolved. Preserve the weak calcite verdict and screen new primary records before preregistration."
+      "next_check": "No eligible measured family. Obtain the full method, independent calibration and replicate uncertainty for acetate or liquid transport before registration."
     },
     "EVID": {
       "status": "PARTIAL",
-      "next_check": "#189, #191. Audit independence and recompute the verdict. A content digest alone cannot authenticate authorship."
+      "next_check": "#189 and #196 repaired twelve false passes and a local Git replacement. Bind live reports to independently verified artifact provenance and recompute verdicts."
     },
     "WORK": {
       "status": "PARTIAL",
-      "next_check": "#190. Retain slower cases. Check interrupted checkpoint restoration and memory on target hardware. No cloud dispatcher qualification."
+      "next_check": "#190 and #205 include pressure, cold and slower cases. #201 covers journal recovery. Repeat on the target CPU under memory limits."
     },
     "UI": {
       "status": "PARTIAL",
-      "next_check": "Workbench, spatial and compiler workflows in Chromium. Cross-host restart and independent user reproduction pending."
+      "next_check": "Workflows in Chromium include custom stocks, native replay and stage recovery. Independent user trials and cross-host restoration pending."
     },
     "RELEASE": {
       "status": "BLOCKED",
@@ -85,23 +91,23 @@
     },
     "S-MASS": {
       "status": "PARTIAL",
-      "next_check": "Extend the exact solid and reference cycle controls to independently audited per-step actual face ledgers."
+      "next_check": "#203 signed transfers reconstruct split flows. Require independently recorded native integrals and coupled monolithic support."
     },
     "S-NUM": {
       "status": "PARTIAL",
-      "next_check": "Switched tracer enclosures, refinement and noncommutation tested. Qualify nonlinear projection scope."
+      "next_check": "Test propagated pH bounds beyond the current sealed field and require continuum limits on every claimed geometry."
     },
     "S-PHYS": {
       "status": "PARTIAL",
-      "next_check": "Independent review of bulk mixing and local speciation. No empirical spatial or thermal qualification."
+      "next_check": "Bulk mixing, fixed-temperature speciation and separate heat diffusion only. No independent spatial measurement or coupled thermal law."
     },
     "S-UI": {
       "status": "PARTIAL",
-      "next_check": "Verify joint source, rendering, signed traces and portable checkpoint restoration."
+      "next_check": "Interactive trace inspection, checkpoints and thermal scene in the preview. Test cross-platform portability and unsupported-law refusals."
     },
     "S-WORK": {
       "status": "PARTIAL",
-      "next_check": "Measure full interactive budget, cancellation and restart with independent workload controls."
+      "next_check": "Stage restart tested. Check recovery at finer boundaries and the worst interactive budget on the target CPU."
     },
     "S-EVID": {
       "status": "PARTIAL",
@@ -111,5 +117,17 @@
       "status": "BLOCKED",
       "next_check": "All preceding gates plus fresh installations, regressions and exact candidate checks required."
     }
-  }
+  },
+  "candidate": null,
+  "preview_tree": "53ce21cd2b86e4f86a0885466b5c15887dfa510c",
+  "next_milestone": "2.0-alpha",
+  "ladder": {
+    "2.0-alpha": "BLOCKED",
+    "2.0-beta": "BLOCKED",
+    "2.0-rc": "BLOCKED",
+    "2.0.0": "BLOCKED",
+    "3.0-beta": "BLOCKED"
+  },
+  "ledger_pr": 192,
+  "uploader_note": "Ledger updates change the head of #192. Inspect its current GitHub head independently."
 }

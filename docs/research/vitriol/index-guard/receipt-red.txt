@@ -1,0 +1,10 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_coupled_receipt_rechecks_restrictions_after_the_last_rate_call ______
+experiments/sandbox_foundation/tests/test_vii_derived_admission.py:154: in test_coupled_receipt_rechecks_restrictions_after_the_last_rate_call
+    with pytest.raises(gk.StaleCertificateError, match="authority"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vii_derived_admission.py::test_coupled_receipt_rechecks_restrictions_after_the_last_rate_call
+1 failed, 15 deselected in 4.05s

@@ -11,6 +11,12 @@ edit the boundary schedule, then check inputs and run. The
 includes a changed valve schedule and byte-identical replay. Preserve your
 record pin separately. A source change may require the original checkout.
 
+To [carry a formal molecular input into a draft](../../docs/research/vitriol/bridge-ui/README.md),
+open **From the compiler** in the initial inventory for either liquid family.
+Choose a location and amount. Check the atom map and export the handoff
+receipt before applying it. Rate inference returns NO_MODEL. Run the edited
+world only after a separate admission check.
+
 Choose **Spatial** for a [grid and valve experiment](../../docs/research/vitriol/scene/README.md).
 Try the closed [aqueous experiment](../../docs/research/vitriol/instrument/README.md),
 switch between ideal and Davies, then inspect both definitions of pH.

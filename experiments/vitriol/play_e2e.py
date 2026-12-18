@@ -129,6 +129,13 @@ def discovery(page, out):
     lookup(page, "<test-unknown>")
     expect(page.locator("#match")).to_have_text("Outside the collection")
     expect(page.locator("#routes")).to_be_hidden()
+    lookup(page, "CH3COOH")
+    expect(page.locator("#material")).to_have_text("Acetic acid")
+    expect(page.locator("#routes")).to_be_visible()
+    lookup(page, "CH3CoOH")
+    expect(page.locator("#composition")).to_contain_text("cobalt")
+    expect(page.locator("#routes")).to_be_hidden()
+    assert core.decode(download(page))["result"]["matches"] == []
     lookup(page, "C6H12O6")
     expect(page.locator("#composition")).to_contain_text("180.156 g/mol")
     expect(page.locator("#routes")).to_be_hidden()

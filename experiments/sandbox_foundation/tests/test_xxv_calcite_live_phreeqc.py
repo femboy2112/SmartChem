@@ -16,14 +16,14 @@ import math
 
 import pytest
 
-solver = pytest.importorskip("phreeqpython")
-
-from experiments.sandbox_foundation import admissibility as adm  # noqa: E402
-from experiments.sandbox_foundation import sim_api_v2alpha as api  # noqa: E402
-from experiments.sandbox_foundation import standard_state as ss  # noqa: E402
-from experiments.sandbox_foundation.benchmarks.solid_equilibrium_xxiii import (  # noqa: E402
+from experiments.sandbox_foundation import admissibility as adm
+from experiments.sandbox_foundation import sim_api_v2alpha as api
+from experiments.sandbox_foundation import standard_state as ss
+from experiments.sandbox_foundation.benchmarks.solid_equilibrium_xxiii import (
     run_solid_equilibrium_xxiii as h,
 )
+
+solver = pytest.importorskip("phreeqpython")
 
 # The archival reference stored moles under a molality label. Retain the exact amount pin.
 PHREEQC_CA_AMOUNT_FROZEN = 1.2300690436987488e-4
@@ -94,13 +94,20 @@ def test_live_phreeqc_reproduces_the_frozen_reference(ref):
         assert kgw / volume == pytest.approx(ref["kgw_per_L"], rel=1e-8, abs=0)
         assert ca * kgw / volume == pytest.approx(ref["Ca_total_molar"], rel=1e-8, abs=0)
     assert "Ca_total_molar_via_density" not in ref
+    # A matching synthetic molar state must give zero residuals in the new XXIII output.
+    # In particular, using solution density instead of kg water per litre would fail.
+    same = {"Ca_total_M": ca * kgw / volume, "pH_activity": ref["pH"],
+            "I_M": ref["I_molal"] * kgw / volume}
+    assert max(map(abs, h._agreement(same, ref).values())) < 1e-8
 
 
 def test_molar_basis_agrees_with_live_phreeqc_model_vs_model(ref):
     ca, res = _kernel_ca("converted_to_molar")
     rel = ca / (ref["Ca_total_molal"] * ss.RHO_W_25C_KG_PER_L) - 1.0
     assert rel == pytest.approx(MOLAR_REL_DOCUMENTED, abs=MOLAR_TOL), f"MODEL-vs-MODEL Ca rel diff {rel:.3e}"
-    assert res.validation_ladder[adm.COMPARED_TO_REFERENCE_IMPLEMENTATION]["holds"] is True
+    rung = res.validation_ladder[adm.COMPARED_TO_REFERENCE_IMPLEMENTATION]
+    assert rung["holds"] is True and rung["scope"] == "RECORDED_XXIII_S4_BENCHMARK"
+    assert rung["recorded_Ca_rel_diff"] == pytest.approx(rel, abs=MOLAR_TOL)
     assert res.validation_ladder[adm.EMPIRICALLY_VALIDATED_WITHIN_MEASURED_BAND]["holds"] is False
 
 
@@ -108,5 +115,8 @@ def test_legacy_basis_shows_the_disclosed_gap_against_live_phreeqc(ref):
     ca, res = _kernel_ca("as_tabulated_molal")
     rel = ca / (ref["Ca_total_molal"] * ss.RHO_W_25C_KG_PER_L) - 1.0
     assert rel == pytest.approx(LEGACY_REL_DOCUMENTED, abs=LEGACY_TOL), f"MODEL-vs-MODEL Ca rel diff {rel:.3e}"
+    rung = res.validation_ladder[adm.COMPARED_TO_REFERENCE_IMPLEMENTATION]
+    assert rung["holds"] is False and rung["scope"] == "RECORDED_XXIII_S4_BENCHMARK"
+    assert rung["recorded_Ca_rel_diff"] == pytest.approx(rel, abs=LEGACY_TOL)
     assert res.validation_ladder[adm.WITHIN_DECLARED_FORMULA_DOMAIN]["holds"] is False
     assert res.validation_ladder[adm.EMPIRICALLY_VALIDATED_WITHIN_MEASURED_BAND]["holds"] is False

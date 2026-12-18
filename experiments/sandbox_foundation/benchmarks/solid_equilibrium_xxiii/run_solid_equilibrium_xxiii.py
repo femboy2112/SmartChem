@@ -4,9 +4,8 @@
 
 (a) calcite dissolving into CO2-free water, CLOSED system, integrated by the kernel (CoupledWorld) to steady state and
     compared to PHREEQC (phreeqpython, phreeqc.dat, EQUILIBRIUM_PHASES Calcite SI=0).  MODEL-vs-MODEL: both use the
-    same thermodynamic constants (calcite logKsp -8.48 = in-repo minteq.v4.dat == phreeqc.dat; the carbonate / water /
-    Ca ion-pair constants are read from phreeqc.dat), so agreement tests the ACTIVITY MODEL (Davies vs PHREEQC's WATEQ
-    Debye-Huckel) + the kernel integration, NOT the constants and NOT nature.
+    same database sources for a subset of nominal constants. PHREEQC may evaluate temperature expressions.
+    The comparison probes activity conventions and integration. It provides no empirical validation.
 (b) time-step refinement N, 2N, 4N;  (c) independent conservation from the trajectory;
 (d) HOSTILE HOLDOUT nahcolite NaHCO3 (must FAIL CLOSED);  (e) phase / charge audit.
 Nothing is fitted.  k_diss and kf are ASSUMED kinetic scales that set how fast, never where, the steady state sits
@@ -41,7 +40,8 @@ from experiments.sandbox_foundation.standard_state import ActivityBasis
 
 HERE = Path(__file__).resolve().parent
 SANDBOX = HERE.parent.parent
-RESULT = HERE / "result_solid_equilibrium_xxiii.json"
+# The frozen XXIII-S4 JSON used an amount under a molality label. Never overwrite that historical record.
+RESULT = HERE / "result_solid_equilibrium_xxiii_live.json"
 MINTEQ = SANDBOX / "benchmarks" / "carbonate_na_pair_s6" / "db" / "minteq.v4.dat"
 # The two PHREEQC databases this harness reads constants from are VENDORED verbatim under db/ (provenance + licence in
 # db/README.md) and SHA-pinned.  They used to be read out of the INSTALLED phreeqpython package under sys.prefix, which
@@ -247,17 +247,27 @@ def kernel_summary(traj, sp) -> dict:
 
 # --------------------------------------------------------------------------------------------- PHREEQC reference
 def phreeqc_reference() -> dict:
+    """Final closed-cell state. Distinguish moles, kg of solvent and litres of solution.
+
+    The nominal 1 kg of input water changes during equilibration. Solution density includes
+    dissolved material, so it cannot replace kg of final water per litre of solution either.
+    See docs/research/vitriol/metrology for the raw SELECTED_OUTPUT cross-check.
+    """
     from phreeqpython import PhreeqPython
     _pinned_bytes(PHREEQC_DAT)               # the reference solver reads the SAME pinned file the constants came from
     pp = PhreeqPython(database=PHREEQC_DAT.name, database_directory=DB_DIR)   # a Path: phreeqpython 1.6.2 does dir / db
     s = pp.add_solution({"units": "mmol/kgw", "temp": 25})
     s.saturate("Calcite", 0.0, 10)           # EQUILIBRIUM_PHASES Calcite SI=0, 10 mol available
     m = s.species_molalities
-    rho = float(s.density)                   # kg/L
-    return {"Ca_total_molal": s.total("Ca", "mol"), "density_kg_per_L": rho, "pH": s.pH, "I_molal": s.I,
+    amount, kgw, volume = float(s.total("Ca", "mol")), float(s.mass), float(s.volume)
+    if not all(math.isfinite(x) and x > 0 for x in (amount, kgw, volume)):
+        raise ValueError("closed calcite requires finite positive dissolved Ca, solvent mass and solution volume")
+    return {"Ca_total_mol": amount, "water_mass_kg": kgw, "volume_L": volume, "kgw_per_L": kgw / volume,
+            "Ca_total_molal": amount / kgw, "Ca_total_molar": amount / volume,
+            "density_kg_per_L": float(s.density), "pH": s.pH, "I_molal": s.I,
             "SI_calcite": s.si("Calcite"),
             "species_molal": {k: m[k] for k in ("Ca+2", "CO3-2", "HCO3-", "CO2", "CaCO3", "CaHCO3+", "CaOH+", "H+", "OH-")},
-            "database": "phreeqc.dat (phreeqpython)", "Ca_total_molar_via_density": s.total("Ca", "mol") * rho}
+            "database": "phreeqc.dat (phreeqpython)"}
 
 
 # --------------------------------------------------------------------------------------------- (c) conservation
@@ -317,27 +327,30 @@ def nahcolite_holdout() -> dict:
 
 
 # --------------------------------------------------------------------------------------------- main
+def _agreement(kernel: dict, ref: dict) -> dict:
+    """Compare like units using PHREEQC's final volume and solvent mass."""
+    return {
+        "Ca_total_rel_diff": kernel["Ca_total_M"] / ref["Ca_total_molar"] - 1.0,
+        "pH_diff": kernel["pH_activity"] - ref["pH"],
+        "I_rel_diff": kernel["I_M"] / (ref["I_molal"] * ref["kgw_per_L"]) - 1.0,
+    }
+
+
 def main() -> dict:
-    res = {"label": "MODEL-vs-MODEL (kernel vs PHREEQC phreeqc.dat); shared constants; not a measurement", "T_K": T_K}
+    res = {"schema": "solid-equilibrium-xxiii/2", "T_K": T_K,
+           "label": "Kernel vs PHREEQC, overlapping databases, model comparison only"}
     ref = phreeqc_reference()
     res["phreeqc"] = ref
     # (a)
     world, sp, initial, traj, consts = run_calcite(N_BASE)
     k = kernel_summary(traj, sp)
-    rho = ref["density_kg_per_L"]
-    k["Ca_total_molal_equiv"] = k["Ca_total_M"] / rho
     res["kernel_nominal"] = k
     res["constants_nominal"] = {n: {"log_k": b["log_k"], "analytic": b["analytic"], "src": f"{b['file']}:{b['line']}"} for n, b in consts["blocks"].items()}
-    res["agreement_nominal"] = {"Ca_total_rel_diff": k["Ca_total_molal_equiv"] / ref["Ca_total_molal"] - 1.0,
-                                "Ca_total_rel_diff_numbers_unconverted": k["Ca_total_M"] / ref["Ca_total_molal"] - 1.0,
-                                "pH_diff": k["pH_activity"] - ref["pH"], "I_rel_diff": k["I_M"] / ref["I_molal"] - 1.0}
+    res["agreement_nominal"] = _agreement(k, ref)
     _, sp2, _, traj2, consts2 = run_calcite(N_BASE, mode="phreeqc_effective")
     k2 = kernel_summary(traj2, sp2)
-    k2["Ca_total_molal_equiv"] = k2["Ca_total_M"] / rho
     res["kernel_phreeqc_effective_constants"] = k2
-    res["agreement_phreeqc_effective"] = {"Ca_total_rel_diff": k2["Ca_total_molal_equiv"] / ref["Ca_total_molal"] - 1.0,
-                                          "Ca_total_rel_diff_numbers_unconverted": k2["Ca_total_M"] / ref["Ca_total_molal"] - 1.0,
-                                          "pH_diff": k2["pH_activity"] - ref["pH"], "I_rel_diff": k2["I_M"] / ref["I_molal"] - 1.0}
+    res["agreement_phreeqc_effective"] = _agreement(k2, ref)
     # invariance of the steady state to the assumed kinetic scales
     inv = []
     for kd, kf in ((1e-6, 1e8), (1e-5, 1e8), (1e-6, 1e9)):
@@ -346,10 +359,9 @@ def main() -> dict:
     res["kinetic_scale_invariance"] = inv
     # steady-state witness
     ca = [_total_ca(st, sp) for st in traj.amounts["cell"]]
-    res["scale_note"] = ("Ca_total_rel_diff converts the kernel's mol/L to mol/kgw with PHREEQC's solution density; the "
-                         "*_numbers_unconverted value compares the raw numbers.  The activity quotient uses the SAME dimensionless "
-                         "K on either scale, so the ~0.3% spread between the two IS the molar-vs-molal convention slack (rho), "
-                         "not a model discrepancy.")
+    res["scale_note"] = ("Ca and ionic strength comparisons use PHREEQC final volume and solvent mass. "
+                         "The separate XXV dilute benchmark uses the pure solvent density. "
+                         "This XXIII harness retains legacy molal K on molar activities.")
     res["steady_state"] = {"Ca_last_step": ca[-1], "rel_change_last_step": (ca[-1] - ca[-2]) / ca[-1], "duration_s": DURATION_S}
     # (b) refinement
     ref_rows = {}

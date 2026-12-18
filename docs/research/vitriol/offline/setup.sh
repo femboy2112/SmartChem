@@ -19,6 +19,18 @@ if [[ $# == 2 && $1 == cache ]]; then
 elif [[ $# == 3 && $1 == install ]]; then
     # Resolve the cache to a local directory before passing it to pip.
     wheels=$(cd -- "$2" && pwd -P)
+    "$python" -I - "$wheels" <<'PYCODE'
+import sys
+from pathlib import Path
+
+files = list(Path(sys.argv[1]).iterdir())
+expected = {
+    "numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+}
+if {f.name for f in files} != expected or any(f.is_symlink() or not f.is_file() for f in files):
+    sys.exit("Expected only the two pinned regular wheel files.")
+PYCODE
     mkdir -m 700 -- "$3"
     envdir=$(cd -- "$3" && pwd -P)
     "$python" -I -m venv "$envdir"

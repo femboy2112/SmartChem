@@ -1,0 +1,355 @@
+{
+  "base": {
+    "revision": "c8c2bda10ddd438ae2f804cf4401863823aa2e17",
+    "test_files_sha256": {
+      "experiments/sandbox_foundation/tests/test_principia_green.py": "f86bbeef6ca2ad2a6617015bf10b489b2b435b77cbdf526b8e3b8f4dc47f2a2b"
+    },
+    "command": "PY=\"$(command -v python)\" OPENBLAS_NUM_THREADS=1 scripts/run_suite.sh experiments/sandbox_foundation/tests/test_principia_green.py",
+    "versions": "3.12.14 2.5.5 1.18.1 9.2.0",
+    "version_keys": [
+      "Python",
+      "numpy",
+      "scipy",
+      "pytest"
+    ],
+    "junit": {
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "xml_sha256": "9adec163ecfd57917ab11dbec9707437c22388707dc1e6ceeb054a559d5e03eb",
+    "pytest_output": [
+      ".............                                                            [100%]",
+      "13 passed in 2.07s"
+    ]
+  },
+  "red": {
+    "revision": "597edf0fa879444f95eba526bbbd7308dc9dd940",
+    "test_files_sha256": {
+      "experiments/sandbox_foundation/tests/test_green_endpoint.py": "98a4ba738267d2909ee1fe5b34fffb434aea7b408aa2da226ed27c8de8e4f504"
+    },
+    "command": "PY=\"$(command -v python)\" OPENBLAS_NUM_THREADS=1 scripts/run_suite.sh experiments/sandbox_foundation/tests/test_green_endpoint.py",
+    "versions": "3.12.14 2.5.5 1.18.1 9.2.0",
+    "version_keys": [
+      "Python",
+      "numpy",
+      "scipy",
+      "pytest"
+    ],
+    "junit": {
+      "tests": 17,
+      "failures": 17,
+      "errors": 0,
+      "skipped": 0
+    },
+    "xml_sha256": "db641bf1fb5ba49f2e6f91ec69b9bd7f90f939879d1127bf8d5824673947379a",
+    "pytest_output": [
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_replay_does_not_hide_negative_inventory_below_channel_tolerance",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_noncommuting_model_requires_refinement_even_when_balance_is_tight",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_step_budget_is_incomplete_even_if_channel_replay_succeeds",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_first_order_fragmentation_and_activity_boundary_agree_with_closed_form",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_diffusion_partition_volume_and_orientation_against_analytic_solution",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_constant_feed_exact_polynomial_and_null_control",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_replay_binds_contract_and_every_attempt_even_below_replay_tolerance",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_refuse_model_outside_positive_affine_domain",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_malformed_budgets_are_refused[change0]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_malformed_budgets_are_refused[change1]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_malformed_budgets_are_refused[change2]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_malformed_budgets_are_refused[change3]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_malformed_budgets_are_refused[change4]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_malformed_budgets_are_refused[change5]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_malformed_budgets_are_refused[change6]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_malformed_budgets_are_refused[change7]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_malformed_budgets_are_refused[change8]",
+      "17 failed in 1.66s"
+    ]
+  },
+  "impact": {
+    "revision": "45abf3b4f0d30e319728c5ad659a63b55a6165b5",
+    "test_files_sha256": {
+      "experiments/sandbox_foundation/tests/test_general_coupled_xv.py": "3be0888d1f159bac95a9bf61ddce414aa09d5fe6837da6f4f5624116e668da2c",
+      "experiments/sandbox_foundation/tests/test_general_kernel_p0_xv.py": "4085642d0da518cc77861a1f136d1331df59a816a5fbd6c90c8f757a83554795",
+      "experiments/sandbox_foundation/tests/test_general_kernel_xiv.py": "7d7ac8ccab0d461018d6c36da22a4aa9018895fd84be0b2e735084b332d44f45",
+      "experiments/sandbox_foundation/tests/test_green_endpoint.py": "391ed8e20ef09acfcc0ea536810d52f923e418f09aae27ed2c9008099558f34d",
+      "experiments/sandbox_foundation/tests/test_principia_green.py": "ef02e0be0467e72261e745c4744b90c18467b1cd983c0d7941f59a7c6135dae4",
+      "experiments/sandbox_foundation/tests/test_xxv_reactive_grid.py": "107da18d13d64632485aa7f42cadb2d5e147d70b35c25d8eec41912f64748a93"
+    },
+    "command": "PY=\"$(command -v python)\" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 scripts/run_suite.sh experiments/sandbox_foundation/tests/test_green_endpoint.py experiments/sandbox_foundation/tests/test_principia_green.py experiments/sandbox_foundation/tests/test_general_coupled_xv.py experiments/sandbox_foundation/tests/test_general_kernel_p0_xv.py experiments/sandbox_foundation/tests/test_general_kernel_xiv.py experiments/sandbox_foundation/tests/test_xxv_reactive_grid.py",
+    "versions": "3.12.14 2.5.5 1.18.1 9.2.0",
+    "version_keys": [
+      "Python",
+      "numpy",
+      "scipy",
+      "pytest"
+    ],
+    "junit": {
+      "tests": 128,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "xml_sha256": "bf6d0a4a494532d5f62d96febe43e1b22bcf920214477c35cf6dbc283ea2c635",
+    "pytest_output": [
+      "........................................................................ [ 56%]",
+      "........................................................                 [100%]",
+      "128 passed in 125.70s (0:02:05)"
+    ]
+  },
+  "smoke310": {
+    "revision": "45abf3b4f0d30e319728c5ad659a63b55a6165b5",
+    "test_files_sha256": {
+      "experiments/sandbox_foundation/tests/test_green_endpoint.py": "391ed8e20ef09acfcc0ea536810d52f923e418f09aae27ed2c9008099558f34d",
+      "experiments/sandbox_foundation/tests/test_principia_green.py": "ef02e0be0467e72261e745c4744b90c18467b1cd983c0d7941f59a7c6135dae4"
+    },
+    "command": "PY=\"$(command -v python)\" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 scripts/run_suite.sh experiments/sandbox_foundation/tests/test_green_endpoint.py experiments/sandbox_foundation/tests/test_principia_green.py",
+    "versions": "3.10.22 2.2.6 1.15.3 9.2.0",
+    "version_keys": [
+      "Python",
+      "numpy",
+      "scipy",
+      "pytest"
+    ],
+    "junit": {
+      "tests": 31,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "xml_sha256": "5c0fd1b339ea906d6ad4fe0ccfa728bf80b4f6e5497a7b644bbb15cfdb1104fa",
+    "pytest_output": [
+      "...............................                                          [100%]",
+      "31 passed in 24.68s"
+    ]
+  },
+  "component_label-red": {
+    "revision": "b8b729980643b1feb6d31451f4536fb8af786646",
+    "test_files_sha256": {
+      "experiments/sandbox_foundation/tests/test_green_endpoint.py": "52aa6a35eee3a008784abddf02f0957c80d28c0f9d8f5e21a9e6cca05308f81f"
+    },
+    "command": "PY=\"$(command -v python)\" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 scripts/run_suite.sh experiments/sandbox_foundation/tests/test_green_endpoint.py -k component_basis",
+    "versions": "3.12.14 2.5.5 1.18.1 9.2.0",
+    "version_keys": [
+      "Python",
+      "numpy",
+      "scipy",
+      "pytest"
+    ],
+    "junit": {
+      "tests": 6,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0
+    },
+    "xml_sha256": "61d5ab36cb0dd571e8e31d1a9b1985073806c6c6620fc6a245b593e77a70dc0a",
+    "pytest_output": [
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_component_basis_cannot_lose_empty_or_shadowed_species[composition0]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_component_basis_cannot_lose_empty_or_shadowed_species[composition1]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_component_basis_cannot_lose_empty_or_shadowed_species[composition2]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_component_basis_rederived_before_trusting_resolution[system]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_component_basis_rederived_before_trusting_resolution[world]",
+      "5 failed, 1 passed, 18 deselected in 1.32s"
+    ]
+  },
+  "component_kernel-red": {
+    "revision": "dacadf307a98e9d6b746ec0341d9ea3f17ac5991",
+    "test_files_sha256": {
+      "experiments/sandbox_foundation/tests/test_green_endpoint.py": "292a79df1af11fdc9fa7952be7698d555d8455c27853f1ab464717d07d56be9c"
+    },
+    "command": "PY=\"$(command -v python)\" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTEST_ARGS=\"-q -p no:cacheprovider -k component_basis\" scripts/run_suite.sh experiments/sandbox_foundation/tests/test_green_endpoint.py",
+    "versions": "3.12.14 2.5.5 1.18.1 9.2.0",
+    "version_keys": [
+      "Python",
+      "numpy",
+      "scipy",
+      "pytest"
+    ],
+    "junit": {
+      "tests": 7,
+      "failures": 6,
+      "errors": 0,
+      "skipped": 0
+    },
+    "xml_sha256": "2295e58fce701582fe2f577a28a50c916b3e03d67758051b5ac38824ac3cfb6e",
+    "pytest_output": [
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_component_basis_cannot_lose_empty_or_shadowed_species[composition0]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_component_basis_cannot_lose_empty_or_shadowed_species[composition1]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_component_basis_cannot_lose_empty_or_shadowed_species[composition2]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_component_basis_rejects_reordered_labels_even_when_kernel_digest_matches",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_component_basis_rederived_before_trusting_resolution[system]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_component_basis_rederived_before_trusting_resolution[world]",
+      "6 failed, 1 passed, 18 deselected in 3.53s"
+    ]
+  },
+  "component_focus": {
+    "revision": "98e047b05d1eece81c5b7f72d12e4848a71268fc",
+    "test_files_sha256": {
+      "experiments/sandbox_foundation/tests/test_green_endpoint.py": "292a79df1af11fdc9fa7952be7698d555d8455c27853f1ab464717d07d56be9c",
+      "experiments/sandbox_foundation/tests/test_principia_green.py": "ef02e0be0467e72261e745c4744b90c18467b1cd983c0d7941f59a7c6135dae4",
+      "experiments/sandbox_foundation/tests/test_general_kernel_p0_xv.py": "4085642d0da518cc77861a1f136d1331df59a816a5fbd6c90c8f757a83554795",
+      "experiments/sandbox_foundation/tests/test_general_kernel_xiv.py": "7d7ac8ccab0d461018d6c36da22a4aa9018895fd84be0b2e735084b332d44f45"
+    },
+    "command": "PY=\"$(command -v python)\" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 scripts/run_suite.sh experiments/sandbox_foundation/tests/test_green_endpoint.py experiments/sandbox_foundation/tests/test_principia_green.py experiments/sandbox_foundation/tests/test_general_kernel_p0_xv.py experiments/sandbox_foundation/tests/test_general_kernel_xiv.py",
+    "versions": "3.12.14 2.5.5 1.18.1 9.2.0",
+    "version_keys": [
+      "Python",
+      "numpy",
+      "scipy",
+      "pytest"
+    ],
+    "junit": {
+      "tests": 69,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "xml_sha256": "306f5da3d056db04a9df437ddf3d2141dde421b9a0a3cedaf5d18342ae39f6a6",
+    "pytest_output": [
+      ".....................................................................    [100%]",
+      "69 passed in 10.90s"
+    ]
+  },
+  "component_focus310": {
+    "revision": "98e047b05d1eece81c5b7f72d12e4848a71268fc",
+    "test_files_sha256": {
+      "experiments/sandbox_foundation/tests/test_green_endpoint.py": "292a79df1af11fdc9fa7952be7698d555d8455c27853f1ab464717d07d56be9c",
+      "experiments/sandbox_foundation/tests/test_principia_green.py": "ef02e0be0467e72261e745c4744b90c18467b1cd983c0d7941f59a7c6135dae4",
+      "experiments/sandbox_foundation/tests/test_general_kernel_p0_xv.py": "4085642d0da518cc77861a1f136d1331df59a816a5fbd6c90c8f757a83554795",
+      "experiments/sandbox_foundation/tests/test_general_kernel_xiv.py": "7d7ac8ccab0d461018d6c36da22a4aa9018895fd84be0b2e735084b332d44f45"
+    },
+    "command": "PY=\"$(command -v python)\" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 scripts/run_suite.sh experiments/sandbox_foundation/tests/test_green_endpoint.py experiments/sandbox_foundation/tests/test_principia_green.py experiments/sandbox_foundation/tests/test_general_kernel_p0_xv.py experiments/sandbox_foundation/tests/test_general_kernel_xiv.py",
+    "versions": "3.10.22 2.2.6 1.15.3 9.2.0",
+    "version_keys": [
+      "Python",
+      "numpy",
+      "scipy",
+      "pytest"
+    ],
+    "junit": {
+      "tests": 69,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "xml_sha256": "09268ee35fa8df95def2527976660d25a11697c2e99cfd507a75baaf6d08f794",
+    "pytest_output": [
+      ".....................................................................    [100%]",
+      "69 passed in 10.60s"
+    ]
+  },
+  "component_coupled": {
+    "revision": "98e047b05d1eece81c5b7f72d12e4848a71268fc",
+    "test_files_sha256": {
+      "experiments/sandbox_foundation/tests/test_general_coupled_xv.py": "3be0888d1f159bac95a9bf61ddce414aa09d5fe6837da6f4f5624116e668da2c",
+      "experiments/sandbox_foundation/tests/test_xxv_reactive_grid.py": "107da18d13d64632485aa7f42cadb2d5e147d70b35c25d8eec41912f64748a93"
+    },
+    "command": "PY=\"$(command -v python)\" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 scripts/run_suite.sh experiments/sandbox_foundation/tests/test_general_coupled_xv.py experiments/sandbox_foundation/tests/test_xxv_reactive_grid.py",
+    "versions": "3.12.14 2.5.5 1.18.1 9.2.0",
+    "version_keys": [
+      "Python",
+      "numpy",
+      "scipy",
+      "pytest"
+    ],
+    "junit": {
+      "tests": 66,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "xml_sha256": "0222ae263fadbf472fdb59794be2dcbc8ea4c278ec348366857f58831aebbd8b",
+    "pytest_output": [
+      "..................................................................       [100%]",
+      "66 passed in 50.41s"
+    ]
+  },
+  "component_world-red": {
+    "revision": "bede3b86d990a40b4428dc2e0c881831a13f4d31",
+    "test_files_sha256": {
+      "experiments/sandbox_foundation/tests/test_green_endpoint.py": "346ca2d2e6226eac94938523b77fe39296b754a734d97ca918d49a0720f8920a"
+    },
+    "command": "PY=\"$(command -v python)\" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTEST_ARGS=\"-q -p no:cacheprovider -k coupled_component_basis\" scripts/run_suite.sh experiments/sandbox_foundation/tests/test_green_endpoint.py",
+    "versions": "3.12.14 2.5.5 1.18.1 9.2.0",
+    "version_keys": [
+      "Python",
+      "numpy",
+      "scipy",
+      "pytest"
+    ],
+    "junit": {
+      "tests": 5,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0
+    },
+    "xml_sha256": "9987f6955b3c7ee3718ce21c3fe604bce101f6df864ef245f82de758555561e9",
+    "pytest_output": [
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_coupled_component_basis_gates_the_original_integrator[labels]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_coupled_component_basis_gates_the_original_integrator[matrix]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_coupled_component_basis_gates_the_original_integrator[reservoir]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_coupled_component_basis_gates_the_original_integrator[conserved]",
+      "FAILED experiments/sandbox_foundation/tests/test_green_endpoint.py::test_coupled_component_basis_gates_the_original_integrator[slots]",
+      "5 failed, 25 deselected in 1.81s"
+    ]
+  },
+  "component_world-focus": {
+    "revision": "8fcf5b44bd1c0d95ee4e6fc2fe7e58f1fea4034c",
+    "test_files_sha256": {
+      "experiments/sandbox_foundation/tests/test_green_endpoint.py": "346ca2d2e6226eac94938523b77fe39296b754a734d97ca918d49a0720f8920a",
+      "experiments/sandbox_foundation/tests/test_principia_green.py": "ef02e0be0467e72261e745c4744b90c18467b1cd983c0d7941f59a7c6135dae4",
+      "experiments/sandbox_foundation/tests/test_general_coupled_xv.py": "3be0888d1f159bac95a9bf61ddce414aa09d5fe6837da6f4f5624116e668da2c",
+      "experiments/sandbox_foundation/tests/test_general_kernel_p0_xv.py": "4085642d0da518cc77861a1f136d1331df59a816a5fbd6c90c8f757a83554795",
+      "experiments/sandbox_foundation/tests/test_general_kernel_xiv.py": "7d7ac8ccab0d461018d6c36da22a4aa9018895fd84be0b2e735084b332d44f45",
+      "experiments/sandbox_foundation/tests/test_xxv_reactive_grid.py": "107da18d13d64632485aa7f42cadb2d5e147d70b35c25d8eec41912f64748a93"
+    },
+    "command": "PY=\"$(command -v python)\" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 scripts/run_suite.sh experiments/sandbox_foundation/tests/test_green_endpoint.py experiments/sandbox_foundation/tests/test_principia_green.py experiments/sandbox_foundation/tests/test_general_coupled_xv.py experiments/sandbox_foundation/tests/test_general_kernel_p0_xv.py experiments/sandbox_foundation/tests/test_general_kernel_xiv.py experiments/sandbox_foundation/tests/test_xxv_reactive_grid.py",
+    "versions": "3.12.14 2.5.5 1.18.1 9.2.0",
+    "version_keys": [
+      "Python",
+      "numpy",
+      "scipy",
+      "pytest"
+    ],
+    "junit": {
+      "tests": 140,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "xml_sha256": "4c78de73490632c201b3a8e122b30896212226bd9573089dbf6faccb7277d79d",
+    "pytest_output": [
+      "........................................................................ [ 51%]",
+      "....................................................................     [100%]",
+      "140 passed in 97.53s (0:01:37)"
+    ]
+  },
+  "component_world-focus310": {
+    "revision": "8fcf5b44bd1c0d95ee4e6fc2fe7e58f1fea4034c",
+    "test_files_sha256": {
+      "experiments/sandbox_foundation/tests/test_green_endpoint.py": "346ca2d2e6226eac94938523b77fe39296b754a734d97ca918d49a0720f8920a",
+      "experiments/sandbox_foundation/tests/test_principia_green.py": "ef02e0be0467e72261e745c4744b90c18467b1cd983c0d7941f59a7c6135dae4",
+      "experiments/sandbox_foundation/tests/test_general_kernel_p0_xv.py": "4085642d0da518cc77861a1f136d1331df59a816a5fbd6c90c8f757a83554795",
+      "experiments/sandbox_foundation/tests/test_general_kernel_xiv.py": "7d7ac8ccab0d461018d6c36da22a4aa9018895fd84be0b2e735084b332d44f45"
+    },
+    "command": "PY=\"$(command -v python)\" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 scripts/run_suite.sh experiments/sandbox_foundation/tests/test_green_endpoint.py experiments/sandbox_foundation/tests/test_principia_green.py experiments/sandbox_foundation/tests/test_general_kernel_p0_xv.py experiments/sandbox_foundation/tests/test_general_kernel_xiv.py",
+    "versions": "3.10.22 2.2.6 1.15.3 9.2.0",
+    "version_keys": [
+      "Python",
+      "numpy",
+      "scipy",
+      "pytest"
+    ],
+    "junit": {
+      "tests": 74,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "xml_sha256": "706b28f3ddda339aaa0b034655be7ce8da019115067589e6608a7f36e535a408",
+    "pytest_output": [
+      "........................................................................ [ 97%]",
+      "..                                                                       [100%]",
+      "74 passed in 14.54s"
+    ]
+  }
+}

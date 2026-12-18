@@ -1,0 +1,47 @@
+{
+  "longer_2.5s": {
+    "1": {
+      "endpoint_analytic_error_mol": 2.4721800955425e-10,
+      "ledger_accepted": false
+    },
+    "2": {
+      "endpoint_analytic_error_mol": 1.3920341228774636e-10,
+      "ledger_accepted": true
+    },
+    "4": {
+      "endpoint_analytic_error_mol": 7.342786061577035e-11,
+      "ledger_accepted": true
+    },
+    "refusal": "unresolved numerical balance, execution identity, positivity or signed replay"
+  },
+  "monolithic": {
+    "analytic_center_distance_mol": 8.3578021683733e-11,
+    "normalized_upper": 0.2715279106122446,
+    "peak_error_mol": 8.988740978494746e-11,
+    "radius_mol": 9.806247914356417e-11,
+    "source_sha256": "475c86a027523cf7192c891a3464cded179fdde73ca6f7e41eb8d80b0dde57a8",
+    "steps": [
+      1
+    ]
+  },
+  "positive_s": 1.25,
+  "signed_channels_mol": [
+    0.07063830123967588,
+    -0.16202822830598718,
+    0.08186834938016206,
+    0.01953125
+  ],
+  "strang": {
+    "analytic_center_distance_mol": 2.051006663212478e-06,
+    "normalized_upper": 0.3961963201314885,
+    "peak_error_mol": 3.7803127577833006e-05,
+    "radius_mol": 2.5899506703843054e-06,
+    "source_sha256": "2b1b02d17b0c86a5884470c1e01d2b296c1fb3e33da8c79ed398fe9c7b70f6bb",
+    "steps": [
+      1,
+      2,
+      4,
+      8
+    ]
+  }
+}

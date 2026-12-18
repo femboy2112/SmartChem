@@ -2,8 +2,8 @@
 
 PREDECLARED: PASS = (1) every operative parameter is bound by the descriptor, so a post-construction mutation is a
 StaleCertificateError in a CoupledWorld; (2) both laws run as AUDITED_BUILTIN via the CLOSED pin table; (3) the law
-REFUSES (OutOfDomainError) above its declared ionic-strength domain -- the nahcolite holdout, where Davies mispredicts
-the solubility by ~1.7x, is stopped by the guard instead of integrating silently; (4) calcite reproduces the frozen
+REFUSES (OutOfDomainError) above its declared ionic-strength domain -- the nahcolite holdout, where the Davies solve
+leaves the domain, is stopped by the guard instead of integrating silently; (4) calcite reproduces the frozen
 harness result and PHREEQC (model-vs-model) to the stated tolerance; (5) conservation is re-derived here, not read from
 the receipt; (6) the existing BicarbonateDissolutionRate is byte-untouched.
 """
@@ -40,7 +40,7 @@ from experiments.sandbox_foundation.unified_chemical_world import BicarbonateDis
 MOD = "experiments.sandbox_foundation.solid_equilibrium"
 # Frozen from the committed harness (result_solid_equilibrium_xxiii.json): kernel steady-state dissolved Ca, 25 C.
 FROZEN_CA_TOTAL_M = 1.2300896033886228e-4
-PHREEQC_CA_MOLAL = 1.2300690436987488e-4       # phreeqc.dat, EQUILIBRIUM_PHASES Calcite SI=0 (model-vs-model)
+FROZEN_CA_AMOUNT_MOL = 1.2300690436987488e-4   # XXIII-S4 archival amount. See test_xxv_calcite_live_phreeqc.
 
 
 # ------------------------------------------------------------------------------------------------ small fixtures
@@ -255,11 +255,16 @@ def test_nahcolite_holdout_world_fails_closed_not_silently():
     assert S.value / tr.amounts["cell"][-1][na] > 1.5
 
 
-def test_nahcolite_davies_vs_measured_disagreement_numbers():
+def test_nahcolite_molality_has_no_ratio_to_a_molar_proxy():
     h = H.nahcolite_holdout()
     assert h["wateq4f_log_k"] == -0.548
     assert h["davies_saturation_molality_pure_water"] == pytest.approx(0.70865, rel=1e-4)
-    assert 1.65 < h["disagreement_factor_measured_over_davies"] < 1.75
+    assert "disagreement_factor_measured_over_davies" not in h
+    assert "disagreement_factor_range_over_measured_unc" not in h
+    assert h["bulk_proxy_M"] == 1.2 and h["bulk_proxy_spread_M"] == 0.15
+    counter = h["unguarded_counterfactual_I_max_5"]
+    assert counter["bulk_proxy_M_over_steady_Na_M"] == pytest.approx(1.2 / counter["steady_Na_M"])
+    assert 1.65 < counter["bulk_proxy_M_over_steady_Na_M"] < 1.75
     assert h["guarded_run"]["refused"] is True and h["guarded_run"]["verdict"] == OUT_OF_DOMAIN
 
 
@@ -277,9 +282,11 @@ def test_calcite_steady_state_matches_frozen_harness_result(calcite_n60):
 def test_calcite_vs_phreeqc_model_vs_model_within_half_percent(calcite_n60):
     world, sp, init, traj, _ = calcite_n60
     ca = H._total_ca(traj.amounts["cell"][-1], sp)
-    rho = 0.9970574594094036                                           # PHREEQC solution density, kg/L
-    assert abs(ca / rho / PHREEQC_CA_MOLAL - 1.0) < 5e-3               # measured +0.30% (molar-vs-molal convention slack)
-    assert abs(ca / PHREEQC_CA_MOLAL - 1.0) < 1e-3                    # raw numbers: +0.002%
+    # Preserve both historical arithmetic checks. XXIII treated moles as mol/kgw and
+    # solution density as kgw/L. The designated XXV live test checks the corrected metric.
+    rho = 0.9970574594094036
+    assert abs(ca / rho / FROZEN_CA_AMOUNT_MOL - 1.0) < 5e-3
+    assert abs(ca / FROZEN_CA_AMOUNT_MOL - 1.0) < 1e-3
 
 
 def test_calcite_steady_state_is_saturation_in_activities(calcite_n60):

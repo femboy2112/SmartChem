@@ -1,0 +1,18 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+______________ test_live_phreeqc_reproduces_the_frozen_reference _______________
+experiments/sandbox_foundation/tests/test_xxv_calcite_live_phreeqc.py:104: in test_live_phreeqc_reproduces_the_frozen_reference
+    assert max(map(abs, residuals.values())) < 1e-8
+E   AssertionError: assert 0.001284368900883237 < 1e-08
+E    +  where 0.001284368900883237 = max(<map object at 0x7f578be001c0>)
+E    +    where <map object at 0x7f578be001c0> = map(abs, dict_values([3.858913188992119e-11, 0.001284368900883237, -7.078782005009998e-13]))
+E    +      where dict_values([3.858913188992119e-11, 0.001284368900883237, -7.078782005009998e-13]) = <built-in method values of dict object at 0x7f577f2a2cc0>()
+E    +        where <built-in method values of dict object at 0x7f577f2a2cc0> = {'Ca_total_rel_diff': 3.858913188992119e-11, 'pH_diff': 0.001284368900883237, 'I_rel_diff': -7.078782005009998e-13}.values
+____________ test_nahcolite_molality_has_no_ratio_to_a_molar_proxy _____________
+experiments/sandbox_foundation/tests/test_xxiii_s4_solid_equilibrium.py:262: in test_nahcolite_molality_has_no_ratio_to_a_molar_proxy
+    assert "disagreement_factor_measured_over_davies" not in h
+E   AssertionError: assert 'disagreement_factor_measured_over_davies' not in {'wateq4f_log_k': -0.548, 'target_m_gamma': 0.5321082592667942, 'davies_saturation_molality_pure_water': 0.7086489643216545, 'davies_I_at_saturation': 0.7086489643216545, ...}
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_xxv_calcite_live_phreeqc.py::test_live_phreeqc_reproduces_the_frozen_reference
+FAILED experiments/sandbox_foundation/tests/test_xxiii_s4_solid_equilibrium.py::test_nahcolite_molality_has_no_ratio_to_a_molar_proxy
+2 failed, 42 deselected in 1.47s

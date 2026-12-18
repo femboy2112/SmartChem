@@ -1,0 +1,228 @@
+{
+  "duration_s": 2.0,
+  "environment": {
+    "architecture": "x86_64",
+    "numpy": "2.3.5",
+    "python": "3.12.14",
+    "scipy": "1.17.0",
+    "system": "Linux"
+  },
+  "initial_mol": [
+    [
+      [
+        0,
+        0
+      ],
+      {
+        "solute": 0.014
+      }
+    ],
+    [
+      [
+        0,
+        1
+      ],
+      {
+        "product": 0.025
+      }
+    ],
+    [
+      [
+        2,
+        0
+      ],
+      {
+        "solute": 0.062
+      }
+    ]
+  ],
+  "ledger_schema": "principia-coupled-ledger-v1",
+  "model": {
+    "T_K": 298.15,
+    "cell_volume_L": 1.0,
+    "conductance": {
+      "product": {
+        "basis": "caller-declared coefficient",
+        "k_Lps": 0.12,
+        "kind": "SYNTHETIC"
+      },
+      "solute": {
+        "basis": "caller-declared coefficient",
+        "k_Lps": 0.51,
+        "kind": "SYNTHETIC"
+      }
+    },
+    "model_domain": "isothermal; ideal concentration basis (activity == concentration); well-mixed cells; neutral species only; no advection",
+    "nx": 3,
+    "ny": 2,
+    "reactions": [
+      {
+        "cells": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "kf": 0.52,
+        "kr": 0.11,
+        "name": "convert",
+        "provenance": "SYNTHETIC",
+        "rate_law": "MassActionReversible (concentration basis)",
+        "stoich": [
+          [
+            "solute",
+            -1
+          ],
+          [
+            "product",
+            1
+          ]
+        ]
+      }
+    ],
+    "sinks": [
+      [
+        [
+          0,
+          1
+        ],
+        "product",
+        0.09
+      ]
+    ],
+    "sources": [
+      [
+        [
+          2,
+          0
+        ],
+        "solute",
+        0.003
+      ]
+    ],
+    "species": [
+      [
+        "solute",
+        [
+          [
+            "X",
+            1
+          ]
+        ],
+        0,
+        "aqueous",
+        "solute"
+      ],
+      [
+        "product",
+        [
+          [
+            "X",
+            1
+          ]
+        ],
+        0,
+        "aqueous",
+        "product"
+      ]
+    ],
+    "valves": [
+      [
+        "west",
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    ],
+    "walls": [
+      [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    ]
+  },
+  "open_valves": [
+    "west"
+  ],
+  "peak_process_rss_kib_linux": 71116,
+  "replay_acceptance_mol": 2e-10,
+  "rows": [
+    {
+      "independent_check_elapsed_s": 0.0007090090000474447,
+      "independent_replay_accepted": true,
+      "macrosteps": 2,
+      "max_error_vs_unsplit_affine_reference_mol": 4.722350982477863e-12,
+      "max_global_element_or_charge_residual_mol": 4.311655199540354e-15,
+      "max_green_squared_flow_mol2": 4.2158341938041096e-30,
+      "max_local_balance_residual_mol": 3.942592780026288e-15,
+      "max_uncorrectable_per_slot_residual_mol": 7.113089052953233e-16,
+      "record_elapsed_s": 0.05180444200004786,
+      "scheme": "monolithic",
+      "source_sha256": "6f9f9c0f75c55a50a2d9f5b72fb71e8c6b76b1a99b9b95de76ba009fd8574987",
+      "subflows": 2
+    },
+    {
+      "independent_check_elapsed_s": 0.0007658829999854788,
+      "independent_replay_accepted": true,
+      "macrosteps": 2,
+      "max_error_vs_unsplit_affine_reference_mol": 0.002754421830994811,
+      "max_global_element_or_charge_residual_mol": 2.9106491522545852e-15,
+      "max_green_squared_flow_mol2": 1.536233923334802e-30,
+      "max_local_balance_residual_mol": 2.2111219105669377e-15,
+      "max_uncorrectable_per_slot_residual_mol": 4.834818887837026e-16,
+      "record_elapsed_s": 0.05183266400001685,
+      "scheme": "lie",
+      "source_sha256": "f7f7a6c5ff9c033129c3978f5a87abb08c3b24097ba7af37cdfcfab37b034626",
+      "subflows": 4
+    },
+    {
+      "independent_check_elapsed_s": 0.0009524719999944864,
+      "independent_replay_accepted": true,
+      "macrosteps": 2,
+      "max_error_vs_unsplit_affine_reference_mol": 0.0006766602681171421,
+      "max_global_element_or_charge_residual_mol": 2.8657631823136853e-15,
+      "max_green_squared_flow_mol2": 1.449618734466577e-30,
+      "max_local_balance_residual_mol": 2.1822821327788233e-15,
+      "max_uncorrectable_per_slot_residual_mol": 4.792896403834254e-16,
+      "record_elapsed_s": 0.06389612899999975,
+      "scheme": "strang",
+      "source_sha256": "2986d191365e8c36c150e3b59c16c0aa46246405c7eae44d928945ae7a975dad",
+      "subflows": 6
+    },
+    {
+      "independent_check_elapsed_s": 0.0024338540000599096,
+      "independent_replay_accepted": true,
+      "macrosteps": 8,
+      "max_error_vs_unsplit_affine_reference_mol": 4.380795979339047e-05,
+      "max_global_element_or_charge_residual_mol": 1.821188599232526e-16,
+      "max_green_squared_flow_mol2": 6.376028678939587e-33,
+      "max_local_balance_residual_mol": 1.4555414165617897e-16,
+      "max_uncorrectable_per_slot_residual_mol": 3.0538361191675044e-17,
+      "record_elapsed_s": 0.1552095410000902,
+      "scheme": "strang",
+      "source_sha256": "649fae7b21c8e879974cc5c3fdf4eae612052fb1d6a5fd3d0e86bbf0c50f3853",
+      "subflows": 24
+    }
+  ],
+  "source_file_sha256": {
+    "general_coupled.py": "29cbaaa0432c03b5972d64741c3bf3b6e13cbc35152aefdba436d44715eca6fc",
+    "green_coupled.py": "45d4af110b5f53f6ea6da34792f16c9b5c209b16a6d6cf3e53bd43fb61d6cab1",
+    "green_residual.py": "9abb94a4b839dd1095a94e700f58673ee30e5df50129a9cf6a38241d0f96b653",
+    "principia_green_probe.py": "39befdae649191e25402cbd2401249b78eae187e0aa059843d95b55c8e64296d"
+  }
+}

@@ -1,0 +1,11 @@
+........................................................................ [ 54%]
+.....................F......................................             [100%]
+=================================== FAILURES ===================================
+________________ test_stage_specific_refusal[schema-<lambda>5] _________________
+experiments/sandbox_foundation/tests/test_vii_world.py:158: in test_stage_specific_refusal
+    with pytest.raises(ValueError, match=stage):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'schema'
+E     Actual message: 'Out of range float values are not JSON compliant: inf'
+1 failed, 131 passed in 89.80s (0:01:29)

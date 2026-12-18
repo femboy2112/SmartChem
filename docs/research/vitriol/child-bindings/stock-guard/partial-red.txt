@@ -1,0 +1,40 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+____ test_declaration_alone_cannot_authorize_a_changed_plan[native-compile] ____
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:131: in test_declaration_alone_cannot_authorize_a_changed_plan
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+_____ test_declaration_alone_cannot_authorize_a_changed_plan[native-stock] _____
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:131: in test_declaration_alone_cannot_authorize_a_changed_plan
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+___ test_declaration_alone_cannot_authorize_a_changed_plan[bindings-compile] ___
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:131: in test_declaration_alone_cannot_authorize_a_changed_plan
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+____ test_declaration_alone_cannot_authorize_a_changed_plan[bindings-stock] ____
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:131: in test_declaration_alone_cannot_authorize_a_changed_plan
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+__ test_declaration_alone_cannot_authorize_a_changed_plan[quantities-compile] __
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:131: in test_declaration_alone_cannot_authorize_a_changed_plan
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+___ test_declaration_alone_cannot_authorize_a_changed_plan[quantities-stock] ___
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:131: in test_declaration_alone_cannot_authorize_a_changed_plan
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_declaration_alone_cannot_authorize_a_changed_plan[native-compile]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_declaration_alone_cannot_authorize_a_changed_plan[native-stock]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_declaration_alone_cannot_authorize_a_changed_plan[bindings-compile]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_declaration_alone_cannot_authorize_a_changed_plan[bindings-stock]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_declaration_alone_cannot_authorize_a_changed_plan[quantities-compile]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_declaration_alone_cannot_authorize_a_changed_plan[quantities-stock]
+6 failed, 22 deselected in 2.58s

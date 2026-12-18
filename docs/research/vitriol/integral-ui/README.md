@@ -115,3 +115,16 @@ python -m experiments.vitriol.integrals_e2e --screenshots /tmp/step-amounts
 These checks use one Linux host. They test dispatch, presentation and
 replay of the admitted tracer reference. Physical accuracy and empirical
 qualification remain separate questions.
+
+## Selective workbench branch
+
+The review base ce291c6fc61b126451e441aade549c612860bc0a includes the
+repaired #206 stock path and the #209 integral engine. Before enabling
+the inspector, [eight workflows](bench-two.log) and 50 focused tests
+passed on e6e6ed5 after a [session interruption](bench-two-interrupted.log).
+Then [67 focused tests and both spatial browser workflows](bench-final.log)
+passed on 310eb499f2fb556034876f229124d7d8c2b337cb. The focused sets
+overlap. The [first](bench-two.sh) and [second](bench-final.sh)
+scripts record invocation order, paths and CPU limits. These runs
+concern the selective UI stack. The combined source preview also has
+the newer metrology and Linux journal.

@@ -1,0 +1,126 @@
+e6e6ed5733e07660bceda0a8fe6fa8afe6b09a8a
+..................................................                       [100%]
+50 passed in 57.65s
+bridge_e2e
+Chromium 156.0.8078.79
+127.0.0.1 - - [18/Dec/2026 01:44:35] "GET /create HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:44:35] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:44:35] "GET /create.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:44:35] "GET /create.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:44:35] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:44:35] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:44:35] "GET /api/world-catalog HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:44:40] "POST /api/bridge-run HTTP/1.1" 200 -
+NO_MODEL 50ed95c73ba22034b55a381a5ae8208444af5625e05d1ae0047f752a027cc38b
+127.0.0.1 - - [18/Dec/2026 01:44:45] "POST /api/bridge-run HTTP/1.1" 200 -
+ADMITTED 98b985061cf25d831e98afa6f6e73dc6d122f305e3925962a98c054aea8d7728
+127.0.0.1 - - [18/Dec/2026 01:44:49] "POST /api/bridge-run HTTP/1.1" 200 -
+ADMITTED a55c5465be7c2ee2abf75fe8f77106838f06abc749d9f19e49e6ebb103b67d89
+127.0.0.1 - - [18/Dec/2026 01:44:53] "POST /api/bridge-run HTTP/1.1" 200 -
+ADMITTED 3cf4b3a473d35a7a20c316a0647fffec53ef9f836ff484fef773c92ca3905d72
+127.0.0.1 - - [18/Dec/2026 01:44:57] "POST /api/world-check HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:02] "POST /api/world-run HTTP/1.1" 200 -
+acetate 12abaacf9f2f79b5afd196ec07b39dd98ed7e7e9322d9651fa85f72baf193690 106537 bytes
+127.0.0.1 - - [18/Dec/2026 01:45:05] "GET /create HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:05] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:05] "GET /create.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:05] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:05] "GET /create.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:05] "GET /api/world-catalog HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:05] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:09] "POST /api/bridge-run HTTP/1.1" 200 -
+NO_MODEL c8c6997ed9b74d6649c4b473c5a180f1362277fc82d41d321435fcf318ffa262
+127.0.0.1 - - [18/Dec/2026 01:45:12] "POST /api/bridge-run HTTP/1.1" 200 -
+ADMITTED 1180eaf3679e44fde96b8d9c86d40f3902c08b1e2ab95040fc0bb25ad7b24a4e
+127.0.0.1 - - [18/Dec/2026 01:45:16] "POST /api/bridge-run HTTP/1.1" 200 -
+ADMITTED 8b504a804a634a0c4fe8f63dcd99dbf8fe9bfff047db1f411a93e68a5d9915c6
+127.0.0.1 - - [18/Dec/2026 01:45:20] "POST /api/bridge-run HTTP/1.1" 200 -
+ADMITTED 8b504a804a634a0c4fe8f63dcd99dbf8fe9bfff047db1f411a93e68a5d9915c6
+127.0.0.1 - - [18/Dec/2026 01:45:23] "POST /api/world-check HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:29] "POST /api/world-run HTTP/1.1" 200 -
+exchange 70b3fea4adbf288cf725605b8fa2d1ea83fd66035a37f0090178e914534d523f 55486 bytes
+Stock transfer and independent world checks passed.
+world_e2e
+Chromium 156.0.8078.79
+127.0.0.1 - - [18/Dec/2026 01:45:36] "GET /create HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:36] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:36] "GET /create.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:36] "GET /create.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:36] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:36] "GET /api/world-catalog HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:36] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:40] "POST /api/world-check HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:42] "POST /api/world-check HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:44] "POST /api/world-check HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:47] "POST /api/world-check HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:50] "POST /api/world-check HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:45:54] "POST /api/world-run HTTP/1.1" 200 -
+acetate 872733f33f04f3e0180d329985ed367b79e8e3967a4af5ac141f0686cd21800b 30777 bytes
+127.0.0.1 - - [18/Dec/2026 01:46:00] "POST /api/world-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:03] "POST /api/world-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 01:46:06] "POST /api/world-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 01:46:08] "POST /api/world-replay HTTP/1.1" 422 -
+File import bytes at server / Chromium metadata 30796 absent
+127.0.0.1 - - [18/Dec/2026 01:46:10] "POST /api/world-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 01:46:14] "POST /api/world-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:15] "GET /create HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:15] "GET /create.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:15] "GET /create.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:15] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:15] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:15] "GET /api/world-catalog HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:15] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:20] "POST /api/world-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:25] "POST /api/world-open HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:26] "GET /field HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:26] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:26] "GET /field.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:26] "GET /field.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:26] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:26] "GET /restart.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:26] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:29] "POST /api/field-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:30] "GET /create HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:30] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:30] "GET /create.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:30] "GET /create.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:30] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:30] "GET /api/world-catalog HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:30] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:30] "GET /field HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:30] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:30] "GET /field.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:30] "GET /field.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:30] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:30] "GET /restart.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:30] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:34] "POST /api/field-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 01:46:38] "POST /api/world-check HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:44] "POST /api/world-run HTTP/1.1" 200 -
+calcite d9f718fc119d166678196c123c242cfb696a5a5c9ce73d1d72014f5f571e4024 36824 bytes
+127.0.0.1 - - [18/Dec/2026 01:46:55] "POST /api/world-open HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:55] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:55] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:55] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:55] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:55] "GET /api/demos HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:55] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:46:55] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:47:01] "POST /api/replay HTTP/1.1" 200 -
+Composer browser controls passed.
+field_e2e
+Chromium 156.0.8078.79
+127.0.0.1 - - [18/Dec/2026 01:47:06] "GET /field HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:47:07] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:47:07] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:47:07] "GET /field.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:47:07] "GET /restart.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:47:07] "GET /field.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:47:07] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:47:07] "GET /api/field-example HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:47:13] "POST /api/field-run HTTP/1.1" 200 -
+Slider layout ms [12.9, 34.4, 8.7, 8.4, 8.2, 7.8, 5.1, 12.5, 8.1, 33.7, 8.4, 5.4, 9.2, 4.4, 4.6, 4.5, 3.9, 3.8, 3.8, 3.1, 4.4, 4, 3.9, 3.6, 3.6, 3.3, 26.1, 4.5, 4.5, 5.4, 3.8, 3.7, 3.7, 3.2, 3.6, 4.6, 4.3, 5.7, 4.3, 3.8, 4.7, 4] nearest-rank p50/p95 4.5 26.1
+tracer e287372f4436e1a52ef3df7ce3c77b243b3faf52bec221b02924e84e2a70c4f5 55767 bytes
+127.0.0.1 - - [18/Dec/2026 01:47:24] "POST /api/field-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:47:32] "POST /api/field-run HTTP/1.1" 200 -
+tracer e45b7980576f318b381fbdc997ec26d7038c289b40a9e12316199270a850db0e 22476 bytes

@@ -1,0 +1,13 @@
+document c440.pdf 7b4f9ef6138585e4ad12e516988458f17cbef0624651bec5e2227e6d8f76aca5
+document second.pdf 7b4f9ef6138585e4ad12e516988458f17cbef0624651bec5e2227e6d8f76aca5
+record 8e71d05f96df143670d17ccae3617e0c3092a0ed4e5268e9598bbb743b894fb4 bytes 4403
+step | active (water, dissolved, dry, °C) | saved | external mg | totals mg
+0 | ('50', '101.95', '18.05', 20) | None | {'water': 0, 'sugar': 0} | {'water': 50000, 'sugar': 120000}
+1 | ('50', '120', '0', 50) | None | {'water': 0, 'sugar': 0} | {'water': 50000, 'sugar': 120000}
+2 | ('50', '95.25', '24.75', 10) | None | {'water': 0, 'sugar': 0} | {'water': 50000, 'sugar': 120000}
+3 | ('0', '0', '24.75', 10) | ('50', '95.25', '0', 10) | {'water': 0, 'sugar': 0} | {'water': 50000, 'sugar': 120000}
+4 | ('10', '19.05', '5.70', 10) | ('50', '95.25', '0', 10) | {'water': 10000, 'sugar': 0} | {'water': 60000, 'sugar': 120000}
+5 | ('50', '95.25', '0', 10) | ('10', '19.05', '5.70', 10) | {'water': 0, 'sugar': 0} | {'water': 60000, 'sugar': 120000}
+6 | ('50', '95.25', '0', 40) | ('10', '19.05', '5.70', 10) | {'water': 0, 'sugar': 0} | {'water': 60000, 'sugar': 120000}
+7 | ('60', '120', '0', 40) | None | {'water': 0, 'sugar': 0} | {'water': 60000, 'sugar': 120000}
+serialized d866a8494b986cc0d179f273e916ae08b37006f09cba5b668e463c070a756cf9

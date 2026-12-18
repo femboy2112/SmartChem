@@ -1,0 +1,50 @@
+Chromium 156.0.8078.79
+127.0.0.1 - - [18/Dec/2026 06:04:51] "GET /field HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:04:51] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:04:51] "GET /field.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:04:51] "GET /field.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:04:51] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:04:51] "GET /restart.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:04:52] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:04:53] "GET /api/field-example HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:05:01] "POST /api/field-run HTTP/1.1" 200 -
+Slider layout ms [7, 6.9, 5.3, 4.2, 4, 7.9, 5.5, 37.2, 8.5, 5.5, 4.6, 3.8, 4.9, 4.1, 4.5, 4.5, 4.6, 3.8, 5.4, 3, 3.6, 3.9, 4.1, 4.1, 3.7, 3.9, 5, 4.2, 5.5, 8.3, 5.6, 7.9, 6.6, 4.7, 6.2, 4.3, 4.3, 4.2, 5.4, 3.4, 4.1, 4.6] nearest-rank p50/p95 4.6 8.3
+tracer 1fa5238a8c080850ff3338c0c9c78c4079041f4ac2b054ad10bba1f80f3fc23f 55767 bytes
+127.0.0.1 - - [18/Dec/2026 06:05:09] "POST /api/field-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:05:16] "POST /api/field-run HTTP/1.1" 200 -
+tracer 54f93d7fad176224bf6a69f44209e47318e0599909c7d20cf7b3b597a5b5e39c 22476 bytes
+127.0.0.1 - - [18/Dec/2026 06:05:26] "POST /api/field-bound HTTP/1.1" 200 -
+bound afbdb070587293e1e5a0bef8eff7f40d28dd88910be5392fc5a8946e70a4673b 5862 bytes
+127.0.0.1 - - [18/Dec/2026 06:05:31] "POST /api/field-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:05:34] "POST /api/field-run HTTP/1.1" 200 -
+tracer 575fbd2880b0218af23eee85a44b8aebb642c0f848ef7a3d80fa2259f72f3020 22458 bytes
+127.0.0.1 - - [18/Dec/2026 06:05:38] "POST /api/field-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:05:40] "POST /api/field-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:05:43] "POST /api/field-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 06:05:44] "POST /api/field-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 06:05:45] "POST /api/field-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 06:05:48] "POST /api/field-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 06:05:49] "POST /api/field-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 06:05:53] "POST /api/field-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:05:54] "GET /api/field-aqueous HTTP/1.1" 200 -
+Liquid brush endpoints passed
+127.0.0.1 - - [18/Dec/2026 06:05:54] "GET /api/field-aqueous HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:05:57] "POST /api/field-run HTTP/1.1" 200 -
+acetate-ideal cd7c94dd78c4bf6845a8a252620fd07c50d58067c4821e4e50624cecb5c27eb0 98860 bytes
+127.0.0.1 - - [18/Dec/2026 06:06:03] "POST /api/field-acidity HTTP/1.1" 200 -
+acidity 988b2dd60204d556f2850aa08c0ecc4f417a4bf3508cd1d81b6810527a6697bb 21162 bytes
+127.0.0.1 - - [18/Dec/2026 06:06:09] "POST /api/field-run HTTP/1.1" 200 -
+acetate-davies e828345b36b3f72696d49a181d8adcc8745643bbe3bb17fc0a879a24e5c334c8 101231 bytes
+127.0.0.1 - - [18/Dec/2026 06:06:14] "POST /api/field-acidity HTTP/1.1" 200 -
+acidity f838703284c7f114d3c963cbb6add5943528ff84b93c64fd44c368133d1837c7 21159 bytes
+127.0.0.1 - - [18/Dec/2026 06:06:18] "GET /field HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:06:18] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:06:18] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:06:18] "GET /field.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:06:18] "GET /field.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:06:18] "GET /restart.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:06:18] "GET /api/field-example HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:06:18] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:06:21] "POST /api/field-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:06:26] "POST /api/field-replay HTTP/1.1" 200 -
+Spatial browser controls passed.

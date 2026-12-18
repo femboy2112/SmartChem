@@ -541,3 +541,43 @@ The original charter and launcher in 233b0b4 are unchanged from
 15729f34f3dcf14b93f4f31ea1ca541a284b3b89, including Markdown hard breaks.
 No application code from the combined preview was merged into main in
 this step.
+
+## Download and isolated checks after refreshing main
+
+Use the [verified public ZIP and launcher](install/b32332f/README.md)
+and [ten installed browser exercises](install/c08cc11/README.md).
+The [chapter on provenance](../../empirical/sucrose/lineage/README.md)
+covers the earlier thesis and the 2024 chromatography lead. Shared
+researchers motivate checking sample provenance. They do not prove
+sample reuse. No holdout was scored.
+
+The following contributions were independently updated to the same
+merged main. Each changed the preview ancestry without changing files.
+Keep the source hashes and PR checkout parents separate. Local focused
+test selections include no skips.
+
+| PR | SHA | Scope |
+|---|---|---|
+| #193 | 4162f3fe190b2e4f1a3db01d7a0f068ed8b28b30 | [34 air saturation cases](refresh/4162f3f-check.log) |
+| #190 | be6328c84c8ab1be5fe75f6d08e9ff7c4cdd9c05 | [75 direct, indexed, event, witness and observation controls](refresh/be6328c-check.log) |
+| #199 | 1d7a5f0c8df0739e11de4a0bdaa4e0d94e4a40df | [78 provider, wire and event controls](refresh/1d7a5f0-check.log) |
+| #202 | 96143d5c091f8d8a1f6e11d5a5add0d5d0784e22 | [199 field, restart, thermal, XXV grid and server checks](refresh/96143d5-check.log) |
+
+The spatial run used the command below. The remaining selections
+are listed verbatim at the top of each log.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m pytest -p no:cacheprovider -q -rs --tb=short experiments/sandbox_foundation/tests/test_{vii_field,vii_field_cycles,vii_field_restart,vii_transfers,vii_thermal,xxv_reactive_grid,vitriol_server}.py
+```
+
+A prospective combination of #206 including #204 and the refreshed
+#202 passed [217 tests](refresh/isolated-stack.log) from an isolated
+archive. Reproduce with `git merge-tree --write-tree 976e443 96143d5`.
+Check the resulting tree against the first line in the log before
+extracting with git archive to an empty directory. Run the listed
+nine files with the same pytest flags. This creates no PR integration.
+Review #206 against ab24084 first. #204's previous candidate based on
+47da18f omits #203 and the new main. After updating #204 require a
+new test merge, its ordered parents, all nine hosted jobs, the distinct
+science job and verification of the actual merge.

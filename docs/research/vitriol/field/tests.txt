@@ -1,0 +1,27 @@
+a8dbf2666492dda626db02a38aa72af23f680071
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+/workspace/venv/bin/python Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+NumPy 2.5.5 SciPy 1.18.1 pytest 9.2.0
+python -m pytest -q -s -rs -p no:cacheprovider experiments/sandbox_foundation/tests/test_vii_field.py
+....switched_grid DOP853 max discrepancy mol 2.10486727873771e-12 closed mutant 0.0004306561063543023
+.Neumann strip n=2,4,8 RMS discrepancies mol/L [0.0004422962936986505, 0.00011597225118632001, 2.933411330556047e-05]
+.lie steps=4,8,16 endpoint max discrepancy mol [0.00016396602182363533, 7.912077880159734e-05, 3.8848010482386624e-05]
+strang steps=4,8,16 endpoint max discrepancy mol [5.0242965162327485e-06, 1.2578686964300617e-06, 3.1458242823276944e-07]
+........................................................36-cell monolithic record bytes 403547
+.
+63 passed in 12.36s
+/workspace/scratch/green/check310/bin/python Linux-6.18.64-x86_64-with-glibc2.41 3.10.22 (main, Oct  9 2026, 15:21:30) [Clang 22.1.3 ]
+NumPy 2.2.6 SciPy 1.15.3 pytest 9.2.0
+python -m pytest -q -s -rs -p no:cacheprovider experiments/sandbox_foundation/tests/test_vii_field.py
+....switched_grid DOP853 max discrepancy mol 2.10486727873771e-12 closed mutant 0.0004306561063543023
+.Neumann strip n=2,4,8 RMS discrepancies mol/L [0.0004422962936986505, 0.00011597225118632001, 2.933411330556047e-05]
+.lie steps=4,8,16 endpoint max discrepancy mol [0.00016396602182363533, 7.912077880159734e-05, 3.8848010482386624e-05]
+strang steps=4,8,16 endpoint max discrepancy mol [5.0242965162327485e-06, 1.2578686964300617e-06, 3.1458242823276944e-07]
+........................................................36-cell monolithic record bytes 403525
+.
+63 passed in 16.95s
+python -m pytest -q -rs -p no:cacheprovider experiments/sandbox_foundation/tests/test_{xxv_reactive_grid,xxv_particles,xxiv_spatial_grid,vitriol_*}.py
+........................................................................ [ 42%]
+........................................................................ [ 85%]
+.........................                                                [100%]
+169 passed in 150.42s (0:02:30)

@@ -1,0 +1,28 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_______ test_numpy_scalar_cannot_alias_the_rounded_integer_authority[E] ________
+experiments/sandbox_foundation/tests/test_vii_derived_admission.py:127: in test_numpy_scalar_cannot_alias_the_rounded_integer_authority
+    with pytest.raises(gk.StaleCertificateError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+_______ test_numpy_scalar_cannot_alias_the_rounded_integer_authority[N] ________
+experiments/sandbox_foundation/tests/test_vii_derived_admission.py:127: in test_numpy_scalar_cannot_alias_the_rounded_integer_authority
+    with pytest.raises(gk.StaleCertificateError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+____ test_matching_matrix_bytes_cannot_substitute_other_array_operations[E] ____
+experiments/sandbox_foundation/tests/test_vii_derived_admission.py:141: in test_matching_matrix_bytes_cannot_substitute_other_array_operations
+    with pytest.raises(gk.StaleCertificateError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+____ test_matching_matrix_bytes_cannot_substitute_other_array_operations[N] ____
+experiments/sandbox_foundation/tests/test_vii_derived_admission.py:141: in test_matching_matrix_bytes_cannot_substitute_other_array_operations
+    with pytest.raises(gk.StaleCertificateError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StaleCertificateError
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vii_derived_admission.py::test_numpy_scalar_cannot_alias_the_rounded_integer_authority[E]
+FAILED experiments/sandbox_foundation/tests/test_vii_derived_admission.py::test_numpy_scalar_cannot_alias_the_rounded_integer_authority[N]
+FAILED experiments/sandbox_foundation/tests/test_vii_derived_admission.py::test_matching_matrix_bytes_cannot_substitute_other_array_operations[E]
+FAILED experiments/sandbox_foundation/tests/test_vii_derived_admission.py::test_matching_matrix_bytes_cannot_substitute_other_array_operations[N]
+4 failed, 11 deselected in 0.86s

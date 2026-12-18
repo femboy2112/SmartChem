@@ -1,5 +1,6 @@
 """Check numerical admission and authority against declarations on every solve."""
 
+import numpy as np
 import pytest
 
 from experiments.sandbox_foundation import general_equilibrium as ge
@@ -103,3 +104,39 @@ def test_removing_a_restriction_cannot_certify_an_extension(monkeypatch, operato
     assert world._compute_world_certificate() == world._world_certificate
     with pytest.raises(gk.StaleCertificateError, match="authority"):
         run(True)
+
+
+@pytest.mark.parametrize("matrix", ["E", "N"])
+def test_numpy_scalar_cannot_alias_the_rounded_integer_authority(matrix):
+    # NumPy can compare a float64 equal to an adjacent unrepresentable Python int.
+    # The cached integer proof must consist entirely of native integers.
+    count = 2**53 + 1
+    rounded = np.float64(count)
+    assert int(rounded) != count
+    if matrix == "E":
+        system, world, stock = _inert(count)
+        system._E_int = ((rounded,), (0,))
+    else:
+        reaction = gk.Reaction("convert", ((iso.X1, -count), (iso.X2, count)))
+        system = gk.ChemicalSystem([iso.X1, iso.X2], [reaction])
+        world = CoupledWorld([Compartment("v", system)])
+        stock = {"v": {iso.X1: 1.0}}
+        system._N_int = ((-rounded,), (rounded,))
+    system._float_exact = True
+    assert system._compute_certificate() == system._model_certificate
+    with pytest.raises(gk.StaleCertificateError):
+        world.global_components(stock)
+
+
+class _Scaled(np.ndarray):
+    def __matmul__(self, other):
+        return 2 * super().__matmul__(other)
+
+
+@pytest.mark.parametrize("matrix", ["E", "N"])
+def test_matching_matrix_bytes_cannot_substitute_other_array_operations(matrix):
+    system, _, stock = _inert(1)
+    setattr(system, matrix, getattr(system, matrix).view(_Scaled))
+    assert system._compute_certificate() == system._model_certificate
+    with pytest.raises(gk.StaleCertificateError):
+        system.component_amounts(stock["v"])

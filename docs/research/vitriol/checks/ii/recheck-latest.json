@@ -527,5 +527,28 @@
       "substituted": "incorrect pin inventory",
       "inflated": "suite count or floor"
     }
+  },
+  {
+    "run": 50201415007,
+    "head": "c7fb9f3c5f61e1c4cdfdbd15c73d602fc0b168a1",
+    "checkout": "641841958bce9bf5fbf66fb418577393b53de80b",
+    "event": "pull_request",
+    "sandbox": 1757,
+    "designated": 88,
+    "pins": 25,
+    "measured": "UNVERIFIED",
+    "production": "NOT_EVALUATED",
+    "digest": "sha256:3a4bcc685dced4e990f48956fa1f27cb77cdd806f42d2bb72f8b3888ad6c3a39",
+    "rejections": {
+      "missing": "artifact file membership",
+      "skip": "non-pass or unrecognized case",
+      "duplicate": "missing or duplicate testcase",
+      "swapped": "different case membership",
+      "checkout": "incorrect receipt identity",
+      "omitted": "incorrect pin inventory",
+      "version": "installed version",
+      "substituted": "incorrect pin inventory",
+      "inflated": "suite count or floor"
+    }
   }
 ]

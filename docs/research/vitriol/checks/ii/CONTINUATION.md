@@ -291,3 +291,35 @@ mutations were checked against both cached retrievals. The 2026
 study covers three relevant bath settings. Thirteen molasses dilutions
 cannot supply the missing independent measurements for pure water.
 No eligible cohort was declared, fitted or scored.
+
+## Integrated browser evidence and worker review
+
+At [b345ae9](install/b345ae9/commit.txt), [fresh CLI output](install/b345ae9/fresh8.log)
+matched 870a44f byte for byte on nine common files. This checks ongoing
+compatibility of the examples across UI additions. In the clean source
+install Chromium 156.0.8078.79 exercised [ten workflows](install/b345ae9/browser-alias.log),
+including [a corrected formula transition](install/b345ae9/play_e2e.log),
+[mobile files](install/b345ae9/browser.json) and
+[stage recovery](install/b345ae9/restart_e2e.log). The earlier
+[cb988ff tests](install/cb988ff/play_e2e.log) passed while missing the
+cobalt case. Its [installation matrix](build/cb988ff/install_matrix.json)
+covers the wheel and sdist, which exclude experiments.
+
+[PR #211](https://github.com/femboy2112/SmartChem/pull/211) adds
+[optional Linux execution](../../play_speed/loopback.md). Read the
+failure history and resource tradeoff before enabling it. Default direct
+execution remains available. The combined test tree is
+d2c13533b979eb1127de2e36455e18ab99a0969d. Changes through 5d2eb63
+from that merge modify evidence and documentation only. Keep journals
+bound to their original source tree, including the original worker.
+
+The [science merge checkout for #196](pr196/pull_request-science-50201415007-trees.txt)
+has the same tree as c7fb9f3, including #189. The
+[artifact](artifacts/50201415007.json) records 1,757 sandbox cases
+including 88 designated references. No empirical verdict follows.
+CI for [#199](pr199/pull_request-ci-50185817463-trees.txt)
+completed against an older main, and completed CI for
+[#188](pr188/pull_request-ci-50185612637-trees.txt),
+[#204](pr204/pull_request-ci-50190352122-trees.txt) and
+[#206](pr206/pull_request-ci-50192958305-trees.txt)
+does not test their corrected heads.

@@ -481,5 +481,51 @@
       "substituted": "incorrect pin inventory",
       "inflated": "suite count or floor"
     }
+  },
+  {
+    "run": 50194279213,
+    "head": "213ae8eebd329df2339558c791d3fdc0e50a67ac",
+    "checkout": "04dcdf58dfe59339598ecb5d0a720d7be09b104a",
+    "event": "pull_request",
+    "sandbox": 2050,
+    "designated": 79,
+    "pins": 17,
+    "measured": "UNVERIFIED",
+    "production": "NOT_EVALUATED",
+    "digest": "sha256:5da4ba9f7b18851356fb2f83f08751e9eb1544b39293ab7d65ab55f5350903c9",
+    "rejections": {
+      "missing": "artifact file membership",
+      "skip": "non-pass or unrecognized case",
+      "duplicate": "missing or duplicate testcase",
+      "swapped": "different case membership",
+      "checkout": "incorrect receipt identity",
+      "omitted": "incorrect pin inventory",
+      "version": "installed version",
+      "substituted": "incorrect pin inventory",
+      "inflated": "suite count or floor"
+    }
+  },
+  {
+    "run": 50201263226,
+    "head": "db64c038d0ce705f4f36d0aa2bd28f1e88380ff2",
+    "checkout": "db64c038d0ce705f4f36d0aa2bd28f1e88380ff2",
+    "event": "workflow_dispatch",
+    "sandbox": 1697,
+    "designated": 79,
+    "pins": 17,
+    "measured": "UNVERIFIED",
+    "production": "PENDING",
+    "digest": "sha256:964f1728813ffc511fc3d3c56fa0c06217d19b918dfd3264a7aae16ea3c28d76",
+    "rejections": {
+      "missing": "artifact file membership",
+      "skip": "non-pass or unrecognized case",
+      "duplicate": "missing or duplicate testcase",
+      "swapped": "different case membership",
+      "checkout": "incorrect receipt identity",
+      "omitted": "incorrect pin inventory",
+      "version": "installed version",
+      "substituted": "incorrect pin inventory",
+      "inflated": "suite count or floor"
+    }
   }
 ]

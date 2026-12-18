@@ -2,6 +2,20 @@
 
 This source-only research workbench runs on your own computer. The 1.x package excludes it. The examples are synthetic scenarios under the repository's MIT licence. They use model constants and provenance from the [sandbox](../sandbox_foundation/README.md). No remote chemistry service, physical instrument or external rendering library is involved.
 
+## Simple mode
+
+After [starting the server](#first-run), open [the Playground](http://127.0.0.1:8765/play)
+or choose **Simple mode** on the main page. Try **Warm up**, **Cool down**,
+**Take liquid** and **Switch glasses**. Both portions stay available.
+The [illustrated walkthrough](../../docs/research/vitriol/playground/README.md)
+shows how to save a branch, compare two choices and look up a material.
+
+**Explore paths** shows where a molecule appears as an input or output.
+Try a random card, a name, or a formula such as `C6H12O6`. Formulas are
+case-sensitive. An atom count alone gives no recipe, structure or prediction.
+**Full lab** opens in a new tab. The glass and any unsaved paths remain in
+the original tab.
+
 ## New in the VITRIOL II source preview
 
 Choose **New world** or open [/create](http://127.0.0.1:8765/create).

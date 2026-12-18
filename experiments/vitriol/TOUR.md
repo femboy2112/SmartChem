@@ -1,7 +1,8 @@
 # A first experiment in SmartChem
 
 Run the [local workbench](README.md#first-run) from a source checkout.
-This tour uses real Chromium captures from a fresh installation of
+For a shorter introduction, [try the two-glass experiment](../../docs/research/vitriol/playground/README.md)
+in **Simple mode**. This full-lab tour uses real Chromium captures from a fresh installation of
 [8a78a6f](https://github.com/femboy2112/SmartChem/tree/8a78a6f17ca88c3fc910fd90f050d5804c9c2424).
 All examples below are computations. A successful replay establishes
 reproducibility with the same code and inputs.

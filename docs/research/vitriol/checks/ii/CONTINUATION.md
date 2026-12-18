@@ -240,3 +240,44 @@ running commands embedded in a submitted notebook.
 The [additional primary-source screen](../../empirical/stirred/README.md)
 verified nineteen input objects and identified sensor aggregation and
 trial-linkage gaps. It supplied no eligible independent holdout.
+
+## Main science and later preview checks
+
+[Run 50201263226](main-db64c03/workflow_dispatch-science-50201263226-trees.txt)
+passed on db64c038d0ce705f4f36d0aa2bd28f1e88380ff2.
+The [downloaded receipt](artifacts/50201263226.json) covers 1,697 sandbox
+tests including 79 designated references, no skips. Each lane's
+[archive check](recheck-latest.json) is specific to the recorded run.
+[CI for #193](pr193/pull_request-ci-50185594250-trees.txt) and
+[CI for #200](pr200/pull_request-ci-50187303154-trees.txt) refer to their
+previous combinations. [#208 science](artifacts/50194279213.json)
+predates its step inspector. None authorizes a merge on a changed base.
+
+The [interrupted attempt](local/870a44f/science-870a44f-interrupted.log)
+on 870a44f produced no verdict. The [complete run](local/870a44f/science-870a44f.log)
+passed 2,233 sandbox tests, including 88 reference tests. The next
+[checkout](install/28db337/commit.txt) added step intervals to the CLI
+and browser. It passed [2,236 including 88](local/28db337/science-28db337.log)
+with the same four warnings and zero skips. Its [new environment](install/28db337/fresh6.log)
+reproduced the nine pinned outputs. [Nine Chromium workflows](install/28db337/browser-28db337.log)
+included the [interval inspector](install/28db337/integrals_e2e.log).
+See [#208](https://github.com/femboy2112/SmartChem/pull/208) for its
+selective base. The source preview includes additional research.
+
+## Simple mode
+
+[PR #210](https://github.com/femboy2112/SmartChem/pull/210) adds
+[a two-glass trial and linked formal paths](../../playground/README.md)
+above #208. Keep 17 reviewed cards separate from the formula reader.
+The [path audit](../../discover/README.md) checks inventories. It
+cannot establish synthesis feasibility. In the sugar trial the table
+is an input to the model. No table row serves as a validation point.
+
+**Use b345ae9c3ccf629e860bdec5d09477cada1ae3a8 or its corrected
+descendants for new lookups.** In cb988ff, an alias could send a query
+containing cobalt to acetic acid. [The failure](../../playground/alias-red.log)
+and [targeted retest](../../playground/alias-test.log) use the selective
+branch. Reproducing a historical wrong match with its historical code
+cannot validate that match. Advance the next discriminator by checking
+an unseen formula/name collision against an independent structural
+parse and verifying the browser clears paths across lookups.

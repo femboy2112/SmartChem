@@ -1,0 +1,6 @@
+greenlet==3.5.6
+numpy==2.5.5
+playwright==1.66.0
+scipy==1.18.1
+# Editable install with no version control (smartchem==1.6.1)
+-e /workspace/vii/fresh-1f195f4/source

@@ -1,0 +1,133 @@
+{
+  "source0": {
+    "source": "https://doi.org/10.31414/eq.2021.d.131399",
+    "when": "2026-12-18T05:58:29+00:00",
+    "response": 200,
+    "content_type": "application/pdf",
+    "sha256": "d8cfb0a1a6310681c222d2685408f91b7d2ab3e7ab532405fad6c18e9bbcbd4b",
+    "repeat_when": "2026-12-18T06:01:31+00:00",
+    "repeat_sha256": "d8cfb0a1a6310681c222d2685408f91b7d2ab3e7ab532405fad6c18e9bbcbd4b"
+  },
+  "paper4": {
+    "source": "https://periodicos.ufv.br/jcec/article/download/24769/12838",
+    "when": "2026-12-18T05:59:49+00:00",
+    "response": 200,
+    "content_type": "application/pdf",
+    "sha256": "2ed0bbd7d497513fa887713da1a128930726ff42b5714a5f4eeb29a934243e37",
+    "repeat_when": "2026-12-18T06:01:34+00:00",
+    "repeat_sha256": "2ed0bbd7d497513fa887713da1a128930726ff42b5714a5f4eeb29a934243e37"
+  },
+  "ud1708": {
+    "source": "https://repositorio-api.udesc.br/server/api/pid/find?id=UDESC/1708",
+    "when": "2026-12-18T06:01:04+00:00",
+    "response": 200,
+    "content_type": "application/hal+json;charset=UTF-8",
+    "sha256": "f2d3d8fb63f78e70d90f17888bf9149921f003b9e0da0b0d260b38b2ed26f9a3",
+    "repeat_when": "2026-12-18T06:01:36+00:00",
+    "repeat_sha256": "f2d3d8fb63f78e70d90f17888bf9149921f003b9e0da0b0d260b38b2ed26f9a3"
+  },
+  "ud7431": {
+    "source": "https://repositorio-api.udesc.br/server/api/pid/find?id=UDESC/7431",
+    "when": "2026-12-18T06:01:08+00:00",
+    "response": 200,
+    "content_type": "application/hal+json;charset=UTF-8",
+    "sha256": "d7c05e7bfaa6ece8faf3dda5e71a0ebf38ff277ab4a5b3a0c88aabc0d4340e50",
+    "repeat_when": "2026-12-18T06:01:38+00:00",
+    "repeat_sha256": "d7c05e7bfaa6ece8faf3dda5e71a0ebf38ff277ab4a5b3a0c88aabc0d4340e50"
+  },
+  "bundles1708": {
+    "source": "https://repositorio-api.udesc.br/server/api/core/items/ab453f90-c1e6-4c60-957d-2ded9f62fe66/bundles",
+    "when": "2026-12-18T06:01:07+00:00",
+    "response": 200,
+    "content_type": "application/hal+json;charset=UTF-8",
+    "sha256": "0b0d45c1ac38ab8ba20b5ad7d6dca2ec07f2e4eccd199731234dcf3d3f89f027",
+    "repeat_when": "2026-12-18T06:01:40+00:00",
+    "repeat_sha256": "0b0d45c1ac38ab8ba20b5ad7d6dca2ec07f2e4eccd199731234dcf3d3f89f027"
+  },
+  "bundles7431": {
+    "source": "https://repositorio-api.udesc.br/server/api/core/items/43c4347a-b8e3-4f1b-ae2c-ab892c012dc7/bundles",
+    "when": "2026-12-18T06:01:09+00:00",
+    "response": 200,
+    "content_type": "application/hal+json;charset=UTF-8",
+    "sha256": "8e74316320bb36a9a8eebbc2edb1d4923189a0d95c8b6cd912007b68d3ae1939",
+    "repeat_when": "2026-12-18T06:01:40+00:00",
+    "repeat_sha256": "8e74316320bb36a9a8eebbc2edb1d4923189a0d95c8b6cd912007b68d3ae1939"
+  },
+  "ins4": {
+    "source": "https://api.crossref.org/works/10.1016/j.jfoodeng.2023.111934",
+    "when": "2026-12-18T06:00:30+00:00",
+    "response": 200,
+    "content_type": "application/json",
+    "sha256": "6467bd18536938072e99fa80be55640e8e81e785989aa2ab7e02a3bbf692f0e1",
+    "repeat_when": "2026-12-18T06:01:41+00:00",
+    "repeat_sha256": "6467bd18536938072e99fa80be55640e8e81e785989aa2ab7e02a3bbf692f0e1"
+  },
+  "z6": {
+    "source": "https://api.openalex.org/works/https://doi.org/10.1016/j.jfoodeng.2023.111934",
+    "when": "2026-12-18T06:00:05+00:00",
+    "response": 200,
+    "content_type": "application/json",
+    "sha256": "fb18149724b82473e3b4a97b0dd88577457e3055621875e5ccc35f3ad857789b",
+    "repeat_when": "2026-12-18T06:01:41+00:00",
+    "repeat_sha256": "fb18149724b82473e3b4a97b0dd88577457e3055621875e5ccc35f3ad857789b"
+  },
+  "z2": {
+    "source": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1016/j.jfoodeng.2023.111934%22",
+    "when": "2026-12-18T06:00:03+00:00",
+    "response": 200,
+    "content_type": "application/json; charset=utf-8",
+    "sha256": "1d9570a60aa206d7fa4320bf345f0c477e84c0db56e138d076f72c36e2ca42f2",
+    "repeat_when": "2026-12-18T06:01:41+00:00",
+    "repeat_sha256": "1d9570a60aa206d7fa4320bf345f0c477e84c0db56e138d076f72c36e2ca42f2"
+  },
+  "z3": {
+    "source": "https://api.datacite.org/dois?query=Zangalli%20AND%20sucrose",
+    "when": "2026-12-18T06:00:04+00:00",
+    "response": 200,
+    "content_type": "application/json; charset=utf-8",
+    "sha256": "a76f84f8fb6873e32b35ecce69e507f756a74748138eb1593188e2b812883082",
+    "repeat_when": "2026-12-18T06:01:43+00:00",
+    "repeat_sha256": "a76f84f8fb6873e32b35ecce69e507f756a74748138eb1593188e2b812883082"
+  },
+  "metadata5": {
+    "source": "https://api.crossref.org/works/10.3233/atde231043",
+    "when": "2026-12-18T05:58:37+00:00",
+    "response": 200,
+    "content_type": "application/json",
+    "sha256": "8c09f771d22f6e0d231e40c319ec028a0395a0aa22ae32c50a2c17641b1e0ad1",
+    "repeat_when": "2026-12-18T06:01:43+00:00",
+    "repeat_sha256": "8c09f771d22f6e0d231e40c319ec028a0395a0aa22ae32c50a2c17641b1e0ad1"
+  },
+  "metadata2": {
+    "source": "https://api.crossref.org/works/10.1039/jr9470001678",
+    "when": "2026-12-18T05:58:34+00:00",
+    "response": 200,
+    "content_type": "application/json",
+    "sha256": "1800136d803e33f5f89d0f5b5c5937afe78f32efcb743d063d9e4153312150b6",
+    "repeat_when": "2026-12-18T06:01:44+00:00",
+    "repeat_sha256": "1800136d803e33f5f89d0f5b5c5937afe78f32efcb743d063d9e4153312150b6"
+  },
+  "source2": {
+    "source": "https://doi.org/10.1039/jr9470001678",
+    "when": "2026-12-18T05:58:34+00:00",
+    "response": 403,
+    "type": "HTTPError"
+  },
+  "final0": {
+    "source": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=4382849",
+    "when": "2026-12-18T06:00:48+00:00",
+    "response": 200,
+    "content_type": "text/html;charset=UTF-8",
+    "sha256": "8f4b22ac317fd0d0b87ad0d8c05309d0879dc07f4c47974a4f4d3b844139d9a1",
+    "repeat_when": "2026-12-18T06:02:16+00:00",
+    "repeat_sha256": "dbc17abccb8e4252051fc86b12cd37c341937824712dd2e771587783a3bae684",
+    "scope": "Variable HTML. Verify title tag only.",
+    "title_sha256": "9c51a0121b6851b2e629515e540c3c2a5d01623537e131fad80b4f48d8563df8"
+  },
+  "final2": {
+    "source": "https://www.sciencedirect.com/science/article/abs/pii/S0260877423005320",
+    "when": "2026-12-18T06:00:49+00:00",
+    "type": "URLError",
+    "detail": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  }
+}

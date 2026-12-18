@@ -18,34 +18,45 @@ The lab is an experimental source checkout. The 1.x releases exclude it.
 [Integration checks](checks/ii/README.md) · [Machine-readable gates](checks/ii/gates.json) ·
 [Older VITRIOL I queue](checks/queue/RESUME.md)
 
-Main includes the browser workbench (#191) and [journal recovery](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/recovery/README.md)
-(#201) at db64c038d0ce705f4f36d0aa2bd28f1e88380ff2. See the [merge record](checks/ii/CONTINUATION.md#recovery-merge-and-guard-refresh).
-Use the [source preview](https://github.com/femboy2112/SmartChem/tree/1eaf2a41c524b81d8e6e5caa5e7ada656055d7c4)
-for the new capabilities and [three starter files](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/playground/examples/README.md). Its [evidence register](checks/ii/CONTINUATION.md)
+Main includes the browser workbench (#191) and [journal recovery](recovery/README.md)
+(#201), plus the science guards (#189 and #196) at
+1f195f485dfa8fab83a336981827fe34c3922435. See the [merge record](checks/ii/CONTINUATION.md#main-integrity-merge).
+Use the [source preview](https://github.com/femboy2112/SmartChem/tree/b32332f6b1a4e4de4b99b27a47f5af5d691456f1)
+for the [tested download](checks/ii/install/b32332f/README.md) and [three starter files](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/playground/examples/README.md). Its [evidence register](checks/ii/CONTINUATION.md)
 distinguishes dates, trees, controls and outstanding checks. Preserve
-[donor boundaries](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/provider/DONORS.md) and the [earlier checkpoint](checks/ii/first-checkpoint.json).
+[donor boundaries](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/provider/DONORS.md) and the [earlier checkpoint](checks/ii/first-checkpoint.json).
 The research branch must never be merged as a unit.
+The [sucrose audit](empirical/sucrose/lineage/README.md) identifies
+a calculated reference and an unverified chromatographic series.
+No measured outcome was scored.
 
-[Recent source changes](checks/ii/metrology/README.md) affect historical
+[Recent source changes](checks/ii/refresh/README.md) affect historical
 record digests. For replay keep the original checkout, environment and
 trusted pins. For a new execution, independently review the imported
 declaration, validate it again and preserve the new record separately.
-The [illustrated tour](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/experiments/vitriol/TOUR.md) shows
+The [illustrated tour](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/experiments/vitriol/TOUR.md) shows
 the earlier interface. Measurements and release claims remain gated.
 
 | Capability | Reproduction and limit |
 |---|---|
-| Simple mode | [Warm, cool and separate a sugar solution](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/playground/README.md), browse unfamiliar formulas and [trace joint paths](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/discover/README.md) in #210. A lookup cannot establish a real synthesis. The [optional Linux speedup](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/play_speed/loopback.md) in #211 retains imports in a separate process. |
-| Formal identity and inventory | [Second formal provider](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/provider/README.md) in #199. The [donor cache trial](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/cache/README.md) preserves slower cases and leaves the direct default. |
-| Custom experiments | [Build a liquid field](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/composer/README.md) or [use Python and CLI](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/world/README.md). The registry permits four families. [Transfer a verified input](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/bridge-ui/README.md) in #206. The [catalog benchmark](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/catalog/README.md) covers only shipped declarations. |
-| Spatial | [Fields](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/field/README.md), [scene editor](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/scene/README.md), [sealed liquids](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/instrument/README.md), [heat](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/thermal/README.md) and [transfer inspector](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/transfers/ui.md). Split-step amounts are reconstructed. [Independent model integrals](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/integrals/README.md) also cover simultaneous reaction and transport. Heat diffusion runs separately. |
-| Numerical accuracy | [Switched affine proof](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/trajectory/README.md), [tracer controls](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/trajectory/field.md) and [nonlinear pH checks](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/acidity/README.md). These checks concern the selected equations. |
-| Recovery | [Linux journal](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/recovery/README.md) between members and [switched tracer checkpoints](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/field-restart/README.md) between complete stages. |
-| Runtime | [Offline dependency cache](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/offline/README.md), source-only Linux, Python 3.12. The wheel still excludes experiments. |
+| Simple mode | [Warm, cool and separate a sugar solution](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/playground/README.md), browse unfamiliar formulas and [trace joint paths](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/discover/README.md) in #210. A lookup cannot establish a real synthesis. The [optional Linux speedup](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/play_speed/loopback.md) in #211 retains imports in a separate process. |
+| Formal identity and inventory | [Second formal provider](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/provider/README.md) in #199. The [donor cache trial](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/cache/README.md) preserves slower cases and leaves the direct default. |
+| Custom experiments | [Build a liquid field](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/composer/README.md) or [use Python and CLI](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/world/README.md). The registry permits four families. [Transfer a verified input](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/bridge-ui/README.md) in #206. The [catalog benchmark](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/catalog/README.md) covers only shipped declarations. |
+| Spatial | [Fields](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/field/README.md), [scene editor](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/scene/README.md), [sealed liquids](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/instrument/README.md), [heat](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/thermal/README.md) and [transfer inspector](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/transfers/ui.md). Split-step amounts are reconstructed. [Independent model integrals](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/integrals/README.md) also cover simultaneous reaction and transport. Heat diffusion runs separately. |
+| Numerical accuracy | [Switched affine proof](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/trajectory/README.md), [tracer controls](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/trajectory/field.md) and [nonlinear pH checks](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/acidity/README.md). These checks concern the selected equations. |
+| Recovery | [Linux journal](recovery/README.md) between members and [switched tracer checkpoints](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/field-restart/README.md) between complete stages. |
+| Runtime | [Offline dependency cache](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/offline/README.md), source-only Linux, Python 3.12. The wheel still excludes experiments. |
 | Empirical | [ThermoML and oxygen](empirical/ii/README.md), [acetate and calibration](empirical/standards/README.md), [liquid diffusion](empirical/transport/README.md), [stirred systems](empirical/stirred/README.md) and [sucrose](empirical/sucrose/README.md). No eligible measured holdout, no fitting or scoring. |
-| Evidence integrity | [False passes and repairs](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/hostile-integrity/README.md) and [input challenges](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/hostile/SCOPE.md), [child receipt substitution](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/child-bindings/README.md) and [the corrected reference units](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/metrology/README.md). #189 and #196 need fresh checks on the repaired commits. |
+| Evidence integrity | [False passes and repairs](hostile-integrity/README.md) and [input challenges](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/hostile/SCOPE.md), [child receipt substitution](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/child-bindings/README.md) and [the corrected reference units](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/metrology/README.md). #189 and #196 need fresh checks on the repaired commits. |
 
 ## Run the lab
+
+On Linux with Python 3.12 and venv, extract the
+[starter checkout](https://github.com/femboy2112/SmartChem/archive/b32332f6b1a4e4de4b99b27a47f5af5d691456f1.zip).
+Run `bash play.sh` in that trusted folder. Open
+[Simple mode](http://127.0.0.1:8765/play) and try **Warm up**,
+**Cool down**, **Take liquid** and **Switch glasses**. For molecules,
+[inspect the whole step](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/playground/equations/README.md).
 
 [Get the research preview](https://github.com/femboy2112/SmartChem/tree/vitriol/research-preview)
 and follow the [lab guide](../../../experiments/vitriol/README.md). A source
@@ -118,15 +129,15 @@ validation unverified.
   series from #194 and is now based on main.
 - **V3 and V4.** [#188](https://github.com/femboy2112/SmartChem/pull/188)
   at `196f9bbddc705418de44e55d4f57291b501e47fa` adds
-  [Green and Schur checks](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/green.md) and a bounded neutral affine endpoint
+  [Green and Schur checks](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/green.md) and a bounded neutral affine endpoint
   calculation. Those bounds do not extend to the nonlinear lab demos.
   [#193](https://github.com/femboy2112/SmartChem/pull/193) at
   `421a6ce88d7d523088526472744672675ddeadfa` supplies the stand-alone
-  [freshwater oxygen interval calculation](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/air/README.md). The 315
+  [freshwater oxygen interval calculation](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/air/README.md). The 315
   synthetic rectangles check arithmetic, without measured validation.
 - **V3 evidence.** [#189](https://github.com/femboy2112/SmartChem/pull/189)
   at `6ab81638f36d5425f3b1e90d91b8727f98bb58df` hardens the
-  [study registry](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/science-guard/README.md). [Calcite screen](empirical/README.md)
+  [study registry](science-guard/README.md). [Calcite screen](empirical/README.md)
   · [Oxygen](empirical/oxygen/OXYGEN.md) · [ACT methods and seven source pins](empirical/oxygen/act/ACT.md).
   No new held-out values were scored. The Guidone comparison remains tier W.
   Helm lacks sufficient independent gas and processing records. The ACT
@@ -137,7 +148,7 @@ validation unverified.
   controls, thresholds and independent groups before scoring.
 - **V4 search.** [#190](https://github.com/femboy2112/SmartChem/pull/190)
   at `ca6cba6859f2ec2bcf4bac90f41dfe3f80122442` adds
-  [bounded reuse and observation](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/economy.md). On b9220b5 the
+  [bounded reuse and observation](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/economy.md). On b9220b5 the
   [joint batch](checks/lab161/marked.txt) passed [108 cases](checks/lab161/marked.xml)
   with zero skips. The [timed comparison](checks/lab161/marked-index.json)
   preserved the result hash and all 463 witnesses at 9,840 attempts. Median
@@ -165,11 +176,11 @@ validation unverified.
   There is no cloud dispatcher.
 - **V3 follow-up.** [#196](https://github.com/femboy2112/SmartChem/pull/196)
   at `a0f1648b263f00b23c3f9e29287c3b7c347ed4fa` checks complete reference
-  outputs and provenance notes. [Mutation evidence](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/integrity/README.md)
+  outputs and provenance notes. [Mutation evidence](integrity/README.md)
   · [PR check](checks/integrity161/pr-science.json) · [Direct science](checks/integrity161/direct-science-logs.json).
   [#197](https://github.com/femboy2112/SmartChem/pull/197) at
   `2caa31d3e270f9091504c596914eeb9810b0ed3e` propagates the actual
-  standard-state basis on calcite phase receipts. [Two-mode comparison](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/basis/README.md)
+  standard-state basis on calcite phase receipts. [Two-mode comparison](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/basis/README.md)
   · [PR check](checks/basis161/pr-science.json) · [Direct science](checks/basis161/direct-science-logs.json).
   The old records require their own runtime. [Matched frames and
   changed receipt fields](checks/combined161/transition.json). Neither
@@ -177,11 +188,14 @@ validation unverified.
 
 ## Pending convergence
 
-- Review #189 and the combined #196 on db64c03. Older green jobs are superseded.
-  Check protected CI, test-merge trees, freshness and main again before merging.
+- Check both [CI](https://github.com/femboy2112/SmartChem/actions/runs/50235402362)
+  and [science](https://github.com/femboy2112/SmartChem/actions/runs/50235417258)
+  at 1f195f4. Keep #166 open pending post-merge verification.
 - #197 and #188 share a tested kernel. #188 includes #197. Keep the joint
-  [comparison](checks/ii/compare.txt) and repeat after the base changes.
-- Refresh #193, #190 and #198 when preceding work lands. Use #192 for
+  [comparison](checks/ii/refresh/README.md) and repeat after the base changes.
+  Review the [pH standard](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/metrology/scales/README.md), [index and authority checks](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/index-guard/README.md)
+  and [stock projection controls](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/child-bindings/stock-guard/README.md).
+- Recheck each branch against the current protected base. Use #192 for
   the consolidated ledger. Confirm every required job before integration.
 - Preserve #116 and the 115-difference historical record. No 2.0 release,
   3.0 designation or public package compatibility guarantee follows here.

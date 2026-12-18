@@ -1,0 +1,24 @@
+2026-12-18T06:03:33.3237084Z   HEAD_SHA: 0a78ccb5e4babc3622ae3a6cfe603d5ce4fafcd7
+2026-12-18T06:03:35.1938595Z 5f32155269cc2aebc944138ef9ce2fcaef068214
+2026-12-18T06:03:35.2250091Z   HEAD_SHA: 0a78ccb5e4babc3622ae3a6cfe603d5ce4fafcd7
+2026-12-18T06:03:35.3654164Z   HEAD_SHA: 0a78ccb5e4babc3622ae3a6cfe603d5ce4fafcd7
+2026-12-18T06:03:48.1916047Z BASE="origin/$BASE_REF"
+2026-12-18T06:03:48.1938066Z git show "$BASE:$M" > "$RUNNER_TEMP/base-manifest.json"
+2026-12-18T06:03:48.1938473Z args=(--base "$RUNNER_TEMP/base-manifest.json" --head "$M" --justification "$J")
+2026-12-18T06:03:48.1939173Z   git show "$BASE:$J" > "$RUNNER_TEMP/base-justification.md"
+2026-12-18T06:03:48.1940138Z python -m experiments.sandbox_foundation.science.manifest_guard "${args[@]}"
+2026-12-18T06:03:48.1974271Z   HEAD_SHA: 0a78ccb5e4babc3622ae3a6cfe603d5ce4fafcd7
+2026-12-18T06:03:48.1976468Z   BASE_REF: main
+2026-12-18T06:03:48.2370946Z manifest_guard: FAIL -- 3 unjustified drop(s); experiments/sandbox_foundation/science/MANIFEST_CHANGE_JUSTIFICATION.md must be committed in this change and mention each verbatim: expected_executed: 88 -> 72 | sandbox_expected_executed: 1594 -> 1539 | experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py
+2026-12-18T06:03:48.2372010Z UNJUSTIFIED expected_executed lowered 88 -> 72
+2026-12-18T06:03:48.2372356Z UNJUSTIFIED sandbox_expected_executed lowered 1594 -> 1539
+2026-12-18T06:03:48.2372827Z UNJUSTIFIED designated test file removed: experiments/sandbox_foundation/tests/test_xxv_reference_integrity.py
+2026-12-18T06:03:48.2420993Z ##[error]Process completed with exit code 1.
+2026-12-18T06:03:48.2515606Z   HEAD_SHA: 0a78ccb5e4babc3622ae3a6cfe603d5ce4fafcd7
+2026-12-18T06:10:57.7606051Z 1837 passed, 4 warnings in 429.11s (0:07:09)
+2026-12-18T06:10:58.0771154Z   HEAD_SHA: 0a78ccb5e4babc3622ae3a6cfe603d5ce4fafcd7
+2026-12-18T06:10:58.1484427Z   HEAD_SHA: 0a78ccb5e4babc3622ae3a6cfe603d5ce4fafcd7
+2026-12-18T06:10:58.2266563Z   HEAD_SHA: 0a78ccb5e4babc3622ae3a6cfe603d5ce4fafcd7
+2026-12-18T06:10:58.9862563Z   HEAD_SHA: 0a78ccb5e4babc3622ae3a6cfe603d5ce4fafcd7
+2026-12-18T06:10:59.0758691Z   HEAD_SHA: 0a78ccb5e4babc3622ae3a6cfe603d5ce4fafcd7
+2026-12-18T06:10:59.6752098Z SHA256 digest of uploaded artifact zip is b690eef8d7c06eeb7fcafdb6cb24d3f559bc8ebf2894fb06e2fa2df6f3a65d8b

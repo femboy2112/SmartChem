@@ -48,7 +48,7 @@ for the integrated workbench. It adds a runnable example to the tested scientifi
 source at `59b833f120f117bed30810d45875c5044d798572`. The preview is an
 integration target only. Merge code into main through individual PRs.
 [Verified exchange](checks/series/README.md) · [Lab guide](../../../experiments/vitriol/README.md)
-· [Portable series](ensemble.md) · [Oxygen calculator](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/air/README.md).
+· [Portable series](ensemble.md) · [Oxygen calculator](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/air/README.md).
 The distribution on this branch still has the 1.6.0 development stamp.
 The public release is the separate tagged commit below.
 
@@ -96,7 +96,7 @@ The public release is the separate tagged commit below.
 - **V3.** [#193](https://github.com/femboy2112/SmartChem/pull/193)
   at `421a6ce88d7d523088526472744672675ddeadfa` bounds the published wet-air
   oxygen equation over a temperature and pressure box. A second implementation
-  checked [315 synthetic rectangles](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/air/challenge.json) from 30 points.
+  checked [315 synthetic rectangles](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/air/challenge.json) from 30 points.
   Five adversarial cases exposed a stale import and ambiguous CLI inputs.
   After repair 68 cases passed on each of 3.10 and 3.12. The separate
   [eight-source screen](empirical/oxygen/OXYGEN.md) located a repeated

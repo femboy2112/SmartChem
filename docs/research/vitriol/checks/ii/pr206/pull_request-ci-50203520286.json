@@ -1,0 +1,792 @@
+{
+  "expected": {
+    "workflow": "ci",
+    "run_id": 50203520286,
+    "sha": "88ab02f6756de9ab91bedc06da871156943f752c",
+    "event": "pull_request",
+    "branch": "vitriol-ii/compiler-stock"
+  },
+  "run": {
+    "html_url": "https://github.com/femboy2112/SmartChem/actions/runs/50203520286",
+    "run_attempt": 1,
+    "head_sha": "88ab02f6756de9ab91bedc06da871156943f752c",
+    "head_branch": "vitriol-ii/compiler-stock",
+    "path": ".github/workflows/ci.yml",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "updated_at": "2026-12-18T05:55:19Z"
+  },
+  "jobs": [
+    {
+      "name": "Optional PySCF backend (smoke)",
+      "id": 154830342350,
+      "head_sha": "88ab02f6756de9ab91bedc06da871156943f752c",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T03:41:33Z",
+          "completed_at": "2026-12-18T03:41:36Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T03:41:36Z",
+          "completed_at": "2026-12-18T03:41:42Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T03:41:42Z",
+          "completed_at": "2026-12-18T03:41:43Z"
+        },
+        {
+          "name": "Install core, test, and PySCF dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T03:41:43Z",
+          "completed_at": "2026-12-18T03:42:05Z"
+        },
+        {
+          "name": "Verify PySCF discovery and one real calculation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T03:42:05Z",
+          "completed_at": "2026-12-18T03:42:06Z"
+        },
+        {
+          "name": "Test fast suite with PySCF available (OOM-safe batched runner)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T03:42:06Z",
+          "completed_at": "2026-12-18T04:26:06Z"
+        },
+        {
+          "name": "Upload PySCF suite logs",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-18T04:26:06Z",
+          "completed_at": "2026-12-18T04:26:06Z"
+        },
+        {
+          "name": "Benchmark must survive the real backend",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-18T04:26:06Z",
+          "completed_at": "2026-12-18T04:27:21Z"
+        },
+        {
+          "name": "Manual real-wavefunction geometry integration",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-18T04:27:21Z",
+          "completed_at": "2026-12-18T04:27:21Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-18T04:27:21Z",
+          "completed_at": "2026-12-18T04:27:21Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-18T04:27:21Z",
+          "completed_at": "2026-12-18T04:27:21Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-18T04:27:21Z",
+          "completed_at": "2026-12-18T04:27:21Z"
+        }
+      ]
+    },
+    {
+      "name": "Wheel install matrix (3.12)",
+      "id": 154830342537,
+      "head_sha": "88ab02f6756de9ab91bedc06da871156943f752c",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T03:46:57Z",
+          "completed_at": "2026-12-18T03:46:58Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T03:46:58Z",
+          "completed_at": "2026-12-18T03:47:00Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T03:47:00Z",
+          "completed_at": "2026-12-18T03:47:00Z"
+        },
+        {
+          "name": "Install uv and the source-tree reference environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T03:47:00Z",
+          "completed_at": "2026-12-18T03:47:13Z"
+        },
+        {
+          "name": "Build reproducible release artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T03:47:13Z",
+          "completed_at": "2026-12-18T03:47:17Z"
+        },
+        {
+          "name": "Install matrix",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T03:47:17Z",
+          "completed_at": "2026-12-18T03:47:50Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-18T03:47:50Z",
+          "completed_at": "2026-12-18T03:47:50Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-18T03:47:50Z",
+          "completed_at": "2026-12-18T03:47:50Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-18T03:47:50Z",
+          "completed_at": "2026-12-18T03:47:51Z"
+        }
+      ]
+    },
+    {
+      "name": "Wheel install matrix (3.10)",
+      "id": 154830342583,
+      "head_sha": "88ab02f6756de9ab91bedc06da871156943f752c",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T04:06:12Z",
+          "completed_at": "2026-12-18T04:06:14Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T04:06:14Z",
+          "completed_at": "2026-12-18T04:06:19Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T04:06:19Z",
+          "completed_at": "2026-12-18T04:06:24Z"
+        },
+        {
+          "name": "Install uv and the source-tree reference environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T04:06:24Z",
+          "completed_at": "2026-12-18T04:06:33Z"
+        },
+        {
+          "name": "Build reproducible release artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T04:06:33Z",
+          "completed_at": "2026-12-18T04:06:36Z"
+        },
+        {
+          "name": "Install matrix",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T04:06:36Z",
+          "completed_at": "2026-12-18T04:07:09Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-18T04:07:09Z",
+          "completed_at": "2026-12-18T04:07:09Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-18T04:07:09Z",
+          "completed_at": "2026-12-18T04:07:09Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-18T04:07:09Z",
+          "completed_at": "2026-12-18T04:07:09Z"
+        }
+      ]
+    },
+    {
+      "name": "Sandbox foundation (experimental, separate from core) (3.10)",
+      "id": 154830342592,
+      "head_sha": "88ab02f6756de9ab91bedc06da871156943f752c",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T04:32:15Z",
+          "completed_at": "2026-12-18T04:32:15Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T04:32:15Z",
+          "completed_at": "2026-12-18T04:32:17Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T04:32:17Z",
+          "completed_at": "2026-12-18T04:32:23Z"
+        },
+        {
+          "name": "Install",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T04:32:23Z",
+          "completed_at": "2026-12-18T04:32:33Z"
+        },
+        {
+          "name": "Sandbox tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T04:32:33Z",
+          "completed_at": "2026-12-18T04:40:04Z"
+        },
+        {
+          "name": "Sandbox probe harness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T04:40:04Z",
+          "completed_at": "2026-12-18T04:40:07Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-18T04:40:07Z",
+          "completed_at": "2026-12-18T04:40:08Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-18T04:40:08Z",
+          "completed_at": "2026-12-18T04:40:08Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-18T04:40:08Z",
+          "completed_at": "2026-12-18T04:40:08Z"
+        }
+      ]
+    },
+    {
+      "name": "Wheel install matrix (3.13)",
+      "id": 154830342599,
+      "head_sha": "88ab02f6756de9ab91bedc06da871156943f752c",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T03:54:49Z",
+          "completed_at": "2026-12-18T03:54:51Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T03:54:51Z",
+          "completed_at": "2026-12-18T03:54:57Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T03:54:57Z",
+          "completed_at": "2026-12-18T03:54:57Z"
+        },
+        {
+          "name": "Install uv and the source-tree reference environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T03:54:57Z",
+          "completed_at": "2026-12-18T03:55:13Z"
+        },
+        {
+          "name": "Build reproducible release artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T03:55:13Z",
+          "completed_at": "2026-12-18T03:55:16Z"
+        },
+        {
+          "name": "Install matrix",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T03:55:16Z",
+          "completed_at": "2026-12-18T03:55:46Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-18T03:55:46Z",
+          "completed_at": "2026-12-18T03:55:46Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-18T03:55:46Z",
+          "completed_at": "2026-12-18T03:55:46Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-18T03:55:46Z",
+          "completed_at": "2026-12-18T03:55:46Z"
+        }
+      ]
+    },
+    {
+      "name": "test (3.12)",
+      "id": 154830342668,
+      "head_sha": "88ab02f6756de9ab91bedc06da871156943f752c",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T04:45:06Z",
+          "completed_at": "2026-12-18T04:45:06Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T04:45:07Z",
+          "completed_at": "2026-12-18T04:45:08Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T04:45:08Z",
+          "completed_at": "2026-12-18T04:45:08Z"
+        },
+        {
+          "name": "Install",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T04:45:08Z",
+          "completed_at": "2026-12-18T04:45:21Z"
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T04:45:21Z",
+          "completed_at": "2026-12-18T05:35:30Z"
+        },
+        {
+          "name": "Upload suite logs",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-12-18T05:35:30Z",
+          "completed_at": "2026-12-18T05:35:30Z"
+        },
+        {
+          "name": "Benchmark (baseline oracles only)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-18T05:35:30Z",
+          "completed_at": "2026-12-18T05:35:30Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-18T05:35:30Z",
+          "completed_at": "2026-12-18T05:35:30Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-18T05:35:30Z",
+          "completed_at": "2026-12-18T05:35:30Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-18T05:35:30Z",
+          "completed_at": "2026-12-18T05:35:31Z"
+        }
+      ]
+    },
+    {
+      "name": "Wheel install matrix (3.11)",
+      "id": 154830342685,
+      "head_sha": "88ab02f6756de9ab91bedc06da871156943f752c",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T04:14:16Z",
+          "completed_at": "2026-12-18T04:14:17Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T04:14:17Z",
+          "completed_at": "2026-12-18T04:14:18Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T04:14:18Z",
+          "completed_at": "2026-12-18T04:14:18Z"
+        },
+        {
+          "name": "Install uv and the source-tree reference environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T04:14:18Z",
+          "completed_at": "2026-12-18T04:14:28Z"
+        },
+        {
+          "name": "Build reproducible release artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T04:14:28Z",
+          "completed_at": "2026-12-18T04:14:30Z"
+        },
+        {
+          "name": "Install matrix",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T04:14:30Z",
+          "completed_at": "2026-12-18T04:15:03Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-18T04:15:03Z",
+          "completed_at": "2026-12-18T04:15:03Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-18T04:15:03Z",
+          "completed_at": "2026-12-18T04:15:03Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-18T04:15:03Z",
+          "completed_at": "2026-12-18T04:15:03Z"
+        }
+      ]
+    },
+    {
+      "name": "Sandbox foundation (experimental, separate from core) (3.12)",
+      "id": 154830342793,
+      "head_sha": "88ab02f6756de9ab91bedc06da871156943f752c",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T04:39:32Z",
+          "completed_at": "2026-12-18T04:39:34Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T04:39:34Z",
+          "completed_at": "2026-12-18T04:39:39Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T04:39:39Z",
+          "completed_at": "2026-12-18T04:39:39Z"
+        },
+        {
+          "name": "Install",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T04:39:39Z",
+          "completed_at": "2026-12-18T04:39:56Z"
+        },
+        {
+          "name": "Sandbox tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T04:39:56Z",
+          "completed_at": "2026-12-18T04:46:06Z"
+        },
+        {
+          "name": "Sandbox probe harness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T04:46:06Z",
+          "completed_at": "2026-12-18T04:46:09Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-18T04:46:09Z",
+          "completed_at": "2026-12-18T04:46:09Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-18T04:46:09Z",
+          "completed_at": "2026-12-18T04:46:09Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-18T04:46:09Z",
+          "completed_at": "2026-12-18T04:46:09Z"
+        }
+      ]
+    },
+    {
+      "name": "test (3.10)",
+      "id": 154830343021,
+      "head_sha": "88ab02f6756de9ab91bedc06da871156943f752c",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T04:50:53Z",
+          "completed_at": "2026-12-18T04:50:54Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T04:50:54Z",
+          "completed_at": "2026-12-18T04:50:56Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T04:50:56Z",
+          "completed_at": "2026-12-18T04:51:03Z"
+        },
+        {
+          "name": "Install",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T04:51:03Z",
+          "completed_at": "2026-12-18T04:51:15Z"
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T04:51:15Z",
+          "completed_at": "2026-12-18T05:55:16Z"
+        },
+        {
+          "name": "Upload suite logs",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-12-18T05:55:16Z",
+          "completed_at": "2026-12-18T05:55:16Z"
+        },
+        {
+          "name": "Benchmark (baseline oracles only)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-18T05:55:16Z",
+          "completed_at": "2026-12-18T05:55:16Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-18T05:55:16Z",
+          "completed_at": "2026-12-18T05:55:16Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-18T05:55:16Z",
+          "completed_at": "2026-12-18T05:55:16Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-18T05:55:16Z",
+          "completed_at": "2026-12-18T05:55:16Z"
+        }
+      ]
+    }
+  ],
+  "metadata_mismatches": []
+}

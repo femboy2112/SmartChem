@@ -1,6 +1,6 @@
 # Repeat the shared-kernel comparison after the metrology repair
 
-The independent [denominator probe](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/metrology/README.md)
+The independent [denominator probe](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/metrology/README.md)
 invalidated a label in a live comparison even though the earlier
 [CI run](../pr197/pull_request-ci-50185605477-logs.json) had succeeded.
 A solver total in mol is not a molality. At the original nominal one kg
@@ -45,7 +45,7 @@ across all three trees. This explicitly tests numbers and labels, including
 zero signs, independently of the above identity changes. The
 [combined checks](green-repaired.log) include an independent signed
 channel discriminator, then 296 tests with four SciPy warnings, zero skips.
-A [coarse counterflow refusal](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/hostile-green/README.md)
+A [coarse counterflow refusal](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/hostile-green/README.md)
 remains. Run the two Green suites, the ten test files listed in the
 metrology guide and the three test_vii_restart_* files for the combined
 set. The comparison concerns numerical behavior and replay only.

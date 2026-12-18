@@ -1,0 +1,425 @@
+{
+  "at": "2026-12-18T06:13:18.840105+00:00",
+  "main": "1f195f485dfa8fab83a336981827fe34c3922435",
+  "main_runs": [
+    {
+      "id": 50235417258,
+      "workflow": "Science reproduction",
+      "status": "queued",
+      "result": null,
+      "event": "workflow_dispatch",
+      "url": "https://github.com/femboy2112/SmartChem/actions/runs/50235417258"
+    },
+    {
+      "id": 50235402362,
+      "workflow": "CI",
+      "status": "queued",
+      "result": null,
+      "event": "push",
+      "url": "https://github.com/femboy2112/SmartChem/actions/runs/50235402362"
+    }
+  ],
+  "scope": "Latest 100 runs at observation. PR numbers 183 through 211. A missing row grants no qualification. Recheck candidate parents, actual checkouts, required jobs, reviews and branch before merging. The ledger head moves when the ledger is updated.",
+  "branches": {
+    "183": {
+      "base": "main",
+      "base_sha": "b4209dd4e2e71fa907e9037be2da56263d3ff11c",
+      "branch": "research/principia-chemicae-2026-12-16",
+      "head": "68d35dc0f7a13a70a46516d94a8260123aa41f17",
+      "draft": true,
+      "runs": []
+    },
+    "184": {
+      "base": "main",
+      "base_sha": "b4209dd4e2e71fa907e9037be2da56263d3ff11c",
+      "branch": "research/principia-chemicae-execution",
+      "head": "a3cdb09b9f83c7cf1529879c00e2a466428a2030",
+      "draft": true,
+      "runs": []
+    },
+    "188": {
+      "base": "main",
+      "base_sha": "1f195f485dfa8fab83a336981827fe34c3922435",
+      "branch": "vitriol/green",
+      "head": "27a5ada67fad2dcd820e0ae5fbbddacd9a6a636d",
+      "draft": false,
+      "runs": [
+        {
+          "id": 50236221164,
+          "workflow": "CI",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50236221164"
+        },
+        {
+          "id": 50236221155,
+          "workflow": "Science reproduction",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50236221155"
+        }
+      ]
+    },
+    "190": {
+      "base": "main",
+      "base_sha": "1f195f485dfa8fab83a336981827fe34c3922435",
+      "branch": "vitriol/economy",
+      "head": "be6328c84c8ab1be5fe75f6d08e9ff7c4cdd9c05",
+      "draft": false,
+      "runs": [
+        {
+          "id": 50236875821,
+          "workflow": "CI",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50236875821"
+        },
+        {
+          "id": 50236869258,
+          "workflow": "Science reproduction",
+          "status": "queued",
+          "result": null,
+          "event": "workflow_dispatch",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50236869258"
+        }
+      ]
+    },
+    "192": {
+      "base": "main",
+      "base_sha": "db64c038d0ce705f4f36d0aa2bd28f1e88380ff2",
+      "branch": "vitriol/charter-ledger",
+      "head": "6a69fd21d9ff9833f5f964fbbca9d80930c3a655",
+      "draft": false,
+      "runs": [
+        {
+          "id": 50216871385,
+          "workflow": "CI",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50216871385"
+        }
+      ]
+    },
+    "193": {
+      "base": "main",
+      "base_sha": "1f195f485dfa8fab83a336981827fe34c3922435",
+      "branch": "vitriol/air",
+      "head": "4162f3fe190b2e4f1a3db01d7a0f068ed8b28b30",
+      "draft": false,
+      "runs": [
+        {
+          "id": 50236877790,
+          "workflow": "CI",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50236877790"
+        },
+        {
+          "id": 50236877780,
+          "workflow": "Science reproduction",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50236877780"
+        }
+      ]
+    },
+    "197": {
+      "base": "main",
+      "base_sha": "1f195f485dfa8fab83a336981827fe34c3922435",
+      "branch": "vitriol/basis",
+      "head": "ae9179da245385c17a87a91dbea0ceb64e76efa8",
+      "draft": false,
+      "runs": [
+        {
+          "id": 50235928663,
+          "workflow": "CI",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50235928663"
+        },
+        {
+          "id": 50235928602,
+          "workflow": "Science reproduction",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50235928602"
+        }
+      ]
+    },
+    "198": {
+      "base": "main",
+      "base_sha": "1f195f485dfa8fab83a336981827fe34c3922435",
+      "branch": "vitriol/continuation-2-stable-3-beta",
+      "head": "233b0b431b7df82924ed38e4091d58e83378371d",
+      "draft": false,
+      "runs": [
+        {
+          "id": 50236406499,
+          "workflow": "CI",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50236406499"
+        }
+      ]
+    },
+    "199": {
+      "base": "main",
+      "base_sha": "1f195f485dfa8fab83a336981827fe34c3922435",
+      "branch": "vitriol-ii/provider",
+      "head": "1d7a5f0c8df0739e11de4a0bdaa4e0d94e4a40df",
+      "draft": false,
+      "runs": [
+        {
+          "id": 50236875831,
+          "workflow": "CI",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50236875831"
+        },
+        {
+          "id": 50236873087,
+          "workflow": "Science reproduction",
+          "status": "queued",
+          "result": null,
+          "event": "workflow_dispatch",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50236873087"
+        }
+      ]
+    },
+    "200": {
+      "base": "vitriol/green",
+      "base_sha": "27a5ada67fad2dcd820e0ae5fbbddacd9a6a636d",
+      "branch": "vitriol-ii/bounds",
+      "head": "e2a60b515c545d40ee15126cef66d2f0d26c9c32",
+      "draft": false,
+      "runs": [
+        {
+          "id": 50236389571,
+          "workflow": "Science reproduction",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50236389571"
+        },
+        {
+          "id": 50236389562,
+          "workflow": "CI",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50236389562"
+        }
+      ]
+    },
+    "202": {
+      "base": "main",
+      "base_sha": "1f195f485dfa8fab83a336981827fe34c3922435",
+      "branch": "vitriol-ii/finite-volume",
+      "head": "96143d5c091f8d8a1f6e11d5a5add0d5d0784e22",
+      "draft": false,
+      "runs": [
+        {
+          "id": 50237141121,
+          "workflow": "Science reproduction",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50237141121"
+        },
+        {
+          "id": 50237141117,
+          "workflow": "CI",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50237141117"
+        }
+      ]
+    },
+    "204": {
+      "base": "vitriol-ii/finite-volume",
+      "base_sha": "47da18f6bdb84b6942ab9297e3a91d55cb52dc03",
+      "branch": "vitriol-ii/world-compiler",
+      "head": "ab240845a9713f788d70273c03bedc91cfb76750",
+      "draft": false,
+      "runs": [
+        {
+          "id": 50203327777,
+          "workflow": "CI",
+          "status": "in_progress",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50203327777"
+        },
+        {
+          "id": 50203327729,
+          "workflow": "Science reproduction",
+          "status": "completed",
+          "result": "success",
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50203327729"
+        }
+      ]
+    },
+    "206": {
+      "base": "vitriol-ii/world-compiler",
+      "base_sha": "ab240845a9713f788d70273c03bedc91cfb76750",
+      "branch": "vitriol-ii/compiler-stock",
+      "head": "976e443fc284bccef3061055debeb976c53006ec",
+      "draft": false,
+      "runs": [
+        {
+          "id": 50235635734,
+          "workflow": "Science reproduction",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50235635734"
+        },
+        {
+          "id": 50235635686,
+          "workflow": "CI",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50235635686"
+        }
+      ]
+    },
+    "207": {
+      "base": "vitriol-ii/proof-deps",
+      "base_sha": "de06499e4f5c0d7639108792f365d6b18d22641b",
+      "branch": "vitriol-ii/field-certificates",
+      "head": "d190e00654d9918d77e13e6b5e27268d83cf36f2",
+      "draft": true,
+      "runs": [
+        {
+          "id": 50193983945,
+          "workflow": "Science reproduction",
+          "status": "completed",
+          "result": "success",
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50193983945"
+        },
+        {
+          "id": 50193983910,
+          "workflow": "CI",
+          "status": "completed",
+          "result": "success",
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50193983910"
+        }
+      ]
+    },
+    "208": {
+      "base": "vitriol-ii/workbench-deps",
+      "base_sha": "ce291c6fc61b126451e441aade549c612860bc0a",
+      "branch": "vitriol-ii/workbench",
+      "head": "672e526fa5c6c5d5863ef50ad3744aafbb586b77",
+      "draft": true,
+      "runs": [
+        {
+          "id": 50207357434,
+          "workflow": "CI",
+          "status": "completed",
+          "result": "success",
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50207357434"
+        },
+        {
+          "id": 50207357409,
+          "workflow": "Science reproduction",
+          "status": "completed",
+          "result": "success",
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50207357409"
+        }
+      ]
+    },
+    "209": {
+      "base": "vitriol-ii/field-certificates",
+      "base_sha": "d190e00654d9918d77e13e6b5e27268d83cf36f2",
+      "branch": "vitriol-ii/channel-integrals",
+      "head": "8b34d6775701678b38feddb182bb69e99f0c52f2",
+      "draft": true,
+      "runs": [
+        {
+          "id": 50203419273,
+          "workflow": "Science reproduction",
+          "status": "completed",
+          "result": "success",
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50203419273"
+        },
+        {
+          "id": 50203419204,
+          "workflow": "CI",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50203419204"
+        }
+      ]
+    },
+    "210": {
+      "base": "vitriol-ii/workbench",
+      "base_sha": "672e526fa5c6c5d5863ef50ad3744aafbb586b77",
+      "branch": "vitriol-ii/playground",
+      "head": "3e0c6a9b7183cbf86e956bf09bc17e6385968327",
+      "draft": true,
+      "runs": [
+        {
+          "id": 50235243527,
+          "workflow": "CI",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50235243527"
+        },
+        {
+          "id": 50235243467,
+          "workflow": "Science reproduction",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50235243467"
+        }
+      ]
+    },
+    "211": {
+      "base": "vitriol-ii/playground",
+      "base_sha": "3e0c6a9b7183cbf86e956bf09bc17e6385968327",
+      "branch": "vitriol-ii/warm-play",
+      "head": "dadd264710e212eaf0381170d3c2840c2dd1821a",
+      "draft": true,
+      "runs": [
+        {
+          "id": 50235741020,
+          "workflow": "Science reproduction",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50235741020"
+        },
+        {
+          "id": 50235740936,
+          "workflow": "CI",
+          "status": "queued",
+          "result": null,
+          "event": "pull_request",
+          "url": "https://github.com/femboy2112/SmartChem/actions/runs/50235740936"
+        }
+      ]
+    }
+  }
+}

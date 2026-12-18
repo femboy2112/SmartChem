@@ -1,0 +1,41 @@
+Chromium 156.0.8078.79
+127.0.0.1 - - [18/Dec/2026 06:07:28] "GET /field HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:28] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:28] "GET /field.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:28] "GET /field.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:28] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:28] "GET /restart.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:28] "GET /api/field-example HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:28] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:32] "POST /api/field-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:36] "POST /api/field-replay HTTP/1.1" 200 -
+Cancellation, stale response, corrupt digest, six rehashed mutations, incomplete result passed.
+127.0.0.1 - - [18/Dec/2026 06:07:42] "POST /api/field-integrals HTTP/1.1" 200 -
+Real solve 78a6b098acd578e7936030ca8381a708381d63bded49c380dd02fd5980f6909d 6277 bytes
+1390 px · event sides, wall, valve, two directions, zero, unsigned and five channels passed.
+Viewport 320 table and available widths [236, 236]
+Viewport 671 table and available widths [547, 547]
+Viewport 801 table and available widths [435, 435]
+Viewport 880 table and available widths [486, 486]
+Viewport 1000 table and available widths [574, 574]
+Viewport 1101 table and available widths [695, 695]
+Viewport 1390 table and available widths [915, 915]
+127.0.0.1 - - [18/Dec/2026 06:07:45] "POST /api/field-transfers HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 06:07:47] "POST /api/field-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:50] "POST /api/field-integrals HTTP/1.1" 200 -
+Real solve 1d75e3590e0bbc260b20e78b1b45463c6e3f51d0c9ac2de8796c7fc91256b75e 1320 bytes
+127.0.0.1 - - [18/Dec/2026 06:07:53] "POST /api/field-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:54] "GET /field HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:54] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:54] "GET /field.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:54] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:54] "GET /field.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:54] "GET /restart.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:54] "GET /api/field-example HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:55] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:59] "POST /api/field-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:08:01] "POST /api/field-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:08:05] "POST /api/field-integrals HTTP/1.1" 200 -
+Real solve 78a6b098acd578e7936030ca8381a708381d63bded49c380dd02fd5980f6909d 6277 bytes
+390 px · event sides, wall, valve, two directions, zero, unsigned and five channels passed.
+Step amount inspector passed.

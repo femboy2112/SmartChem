@@ -1,29 +1,29 @@
 {
   "schema": "vitriol-acceptance/1",
-  "main": "db64c038d0ce705f4f36d0aa2bd28f1e88380ff2",
-  "preview": "d2c13533b979eb1127de2e36455e18ab99a0969d",
+  "main": "1f195f485dfa8fab83a336981827fe34c3922435",
+  "preview": "d0a0e17b0eff771e01e302ebe68bb6e1e11fc083",
   "pr_heads": {
-    "188": "7b99b0b057b817a66d6346e67206aac09f8ba783",
+    "188": "27a5ada67fad2dcd820e0ae5fbbddacd9a6a636d",
     "189": "d23f2d70f8220cf8d715d8698ced9cff6b6bdc17",
-    "190": "f598aa2a00d73a617be53a7c6d0b7832510924ad",
+    "190": "be6328c84c8ab1be5fe75f6d08e9ff7c4cdd9c05",
     "191": "8f4829744fd1d3546e5acf660743e48c37957d83",
-    "193": "b07cf722a9e42197eb7ed5ad1c3b311249e27d87",
+    "193": "4162f3fe190b2e4f1a3db01d7a0f068ed8b28b30",
     "196": "c7fb9f3c5f61e1c4cdfdbd15c73d602fc0b168a1",
-    "197": "c966e56b5089f4a9814004dfc2d1c6ec055ba128",
-    "198": "dc4e886107612079f63e946b350e1d193763a4b3",
-    "199": "a08e891bf512e2401e575a8b515f9adb810d82f6",
-    "200": "a13886765f5ca0047400cf6a0dca8eec3e29a462",
+    "197": "ae9179da245385c17a87a91dbea0ceb64e76efa8",
+    "198": "233b0b431b7df82924ed38e4091d58e83378371d",
+    "199": "1d7a5f0c8df0739e11de4a0bdaa4e0d94e4a40df",
+    "200": "e2a60b515c545d40ee15126cef66d2f0d26c9c32",
     "201": "98cae87926b316b381795a5dfa603dce842f6711",
-    "202": "47da18f6bdb84b6942ab9297e3a91d55cb52dc03",
+    "202": "96143d5c091f8d8a1f6e11d5a5add0d5d0784e22",
     "203": "e3c3e7c0f4c8951fb37fa081e2410238230d85fb",
     "204": "ab240845a9713f788d70273c03bedc91cfb76750",
     "205": "66db09cf617a6526e5e2eca43720b81eba4dcbf8",
-    "206": "88ab02f6756de9ab91bedc06da871156943f752c",
+    "206": "976e443fc284bccef3061055debeb976c53006ec",
     "207": "d190e00654d9918d77e13e6b5e27268d83cf36f2",
     "208": "672e526fa5c6c5d5863ef50ad3744aafbb586b77",
     "209": "8b34d6775701678b38feddb182bb69e99f0c52f2",
-    "210": "68aeb4697db568dd34ea204b42cbfc2cda24e308",
-    "211": "8a016743a094649982a9ed7684d491d032b72377"
+    "210": "3e0c6a9b7183cbf86e956bf09bc17e6385968327",
+    "211": "dadd264710e212eaf0381170d3c2840c2dd1821a"
   },
   "release": "1.6.1",
   "alpha": "BLOCKED",
@@ -59,19 +59,19 @@
     },
     "BAL": {
       "status": "PARTIAL",
-      "next_check": "#188, #191. Separate ledgered species, inferred solvent, charge approximations, projection and numerical corrections."
+      "next_check": "Extend stale-index and numerical admission controls after #188. Test open boundary extrapolations and unresolved coarse counterflows separately."
     },
     "EMP": {
       "status": "UNVERIFIED",
-      "next_check": "No eligible measured family. Obtain full protocol, independent parameter sources and replicates with uncertainty. For MOSTR require an authenticated run manifest and sensor aggregation chain. For sucrose seek linked pure-water saturation observations, traceable bath temperatures and independent uncertainty budgets. Exclude reused solution denominators."
+      "next_check": "No eligible measured family. Obtain full protocol, independent parameter sources and replicates with uncertainty. For MOSTR require an authenticated run manifest and sensor aggregation chain. For sucrose seek linked pure-water saturation observations, traceable bath temperatures and independent uncertainty budgets. Exclude reused solution denominators. Verify per-vessel denominator records against the FEI thesis and obtain the independent zero-cosolvent series and calibration records for Galvão et al."
     },
     "EVID": {
       "status": "PARTIAL",
-      "next_check": "#189 and #196 repaired twelve false passes and a local Git replacement. Bind live reports to independently verified artifact provenance and recompute verdicts."
+      "next_check": "Merged #189 and #196. Audit the post-merge workflows on 1f195f4 before closing #166. Require post-refresh checks on #188, #197 and #206 for inventory and plan safeguards."
     },
     "WORK": {
       "status": "PARTIAL",
-      "next_check": "#190 and #205 include pressure, cold and slower cases. #201 covers journal recovery. Repeat on the target CPU under memory limits. #211 loopback timings cover six repeats, with no independent laptop trial or total memory bound. Keep opt-in only."
+      "next_check": "Repeat paired workbench requests under target laptop limits. One cloud CPU run at b32332f missed transient child RSS in the warm path. Check signed checkpoint portability and cache costs. Keep warm imports opt-in."
     },
     "UI": {
       "status": "PARTIAL",
@@ -125,7 +125,7 @@
     }
   },
   "candidate": null,
-  "preview_tree": "6ab50e4544745fb1c6fcaf65da85c1ae1734d30f",
+  "preview_tree": "c13b8eeaa3ace47460fd3b89720764178b3082e8",
   "next_milestone": "2.0-alpha",
   "ladder": {
     "2.0-alpha": "BLOCKED",
@@ -138,7 +138,32 @@
   "uploader_note": "Ledger updates change the head of #192. Inspect its current GitHub head independently.",
   "merged": {
     "191": "af3590cf013ec903324f9d5c9a84cf851390fae4",
-    "201": "db64c038d0ce705f4f36d0aa2bd28f1e88380ff2"
+    "201": "db64c038d0ce705f4f36d0aa2bd28f1e88380ff2",
+    "196": "1f195f485dfa8fab83a336981827fe34c3922435",
+    "189": "c7fb9f3c5f61e1c4cdfdbd15c73d602fc0b168a1"
   },
-  "starter_checkout": "1eaf2a41c524b81d8e6e5caa5e7ada656055d7c4"
+  "starter_checkout": "b32332f6b1a4e4de4b99b27a47f5af5d691456f1",
+  "stack_merges": {
+    "203": {
+      "base_pr": 202,
+      "base": "47da18f6bdb84b6942ab9297e3a91d55cb52dc03",
+      "commit": "0a78ccb5e4babc3622ae3a6cfe603d5ce4fafcd7",
+      "tree": "f6ee26da3c27c219bf13d1666b34e62fed33688d",
+      "on_main": false
+    },
+    "205": {
+      "base_pr": 190,
+      "base": "f598aa2a00d73a617be53a7c6d0b7832510924ad",
+      "commit": "32bee65ce4f4419efc55fbee17d36df80df5d4a2",
+      "tree": "42a918d83950b29557c6e18d4550d492938d26a2",
+      "on_main": false
+    }
+  },
+  "merged_note": "GitHub records #189 at the cumulative #196 head. Both entered main at 1f195f4.",
+  "main_runs": {
+    "ci": 50235402362,
+    "science": 50235417258,
+    "status": "PENDING"
+  },
+  "fresh_lab": "c08cc116722c2f9f5e5c110f5dfc9ad8e1a28671"
 }

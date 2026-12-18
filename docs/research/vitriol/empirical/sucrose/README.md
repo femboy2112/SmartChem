@@ -1,8 +1,10 @@
 # A pure-water control for the sugar glass?
 
+See the [follow-up methods audit](lineage/README.md) for the calculation in the 2021 thesis and the chromatographic lead.
+
 **18 December 2026. EMP remains UNVERIFIED.** The Playground computes
 a phase split from six tabulated sucrose solubilities. Its
-[model](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/sugar/README.md) at
+[model](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/sugar/README.md) at
 `cb988ffc1b1e0871261419ebdacb75bf615afa68` has no law for molasses,
 mixed sugars, crystallization time or measurement uncertainty. Agreement
 with its input table is a transcription check. The

@@ -1,5 +1,7 @@
 # VITRIOL II integration record
 
+[Latest checkpoint and handoff](CONTINUATION.md#verified-laboratory-checkpoint) · [Download checks](install/b32332f/README.md)
+
 The baseline for this round was f7b264a5ae30d5595d3f9f2f91961368dcb2a54e.
 The [continuation](../../../OPERATION_VITRIOL_II_2_STABLE_3_BETA.md)
 at 15729f34f3dcf14b93f4f31ea1ca541a284b3b89 defines acceptance.
@@ -39,7 +41,7 @@ Earlier checks on #190, #192 and #197 predate the new lab base.
   missing stock and a forged round-trip flag.
 - [Tracer bounds route](bounds-route.log) passed after [initial
   refusal](bounds-route-red.log). Scientific scope and costs appear
-  in the [switched enclosure report](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/trajectory/field.md).
+  in the [switched enclosure report](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/trajectory/field.md).
 
 To repeat the comparison use a fresh directory as RECEIPTS, one checkout
 per commit in the listed order, the identical Python 3.12 environment,

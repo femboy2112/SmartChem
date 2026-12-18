@@ -6,7 +6,7 @@
 and [per-file digests](outputs.sha256). The Strang CLI intervals and
 monolithic Python intervals matched step for step despite the two
 different records, as expected for the common continuous model.
-The [offline reproduction](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/offline/README.md) used these
+The [offline reproduction](https://github.com/femboy2112/SmartChem/blob/30345bd737ae02ca76cb5b42cf52c58d9ad7947c/docs/research/vitriol/offline/README.md) used these
 same trusted exchange and signed-channel record bytes in a second venv.
 
 The cloud session interrupted the [first browser attempt](browser-latest-interrupted.log)

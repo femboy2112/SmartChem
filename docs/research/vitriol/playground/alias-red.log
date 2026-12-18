@@ -1,0 +1,350 @@
+FFFFFFFFFFFFFFFFFF                                                       [100%]
+=================================== FAILURES ===================================
+_____________ test_formula_alias_must_retain_element_case[CH3CoOH] _____________
+
+text = 'CH3CoOH'
+
+    @pytest.mark.parametrize("text", [
+        "CH3CoOH", "CH3CoO-", "name:CH3CoOH", "name:CH3CoO-",
+        "h₂o", "HCo3^-", "h3o^+", "C4H2o4²⁻", "H2¹⁸o", "C4H4o5²⁻",
+    ])
+    def test_formula_alias_must_retain_element_case(text):
+        result = query(text)["result"]
+>       assert result["status"] == "UNKNOWN"
+E       AssertionError: assert 'MATCH' == 'UNKNOWN'
+E         
+E         - UNKNOWN
+E         + MATCH
+
+experiments/sandbox_foundation/tests/test_vii_discover.py:283: AssertionError
+_____________ test_formula_alias_must_retain_element_case[CH3CoO-] _____________
+
+text = 'CH3CoO-'
+
+    @pytest.mark.parametrize("text", [
+        "CH3CoOH", "CH3CoO-", "name:CH3CoOH", "name:CH3CoO-",
+        "h₂o", "HCo3^-", "h3o^+", "C4H2o4²⁻", "H2¹⁸o", "C4H4o5²⁻",
+    ])
+    def test_formula_alias_must_retain_element_case(text):
+        result = query(text)["result"]
+>       assert result["status"] == "UNKNOWN"
+E       AssertionError: assert 'MATCH' == 'UNKNOWN'
+E         
+E         - UNKNOWN
+E         + MATCH
+
+experiments/sandbox_foundation/tests/test_vii_discover.py:283: AssertionError
+__________ test_formula_alias_must_retain_element_case[name:CH3CoOH] ___________
+
+text = 'name:CH3CoOH'
+
+    @pytest.mark.parametrize("text", [
+        "CH3CoOH", "CH3CoO-", "name:CH3CoOH", "name:CH3CoO-",
+        "h₂o", "HCo3^-", "h3o^+", "C4H2o4²⁻", "H2¹⁸o", "C4H4o5²⁻",
+    ])
+    def test_formula_alias_must_retain_element_case(text):
+        result = query(text)["result"]
+>       assert result["status"] == "UNKNOWN"
+E       AssertionError: assert 'MATCH' == 'UNKNOWN'
+E         
+E         - UNKNOWN
+E         + MATCH
+
+experiments/sandbox_foundation/tests/test_vii_discover.py:283: AssertionError
+__________ test_formula_alias_must_retain_element_case[name:CH3CoO-] ___________
+
+text = 'name:CH3CoO-'
+
+    @pytest.mark.parametrize("text", [
+        "CH3CoOH", "CH3CoO-", "name:CH3CoOH", "name:CH3CoO-",
+        "h₂o", "HCo3^-", "h3o^+", "C4H2o4²⁻", "H2¹⁸o", "C4H4o5²⁻",
+    ])
+    def test_formula_alias_must_retain_element_case(text):
+        result = query(text)["result"]
+>       assert result["status"] == "UNKNOWN"
+E       AssertionError: assert 'MATCH' == 'UNKNOWN'
+E         
+E         - UNKNOWN
+E         + MATCH
+
+experiments/sandbox_foundation/tests/test_vii_discover.py:283: AssertionError
+____________ test_formula_alias_must_retain_element_case[h\u2082o] _____________
+
+text = 'h₂o'
+
+    @pytest.mark.parametrize("text", [
+        "CH3CoOH", "CH3CoO-", "name:CH3CoOH", "name:CH3CoO-",
+        "h₂o", "HCo3^-", "h3o^+", "C4H2o4²⁻", "H2¹⁸o", "C4H4o5²⁻",
+    ])
+    def test_formula_alias_must_retain_element_case(text):
+        result = query(text)["result"]
+>       assert result["status"] == "UNKNOWN"
+E       AssertionError: assert 'MATCH' == 'UNKNOWN'
+E         
+E         - UNKNOWN
+E         + MATCH
+
+experiments/sandbox_foundation/tests/test_vii_discover.py:283: AssertionError
+_____________ test_formula_alias_must_retain_element_case[HCo3^-] ______________
+
+text = 'HCo3^-'
+
+    @pytest.mark.parametrize("text", [
+        "CH3CoOH", "CH3CoO-", "name:CH3CoOH", "name:CH3CoO-",
+        "h₂o", "HCo3^-", "h3o^+", "C4H2o4²⁻", "H2¹⁸o", "C4H4o5²⁻",
+    ])
+    def test_formula_alias_must_retain_element_case(text):
+        result = query(text)["result"]
+>       assert result["status"] == "UNKNOWN"
+E       AssertionError: assert 'MATCH' == 'UNKNOWN'
+E         
+E         - UNKNOWN
+E         + MATCH
+
+experiments/sandbox_foundation/tests/test_vii_discover.py:283: AssertionError
+______________ test_formula_alias_must_retain_element_case[h3o^+] ______________
+
+text = 'h3o^+'
+
+    @pytest.mark.parametrize("text", [
+        "CH3CoOH", "CH3CoO-", "name:CH3CoOH", "name:CH3CoO-",
+        "h₂o", "HCo3^-", "h3o^+", "C4H2o4²⁻", "H2¹⁸o", "C4H4o5²⁻",
+    ])
+    def test_formula_alias_must_retain_element_case(text):
+        result = query(text)["result"]
+>       assert result["status"] == "UNKNOWN"
+E       AssertionError: assert 'MATCH' == 'UNKNOWN'
+E         
+E         - UNKNOWN
+E         + MATCH
+
+experiments/sandbox_foundation/tests/test_vii_discover.py:283: AssertionError
+________ test_formula_alias_must_retain_element_case[C4H2o4\xb2\u207b] _________
+
+text = 'C4H2o4²⁻'
+
+    @pytest.mark.parametrize("text", [
+        "CH3CoOH", "CH3CoO-", "name:CH3CoOH", "name:CH3CoO-",
+        "h₂o", "HCo3^-", "h3o^+", "C4H2o4²⁻", "H2¹⁸o", "C4H4o5²⁻",
+    ])
+    def test_formula_alias_must_retain_element_case(text):
+        result = query(text)["result"]
+>       assert result["status"] == "UNKNOWN"
+E       AssertionError: assert 'MATCH' == 'UNKNOWN'
+E         
+E         - UNKNOWN
+E         + MATCH
+
+experiments/sandbox_foundation/tests/test_vii_discover.py:283: AssertionError
+__________ test_formula_alias_must_retain_element_case[H2\xb9\u2078o] __________
+
+text = 'H2¹⁸o'
+
+    @pytest.mark.parametrize("text", [
+        "CH3CoOH", "CH3CoO-", "name:CH3CoOH", "name:CH3CoO-",
+        "h₂o", "HCo3^-", "h3o^+", "C4H2o4²⁻", "H2¹⁸o", "C4H4o5²⁻",
+    ])
+    def test_formula_alias_must_retain_element_case(text):
+        result = query(text)["result"]
+>       assert result["status"] == "UNKNOWN"
+E       AssertionError: assert 'MATCH' == 'UNKNOWN'
+E         
+E         - UNKNOWN
+E         + MATCH
+
+experiments/sandbox_foundation/tests/test_vii_discover.py:283: AssertionError
+________ test_formula_alias_must_retain_element_case[C4H4o5\xb2\u207b] _________
+
+text = 'C4H4o5²⁻'
+
+    @pytest.mark.parametrize("text", [
+        "CH3CoOH", "CH3CoO-", "name:CH3CoOH", "name:CH3CoO-",
+        "h₂o", "HCo3^-", "h3o^+", "C4H2o4²⁻", "H2¹⁸o", "C4H4o5²⁻",
+    ])
+    def test_formula_alias_must_retain_element_case(text):
+        result = query(text)["result"]
+>       assert result["status"] == "UNKNOWN"
+E       AssertionError: assert 'AMBIGUOUS' == 'UNKNOWN'
+E         
+E         - UNKNOWN
+E         + AMBIGUOUS
+
+experiments/sandbox_foundation/tests/test_vii_discover.py:283: AssertionError
+_______________ test_exact_alias_is_a_formula[CH3COOH-matches0] ________________
+
+text = 'CH3COOH', matches = ['acetic_acid']
+
+    @pytest.mark.parametrize(("text", "matches"), [
+        ("CH3COOH", ["acetic_acid"]), ("CH3COO-", ["acetate"]),
+        ("H₂O", ["water"]), ("HCO3^-", ["bicarbonate"]), ("H3O^+", ["hydronium"]),
+        ("C4H2O4²⁻", ["fumarate"]), ("H2¹⁸O", ["water18"]), ("C4H4O5²⁻", ["S", "R"]),
+    ])
+    def test_exact_alias_is_a_formula(text, matches):
+        for prefix in ("", "formula:"):
+            result = query(prefix + text)["result"]
+            assert result["matches"] == matches
+>           assert result["match_by"] == "FORMULA"
+E           AssertionError: assert 'NAME' == 'FORMULA'
+E             
+E             - FORMULA
+E             + NAME
+
+experiments/sandbox_foundation/tests/test_vii_discover.py:298: AssertionError
+_______________ test_exact_alias_is_a_formula[CH3COO--matches1] ________________
+
+text = 'CH3COO-', matches = ['acetate']
+
+    @pytest.mark.parametrize(("text", "matches"), [
+        ("CH3COOH", ["acetic_acid"]), ("CH3COO-", ["acetate"]),
+        ("H₂O", ["water"]), ("HCO3^-", ["bicarbonate"]), ("H3O^+", ["hydronium"]),
+        ("C4H2O4²⁻", ["fumarate"]), ("H2¹⁸O", ["water18"]), ("C4H4O5²⁻", ["S", "R"]),
+    ])
+    def test_exact_alias_is_a_formula(text, matches):
+        for prefix in ("", "formula:"):
+            result = query(prefix + text)["result"]
+            assert result["matches"] == matches
+>           assert result["match_by"] == "FORMULA"
+E           AssertionError: assert 'NAME' == 'FORMULA'
+E             
+E             - FORMULA
+E             + NAME
+
+experiments/sandbox_foundation/tests/test_vii_discover.py:298: AssertionError
+_______________ test_exact_alias_is_a_formula[H\u2082O-matches2] _______________
+
+text = 'H₂O', matches = ['water']
+
+    @pytest.mark.parametrize(("text", "matches"), [
+        ("CH3COOH", ["acetic_acid"]), ("CH3COO-", ["acetate"]),
+        ("H₂O", ["water"]), ("HCO3^-", ["bicarbonate"]), ("H3O^+", ["hydronium"]),
+        ("C4H2O4²⁻", ["fumarate"]), ("H2¹⁸O", ["water18"]), ("C4H4O5²⁻", ["S", "R"]),
+    ])
+    def test_exact_alias_is_a_formula(text, matches):
+        for prefix in ("", "formula:"):
+            result = query(prefix + text)["result"]
+            assert result["matches"] == matches
+            assert result["match_by"] == "FORMULA"
+>       assert not query("name:" + text)["result"]["matches"]
+E       AssertionError: assert not ['water']
+
+experiments/sandbox_foundation/tests/test_vii_discover.py:299: AssertionError
+________________ test_exact_alias_is_a_formula[HCO3^--matches3] ________________
+
+text = 'HCO3^-', matches = ['bicarbonate']
+
+    @pytest.mark.parametrize(("text", "matches"), [
+        ("CH3COOH", ["acetic_acid"]), ("CH3COO-", ["acetate"]),
+        ("H₂O", ["water"]), ("HCO3^-", ["bicarbonate"]), ("H3O^+", ["hydronium"]),
+        ("C4H2O4²⁻", ["fumarate"]), ("H2¹⁸O", ["water18"]), ("C4H4O5²⁻", ["S", "R"]),
+    ])
+    def test_exact_alias_is_a_formula(text, matches):
+        for prefix in ("", "formula:"):
+            result = query(prefix + text)["result"]
+            assert result["matches"] == matches
+>           assert result["match_by"] == "FORMULA"
+E           AssertionError: assert 'NAME' == 'FORMULA'
+E             
+E             - FORMULA
+E             + NAME
+
+experiments/sandbox_foundation/tests/test_vii_discover.py:298: AssertionError
+________________ test_exact_alias_is_a_formula[H3O^+-matches4] _________________
+
+text = 'H3O^+', matches = ['hydronium']
+
+    @pytest.mark.parametrize(("text", "matches"), [
+        ("CH3COOH", ["acetic_acid"]), ("CH3COO-", ["acetate"]),
+        ("H₂O", ["water"]), ("HCO3^-", ["bicarbonate"]), ("H3O^+", ["hydronium"]),
+        ("C4H2O4²⁻", ["fumarate"]), ("H2¹⁸O", ["water18"]), ("C4H4O5²⁻", ["S", "R"]),
+    ])
+    def test_exact_alias_is_a_formula(text, matches):
+        for prefix in ("", "formula:"):
+            result = query(prefix + text)["result"]
+            assert result["matches"] == matches
+>           assert result["match_by"] == "FORMULA"
+E           AssertionError: assert 'NAME' == 'FORMULA'
+E             
+E             - FORMULA
+E             + NAME
+
+experiments/sandbox_foundation/tests/test_vii_discover.py:298: AssertionError
+___________ test_exact_alias_is_a_formula[C4H2O4\xb2\u207b-matches5] ___________
+
+text = 'C4H2O4²⁻', matches = ['fumarate']
+
+    @pytest.mark.parametrize(("text", "matches"), [
+        ("CH3COOH", ["acetic_acid"]), ("CH3COO-", ["acetate"]),
+        ("H₂O", ["water"]), ("HCO3^-", ["bicarbonate"]), ("H3O^+", ["hydronium"]),
+        ("C4H2O4²⁻", ["fumarate"]), ("H2¹⁸O", ["water18"]), ("C4H4O5²⁻", ["S", "R"]),
+    ])
+    def test_exact_alias_is_a_formula(text, matches):
+        for prefix in ("", "formula:"):
+            result = query(prefix + text)["result"]
+            assert result["matches"] == matches
+>           assert result["match_by"] == "FORMULA"
+E           AssertionError: assert 'NAME' == 'FORMULA'
+E             
+E             - FORMULA
+E             + NAME
+
+experiments/sandbox_foundation/tests/test_vii_discover.py:298: AssertionError
+____________ test_exact_alias_is_a_formula[H2\xb9\u2078O-matches6] _____________
+
+text = 'H2¹⁸O', matches = ['water18']
+
+    @pytest.mark.parametrize(("text", "matches"), [
+        ("CH3COOH", ["acetic_acid"]), ("CH3COO-", ["acetate"]),
+        ("H₂O", ["water"]), ("HCO3^-", ["bicarbonate"]), ("H3O^+", ["hydronium"]),
+        ("C4H2O4²⁻", ["fumarate"]), ("H2¹⁸O", ["water18"]), ("C4H4O5²⁻", ["S", "R"]),
+    ])
+    def test_exact_alias_is_a_formula(text, matches):
+        for prefix in ("", "formula:"):
+            result = query(prefix + text)["result"]
+            assert result["matches"] == matches
+>           assert result["match_by"] == "FORMULA"
+E           AssertionError: assert 'NAME' == 'FORMULA'
+E             
+E             - FORMULA
+E             + NAME
+
+experiments/sandbox_foundation/tests/test_vii_discover.py:298: AssertionError
+___________ test_exact_alias_is_a_formula[C4H4O5\xb2\u207b-matches7] ___________
+
+text = 'C4H4O5²⁻', matches = ['S', 'R']
+
+    @pytest.mark.parametrize(("text", "matches"), [
+        ("CH3COOH", ["acetic_acid"]), ("CH3COO-", ["acetate"]),
+        ("H₂O", ["water"]), ("HCO3^-", ["bicarbonate"]), ("H3O^+", ["hydronium"]),
+        ("C4H2O4²⁻", ["fumarate"]), ("H2¹⁸O", ["water18"]), ("C4H4O5²⁻", ["S", "R"]),
+    ])
+    def test_exact_alias_is_a_formula(text, matches):
+        for prefix in ("", "formula:"):
+            result = query(prefix + text)["result"]
+            assert result["matches"] == matches
+>           assert result["match_by"] == "FORMULA"
+E           AssertionError: assert 'NAME' == 'FORMULA'
+E             
+E             - FORMULA
+E             + NAME
+
+experiments/sandbox_foundation/tests/test_vii_discover.py:298: AssertionError
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vii_discover.py::test_formula_alias_must_retain_element_case[CH3CoOH]
+FAILED experiments/sandbox_foundation/tests/test_vii_discover.py::test_formula_alias_must_retain_element_case[CH3CoO-]
+FAILED experiments/sandbox_foundation/tests/test_vii_discover.py::test_formula_alias_must_retain_element_case[name:CH3CoOH]
+FAILED experiments/sandbox_foundation/tests/test_vii_discover.py::test_formula_alias_must_retain_element_case[name:CH3CoO-]
+FAILED experiments/sandbox_foundation/tests/test_vii_discover.py::test_formula_alias_must_retain_element_case[h\u2082o]
+FAILED experiments/sandbox_foundation/tests/test_vii_discover.py::test_formula_alias_must_retain_element_case[HCo3^-]
+FAILED experiments/sandbox_foundation/tests/test_vii_discover.py::test_formula_alias_must_retain_element_case[h3o^+]
+FAILED experiments/sandbox_foundation/tests/test_vii_discover.py::test_formula_alias_must_retain_element_case[C4H2o4\xb2\u207b]
+FAILED experiments/sandbox_foundation/tests/test_vii_discover.py::test_formula_alias_must_retain_element_case[H2\xb9\u2078o]
+FAILED experiments/sandbox_foundation/tests/test_vii_discover.py::test_formula_alias_must_retain_element_case[C4H4o5\xb2\u207b]
+FAILED experiments/sandbox_foundation/tests/test_vii_discover.py::test_exact_alias_is_a_formula[CH3COOH-matches0]
+FAILED experiments/sandbox_foundation/tests/test_vii_discover.py::test_exact_alias_is_a_formula[CH3COO--matches1]
+FAILED experiments/sandbox_foundation/tests/test_vii_discover.py::test_exact_alias_is_a_formula[H\u2082O-matches2]
+FAILED experiments/sandbox_foundation/tests/test_vii_discover.py::test_exact_alias_is_a_formula[HCO3^--matches3]
+FAILED experiments/sandbox_foundation/tests/test_vii_discover.py::test_exact_alias_is_a_formula[H3O^+-matches4]
+FAILED experiments/sandbox_foundation/tests/test_vii_discover.py::test_exact_alias_is_a_formula[C4H2O4\xb2\u207b-matches5]
+FAILED experiments/sandbox_foundation/tests/test_vii_discover.py::test_exact_alias_is_a_formula[H2\xb9\u2078O-matches6]
+FAILED experiments/sandbox_foundation/tests/test_vii_discover.py::test_exact_alias_is_a_formula[C4H4O5\xb2\u207b-matches7]
+18 failed, 48 deselected in 20.89s

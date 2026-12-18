@@ -1,0 +1,11 @@
+f57db7567492df72bb6c90aa03065d2f025c11b8
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] 156.0.8078.79
+bash: /tmp/tmpjeflvblx/lab with spaces/play.sh: No such file or directory
+Traceback (most recent call last):
+  File "/workspace/vii/play/docs/research/vitriol/playground/launch/check.py", line 65, in <module>
+    main()
+  File "/workspace/vii/play/docs/research/vitriol/playground/launch/check.py", line 58, in main
+    launch(tree, browser, False)
+  File "/workspace/vii/play/docs/research/vitriol/playground/launch/check.py", line 32, in launch
+    raise RuntimeError(f"launch failed with exit code {proc.wait()}")
+RuntimeError: launch failed with exit code 127

@@ -1,0 +1,5 @@
+document f9e9554471749c55a624aec55151922470a7f4104c62811eb194fed9731b907d
+reader 69919baa6d275a252a4067cffef39d93539a26602a1a5c235f6b90d01d83b355
+rows 118 standard 84 without weight 34
+verified grouped examples 84
+one byte appended, rejected different CIAAW source

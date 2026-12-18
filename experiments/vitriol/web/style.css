@@ -228,3 +228,18 @@ footer { text-align: center; padding: 25px 0; font-size: 12px; color: var(--mute
   .graph-layout .panel { padding: 14px }
   .event { gap: 4px }
 }
+
+/* Also reachable with scripting disabled. */
+.simple-link { display: inline-flex; align-items: center; justify-content: center;
+  text-decoration: none; min-height: 38px; padding: 4px 12px; color: var(--dark);
+  background: var(--tint); border-radius: 9px; font-weight: 700; font-size: 14px; text-align: center; }
+.simple-link:hover { text-decoration: underline }
+@media (min-width:801px) and (max-width:980px) {
+  .bar:has(.simple-link) { gap: 8px; flex-wrap: wrap }
+  nav:has(.simple-link) button { padding-inline: 5px }
+}
+@media (max-width:800px) {
+  .simple-link { flex: 1; padding-inline: 5px; font-size: 13px }
+  nav:has(.simple-link) button { font-size: clamp(11px,3.25vw,14px); padding-inline: 3px }
+}
+@media (max-width:480px) { nav:has(.simple-link) button svg { display:none } }

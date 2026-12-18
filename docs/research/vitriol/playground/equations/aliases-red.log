@@ -1,0 +1,82 @@
+125ed865088f47cdd73fef2890f7779a235f7c70
+Python 3.12.14
+FFFFFF....                                                               [100%]
+=================================== FAILURES ===================================
+__ test_subscripted_alias_keeps_all_paths_and_ambiguity[CH\u2083COOH-CH3COOH] __
+experiments/sandbox_foundation/tests/test_vii_discover.py:316: in test_subscripted_alias_keeps_all_paths_and_ambiguity
+    assert record["result"] == reference
+E   AssertionError: assert {'composition... entry.', ...} == {'composition...d name.', ...}
+E
+E     Omitting 2 identical items, use -vv to show
+E     Differing items:
+E     {'matches': []} != {'matches': ['acetic_acid']}
+E     {'message': 'Read as a formula only. The same counts can describe different structures. I have no checked reaction or mixture for this entry.'} != {'message': 'One entry here has that formula. Other structures can share a formula. Check the selected name.'}
+E     {'match_by': 'NONE'} != {'match_by': 'FORMULA'}
+E     {'status': 'UNKNOWN'} != {'status': 'MATCH'}...
+E
+E     ...Full output truncated, use '-vv' to show
+_ test_subscripted_alias_keeps_all_paths_and_ambiguity[CH\u2083COO\u207b-CH3COO-] _
+experiments/sandbox_foundation/tests/test_vii_discover.py:316: in test_subscripted_alias_keeps_all_paths_and_ambiguity
+    assert record["result"] == reference
+E   assert {'match_by': ...ths': [], ...} == {'match_by': ...', ...}], ...}
+E
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'matches': []} != {'matches': ['acetate']}
+E     {'message': "I couldn't find that in this collection. Choose a listed name or try its exact formula or SMILES."} != {'message': 'One entry here has that formula. Other structures can share a formula. Check the selected name.'}
+E     {'match_by': 'NONE'} != {'match_by': 'FORMULA'}
+E     {'status': 'UNKNOWN'} != {'status': 'MATCH'}
+E     {'paths': []} != {'paths': [{'id': 'vitriol-bridge/1/transfer', 'inputs': ['acetic_acid', 'water'], 'inverse_verified': True, 'label': 'Pass one proton to water', ...}]}
+E     Use -v to get more diff
+_ test_subscripted_alias_keeps_all_paths_and_ambiguity[H\u2082\xb9\u2078O-H2\xb9\u2078O] _
+experiments/sandbox_foundation/tests/test_vii_discover.py:316: in test_subscripted_alias_keeps_all_paths_and_ambiguity
+    assert record["result"] == reference
+E   assert {'match_by': ...ths': [], ...} == {'match_by': ...', ...}], ...}
+E
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'matches': []} != {'matches': ['water18']}
+E     {'message': "I couldn't find that in this collection. Choose a listed name or try its exact formula or SMILES."} != {'message': 'One entry here has that formula. Other structures can share a formula. Check the selected name.'}
+E     {'match_by': 'NONE'} != {'match_by': 'FORMULA'}
+E     {'status': 'UNKNOWN'} != {'status': 'MATCH'}...
+E
+E     ...Full output truncated, use '-vv' to show
+_ test_subscripted_alias_keeps_all_paths_and_ambiguity[HCO\u2083^\u2212-HCO3^-] _
+experiments/sandbox_foundation/tests/test_vii_discover.py:316: in test_subscripted_alias_keeps_all_paths_and_ambiguity
+    assert record["result"] == reference
+E   assert {'match_by': ...ths': [], ...} == {'match_by': ...', ...}], ...}
+E
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'matches': []} != {'matches': ['bicarbonate']}
+E     {'message': "I couldn't find that in this collection. Choose a listed name or try its exact formula or SMILES."} != {'message': 'One entry here has that formula. Other structures can share a formula. Check the selected name.'}
+E     {'match_by': 'NONE'} != {'match_by': 'FORMULA'}
+E     {'status': 'UNKNOWN'} != {'status': 'MATCH'}...
+E
+E     ...Full output truncated, use '-vv' to show
+_ test_subscripted_alias_keeps_all_paths_and_ambiguity[C\u2084H\u2082O\u2084\xb2\u207b-C4H2O4\xb2\u207b] _
+experiments/sandbox_foundation/tests/test_vii_discover.py:316: in test_subscripted_alias_keeps_all_paths_and_ambiguity
+    assert record["result"] == reference
+E   assert {'match_by': ...ths': [], ...} == {'match_by': ...', ...}], ...}
+E
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'matches': []} != {'matches': ['fumarate']}
+E     {'message': "I couldn't find that in this collection. Choose a listed name or try its exact formula or SMILES."} != {'message': 'One entry here has that formula. Other structures can share a formula. Check the selected name.'}
+E     {'match_by': 'NONE'} != {'match_by': 'FORMULA'}
+E     {'status': 'UNKNOWN'} != {'status': 'MATCH'}...
+E
+E     ...Full output truncated, use '-vv' to show
+_ test_subscripted_alias_keeps_all_paths_and_ambiguity[C\u2084H\u2084O\u2085\xb2\u207b-C4H4O5\xb2\u207b] _
+experiments/sandbox_foundation/tests/test_vii_discover.py:316: in test_subscripted_alias_keeps_all_paths_and_ambiguity
+    assert record["result"] == reference
+E   assert {'match_by': ...ths': [], ...} == {'match_by': ...ths': [], ...}
+E
+E     Omitting 2 identical items, use -vv to show
+E     Differing items:
+E     {'status': 'UNKNOWN'} != {'status': 'AMBIGUOUS'}
+E     {'matches': []} != {'matches': ['S', 'R']}
+E     {'message': "I couldn't find that in this collection. Choose a listed name or try its exact formula or SMILES."} != {'message': 'Several entries match. Choose one to keep the shape and isotope label clear.'}
+E     {'match_by': 'NONE'} != {'match_by': 'FORMULA'}
+E     Use -v to get more diff
+6 failed, 4 passed, 66 deselected in 4.99s

@@ -30,7 +30,14 @@ def main():
     )
     commands.add_parser("thermal-example", help="a standalone heat diffusion control")
     commands.add_parser("bridge-example", help="formal input for one admitted aqueous stock")
+    commands.add_parser("play-catalog", help="list supported playground materials and temperatures")
     for command in (
+        "discover-run",
+        "discover-replay",
+        "plan-run",
+        "plan-replay",
+        "sugar-run",
+        "sugar-replay",
         "bridge-run",
         "bridge-replay",
         "bridge-open",

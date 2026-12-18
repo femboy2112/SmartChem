@@ -556,7 +556,8 @@ $('close').onclick = () => $('notebook').close();
 function start() {
   work('Loading the local model registry…',async () => {
     families = (await request('catalog')).data.families;
-    load('exchange');
+    const target = location.hash.slice(1);
+    load(['calcite','acetate','exchange','tracer'].includes(target) ? target : 'exchange');
     return '';
   });
 }

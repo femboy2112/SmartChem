@@ -1,0 +1,1699 @@
+{
+  "checked": 168,
+  "head": "714ce5908bebd9bc5bad25b62c6e788760329c13",
+  "path_ids": {
+    "A": "vitriol-bridge/1/transfer",
+    "B": "smartchem.research/proton-transfer-v1/direct",
+    "D": "smartchem.research/proton-transfer-v1/donate",
+    "H": "smartchem.research/proton-transfer-v1/accept",
+    "R": "vitriol-formal/1/A/R",
+    "S": "vitriol-formal/1/A/S",
+    "r": "vitriol-formal/1/A/R18",
+    "s": "vitriol-formal/1/A/S18"
+  },
+  "python": "3.12.14",
+  "script_sha256": "973dc9c3608df70987855eee902d0eb77bc9355871301b200c70105cf7c04649",
+  "seconds": {
+    "max": 1.0243664650042774,
+    "median": 0.3029629565025971,
+    "sum": 54.06533741403109
+  },
+  "word_counts": [
+    8,
+    6,
+    10,
+    12,
+    20,
+    24,
+    40,
+    48
+  ],
+  "words": {
+    "A": {
+      "bytes": 5724,
+      "record": "6ae35c3580ce90dabee910a67978425626661cf024af346e99709c31cc6ee012",
+      "shortage_step": {
+        "acetic_acid": 1,
+        "water": 1
+      }
+    },
+    "AH": {
+      "bytes": 10340,
+      "record": "ce6ae4df3a9b04852ada80cbdbcf590ab788d759fd0954d1e6752d60f0c3a321",
+      "shortage_step": {
+        "acetic_acid": 1,
+        "bicarbonate": 2,
+        "water": 1
+      }
+    },
+    "AHA": {
+      "bytes": 15251,
+      "record": "d37f378d7aa9ddd960e164386a7d3789b9b206c00da13cfa53bb123c31aeb22f",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "bicarbonate": 2,
+        "water": 1
+      }
+    },
+    "AHAH": {
+      "bytes": 19822,
+      "record": "f5c7bdb4993ed0100c4cec811a052795ad342e36dcdc72aefedf724ae72b3e61",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "bicarbonate": 4,
+        "water": 1
+      }
+    },
+    "AHAHA": {
+      "bytes": 24733,
+      "record": "4e7c754fde5dd44dba04b2ffc47146aae9ea618bddc01f6d7132a24c8ed2c6de",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "bicarbonate": 4,
+        "water": 1
+      }
+    },
+    "AHAHAH": {
+      "bytes": 29304,
+      "record": "90c1c170907ca813318c2efc5a08d125634b8caecc89530362d4f5784880eee2",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "AHAHAHA": {
+      "bytes": 34215,
+      "record": "8ad54f16c7977523089b0c74b368e4180dfc64bf253e3a361a6fe403c15d1ac6",
+      "shortage_step": {
+        "acetic_acid": 7,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "AHAHAHAH": {
+      "bytes": 38786,
+      "record": "618677487a806e3e0949e78b1a1fe9ffa83ceb58346081950acaab00533af811",
+      "shortage_step": {
+        "acetic_acid": 7,
+        "bicarbonate": 8,
+        "water": 1
+      }
+    },
+    "AHAHAHD": {
+      "bytes": 35045,
+      "record": "b5d0fa87fa51c4fe5c3b3cdfb84f5406b7cc032ca9482cfb3323c19b80473645",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 7,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "AHAHAHDH": {
+      "bytes": 39628,
+      "record": "e39328a9069d659965fda2b087bf6dcaa5753f15009652745c78643b73103d92",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 7,
+        "bicarbonate": 8,
+        "water": 1
+      }
+    },
+    "AHAHAHR": {
+      "bytes": 34377,
+      "record": "2d8fe740c676317387ecfab415bf7a468714d1e3b51df1b01fefaa751c74a880",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "bicarbonate": 6,
+        "fumarate": 7,
+        "water": 1
+      }
+    },
+    "AHAHAHS": {
+      "bytes": 34378,
+      "record": "703d96ec7423458c02a19008f4204e343f7220559fc6c447ab849d2d7eccdc22",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "bicarbonate": 6,
+        "fumarate": 7,
+        "water": 1
+      }
+    },
+    "AHAHD": {
+      "bytes": 25545,
+      "record": "72e1e715990534a096930d4383008c49d84671caf87376bd180458fee9d8eae3",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "acid": 5,
+        "bicarbonate": 4,
+        "water": 1
+      }
+    },
+    "AHAHDH": {
+      "bytes": 30128,
+      "record": "3dbac70fcac8e2245a6b2590171d7318d2566ab57c5c711ec8e6157b136cb581",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "acid": 5,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "AHAHDHA": {
+      "bytes": 35083,
+      "record": "f5726ff3db3284d5044d1826e0113cf81823003e817d2e0d307546debf4e132b",
+      "shortage_step": {
+        "acetic_acid": 7,
+        "acid": 5,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "AHAHDHAH": {
+      "bytes": 39666,
+      "record": "5d32663cf8e36e803964a73d85ef8c449a60209240888eb0bcaf40caa3854ae6",
+      "shortage_step": {
+        "acetic_acid": 7,
+        "acid": 5,
+        "bicarbonate": 8,
+        "water": 1
+      }
+    },
+    "AHAHDHD": {
+      "bytes": 35794,
+      "record": "a26302ff9238f7b4092e49cee562c2b2eefba5ba9fc837405789d985065d967f",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "acid": 7,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "AHAHDHDH": {
+      "bytes": 40377,
+      "record": "9ffed0871942e0cffa161aa589ba406389208dd5bab73d514c948c831381deb6",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "acid": 7,
+        "bicarbonate": 8,
+        "water": 1
+      }
+    },
+    "AHAHDHR": {
+      "bytes": 35213,
+      "record": "65aff5dde6a40e0aec3b6a605d38011d55be29c2f869b3f2889c7bf3f9053f8e",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "acid": 5,
+        "bicarbonate": 6,
+        "fumarate": 7,
+        "water": 1
+      }
+    },
+    "AHAHDHS": {
+      "bytes": 35214,
+      "record": "26bb7b5e8d9bc6d26519610929813e866e276d36cc83fd4496b503e1b20dfb50",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "acid": 5,
+        "bicarbonate": 6,
+        "fumarate": 7,
+        "water": 1
+      }
+    },
+    "AHAHR": {
+      "bytes": 24869,
+      "record": "70bca1ea4d88c37d58aa35499bd3d095a93260b292bbc8c661ccb70038316606",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "bicarbonate": 4,
+        "fumarate": 5,
+        "water": 1
+      }
+    },
+    "AHAHS": {
+      "bytes": 24870,
+      "record": "140ae1c3d60247cc5c4b66e1a4dfd47133f8892d58f6f254fbf9c600a0c520d3",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "bicarbonate": 4,
+        "fumarate": 5,
+        "water": 1
+      }
+    },
+    "AHD": {
+      "bytes": 16045,
+      "record": "1a496ac084e4d71edeabdc4789fdda82677a3f485b7741da97e5fcd6ad9352d8",
+      "shortage_step": {
+        "acetic_acid": 1,
+        "acid": 3,
+        "bicarbonate": 2,
+        "water": 1
+      }
+    },
+    "AHDH": {
+      "bytes": 20628,
+      "record": "d759b1168f8bf938904f68ad24233f3d6aef97443de59ee4b7dfe567483fd8c3",
+      "shortage_step": {
+        "acetic_acid": 1,
+        "acid": 3,
+        "bicarbonate": 4,
+        "water": 1
+      }
+    },
+    "AHDHA": {
+      "bytes": 25583,
+      "record": "01e412d87e416c58ce721a034857a07fe0bccf03b4622a92d14ba4f4d2f7dbe3",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 3,
+        "bicarbonate": 4,
+        "water": 1
+      }
+    },
+    "AHDHAH": {
+      "bytes": 30166,
+      "record": "bd8b133e7861494cf4f56739d668fca956ed08fe4ff6c333154b492571f740ec",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 3,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "AHDHAHA": {
+      "bytes": 35089,
+      "record": "367bb722f37cea0af66ff85ceeedeb7c509426a3c83897aaee6e1a208e5b30a6",
+      "shortage_step": {
+        "acetic_acid": 7,
+        "acid": 3,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "AHDHAHAH": {
+      "bytes": 39672,
+      "record": "55a87372b4e3ce415df3cbb8518e12ccf643c0767d90c57714a3f58d96dbfaf7",
+      "shortage_step": {
+        "acetic_acid": 7,
+        "acid": 3,
+        "bicarbonate": 8,
+        "water": 1
+      }
+    },
+    "AHDHAHD": {
+      "bytes": 35850,
+      "record": "353d0f3df274ddfeb60a7740ae2ab94579523a2211e32113fd0800708da6da18",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 7,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "AHDHAHDH": {
+      "bytes": 40433,
+      "record": "3ba168d2c64d6d0ea3754b512c9e097dcf8aaa9120c3ac221fe7ef1a9890b62e",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 7,
+        "bicarbonate": 8,
+        "water": 1
+      }
+    },
+    "AHDHAHR": {
+      "bytes": 35251,
+      "record": "b30c5d90072433e482ae1d0bc3b65c65a51c38c86a612995a40906c25cb69df4",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 3,
+        "bicarbonate": 6,
+        "fumarate": 7,
+        "water": 1
+      }
+    },
+    "AHDHAHS": {
+      "bytes": 35252,
+      "record": "b90663e57495db11d7955ffe2b1f12ae3b0308eae98f098b03f9ae85fab94d7a",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 3,
+        "bicarbonate": 6,
+        "fumarate": 7,
+        "water": 1
+      }
+    },
+    "AHDHD": {
+      "bytes": 26294,
+      "record": "9e1e830693b932ced32128bac6d6116f0a6f294700b4e4be8cbf581893e1e757",
+      "shortage_step": {
+        "acetic_acid": 1,
+        "acid": 5,
+        "bicarbonate": 4,
+        "water": 1
+      }
+    },
+    "AHDHDH": {
+      "bytes": 30877,
+      "record": "0095a50eeec6345e6bf139fbb0ce5aff97bd3233e68e2b2876c3f9298cad1c94",
+      "shortage_step": {
+        "acetic_acid": 1,
+        "acid": 5,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "AHDHDHA": {
+      "bytes": 35864,
+      "record": "d81237b69d9ad6ea4cda06946ffd9d8aa6dad129d9128b1308602e2321943fd7",
+      "shortage_step": {
+        "acetic_acid": 7,
+        "acid": 5,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "AHDHDHAH": {
+      "bytes": 40447,
+      "record": "6670d86b4618f0522af35f8c2a287ab314c267c3d3aa1d21a8085f255ffbd349",
+      "shortage_step": {
+        "acetic_acid": 7,
+        "acid": 5,
+        "bicarbonate": 8,
+        "water": 1
+      }
+    },
+    "AHDHDHD": {
+      "bytes": 36543,
+      "record": "7ebeeaebe028492a06c867fddedc4a9dd7d890b75285d81f3f7b7834f7a406a2",
+      "shortage_step": {
+        "acetic_acid": 1,
+        "acid": 7,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "AHDHDHDH": {
+      "bytes": 41126,
+      "record": "ab7da15e5cb70c4df40508c84b8e50e8e139672faad55e6dabe6e9ea956fb43b",
+      "shortage_step": {
+        "acetic_acid": 1,
+        "acid": 7,
+        "bicarbonate": 8,
+        "water": 1
+      }
+    },
+    "AHDHDHR": {
+      "bytes": 35962,
+      "record": "5e297cd13311a151e4700e33df1abf1cd02db8c06f1d88e2bfdb13669ff35d1d",
+      "shortage_step": {
+        "acetic_acid": 1,
+        "acid": 5,
+        "bicarbonate": 6,
+        "fumarate": 7,
+        "water": 1
+      }
+    },
+    "AHDHDHS": {
+      "bytes": 35963,
+      "record": "fda8e19bd42b1ebb86a72aa7af596ca689b38d047d20f2d8c78f9b1c6c4de92d",
+      "shortage_step": {
+        "acetic_acid": 1,
+        "acid": 5,
+        "bicarbonate": 6,
+        "fumarate": 7,
+        "water": 1
+      }
+    },
+    "AHDHR": {
+      "bytes": 25687,
+      "record": "ed3ccd8255ad6887f85836344d293fe55e214b42fc557bb1320da8ab7b81fc37",
+      "shortage_step": {
+        "acetic_acid": 1,
+        "acid": 3,
+        "bicarbonate": 4,
+        "fumarate": 5,
+        "water": 1
+      }
+    },
+    "AHDHS": {
+      "bytes": 25688,
+      "record": "9fd4e70f8d6897ff72ac5f31a911523b51ff153970ff3d7c1e58528c4f9cfae0",
+      "shortage_step": {
+        "acetic_acid": 1,
+        "acid": 3,
+        "bicarbonate": 4,
+        "fumarate": 5,
+        "water": 1
+      }
+    },
+    "AHR": {
+      "bytes": 15361,
+      "record": "6f9bb1c9358cacab4feaffa6e97b72a30be25cd289fd84e7e06680915e6f6999",
+      "shortage_step": {
+        "acetic_acid": 1,
+        "bicarbonate": 2,
+        "fumarate": 3,
+        "water": 1
+      }
+    },
+    "AHS": {
+      "bytes": 15362,
+      "record": "0512172a2bbef32b8dc41a4960644496f9716b0e00fcce433c7dbc79ab9bf565",
+      "shortage_step": {
+        "acetic_acid": 1,
+        "bicarbonate": 2,
+        "fumarate": 3,
+        "water": 1
+      }
+    },
+    "B": {
+      "bytes": 6846,
+      "record": "2beb12d44075bcd60a9d26786843178bd35d504d98dba8d9f1863468c1a534da",
+      "shortage_step": {
+        "acid": 1,
+        "bicarbonate": 1
+      }
+    },
+    "D": {
+      "bytes": 6453,
+      "record": "814da5fc1a1cf9a1dc7961599228f7e4b1820cc8e5e4568ff30743d8cef129fc",
+      "shortage_step": {
+        "acid": 1,
+        "water": 1
+      }
+    },
+    "DH": {
+      "bytes": 11069,
+      "record": "a9360a0e3c8dbab45d6bbd934cce91d704b035a3969a413332fd38455142dd6c",
+      "shortage_step": {
+        "acid": 1,
+        "bicarbonate": 2,
+        "water": 1
+      }
+    },
+    "DHA": {
+      "bytes": 16052,
+      "record": "a82cc14670e2863a079e1759fb0421948c9eb5fc4318457ebde34c04b2723a6d",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "acid": 1,
+        "bicarbonate": 2,
+        "water": 1
+      }
+    },
+    "DHAH": {
+      "bytes": 20635,
+      "record": "73184094d95f715facdb631d9dd17c93b0d9b6cd062969b0db9b7933d0313366",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "acid": 1,
+        "bicarbonate": 4,
+        "water": 1
+      }
+    },
+    "DHAHA": {
+      "bytes": 25558,
+      "record": "965e3b58d10e61d69121aacb85fe22943a84a96dbf0d18eec45cd2b0a5ef4975",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 1,
+        "bicarbonate": 4,
+        "water": 1
+      }
+    },
+    "DHAHAH": {
+      "bytes": 30141,
+      "record": "12c21a1b5023152d1855ab3aad0a1473213ea0d4d4b17ebc94e9fb68d6060a7d",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 1,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "DHAHAHA": {
+      "bytes": 35064,
+      "record": "b4136824c972486c09369dd8878cad42163db6d103669f90994e50cb38a9d2d6",
+      "shortage_step": {
+        "acetic_acid": 7,
+        "acid": 1,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "DHAHAHAH": {
+      "bytes": 39647,
+      "record": "fa9081abb134cbdaf04ee2da6c49312d232e54b85dd85a1ea3bda026c96282a4",
+      "shortage_step": {
+        "acetic_acid": 7,
+        "acid": 1,
+        "bicarbonate": 8,
+        "water": 1
+      }
+    },
+    "DHAHAHD": {
+      "bytes": 35843,
+      "record": "d846881317fb9672ee560f5431435c0c7051856e35084f9049b0d1669e49635e",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 7,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "DHAHAHDH": {
+      "bytes": 40426,
+      "record": "d1c7309b7af4a590d25c893a853d7a66e889dbea52cad50ac2385d010523940e",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 7,
+        "bicarbonate": 8,
+        "water": 1
+      }
+    },
+    "DHAHAHR": {
+      "bytes": 35226,
+      "record": "9373d9a069d1b774f7f1190e85e016a0183b6336c28b6775adbb2c099614288e",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 1,
+        "bicarbonate": 6,
+        "fumarate": 7,
+        "water": 1
+      }
+    },
+    "DHAHAHS": {
+      "bytes": 35227,
+      "record": "bf26c5e9ff9c9c1b5e7bbe4a325882ce2e44e0a5edcdb5117f48330ff29c8b41",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 1,
+        "bicarbonate": 6,
+        "fumarate": 7,
+        "water": 1
+      }
+    },
+    "DHAHD": {
+      "bytes": 26319,
+      "record": "3dbd2a6e178d3fcc3e7757b4b4b2bdb950d820643a26c2f2df034dcb9eabbf45",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "acid": 5,
+        "bicarbonate": 4,
+        "water": 1
+      }
+    },
+    "DHAHDH": {
+      "bytes": 30902,
+      "record": "7fdfce9c6defd61b59934c3d3d8306dc115e4fcb6439c59177d4541357e87c59",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "acid": 5,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "DHAHDHA": {
+      "bytes": 35857,
+      "record": "ad6ea8e7247bd901ac1c9e5cfbcb86addca883c73f69751bc7fc6225563ae377",
+      "shortage_step": {
+        "acetic_acid": 7,
+        "acid": 5,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "DHAHDHAH": {
+      "bytes": 40440,
+      "record": "58f369d597dd06469d635a5bf546d9ef2198b167ec2cd02fe5b91a90a3e64356",
+      "shortage_step": {
+        "acetic_acid": 7,
+        "acid": 5,
+        "bicarbonate": 8,
+        "water": 1
+      }
+    },
+    "DHAHDHD": {
+      "bytes": 36568,
+      "record": "8f8c400fb02d2ef6014e99a7b0417bdd63d3e50a7f7a9cb5a7a3457d5311d4c3",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "acid": 7,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "DHAHDHDH": {
+      "bytes": 41151,
+      "record": "a79922fa52279c610d006210f9cc6af4ca4ed4155856d714a039c70938de7e1c",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "acid": 7,
+        "bicarbonate": 8,
+        "water": 1
+      }
+    },
+    "DHAHDHR": {
+      "bytes": 35987,
+      "record": "13db7577c2acda735ac241c19979755871b369170a47552be991bb4805bad1aa",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "acid": 5,
+        "bicarbonate": 6,
+        "fumarate": 7,
+        "water": 1
+      }
+    },
+    "DHAHDHS": {
+      "bytes": 35988,
+      "record": "6b2db9d0f95f53c75baa28b1c6b75f6de4000cdddd05078800fb9756b575492b",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "acid": 5,
+        "bicarbonate": 6,
+        "fumarate": 7,
+        "water": 1
+      }
+    },
+    "DHAHR": {
+      "bytes": 25694,
+      "record": "e56a5e5af3224e599ec35a72a7d990a8f0da29ddabd0aabaa61f54b7794ffb5d",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "acid": 1,
+        "bicarbonate": 4,
+        "fumarate": 5,
+        "water": 1
+      }
+    },
+    "DHAHS": {
+      "bytes": 25695,
+      "record": "3746ce9a094c0b63c2bebb1477fc5d4e2f06fc2095be175d3b3176cd922cb4d5",
+      "shortage_step": {
+        "acetic_acid": 3,
+        "acid": 1,
+        "bicarbonate": 4,
+        "fumarate": 5,
+        "water": 1
+      }
+    },
+    "DHD": {
+      "bytes": 16723,
+      "record": "1894a7bf18b51fa49dbf07857a8c0dbac24a7cd4739ba636315788125d4715f4",
+      "shortage_step": {
+        "acid": 3,
+        "bicarbonate": 2,
+        "water": 1
+      }
+    },
+    "DHDH": {
+      "bytes": 21294,
+      "record": "4d8ca54e135ea2c56fed5c8cd8d0a6fade045152aff252d914e51fad415bd697",
+      "shortage_step": {
+        "acid": 3,
+        "bicarbonate": 4,
+        "water": 1
+      }
+    },
+    "DHDHA": {
+      "bytes": 26309,
+      "record": "46a7c004b787d7a992968aaa76acc0a18601137a100476c8b398f88219ab7aa9",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 3,
+        "bicarbonate": 4,
+        "water": 1
+      }
+    },
+    "DHDHAH": {
+      "bytes": 30892,
+      "record": "3dbc325b10c88f56e5a5b7c298c9ce857da8e8d898f804bf5796f63cddd7143f",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 3,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "DHDHAHA": {
+      "bytes": 35815,
+      "record": "513ff08ec246f7858929f9c59d3e3b82354e3bb6486ba3de65c68df987fb8009",
+      "shortage_step": {
+        "acetic_acid": 7,
+        "acid": 3,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "DHDHAHAH": {
+      "bytes": 40398,
+      "record": "a7e2a84c4f3623a57a28e9d11507b0589d08c323024259e142fea1f9941b23fd",
+      "shortage_step": {
+        "acetic_acid": 7,
+        "acid": 3,
+        "bicarbonate": 8,
+        "water": 1
+      }
+    },
+    "DHDHAHD": {
+      "bytes": 36576,
+      "record": "16ed523fb08009c5638159539f5bef944d2c5e10147fa94bd30d084a24ae5968",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 7,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "DHDHAHDH": {
+      "bytes": 41159,
+      "record": "21f26b0641cb49b251b252ad2b6a5ab26e8f7871232adda4f68be34b053c2f47",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 7,
+        "bicarbonate": 8,
+        "water": 1
+      }
+    },
+    "DHDHAHR": {
+      "bytes": 35977,
+      "record": "2a545015a11673512fc508b9f0b808bf6097d302623110151fae4fb89a530ba6",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 3,
+        "bicarbonate": 6,
+        "fumarate": 7,
+        "water": 1
+      }
+    },
+    "DHDHAHS": {
+      "bytes": 35978,
+      "record": "85229463b35d70b68f3752e0d01ca9b0e6902aafea70171dcbe127bad788d9e6",
+      "shortage_step": {
+        "acetic_acid": 5,
+        "acid": 3,
+        "bicarbonate": 6,
+        "fumarate": 7,
+        "water": 1
+      }
+    },
+    "DHDHD": {
+      "bytes": 26948,
+      "record": "e8617a7906392a227d018708302d002ea83936aabf9e4ba99e95610a827c8bd7",
+      "shortage_step": {
+        "acid": 5,
+        "bicarbonate": 4,
+        "water": 1
+      }
+    },
+    "DHDHDH": {
+      "bytes": 31519,
+      "record": "57da1f28dbfc12cabe0a24866ee8c20b73f82b5ffb4a6d0ee800bf657443a732",
+      "shortage_step": {
+        "acid": 5,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "DHDHDHA": {
+      "bytes": 36566,
+      "record": "617222a2bac1231cd8d38a900e7e61233c8213cb5f7fa0162d4bd79e8776043f",
+      "shortage_step": {
+        "acetic_acid": 7,
+        "acid": 5,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "DHDHDHAH": {
+      "bytes": 41149,
+      "record": "47c42c2e654e111886034b2f2133c64a7d70e564d9ccafea87c1e3f8d9977f50",
+      "shortage_step": {
+        "acetic_acid": 7,
+        "acid": 5,
+        "bicarbonate": 8,
+        "water": 1
+      }
+    },
+    "DHDHDHD": {
+      "bytes": 37173,
+      "record": "efd0237cac8c2304d73316fb6b3332e8b6ef6a95ba8a570e59520c8c8c229a77",
+      "shortage_step": {
+        "acid": 7,
+        "bicarbonate": 6,
+        "water": 1
+      }
+    },
+    "DHDHDHDH": {
+      "bytes": 41744,
+      "record": "d2e4f4b17fee330cbc8ba031b20da74a71ef3dee21f6c79fd3e9885a514af0b2",
+      "shortage_step": {
+        "acid": 7,
+        "bicarbonate": 8,
+        "water": 1
+      }
+    },
+    "DHDHDHR": {
+      "bytes": 36592,
+      "record": "5d17575fa0eed3500e114dcbd761c3fa32c6568eea0a44850dee21fca3fa9bb5",
+      "shortage_step": {
+        "acid": 5,
+        "bicarbonate": 6,
+        "fumarate": 7,
+        "water": 1
+      }
+    },
+    "DHDHDHS": {
+      "bytes": 36593,
+      "record": "954d995d36a32464c820c6861664ce9b286c39b2841dbf9de6d8bdcba7594c75",
+      "shortage_step": {
+        "acid": 5,
+        "bicarbonate": 6,
+        "fumarate": 7,
+        "water": 1
+      }
+    },
+    "DHDHR": {
+      "bytes": 26341,
+      "record": "81fcf5f27d3f4f36b9c97aa241e4be2b042fea8d1ea6f788954fadd78705fc64",
+      "shortage_step": {
+        "acid": 3,
+        "bicarbonate": 4,
+        "fumarate": 5,
+        "water": 1
+      }
+    },
+    "DHDHS": {
+      "bytes": 26342,
+      "record": "8c2bdba710183a318b0fb283db78596d57a5c3fcfdc3a76f55c4afd4ad94a7e2",
+      "shortage_step": {
+        "acid": 3,
+        "bicarbonate": 4,
+        "fumarate": 5,
+        "water": 1
+      }
+    },
+    "DHR": {
+      "bytes": 16090,
+      "record": "75e0b4ce71d4591206301cc7de6d4428a19e543c8a475e20dc4a65619f8d9be1",
+      "shortage_step": {
+        "acid": 1,
+        "bicarbonate": 2,
+        "fumarate": 3,
+        "water": 1
+      }
+    },
+    "DHS": {
+      "bytes": 16091,
+      "record": "8068caedadb7c67f36e084ea0d83e6d736906c008639ece9d9ae7eb24e2aeca0",
+      "shortage_step": {
+        "acid": 1,
+        "bicarbonate": 2,
+        "fumarate": 3,
+        "water": 1
+      }
+    },
+    "H": {
+      "bytes": 5398,
+      "record": "dc14a2e14b48ac0ba1c559768ba703789d4045c8a1d8b81a788bae2ce2de809d",
+      "shortage_step": {
+        "bicarbonate": 1,
+        "hydronium": 1
+      }
+    },
+    "HA": {
+      "bytes": 10353,
+      "record": "19e1475c6bd76f87352f078ef58bf214365b34f72d8c9cc91f7ce972bfa8cc20",
+      "shortage_step": {
+        "acetic_acid": 2,
+        "bicarbonate": 1,
+        "hydronium": 1
+      }
+    },
+    "HAH": {
+      "bytes": 14924,
+      "record": "1c4b285f1a424875d40b536626329bb32cccd3e371af7b75858fdfac05e351c5",
+      "shortage_step": {
+        "acetic_acid": 2,
+        "bicarbonate": 3,
+        "hydronium": 1
+      }
+    },
+    "HAHA": {
+      "bytes": 19835,
+      "record": "aec17b9946f4402a908343ddf4e661808cf5ee16d23e458f36f22330ed4beceb",
+      "shortage_step": {
+        "acetic_acid": 4,
+        "bicarbonate": 3,
+        "hydronium": 1
+      }
+    },
+    "HAHAH": {
+      "bytes": 24406,
+      "record": "e14c5820868504be313228f487d9f05ca94658bf277a294dd6eb711e6dd2c2f5",
+      "shortage_step": {
+        "acetic_acid": 4,
+        "bicarbonate": 5,
+        "hydronium": 1
+      }
+    },
+    "HAHAHA": {
+      "bytes": 29317,
+      "record": "987e53ea51d74fe96eba4309937c6739caf5ddccd5b1e5f5c5fd42ecfb18d167",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "bicarbonate": 5,
+        "hydronium": 1
+      }
+    },
+    "HAHAHAH": {
+      "bytes": 33888,
+      "record": "9f8013373ac27445e90615cc072f70ec39101aa21351c9535b00d16784cd01bc",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HAHAHAHA": {
+      "bytes": 38799,
+      "record": "956207dcefebdfd8d9cb088e3c75650a0d433e610e3aad98d2bba47aab7ef68b",
+      "shortage_step": {
+        "acetic_acid": 8,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HAHAHAHD": {
+      "bytes": 39638,
+      "record": "7c503f12398f7c1df11112a976aba4e5064b06c0ea7b24aa16b7d2d975bf35cc",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "acid": 8,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HAHAHAHR": {
+      "bytes": 38974,
+      "record": "b248a57a35dd8f677fcd12fcd25e37dbbd7763a62a9dfd49882a995f10a35aaa",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "bicarbonate": 7,
+        "fumarate": 8,
+        "hydronium": 1
+      }
+    },
+    "HAHAHAHS": {
+      "bytes": 38975,
+      "record": "1ccc74367edd1a4fac82405a85854bf2e89c031f6b18bf9f07945f73b33fe6c6",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "bicarbonate": 7,
+        "fumarate": 8,
+        "hydronium": 1
+      }
+    },
+    "HAHAHD": {
+      "bytes": 30138,
+      "record": "4e75877668a615200c596f95b3f9ef1a51e9f0f7de3b4def70d7ddfb0474a36b",
+      "shortage_step": {
+        "acetic_acid": 4,
+        "acid": 6,
+        "bicarbonate": 5,
+        "hydronium": 1
+      }
+    },
+    "HAHAHDH": {
+      "bytes": 34721,
+      "record": "c37642eb7e6dc26a5f240c7768e095d5e08bf019a3a61a42cdd2288612807c0a",
+      "shortage_step": {
+        "acetic_acid": 4,
+        "acid": 6,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HAHAHDHA": {
+      "bytes": 39676,
+      "record": "ebcafef7a4ac99d020b7943a073974b16c857152e571f4c2d728d87bc333e201",
+      "shortage_step": {
+        "acetic_acid": 8,
+        "acid": 6,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HAHAHDHD": {
+      "bytes": 40387,
+      "record": "a785c2499cae3ee3333eac8bb0df6fad3c3eb1bdc447f1e0040406da361a1a40",
+      "shortage_step": {
+        "acetic_acid": 4,
+        "acid": 8,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HAHAHDHR": {
+      "bytes": 39819,
+      "record": "76d20b31aded5e48095d59cdc2d70ac17c21ab0e5208b0693c735c596199800e",
+      "shortage_step": {
+        "acetic_acid": 4,
+        "acid": 6,
+        "bicarbonate": 7,
+        "fumarate": 8,
+        "hydronium": 1
+      }
+    },
+    "HAHAHDHS": {
+      "bytes": 39820,
+      "record": "14d8dcd5ef817948827a93d6c76ad2566afed08ae6404503cacbc4e69d9a2d4c",
+      "shortage_step": {
+        "acetic_acid": 4,
+        "acid": 6,
+        "bicarbonate": 7,
+        "fumarate": 8,
+        "hydronium": 1
+      }
+    },
+    "HAHAHR": {
+      "bytes": 29466,
+      "record": "a2f4b8ad46ac79d0c5262d1c48baaacf9b538b8f5844e80af14c09fa0aaa9cab",
+      "shortage_step": {
+        "acetic_acid": 4,
+        "bicarbonate": 5,
+        "fumarate": 6,
+        "hydronium": 1
+      }
+    },
+    "HAHAHS": {
+      "bytes": 29467,
+      "record": "662f8511fa29591377edc217b4e5a651cf5769d27fe0fcdddbd1f3b8cfb2b8ec",
+      "shortage_step": {
+        "acetic_acid": 4,
+        "bicarbonate": 5,
+        "fumarate": 6,
+        "hydronium": 1
+      }
+    },
+    "HAHD": {
+      "bytes": 20638,
+      "record": "130bfcdc774ea47b4f8afd59fbeb610804acf6d82cfbf70d12eedbf5fbfa351f",
+      "shortage_step": {
+        "acetic_acid": 2,
+        "acid": 4,
+        "bicarbonate": 3,
+        "hydronium": 1
+      }
+    },
+    "HAHDH": {
+      "bytes": 25221,
+      "record": "b4842869903fe0ba2693b24a9bec1b831ac5ecd703d6d81be401eec125930156",
+      "shortage_step": {
+        "acetic_acid": 2,
+        "acid": 4,
+        "bicarbonate": 5,
+        "hydronium": 1
+      }
+    },
+    "HAHDHA": {
+      "bytes": 30176,
+      "record": "50d511580244dbb3f6a830772137e2cb4dd9fd6ac91e754c7297f643ae05c1af",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "acid": 4,
+        "bicarbonate": 5,
+        "hydronium": 1
+      }
+    },
+    "HAHDHAH": {
+      "bytes": 34759,
+      "record": "80263c98915af358ee82e6198e82c75c9fc59fd188c1c212389ccaf91568311b",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "acid": 4,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HAHDHAHA": {
+      "bytes": 39682,
+      "record": "253402de0a7f83fd6ce9d0c9256027327884a7ba001179a4085cc30ec2276fa6",
+      "shortage_step": {
+        "acetic_acid": 8,
+        "acid": 4,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HAHDHAHD": {
+      "bytes": 40443,
+      "record": "a089b62bcea026264a94d04cd66a9ec2d2157b9da4f55f758beeed7daf84415a",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "acid": 8,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HAHDHAHR": {
+      "bytes": 39857,
+      "record": "4f1fbce067415c0c96a337d81fde5f53522bd9078c22e51d679b8323ee42bf7d",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "acid": 4,
+        "bicarbonate": 7,
+        "fumarate": 8,
+        "hydronium": 1
+      }
+    },
+    "HAHDHAHS": {
+      "bytes": 39858,
+      "record": "62010ca0b86c002c612dd569a3f8a66b141e2ee56631b69119933fe1fbe5faa9",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "acid": 4,
+        "bicarbonate": 7,
+        "fumarate": 8,
+        "hydronium": 1
+      }
+    },
+    "HAHDHD": {
+      "bytes": 30887,
+      "record": "8db06fa5a7e2234a69e5bcd23797c731dee566238e8b939ae5725e8e1280f3a4",
+      "shortage_step": {
+        "acetic_acid": 2,
+        "acid": 6,
+        "bicarbonate": 5,
+        "hydronium": 1
+      }
+    },
+    "HAHDHDH": {
+      "bytes": 35470,
+      "record": "acecf2f15c15cfe8b2c22ca38e49221cb4b1761e1481362b5a3da8326c8ea992",
+      "shortage_step": {
+        "acetic_acid": 2,
+        "acid": 6,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HAHDHDHA": {
+      "bytes": 40457,
+      "record": "1d872248d2df77efb81e53af620f1dcc9f23299070d99cd5fe82d0a1e7599cdf",
+      "shortage_step": {
+        "acetic_acid": 8,
+        "acid": 6,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HAHDHDHD": {
+      "bytes": 41136,
+      "record": "236b0e889520cc6e9789ba2ca142f7fd6a280e2d7635685013475294d8711c1e",
+      "shortage_step": {
+        "acetic_acid": 2,
+        "acid": 8,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HAHDHDHR": {
+      "bytes": 40568,
+      "record": "ebdbde883e07da8eff7d85c64344cffe2ada953bf5b771620c084a8a23a2ddef",
+      "shortage_step": {
+        "acetic_acid": 2,
+        "acid": 6,
+        "bicarbonate": 7,
+        "fumarate": 8,
+        "hydronium": 1
+      }
+    },
+    "HAHDHDHS": {
+      "bytes": 40569,
+      "record": "f92c34e3b687ab10eae85388bb5011171e17d3322728fae7eb5f7d81c34c9c7e",
+      "shortage_step": {
+        "acetic_acid": 2,
+        "acid": 6,
+        "bicarbonate": 7,
+        "fumarate": 8,
+        "hydronium": 1
+      }
+    },
+    "HAHDHR": {
+      "bytes": 30293,
+      "record": "34c544955db495587dcb3732eda450bc9d8dfda974eb445c719c61c4ead2df88",
+      "shortage_step": {
+        "acetic_acid": 2,
+        "acid": 4,
+        "bicarbonate": 5,
+        "fumarate": 6,
+        "hydronium": 1
+      }
+    },
+    "HAHDHS": {
+      "bytes": 30294,
+      "record": "b6b1975b4d61e0f5019c2e4979e3f001ae2e63e06f10d987220ba5d56308d110",
+      "shortage_step": {
+        "acetic_acid": 2,
+        "acid": 4,
+        "bicarbonate": 5,
+        "fumarate": 6,
+        "hydronium": 1
+      }
+    },
+    "HAHR": {
+      "bytes": 19958,
+      "record": "7ac4492b7a5044a652014a87343e071c349f0d45358361d484673a8127597b86",
+      "shortage_step": {
+        "acetic_acid": 2,
+        "bicarbonate": 3,
+        "fumarate": 4,
+        "hydronium": 1
+      }
+    },
+    "HAHS": {
+      "bytes": 19959,
+      "record": "d2a6a307f44aab620702eaa8057db5a4cbcc99a7805539e222f5618f9f43ee15",
+      "shortage_step": {
+        "acetic_acid": 2,
+        "bicarbonate": 3,
+        "fumarate": 4,
+        "hydronium": 1
+      }
+    },
+    "HD": {
+      "bytes": 11082,
+      "record": "a79648b432ad17da50dfa4f59470b831c2e91668c7705813370836b86ba8f323",
+      "shortage_step": {
+        "acid": 2,
+        "bicarbonate": 1,
+        "hydronium": 1
+      }
+    },
+    "HDH": {
+      "bytes": 15653,
+      "record": "214c66c79db944b4147cb3b36ed8980efa99cbd85c28f9ed42c36f875e7b007e",
+      "shortage_step": {
+        "acid": 2,
+        "bicarbonate": 3,
+        "hydronium": 1
+      }
+    },
+    "HDHA": {
+      "bytes": 20652,
+      "record": "844058406a962c563e7db5b839c83ce6cc399afe6173d0e4c72ab4bf6e56d962",
+      "shortage_step": {
+        "acetic_acid": 4,
+        "acid": 2,
+        "bicarbonate": 3,
+        "hydronium": 1
+      }
+    },
+    "HDHAH": {
+      "bytes": 25235,
+      "record": "32bd1a266c12bd613375bb4bdef4dc66e413c75354b2515f1865c611b853678b",
+      "shortage_step": {
+        "acetic_acid": 4,
+        "acid": 2,
+        "bicarbonate": 5,
+        "hydronium": 1
+      }
+    },
+    "HDHAHA": {
+      "bytes": 30158,
+      "record": "fe7a69651677d216a3628bc80b33c4b53c126c61d63f0f1bf68150ebcbe01d01",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "acid": 2,
+        "bicarbonate": 5,
+        "hydronium": 1
+      }
+    },
+    "HDHAHAH": {
+      "bytes": 34741,
+      "record": "7c226a554b13a0f5c6fe8c4232cd243edef523765d4c4f33da0542761a3c8f7f",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "acid": 2,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HDHAHAHA": {
+      "bytes": 39664,
+      "record": "a3afb3401eff24e8e584895c44b54bba5f559e8cc7a37defb741e764dbdb60f3",
+      "shortage_step": {
+        "acetic_acid": 8,
+        "acid": 2,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HDHAHAHD": {
+      "bytes": 40443,
+      "record": "c8b18296be81105a2346495c4f0fe53f0859af1b649c4818e75a13a63ea74be1",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "acid": 8,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HDHAHAHR": {
+      "bytes": 39839,
+      "record": "b5f660bf756ee010caa832b8c07f4c65c3bbb204a59920039cc4429c6e11e181",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "acid": 2,
+        "bicarbonate": 7,
+        "fumarate": 8,
+        "hydronium": 1
+      }
+    },
+    "HDHAHAHS": {
+      "bytes": 39840,
+      "record": "43125a27ea783eb3dad5d94c9c95148d4db2ffbab469fe1f4cd4e0488050af6a",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "acid": 2,
+        "bicarbonate": 7,
+        "fumarate": 8,
+        "hydronium": 1
+      }
+    },
+    "HDHAHD": {
+      "bytes": 30919,
+      "record": "adcc37d6fb00a572b2d75135a3d416d7f62ffcd65154955fc878363ca2e8fff1",
+      "shortage_step": {
+        "acetic_acid": 4,
+        "acid": 6,
+        "bicarbonate": 5,
+        "hydronium": 1
+      }
+    },
+    "HDHAHDH": {
+      "bytes": 35502,
+      "record": "9901872f9705411aee5a2745b5a7ee4c5472e61af17c7f6718f3021b9186f42f",
+      "shortage_step": {
+        "acetic_acid": 4,
+        "acid": 6,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HDHAHDHA": {
+      "bytes": 40457,
+      "record": "ad91c9501910f25d4a0e79fc413b09efdb7e534ddab426e8e83033cf16911cc1",
+      "shortage_step": {
+        "acetic_acid": 8,
+        "acid": 6,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HDHAHDHD": {
+      "bytes": 41168,
+      "record": "a752a695f100871f324ed48b7481dd197b5bab02fe81128f35bb753fe05ce394",
+      "shortage_step": {
+        "acetic_acid": 4,
+        "acid": 8,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HDHAHDHR": {
+      "bytes": 40600,
+      "record": "41d2722e2078b6013ba4f761868012b0eb17f95e93559f6a62b0c9c6573bc019",
+      "shortage_step": {
+        "acetic_acid": 4,
+        "acid": 6,
+        "bicarbonate": 7,
+        "fumarate": 8,
+        "hydronium": 1
+      }
+    },
+    "HDHAHDHS": {
+      "bytes": 40601,
+      "record": "41929d0e436a733ebe50b54264be48f218d8397bfc49802f584482d56ce5ea0d",
+      "shortage_step": {
+        "acetic_acid": 4,
+        "acid": 6,
+        "bicarbonate": 7,
+        "fumarate": 8,
+        "hydronium": 1
+      }
+    },
+    "HDHAHR": {
+      "bytes": 30307,
+      "record": "4e4adc3ec72cda8f45b93be0fd6a36fe144fdbe5560250905c89420e5db15ae8",
+      "shortage_step": {
+        "acetic_acid": 4,
+        "acid": 2,
+        "bicarbonate": 5,
+        "fumarate": 6,
+        "hydronium": 1
+      }
+    },
+    "HDHAHS": {
+      "bytes": 30308,
+      "record": "e3279703af37ab09d6314dd6ffe82ded7edc4302d22ea0e91d2661002f3188bb",
+      "shortage_step": {
+        "acetic_acid": 4,
+        "acid": 2,
+        "bicarbonate": 5,
+        "fumarate": 6,
+        "hydronium": 1
+      }
+    },
+    "HDHD": {
+      "bytes": 21307,
+      "record": "ed0b33e2965b400ca8e5ce823b32ff48c3dc4bbe9835e602d3aa2a67508148ca",
+      "shortage_step": {
+        "acid": 4,
+        "bicarbonate": 3,
+        "hydronium": 1
+      }
+    },
+    "HDHDH": {
+      "bytes": 25878,
+      "record": "42f4ca780a519b1a3aeb4c23d688871fba79a4184970ca3872770c631473fa7f",
+      "shortage_step": {
+        "acid": 4,
+        "bicarbonate": 5,
+        "hydronium": 1
+      }
+    },
+    "HDHDHA": {
+      "bytes": 30909,
+      "record": "776b682f9cb59a0a1ea170aea00f27fb90f1dbe338791d25644ca7783cddc0a3",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "acid": 4,
+        "bicarbonate": 5,
+        "hydronium": 1
+      }
+    },
+    "HDHDHAH": {
+      "bytes": 35492,
+      "record": "30e03717fcb17a4e79dbe892848cdbdb8144ba01d9b7b0a5c5d449e66880b6e2",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "acid": 4,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HDHDHAHA": {
+      "bytes": 40415,
+      "record": "974cc841e26e73f3058d3f56cab8520a110567515b6a7e12f0e53d006abb571e",
+      "shortage_step": {
+        "acetic_acid": 8,
+        "acid": 4,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HDHDHAHD": {
+      "bytes": 41176,
+      "record": "26b2fbf7b7e872475facc1cd8e1e5f858e44c01ad94b1bbc967b73dc0a844655",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "acid": 8,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HDHDHAHR": {
+      "bytes": 40590,
+      "record": "df9e2715ab13667ae099e23575f12f84dd1b985d37a8e956946938ed157067b8",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "acid": 4,
+        "bicarbonate": 7,
+        "fumarate": 8,
+        "hydronium": 1
+      }
+    },
+    "HDHDHAHS": {
+      "bytes": 40591,
+      "record": "c4461c60288bc365af0c3840fb189e4e06092cf2056a01bafeeff5eb27e429e2",
+      "shortage_step": {
+        "acetic_acid": 6,
+        "acid": 4,
+        "bicarbonate": 7,
+        "fumarate": 8,
+        "hydronium": 1
+      }
+    },
+    "HDHDHD": {
+      "bytes": 31532,
+      "record": "37d96b065129f09718f490d552cbfff0c319422e949f323138f963b2990dd6be",
+      "shortage_step": {
+        "acid": 6,
+        "bicarbonate": 5,
+        "hydronium": 1
+      }
+    },
+    "HDHDHDH": {
+      "bytes": 36103,
+      "record": "567e77172127de274ef1e899c812b03371fc01c7965fc9922304dc88ca4ed2fb",
+      "shortage_step": {
+        "acid": 6,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HDHDHDHA": {
+      "bytes": 41166,
+      "record": "7a703a838885b88002eaa17cda7359ca224a70577ed920a5cd61aa6e05567d14",
+      "shortage_step": {
+        "acetic_acid": 8,
+        "acid": 6,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HDHDHDHD": {
+      "bytes": 41757,
+      "record": "dbf3a849ec704451bc8745e5dbbcf146c078d253f0cb82f2332e59f772b02e94",
+      "shortage_step": {
+        "acid": 8,
+        "bicarbonate": 7,
+        "hydronium": 1
+      }
+    },
+    "HDHDHDHR": {
+      "bytes": 41189,
+      "record": "6ea095564ddf2fa35a5192f066289850ed303cc42f8810fd43c2a3ede22aa32b",
+      "shortage_step": {
+        "acid": 6,
+        "bicarbonate": 7,
+        "fumarate": 8,
+        "hydronium": 1
+      }
+    },
+    "HDHDHDHS": {
+      "bytes": 41190,
+      "record": "eff76ddc2ca84954508975068ba753fe91f9b4c1f1bd40fb486a7884f09616a7",
+      "shortage_step": {
+        "acid": 6,
+        "bicarbonate": 7,
+        "fumarate": 8,
+        "hydronium": 1
+      }
+    },
+    "HDHDHR": {
+      "bytes": 30938,
+      "record": "d968640f01d070088307bcd6f5b1d07693e872d42daab82722e4f880d4af3906",
+      "shortage_step": {
+        "acid": 4,
+        "bicarbonate": 5,
+        "fumarate": 6,
+        "hydronium": 1
+      }
+    },
+    "HDHDHS": {
+      "bytes": 30939,
+      "record": "20c7a31fe3ef60f22e029c38bdea8c334c934523ea6c6c38119640f45100a6bf",
+      "shortage_step": {
+        "acid": 4,
+        "bicarbonate": 5,
+        "fumarate": 6,
+        "hydronium": 1
+      }
+    },
+    "HDHR": {
+      "bytes": 20687,
+      "record": "ab2d4cf15e8c751b081b6d17cba7eb5fbf37be93805e53a6c112a84649a9729a",
+      "shortage_step": {
+        "acid": 2,
+        "bicarbonate": 3,
+        "fumarate": 4,
+        "hydronium": 1
+      }
+    },
+    "HDHS": {
+      "bytes": 20688,
+      "record": "d7e339ac4389306b5fdbf865819490e9a50b0178c979a10867c5efd6fc8796df",
+      "shortage_step": {
+        "acid": 2,
+        "bicarbonate": 3,
+        "fumarate": 4,
+        "hydronium": 1
+      }
+    },
+    "HR": {
+      "bytes": 10394,
+      "record": "b7a87e5cf97d13ce6174370c55090a39df341d1330f0cfe3f03644e2ca531dfe",
+      "shortage_step": {
+        "bicarbonate": 1,
+        "fumarate": 2,
+        "hydronium": 1
+      }
+    },
+    "HS": {
+      "bytes": 10395,
+      "record": "efa6d6206d0611f5bbb89af417827e30b9c2ae352b0a04cf4d79b976b5c8aa7e",
+      "shortage_step": {
+        "bicarbonate": 1,
+        "fumarate": 2,
+        "hydronium": 1
+      }
+    },
+    "R": {
+      "bytes": 5765,
+      "record": "6155423d38a7a98d11af880148eaa929cea61d4ee12c40151b4ece85b66c523e",
+      "shortage_step": {
+        "fumarate": 1,
+        "water": 1
+      }
+    },
+    "S": {
+      "bytes": 5766,
+      "record": "dd72e91622d8c27d4988f0f0a5343603911b31a037bc1bf10bdd376a6ec051b6",
+      "shortage_step": {
+        "fumarate": 1,
+        "water": 1
+      }
+    },
+    "r": {
+      "bytes": 5894,
+      "record": "feabe903f6a203072a9b2aa57d714435d454ff3c601257d23fc3e6a1cf1b6f92",
+      "shortage_step": {
+        "fumarate": 1,
+        "water18": 1
+      }
+    },
+    "s": {
+      "bytes": 5895,
+      "record": "e92ac1a8924ca5d99e1f8e5950f65542ec9f1cd5d892ca0439ead0e972fb7a43",
+      "shortage_step": {
+        "fumarate": 1,
+        "water18": 1
+      }
+    }
+  }
+}

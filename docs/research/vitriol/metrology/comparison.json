@@ -1,0 +1,156 @@
+{
+  "database_pins": {
+    "minteq.v4.dat": "4a48bf5c357b3da3084606a5e322426c3ab1e969dd1c86f9c62a3a7995836ca3",
+    "phreeqc.dat": "6bb5ebc1d0ecca0e921c13a2241d05d3a3333b142d1d740b2ed03a786442bdf5",
+    "wateq4f_PWN.dat": "1c4de8335cd87b4227ffe562a838c485669801273a8e43d4724b834d51aa61f4"
+  },
+  "database_sha256": "6bb5ebc1d0ecca0e921c13a2241d05d3a3333b142d1d740b2ed03a786442bdf5",
+  "environment": {
+    "numpy": "2.5.5",
+    "phreeqpython": "1.6.2",
+    "pytest": "9.2.0",
+    "python": "3.12.14",
+    "scipy": "1.18.1"
+  },
+  "kernel": {
+    "as_tabulated_molal": {
+      "XXIV_dilute_relative_error": 0.0029769999986368756,
+      "XXIV_target": 0.00298,
+      "XXIV_tolerance": 0.0001,
+      "actual_volume_relative_error": 0.0029803385399369553,
+      "calcium_mol_per_L": 0.00012300896033886222,
+      "component_resolution": {
+        "C": "VERIFIED_WITHIN_RESOLUTION",
+        "Ca": "VERIFIED_WITHIN_RESOLUTION",
+        "H": "VERIFIED_WITHIN_RESOLUTION",
+        "O": "VERIFIED_WITHIN_RESOLUTION",
+        "charge": "VERIFIED_WITHIN_RESOLUTION"
+      },
+      "digests": {
+        "evidence_digest": "fe840f079a8ce0fec384e55cafa43db9098635c4902951f79668ecf0925e4dd2",
+        "model_digest": "54ee4fb3c1e4a98e16fbdfe3ee4ffac697f060a039a6317ee153397f6a77a531",
+        "observation_digest": "1de9dbd37b8c07e4446919143323eb48fe346779f47a9cd38ba68899684f9621",
+        "run_digest": "2b548445b8de54d7c46aa6ce1cf68ac8deb4490c31de170095f866db77cd098f"
+      },
+      "measured": false,
+      "reference_claim": {
+        "detail": "Recorded PHREEQC comparison for calcite in CO2-free water at 25 C, using the dilute pure-water factor. Other scenarios require separate comparisons. Legacy replay uses mismatched standard states.",
+        "holds": false,
+        "kind": "MODEL_VS_MODEL",
+        "metric": "Ca(mol/L) / (PHREEQC Ca(mol/kg final water) * 0.997047 kg/L) - 1",
+        "reason": "LEGACY_REPLAY_BASIS_MISMATCH",
+        "recorded_Ca_rel_diff": 0.002977,
+        "scope": "RECORDED_XXIII_S4_BENCHMARK"
+      },
+      "source_domain": "LEGACY REPLAY ONLY: molal K on molar activities, outside formula domain [as_tabulated_molal, LEGACY_REPLAY_BASIS_MISMATCH], temperature matched (298.15 K vs world 298.15 K, tol 0.01 K)"
+    },
+    "converted_to_molar": {
+      "XXIV_dilute_relative_error": -7.17276424081481e-05,
+      "XXIV_target": -7.1e-05,
+      "XXIV_tolerance": 1e-05,
+      "actual_volume_relative_error": -6.839924920054585e-05,
+      "calcium_mol_per_L": 0.00012263505264458626,
+      "component_resolution": {
+        "C": "VERIFIED_WITHIN_RESOLUTION",
+        "Ca": "VERIFIED_WITHIN_RESOLUTION",
+        "H": "VERIFIED_WITHIN_RESOLUTION",
+        "O": "VERIFIED_WITHIN_RESOLUTION",
+        "charge": "VERIFIED_WITHIN_RESOLUTION"
+      },
+      "digests": {
+        "evidence_digest": "a27875dbf2e97c0cd7ea3b276fe27fd114846f3bf9ab5b889b5db48d327b99e4",
+        "model_digest": "e97c21f9d882e0b1349021d37983d018e5a6438535ddb635bbd67f989b5d50fd",
+        "observation_digest": "ccc639fbea0b4204caf12c01f3b6dee862ec74f46404151993c65013a25120fc",
+        "run_digest": "f37c1d775434b2713ce784ffe82ec9338886c9c346691e0a4cd6888cf9d781e7"
+      },
+      "measured": false,
+      "reference_claim": {
+        "detail": "Recorded PHREEQC comparison for calcite in CO2-free water at 25 C, using the dilute pure-water factor. Other scenarios require separate comparisons.",
+        "holds": true,
+        "kind": "MODEL_VS_MODEL",
+        "metric": "Ca(mol/L) / (PHREEQC Ca(mol/kg final water) * 0.997047 kg/L) - 1",
+        "reason": "AGREES_WITH_REFERENCE_XXIII_S4",
+        "recorded_Ca_rel_diff": -7.173e-05,
+        "scope": "RECORDED_XXIII_S4_BENCHMARK"
+      },
+      "source_domain": "SUPPORTED: molar activity basis [converted_to_molar, SOURCE_CONSISTENT_MOLAR], temperature matched (298.15 K vs world 298.15 K, tol 0.01 K)"
+    }
+  },
+  "phreeqpython": "1.6.2",
+  "raw_deck": [
+    {
+      "Ca(mol/kgw)": 0.00012300708953416823,
+      "mass_kgw": 0.999998494686005,
+      "si_Calcite": 0.0,
+      "volume_L": 1.0029635747491912
+    },
+    {
+      "Ca(mol/kgw)": 0.00012300708953900204,
+      "mass_kgw": 1.9999969893720095,
+      "si_Calcite": 0.0,
+      "volume_L": 2.0059271494998017
+    }
+  ],
+  "reference": {
+    "Ca_total_mol": 0.00012300690436987488,
+    "Ca_total_molal": 0.00012300708953416823,
+    "Ca_total_molar": 0.00012264344136389492,
+    "I_molal": 0.00038559536058028516,
+    "SI_calcite": 0.0,
+    "database": "phreeqc.dat (phreeqpython)",
+    "density_kg_per_L": 0.9970574594094036,
+    "kgw_per_L": 0.9970436812085347,
+    "pH": 9.906810965465372,
+    "species_molal": {
+      "CO2": 2.2757044499266045e-08,
+      "CO3-2": 3.378839555734399e-05,
+      "Ca+2": 0.00011718174899712539,
+      "CaCO3": 5.5643574282089814e-06,
+      "CaHCO3+": 1.1419646568355611e-07,
+      "CaOH+": 1.4678664315032776e-07,
+      "H+": 1.2666442666423856e-10,
+      "HCO3-": 8.351738303842794e-05,
+      "OH-": 8.353165013098161e-05
+    },
+    "volume_L": 1.0029635747491912,
+    "water_mass_kg": 0.999998494686005
+  },
+  "scaling": [
+    {
+      "Ca_mol": 0.00012300690436987488,
+      "Ca_mol_per_L": 0.00012264344136389492,
+      "Ca_mol_per_kgw": 0.00012300708953416823,
+      "SI_calcite": 0.0,
+      "solution_density_kg_per_L": 0.9970574594094036,
+      "solution_volume_L": 1.0029635747491912,
+      "species_Ca_mol": 0.00012300690436987488,
+      "species_Ca_mol_per_kgw": 0.00012300708953416826,
+      "water_final_kg": 0.999998494686005,
+      "water_initial_kg": 1
+    },
+    {
+      "Ca_mol": 0.00024601380874941727,
+      "Ca_mol_per_L": 0.00012264344136862762,
+      "Ca_mol_per_kgw": 0.00012300708953900204,
+      "SI_calcite": 0.0,
+      "solution_density_kg_per_L": 0.997057459408698,
+      "solution_volume_L": 2.0059271494998017,
+      "species_Ca_mol": 0.00024601380874941727,
+      "species_Ca_mol_per_kgw": 0.000123007089539002,
+      "water_final_kg": 1.9999969893720095,
+      "water_initial_kg": 2
+    },
+    {
+      "Ca_mol": 0.000492027617726422,
+      "Ca_mol_per_L": 0.00012264344142538864,
+      "Ca_mol_per_kgw": 0.00012300708959593295,
+      "SI_calcite": 0.0,
+      "solution_density_kg_per_L": 0.9970574594086887,
+      "solution_volume_L": 4.011854298998548,
+      "species_Ca_mol": 0.000492027617726422,
+      "species_Ca_mol_per_kgw": 0.00012300708959593298,
+      "water_final_kg": 3.999993978742914,
+      "water_initial_kg": 4
+    }
+  ]
+}

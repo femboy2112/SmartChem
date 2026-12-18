@@ -1,0 +1,11 @@
+{
+  "assume_unit_volume": "REJECTED",
+  "correct": "ACCEPTED",
+  "initial_water_mass": "REJECTED",
+  "label_amount_as_molality": "REJECTED",
+  "mass_instead_of_volume": "REJECTED",
+  "stale_species": "REJECTED",
+  "substitute_dilute_factor": "REJECTED",
+  "substitute_solution_density": "REJECTED",
+  "wrong_frozen_amount": "REJECTED"
+}

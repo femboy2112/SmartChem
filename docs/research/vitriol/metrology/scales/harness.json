@@ -1,0 +1,294 @@
+{
+  "schema": "solid-equilibrium-xxiii/3",
+  "T_K": 298.15,
+  "label": "Kernel vs PHREEQC, overlapping databases, model comparison only",
+  "phreeqc": {
+    "Ca_total_mol": 0.00012300690436987488,
+    "water_mass_kg": 0.999998494686005,
+    "volume_L": 1.0029635747491912,
+    "kgw_per_L": 0.9970436812085347,
+    "Ca_total_molal": 0.00012300708953416823,
+    "Ca_total_molar": 0.00012264344136389492,
+    "density_kg_per_L": 0.9970574594094036,
+    "pH": 9.906810965465372,
+    "I_molal": 0.00038559536058028516,
+    "SI_calcite": 0.0,
+    "species_molal": {
+      "Ca+2": 0.00011718174899712539,
+      "CO3-2": 3.378839555734399e-05,
+      "HCO3-": 8.351738303842794e-05,
+      "CO2": 2.2757044499266045e-08,
+      "CaCO3": 5.5643574282089814e-06,
+      "CaHCO3+": 1.1419646568355611e-07,
+      "CaOH+": 1.4678664315032776e-07,
+      "H+": 1.2666442666423856e-10,
+      "OH-": 8.353165013098161e-05
+    },
+    "database": "phreeqc.dat (phreeqpython)"
+  },
+  "kernel_nominal": {
+    "Ca_total_M": 0.00012300896033886222,
+    "Ca2+": 0.00011721527147113338,
+    "CO3": 3.380442947965636e-05,
+    "HCO3": 8.353484277993155e-05,
+    "CaCO3aq": 5.546238003794616e-06,
+    "CaHCO3+": 1.0068603302857239e-07,
+    "CaOH+": 1.4676483090566208e-07,
+    "CO2aq": 2.2764042451649195e-08,
+    "pH_activity": 9.906873360033243,
+    "I_M": 0.0003856978214846914,
+    "calcite_left_mol": 0.009876991039661161
+  },
+  "constants_nominal": {
+    "calcite_ksp": {
+      "log_k": -8.48,
+      "analytic": null,
+      "src": "minteq.v4.dat:11693"
+    },
+    "carbonate_h": {
+      "log_k": 10.329,
+      "analytic": [
+        107.8871,
+        0.03252849,
+        -5151.79,
+        -38.92561,
+        563713.9
+      ],
+      "src": "phreeqc.dat:202"
+    },
+    "carbonate_2h": {
+      "log_k": 16.681,
+      "analytic": [
+        464.1965,
+        0.09344813,
+        -26986.16,
+        -165.75951,
+        2248628.9
+      ],
+      "src": "phreeqc.dat:209"
+    },
+    "water": {
+      "log_k": null,
+      "analytic": [
+        293.29227,
+        0.1360833,
+        -10576.913,
+        -123.73158,
+        0.0,
+        -6.996455e-05
+      ],
+      "src": "phreeqc.dat:187"
+    },
+    "caco3_aq": {
+      "log_k": 3.224,
+      "analytic": [
+        -1228.732,
+        -0.29944,
+        35512.75,
+        485.818
+      ],
+      "src": "phreeqc.dat:330"
+    },
+    "cahco3": {
+      "log_k": 11.435,
+      "analytic": [
+        1317.0071,
+        0.34546894,
+        -39916.84,
+        -517.70761,
+        563713.9
+      ],
+      "src": "phreeqc.dat:336"
+    },
+    "caoh": {
+      "log_k": -12.78,
+      "analytic": null,
+      "src": "phreeqc.dat:328"
+    },
+    "calcite_phreeqc": {
+      "log_k": -8.48,
+      "analytic": [
+        -171.9065,
+        -0.077993,
+        2839.319,
+        71.595
+      ],
+      "src": "phreeqc.dat:906"
+    }
+  },
+  "agreement_nominal": {
+    "Ca_total_rel_diff": 0.0029803385399369553,
+    "pH_molal_standard_diff": -0.0012219743425969654,
+    "I_rel_diff": 0.0032315937228777347
+  },
+  "kernel_phreeqc_effective_constants": {
+    "Ca_total_M": 0.0001230165948273885,
+    "Ca2+": 0.00011720656555261719,
+    "CO3": 3.380675762958065e-05,
+    "HCO3": 8.352378584400346e-05,
+    "CaCO3aq": 5.562652862513412e-06,
+    "CaHCO3+": 1.0064156051037392e-07,
+    "CaOH+": 1.467348517475167e-07,
+    "CO2aq": 2.275693078082257e-08,
+    "pH_activity": 9.906816013915202,
+    "I_M": 0.0003856739574440395,
+    "calcite_left_mol": 0.009876983405172587
+  },
+  "agreement_phreeqc_effective": {
+    "Ca_total_rel_diff": 0.0030425880042488362,
+    "pH_molal_standard_diff": -0.0012793204606378339,
+    "I_rel_diff": 0.0031695214004472394
+  },
+  "kinetic_scale_invariance": [
+    {
+      "k_diss": 1e-06,
+      "kf": 100000000.0,
+      "Ca_total_M": 0.00012300896033886222
+    },
+    {
+      "k_diss": 1e-05,
+      "kf": 100000000.0,
+      "Ca_total_M": 0.00012300944977579656
+    },
+    {
+      "k_diss": 1e-06,
+      "kf": 1000000000.0,
+      "Ca_total_M": 0.0001230185551560752
+    }
+  ],
+  "scale_note": "Ca and ionic strength comparisons use PHREEQC final volume and solvent mass. pH differences use the molal standard after transporting kernel activity at 25 C. The separate XXV dilute benchmark uses the pure solvent density. This XXIII harness retains legacy molal K on molar activities.",
+  "steady_state": {
+    "Ca_last_step": 0.00012300896033886222,
+    "rel_change_last_step": 2.8543704137600434e-06,
+    "duration_s": 6000.0
+  },
+  "refinement": {
+    "tight(rtol1e-10,atol1e-18)": [
+      {
+        "n_steps": 60,
+        "dt_s": 100.0,
+        "Ca_total_steady_M": 0.00012300896033886222,
+        "Ca_total_t100s_M": 7.44724576769276e-05,
+        "t_sample_s": 100.0
+      },
+      {
+        "n_steps": 120,
+        "dt_s": 50.0,
+        "Ca_total_steady_M": 0.0001230089603411287,
+        "Ca_total_t100s_M": 7.447245767143007e-05,
+        "t_sample_s": 100.0
+      },
+      {
+        "n_steps": 240,
+        "dt_s": 25.0,
+        "Ca_total_steady_M": 0.00012300896034117485,
+        "Ca_total_t100s_M": 7.447245766451054e-05,
+        "t_sample_s": 100.0,
+        "Ca_total_steady_M_diff_N_to_2N": 2.2664704314723227e-15,
+        "Ca_total_steady_M_diff_2N_to_4N": 4.615990749357035e-17,
+        "Ca_total_steady_M_observed_order": 5.61766319685989,
+        "Ca_total_t100s_M_diff_N_to_2N": -5.497528430750687e-15,
+        "Ca_total_t100s_M_diff_2N_to_4N": -6.919527342601206e-15,
+        "Ca_total_t100s_M_observed_order": -0.3318903338929295
+      }
+    ],
+    "loose(rtol1e-5,atol1e-12)": [
+      {
+        "n_steps": 60,
+        "dt_s": 100.0,
+        "Ca_total_steady_M": 0.00012300895174707479,
+        "Ca_total_t100s_M": 7.447208717742598e-05,
+        "t_sample_s": 100.0
+      },
+      {
+        "n_steps": 120,
+        "dt_s": 50.0,
+        "Ca_total_steady_M": 0.00012300894875358757,
+        "Ca_total_t100s_M": 7.447294465348705e-05,
+        "t_sample_s": 100.0
+      },
+      {
+        "n_steps": 240,
+        "dt_s": 25.0,
+        "Ca_total_steady_M": 0.0001230089480227138,
+        "Ca_total_t100s_M": 7.44714045307842e-05,
+        "t_sample_s": 100.0,
+        "Ca_total_steady_M_diff_N_to_2N": -2.9934872126675255e-12,
+        "Ca_total_steady_M_diff_2N_to_4N": -7.308737762137113e-13,
+        "Ca_total_steady_M_observed_order": 2.034132931819635,
+        "Ca_total_t100s_M_diff_N_to_2N": 8.57476061075918e-10,
+        "Ca_total_t100s_M_diff_2N_to_4N": -1.5401227028590111e-09,
+        "Ca_total_t100s_M_observed_order": -0.8448769962592
+      }
+    ]
+  },
+  "conservation_independent": {
+    "C": {
+      "n0": 0.01,
+      "max_abs_drift": 2.42861286636753e-17,
+      "max_abs_charge_or_total": 0.010000000000000024
+    },
+    "Ca": {
+      "n0": 0.01,
+      "max_abs_drift": 2.42861286636753e-17,
+      "max_abs_charge_or_total": 0.010000000000000024
+    },
+    "H": {
+      "n0": 110.68000020000001,
+      "max_abs_drift": 4.405364961712621e-13,
+      "max_abs_charge_or_total": 110.68000020000045
+    },
+    "O": {
+      "n0": 55.370000100000006,
+      "max_abs_drift": 2.2026824808563106e-13,
+      "max_abs_charge_or_total": 55.370000100000226
+    },
+    "charge": {
+      "n0": 0.0,
+      "max_abs_drift": 1.6049096280518563e-18,
+      "max_abs_charge_or_total": 1.6049096280518563e-18
+    }
+  },
+  "receipt": {
+    "admitted_tier": "ASSUMED_PARAMETER",
+    "execution_identity_basis": "AUDITED_BUILTIN",
+    "execution_identity_certified": true,
+    "max_conserved_drift": 4.405364961712621e-13,
+    "positivity_held": true,
+    "min_inventory": 0.0,
+    "structural_tier": "STRUCTURALLY_CONSERVING"
+  },
+  "phase_charge": {
+    "solid_species": [
+      "CaCO3(s)"
+    ],
+    "solid_charge": [
+      0
+    ],
+    "max_abs_net_charge_mol": 1.6049096280518563e-18,
+    "ionic_strength_in_domain": true
+  },
+  "nahcolite_domain_challenge": {
+    "wateq4f_log_k": -0.548,
+    "target_m_gamma": 0.5321082592667942,
+    "davies_saturation_molality_pure_water": 0.7086489643216545,
+    "davies_I_at_saturation": 0.7086489643216545,
+    "bulk_proxy_M": 1.2,
+    "bulk_proxy_spread_M": 0.15,
+    "bulk_proxy_source": "Aqueous solubility of NaHCO3 at ~25 C: ~9.6 g/100 mL (20 C)-10.3 g/100 mL (25 C) (CRC Handbook / PubChem CID 516892) with MW 84.007 g/mol -> ~1.14-1.23 mol/L.",
+    "note": "No kg water per litre for this proxy. Its molarity cannot be compared by ratio to the molality root. Spread reflects different sources and temperatures.",
+    "guarded_run": {
+      "refused": true,
+      "error": "OutOfDomainError",
+      "verdict": "OUT_OF_DOMAIN",
+      "ionic_strength": 0.10259546005271944,
+      "ionic_strength_max": 0.1,
+      "message": "ionic strength 0.102595 mol/L exceeds the declared Davies-activity domain 0.1 mol/L: refusing to evaluate the solid-equilibrium law out of domain"
+    },
+    "unguarded_counterfactual_I_max_5": {
+      "steady_Na_M": 0.7086489643216561,
+      "bulk_proxy_M_over_steady_Na_M": 1.6933630900719405,
+      "label": "COUNTERFACTUAL ONLY -- shows what a hand-raised domain would silently predict; not a result"
+    }
+  }
+}

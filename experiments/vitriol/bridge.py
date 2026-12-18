@@ -7,6 +7,7 @@ from pathlib import Path
 from experiments import vitriol_marked as marked
 from experiments.principia import history, history_interface
 from smartchem.contracts import canonical_digest
+from smartchem.smiles import resonance_identity
 
 from . import core, world
 
@@ -189,6 +190,11 @@ def _project(request, formal):
         and binding["targets"] == (["A"] if family == "acetate" else ["HAc"])
     ):
         raise ValueError("expected the unlabelled aqueous acetic acid input")
+    # Also compare the actual registry constitution to the lossy legacy
+    # projection. A same-formula isomer may pass element and charge checks.
+    molecule = core.resolve_identity(binding["identity"]).molecule
+    if molecule is None or resonance_identity(molecule) != acid["legacy"]["identity"]:
+        raise ValueError("registry constitution does not match the marked acid")
     if type(stock["amount"]) not in (int, float) or stock["amount"] <= 0:
         raise ValueError("supply an independent positive amount")
     at = stock["at"]
@@ -215,7 +221,16 @@ def _project(request, formal):
         if family == "acetate"
         else next(r["amount_mol"] for r in native["initial"] if r["species"] == "HAc")
     )
-    if matched != bindings or received != float(Fraction(q["exact_mol"])):
+    exact = (
+        Fraction(str(stock["amount"]))
+        / {"mol": 1, "mmol": 1000, "umol": 1000000}[stock["unit"]]
+    )
+    if (
+        matched != bindings
+        or received != float(exact)
+        or q["exact_mol"] != str(exact)
+        or q["binary64_error_mol"] != str(Fraction(received) - exact)
+    ):
         raise ValueError("inconsistent native stock projection")
     projection = dict(
         **q,

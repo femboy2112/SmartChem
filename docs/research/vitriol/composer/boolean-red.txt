@@ -1,0 +1,171 @@
+Chromium 156.0.8078.79
+127.0.0.1 - - [17/Dec/2026 23:57:55] "GET /field HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:57:55] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:57:55] "GET /field.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:57:55] "GET /field.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:57:55] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:57:56] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:57:57] "GET /api/field-example HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:57:59] "POST /api/field-run HTTP/1.1" 200 -
+Slider layout ms [9.1, 7.5, 4.7, 5.5, 3.9, 3, 5.2, 4.6, 3.3, 3.1, 3.9, 2.4, 5.4, 3.4, 5.7, 3.6, 3.3, 3, 3.7, 3.8, 3.8, 2.9, 7, 3.2, 4.7, 4.7, 5.5, 2.9, 3, 3.8, 3.6, 6.5, 4.6, 5.4, 2.9, 2.7, 5.3, 2.4, 2.6, 3.5, 3, 2.6] nearest-rank p50/p95 3.7 7
+tracer e287372f4436e1a52ef3df7ce3c77b243b3faf52bec221b02924e84e2a70c4f5 55767 bytes
+127.0.0.1 - - [17/Dec/2026 23:58:04] "POST /api/field-replay HTTP/1.1" 200 -
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/scratch/field-precision/experiments/vitriol/field_e2e.py", line 527, in <module>
+    main()
+  File "/workspace/scratch/field-precision/experiments/vitriol/field_e2e.py", line 519, in main
+    exercise(browser, f"http://127.0.0.1:{server.server_port}", out)
+  File "/workspace/scratch/field-precision/experiments/vitriol/field_e2e.py", line 479, in exercise
+    custom = compose(page, out)
+             ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/field-precision/experiments/vitriol/field_e2e.py", line 128, in compose
+    record = run(page)
+             ^^^^^^^^^
+  File "/workspace/scratch/field-precision/experiments/vitriol/field_e2e.py", line 50, in run
+    expect(loc("#audit")).to_be_visible()
+  File "/workspace/venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 15028, in to_be_visible
+    self._sync(
+  File "/workspace/venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/playwright/_impl/assertions.py", line 869, in to_be_visible
+    await self._expect_impl(
+  File "/workspace/venv/lib/python3.12/site-packages/playwright/_impl/assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+  File "/workspace/venv/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: hidden
+Call log:
+  - Expect "to_be_visible" locator("#audit") with timeout 75000ms
+  - waiting for locator("#audit")
+    149 × locator resolved to <section hidden="" id="audit" class="panel">…</section>
+        - unexpected value "hidden"
+
+Aria snapshot:
+- banner:
+  - text: SmartChem
+  - navigation "Laboratory":
+    - link "Workbench":
+      - /url: /
+    - link "Compiler":
+      - /url: /#compiler
+    - link "Spatial":
+      - /url: /field
+  - button "Import"
+  - button "Notebook"
+- main:
+  - paragraph: Research preview · 2D compartments
+  - heading "Spatial laboratory" [level=1]
+  - button "Fork"
+  - button "Replay"
+  - button "Save frame"
+  - button "Export"
+  - region "Experiment composer":
+    - group:
+      - heading "Draft setup" [level=2]
+      - button "Load example"
+      - text: Model
+      - combobox "Model":
+        - option "Synthetic tracer" [selected]
+        - option "Acetate · ideal" [disabled]
+        - option "Acetate · Davies" [disabled]
+      - paragraph: A ⇌ B in marked cells. Solid S dissolves to A. Illustrative kinetics at 298.15 K.
+      - paragraph: Use Load example to switch families.
+      - text: Cell volume (L)
+      - spinbutton "Cell volume (L)" [required]: "0.8"
+      - text: Step size (s)
+      - spinbutton "Step size (s)" [required]: "0.25"
+      - text: Integrator
+      - combobox "Integrator":
+        - option "Strang splitting" [selected]
+        - option "Lie splitting"
+        - option "Monolithic"
+      - group:
+        - text: New grid · currently 3 × 2 Columns
+        - spinbutton "Columns" [required]: "3"
+        - text: Rows
+        - spinbutton "Rows" [required]: "2"
+        - paragraph: Up to 36 cells. Clears stocks, barriers, boundaries and stages. Keeps the rates and cell volume.
+        - button "Create empty grid"
+      - group: Transport & kinetics
+      - heading "Valve schedule" [level=3]
+      - text: 7 / 24 steps
+      - paragraph: Check a valve to open it for that stage.
+      - article:
+        - heading "Stage 1" [level=4]
+        - text: Steps
+        - spinbutton "Stage 1 steps" [required]: "4"
+        - button "Remove stage 1": ×
+        - checkbox "Stage 1 open valve 0–1"
+        - text: 0–1
+      - article:
+        - heading "Stage 2" [level=4]
+        - text: Steps
+        - spinbutton "Stage 2 steps" [required]: "3"
+        - button "Remove stage 2": ×
+        - checkbox "Stage 2 open valve 0–1" [checked]
+        - text: 0–1
+      - button "Add stage"
+    - button "Run draft"
+  - region "Spatial scene":
+    - button "Edit draft" [pressed]
+    - button "Result"
+    - text: Map quantity
+    - combobox "Map quantity":
+      - option "A · aqueous (mol)" [selected]
+      - option "B · aqueous (mol)"
+      - option "S · solid (mol)"
+      - option "A · source (mol/s)"
+      - option "A · sink (L/s)"
+    - group "Grid tools":
+      - button "Inspect" [pressed]
+      - button "Paint"
+      - button "Reaction"
+      - button "Wall"
+      - button "Valve"
+      - button "Open face"
+    - paragraph: Select a cell or a face between cells to inspect its initial state.
+    - text: Synthetic tracer Draft · Initial inventory
+    - group "Cells and internal faces":
+      - button "Cell 0 · A · aqueous 0 mol": 0 0
+      - button "Face 0 → 1 · VALVE_CLOSED" [pressed]: ◆
+      - button "Face 0 → 3 · OPEN"
+      - button "Cell 1 · A · aqueous 0.01 mol ⇌": 0.01 1 ⇌
+      - button "Face 1 → 2 · OPEN"
+      - button "Face 1 → 4 · OPEN"
+      - button "Cell 2 · A · aqueous 0 mol −": 0 2 −
+      - button "Face 2 → 5 · OPEN"
+      - button "Cell 3 · A · aqueous 0 mol": 0 3
+      - button "Face 3 → 4 · WALL"
+      - button "Cell 4 · A · aqueous 0 mol +": 0 4 +
+      - button "Face 4 → 5 · OPEN"
+      - button "Cell 5 · A · aqueous 0 mol": 0 5
+    - text: 0 0.01 mol ━ Wall ◆ Closed ◇ Open valve ⇌ Reactive + / − Source / sink
+    - paragraph: Unsolved draft · Stage 1 barriers · Record actions apply to the last result.
+  - complementary "Inspector":
+    - heading "Cell 0 · tail" [level=2]
+    - text: x 0 · y 0
+    - paragraph: A · aqueous
+    - status "0": 0 mol
+    - heading "Face 0 → 1" [level=3]
+    - term: Stage 1
+    - definition: VALVE_CLOSED
+    - heading "Declared stock" [level=3]
+    - term: Volume (L)
+    - definition: "0.8"
+    - term: A (mol)
+    - definition: "0"
+    - term: B (mol)
+    - definition: "0.004"
+    - term: Solid S (mol)
+    - definition: "0"
+    - term: A source (mol/s)
+    - definition: "0"
+    - term: A sink (L/s)
+    - definition: "0"
+    - term: A ⇌ B
+    - definition: "Off"
+- contentinfo: SmartChem · Local simulation · No equipment control · 298.15 K

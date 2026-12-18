@@ -1,8 +1,7 @@
 """Independent checks of the closed, locally equilibrated spatial instrument."""
 
 import math
-from decimal import Decimal as D
-from decimal import localcontext
+from decimal import Decimal as D, localcontext
 
 import pytest
 
@@ -10,27 +9,27 @@ from experiments.vitriol import core, liquid_reference
 
 
 def pair(model):
-    return {
-        "schema": "vitriol-field/1",
-        "model": model,
-        "nx": 2,
-        "ny": 1,
-        "cell_volume_L": 0.5,
-        "temperature_K": 298.15,
-        "dt_s": 0.25,
-        "scheme": "monolithic",
-        "initial_mol": {"A": [0.005, 0], "B": [0, 0.0025], "S": [0, 0]},
-        "conductance_L_s": {"A": 0.125, "B": 0.125},
-        "reactive_cells": [],
-        "forward_s": 0,
-        "reverse_s": 0,
-        "dissolution_s": 0,
-        "walls": [],
-        "valves": [[0, 1]],
-        "inlet_mol_s": [0, 0],
-        "outlet_L_s": [0, 0],
-        "stages": [{"steps": 2, "open": []}, {"steps": 4, "open": [[0, 1]]}],
-    }
+    return dict(
+        schema="vitriol-field/1",
+        model=model,
+        nx=2,
+        ny=1,
+        cell_volume_L=0.5,
+        temperature_K=298.15,
+        dt_s=0.25,
+        scheme="monolithic",
+        initial_mol={"A": [0.005, 0], "B": [0, 0.0025], "S": [0, 0]},
+        conductance_L_s={"A": 0.125, "B": 0.125},
+        reactive_cells=[],
+        forward_s=0,
+        reverse_s=0,
+        dissolution_s=0,
+        walls=[],
+        valves=[[0, 1]],
+        inlet_mol_s=[0, 0],
+        outlet_L_s=[0, 0],
+        stages=[{"steps": 2, "open": []}, {"steps": 4, "open": [[0, 1]]}],
+    )
 
 
 @pytest.mark.parametrize("model", ["acetate-ideal", "acetate-davies"])
@@ -75,6 +74,26 @@ def check_equilibrium(f, i, model):
         assert abs(D(str(aq["pH_concentration"][i])) + expected["H+"].log10()) < D(
             "1e-8"
         )
+
+
+def test_cross_schema_and_formal_worker():
+    from experiments.vitriol.server import execute
+    from experiments import vitriol_provider as vp
+
+    data = vp.encode(vp.example())
+    record = execute("formal-run", data)
+    assert record == vp.encode(vp.run(vp.example()))
+    assert execute("formal-replay", record) == record
+    for method, raw in [
+        ("field-run", data),
+        ("formal-run", core.encode(pair("acetate-ideal"))),
+        ("field-replay", record),
+        ("formal-replay", data),
+        ("field-run", core.encode(core.demos()[0]["spec"])),
+        ("run", data),
+    ]:
+        with pytest.raises(ValueError):
+            execute(method, raw)
 
 
 @pytest.mark.parametrize(
@@ -123,9 +142,8 @@ def test_refresh_digest_does_not_hide_mutation():
 
 
 def test_python_cli_and_legacy_worker():
-    import subprocess
     import sys
-
+    import subprocess
     from experiments.vitriol import instrument, server
 
     args = [sys.executable, "-m", "experiments.vitriol"]

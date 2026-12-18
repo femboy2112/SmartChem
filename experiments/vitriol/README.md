@@ -2,6 +2,42 @@
 
 This source-only research workbench runs on your own computer. The 1.x package excludes it. The examples are synthetic scenarios under the repository's MIT licence. They use model constants and provenance from the [sandbox](../sandbox_foundation/README.md). No remote chemistry service, physical instrument or external rendering library is involved.
 
+## New in the VITRIOL II source preview
+
+Choose **New world** or open [/create](http://127.0.0.1:8765/create).
+Build a [three-cell system from empty stock](../../docs/research/vitriol/composer/README.md),
+edit the boundary schedule, then check inputs and run. The
+[Python and CLI walkthrough](../../docs/research/vitriol/world/README.md)
+includes a changed valve schedule and byte-identical replay. Preserve your
+record pin separately. A source change may require the original checkout.
+
+Choose **Spatial** for a [grid and valve experiment](../../docs/research/vitriol/scene/README.md).
+Try the closed [aqueous experiment](../../docs/research/vitriol/instrument/README.md),
+switch between ideal and Davies, then inspect both definitions of pH.
+The tracer demonstration uses declared illustrative rates. For its
+[sampled error bound](../../docs/research/vitriol/trajectory/field.md), run
+`python -m experiments.vitriol field-bound tracer-record.json` on the exported tracer record.
+
+On [/field](http://127.0.0.1:8765/field), try **Run first stage** on a
+tracer draft. [Save a checkpoint and resume](../../docs/research/vitriol/field-restart/README.md)
+at a valve switch. Inspect a face in the completed field and compare
+instantaneous flux (mol/s) to [reconstructed net transfers](../../docs/research/vitriol/transfers/ui.md)
+(mol). The reconstruction uses the declared subflows. Simultaneous
+monolithic reaction and transport are outside its scope. On equilibrated
+liquids choose **Check pH bounds**. The [two checks](../../docs/research/vitriol/acidity/README.md)
+separate local numerical error at the reported amounts from propagated
+transport error. They do not measure physical error.
+
+Open [/heat](http://127.0.0.1:8765/heat) to edit a standalone
+[thermal diffusion scene](../../docs/research/vitriol/thermal/README.md).
+Heat and chemical evolution are separate models.
+
+In **Compiler**, select **Fumarate and water**. Change the oxygen label,
+handedness, source location and operation. Try removing water or setting
+the search budget to zero. Export the verified formal record and use
+**Replay file** in the same panel. This [formal provider](../../docs/research/vitriol/provider/README.md)
+makes no feasibility or physical prediction.
+
 ## First run
 
 From a checkout containing this directory, use CPython 3.12 and a fresh environment.
@@ -19,7 +55,21 @@ Open **http://127.0.0.1:8765/** in a browser. Use `--port 8766` to change the po
 2. Click **Save**, then **Fork**. Keep the stock, schedule and vessel geometry fixed and change Davies to Ideal. Click **Run experiment**. The dashed curves show the baseline. Compare at the same stage and time. This isolates a modeling choice. Neither curve represents an observation in a physical lab.
 3. Open **Conservation** for component residuals, limits, exchange and numerical adjustments. Check **Evidence** for the compiler bindings, sources and unrounded record. Choose **Export**, reload, then **Import** the exported JSON. The server recomputes it before display. A refusal or cancellation leaves the last completed result intact.
 4. Try **Membrane switch** to inspect a change of boundaries. In **Closed calcite**, compare nominal and PHREEQC-effective constants on a converted molar basis. The one-litre cell must stay sealed and initially CO₂-free. These are finite-time dissolution models. Do not interpret the final frame as proof of equilibrium.
-5. In **Compiler**, select a molecule, then an arrow in the [marked proton relay](../../docs/research/vitriol/marked.md). With water in stock and a work limit of 12, compare the direct and two-step paths. Remove the water molecule or lower the work limit to 3. Both leave one displayed path, but only the latter truncates this search. Inspect the losses, atom maps, bond edits and reciprocal history. This formal example is separate from the physical systems. It supplies no kinetics, mechanism or handling advice.
+5. On [/field](http://127.0.0.1:8765/field), try **Run first stage** on a
+tracer draft. [Save a checkpoint and resume](../../docs/research/vitriol/field-restart/README.md)
+at a valve switch. Inspect a face in the completed field and compare
+instantaneous flux (mol/s) to [reconstructed net transfers](../../docs/research/vitriol/transfers/ui.md)
+(mol). The reconstruction uses the declared subflows. Simultaneous
+monolithic reaction and transport are outside its scope. On equilibrated
+liquids choose **Check pH bounds**. The [two checks](../../docs/research/vitriol/acidity/README.md)
+separate local numerical error at the reported amounts from propagated
+transport error. They do not measure physical error.
+
+Open [/heat](http://127.0.0.1:8765/heat) to edit a standalone
+[thermal diffusion scene](../../docs/research/vitriol/thermal/README.md).
+Heat and chemical evolution are separate models.
+
+In **Compiler**, select a molecule, then an arrow in the [marked proton relay](../../docs/research/vitriol/marked.md). With water in stock and a work limit of 12, compare the direct and two-step paths. Remove the water molecule or lower the work limit to 3. Both leave one displayed path, but only the latter truncates this search. Inspect the losses, atom maps, bond edits and reciprocal history. This formal example is separate from the physical systems. It supplies no kinetics, mechanism or handling advice.
 
 ### Carry a comparison to another browser
 

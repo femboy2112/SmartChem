@@ -1,0 +1,49 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_cross_schema_and_formal_worker ______________________
+
+    def test_cross_schema_and_formal_worker():
+        from experiments.vitriol.server import execute
+        from experiments import vitriol_provider as vp
+
+        data = vp.encode(vp.example())
+>       record = execute("formal-run", data)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+experiments/sandbox_foundation/tests/test_vii_instrument.py:84:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+experiments/vitriol/server.py:45: in execute
+    return _supervise(cmd, stream, env, deadline, cancelled)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cmd = ['/workspace/venv/bin/python', '-m', 'experiments.vitriol.worker', 'formal-run']
+stream = <_io.BufferedRandom name=11>
+env = {'SHELL': '/bin/bash', 'COLORTERM': '', 'no_proxy': 'localhost,127.0.0.1,::1', 'CODEX_EXEC_SERVER_REMOTE_BASE_URL': 'https://codex-cloud-environments.chatgpt.com/api', ...}
+deadline = 43582.436087213, cancelled = <function <lambda> at 0x7f55855b4ea0>
+
+    def _supervise(cmd, stream, env, deadline, cancelled):
+        with subprocess.Popen(cmd, stdin=stream, stdout=subprocess.PIPE, env=env) as job:
+            try:
+                while True:
+                    if cancelled():
+                        raise InterruptedError("computation cancelled")
+                    if time.monotonic() >= deadline:
+                        raise TimeoutError("time budget exhausted, incomplete")
+                    try:
+                        output, _ = job.communicate(timeout=0.1)
+                        break
+                    except subprocess.TimeoutExpired:
+                        continue
+            finally:
+                if job.poll() is None:
+                    job.kill()
+                    job.wait()
+        if job.returncode == 2 and output:
+>           raise ValueError(json.loads(output)["error"])
+E           ValueError: unknown operation
+
+experiments/vitriol/server.py:66: ValueError
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vii_instrument.py::test_cross_schema_and_formal_worker
+1 failed, 22 deselected in 8.50s

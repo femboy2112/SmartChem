@@ -1,0 +1,10 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_declarations_preserve_authority_and_distinct_budgets ___________
+experiments/sandbox_foundation/tests/test_vii_catalog.py:17: in test_declarations_preserve_authority_and_distinct_budgets
+    with server.LabServer(0, local_declarations=True) as http:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: LabServer.__init__() got an unexpected keyword argument 'local_declarations'
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vii_catalog.py::test_declarations_preserve_authority_and_distinct_budgets
+1 failed in 2.15s

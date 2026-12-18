@@ -36,6 +36,8 @@ def main():
         "bridge-open",
         "thermal-run",
         "thermal-replay",
+        "field-transfers",
+        "field-acidity",
         "world-run",
         "world-check",
         "world-open",
@@ -43,13 +45,12 @@ def main():
         "run",
         "replay",
         "field-run",
-        "field-bound",
-        "field-acidity",
         "field-replay",
+        "field-bound",
     ):
         sub = commands.add_parser(command)
         sub.add_argument("path", help="JSON file or - for stdin")
-        if command.endswith(("replay", "open", "bound", "acidity")):
+        if command.endswith(("replay", "bound", "open", "acidity", "transfers")):
             sub.add_argument("--pin", help="externally retained record SHA-256")
     args = parser.parse_args()
     try:

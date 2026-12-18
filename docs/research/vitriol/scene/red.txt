@@ -1,0 +1,7 @@
+127.0.0.1 - - [17/Dec/2026 23:27:56] "GET /field HTTP/1.1" 404 -
+/field 404
+Traceback (most recent call last):
+  File "/workspace/vii/browser/docs/research/vitriol/scene/baseline.py", line 22, in <module>
+    assert response.status == 200
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

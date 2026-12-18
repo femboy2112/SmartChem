@@ -507,24 +507,61 @@ def check(data) -> Admission:
     return _plan(data)[0]
 
 
+@dataclass(frozen=True)
+class _PlannedAdmission(Admission):
+    """Private binding for the returned native specification and its derived metadata."""
+
+    plan_sha256: str
+
+
 def _require(data):
     status, plan = _plan(data)
     if plan is None:
         refusal = status.decisions[-1]
         raise ValueError(f"{refusal.stage}: {refusal.detail}")
+    bound = _PlannedAdmission(
+        status.decisions, status.target_schema, core._sha(core.encode(plan))
+    )
+    return bound, plan
+
+
+def _bound_require(data):
+    """Check the declaration on both sides of the delegated admission.
+
+    The detached input protects callers from in-place edits. A second
+    admission can legitimately change the acid stock, so each call must
+    take its own snapshot before any lowering or inventory processing.
+    """
+    try:
+        submitted = _snapshot(data)
+    except ValueError as error:
+        raise ValueError(f"schema: {str(error)[:240]}") from error
+    expected = core.encode(submitted)
+    status, plan = _require(submitted)
+    declaration, native, _, _, _ = plan
+    if (
+        core.encode(submitted) != expected
+        or core.encode(declaration) != expected
+        or type(status) is not _PlannedAdmission
+        or status.plan_sha256 != core._sha(core.encode(plan))
+        or not status.accepted
+        or status.target_schema != native["schema"]
+        or any(d.status != "PASS" for d in status.decisions)
+    ):
+        raise ValueError("world admission differs from the requested declaration")
     return status, plan
 
 
 def compile_spec(data):
     """Lower an admitted declaration to existing vessel or field input."""
-    return _require(data)[1][1]
+    return _bound_require(data)[1][1]
 
 
 def run(data):
     """Return both the original declaration and the complete native receipt."""
     if _source() != _IMPORTED:
         raise ValueError("world source changed since import")
-    status, (s, native, metrics, bindings, projection) = _require(data)
+    status, (s, native, metrics, bindings, projection) = _bound_require(data)
     try:
         child = instrument._child(native, instrument.run)
     except (ValueError, ArithmeticError, RuntimeError) as error:

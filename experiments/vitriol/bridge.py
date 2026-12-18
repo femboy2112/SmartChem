@@ -169,7 +169,7 @@ def _formal(initial):
 
 def _project(request, formal):
     # Admit the original first. Never repair an invalid declaration by overwriting it.
-    _, (draft, _, _, bindings, _) = world._require(request["world"])
+    _, (draft, _, _, bindings, _) = world._bound_require(request["world"])
     family = draft["family"]
     if family not in ("acetate", "exchange"):
         raise ValueError("expected an acetate or exchange world")
@@ -214,7 +214,7 @@ def _project(request, formal):
     else:
         rows.append(row)
 
-    status, (projected, native, _, matched, quantities) = world._require(draft)
+    status, (projected, native, _, matched, quantities) = world._bound_require(draft)
     q = next(x for x in quantities if x["material"] == "acid" and x["at"] == at)
     received = (
         native["initial_mol"]["A"][at]
@@ -255,6 +255,7 @@ def run(request):
     if _source() != _IMPORTED:
         raise ValueError("bridge source changed after import")
     req = world._snapshot(request)
+    requested = core.encode(req)
     core._fields(req, "schema operation initial stock world")
     if req["schema"] != SCHEMA or req["operation"] not in (
         "set_acid_stock",
@@ -263,6 +264,8 @@ def run(request):
         raise ValueError("unsupported bridge operation")
     formal = _formal(req["initial"])
     projected, admission, projection = _project(req, formal)
+    if core.encode(req) != requested:
+        raise ValueError("bridge request changed during validation")
     decision = "ADMITTED"
     if req["operation"] == "infer_rates":
         projected = admission = projection = None
@@ -270,7 +273,7 @@ def run(request):
     checks = {
         "schema": SCHEMA,
         "source_sha256": _IMPORTED,
-        "request_sha256": core._sha(core.encode(req)),
+        "request_sha256": core._sha(requested),
         "world_sha256": core._sha(core.encode(projected))
         if projected is not None
         else None,

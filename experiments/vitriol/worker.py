@@ -62,6 +62,34 @@ def _progress(operation, raw, pin):
     return out
 
 
+DECLARATIONS = (
+    "demos",
+    "world-catalog",
+    "field-example",
+    "field-aqueous",
+    "thermal-example",
+)
+
+
+def declaration(operation):
+    """Read only shipped inputs. Never execute a plan or accept user data here."""
+    from . import core, field, instrument, thermal, world
+
+    readers = {
+        "demos": core.demos,
+        "world-catalog": world.catalog,
+        "field-example": field.example,
+        "field-aqueous": instrument.aqueous_example,
+        "thermal-example": thermal.example,
+    }
+    if operation not in readers:
+        raise ValueError("unknown declaration")
+    result = core.encode(readers[operation]())
+    if not result or len(result) > core.LIMIT:
+        raise RuntimeError("invalid declaration size")
+    return result
+
+
 def main():
     if sys.platform == "linux":
         import resource
@@ -74,6 +102,9 @@ def main():
     from . import core, field, instrument, world
 
     operation = sys.argv[1]
+    if operation in DECLARATIONS:
+        sys.stdout.buffer.write(declaration(operation))
+        return
     if operation in ("formal-run", "formal-replay"):
         from experiments import vitriol_provider as provider
 
@@ -94,43 +125,31 @@ def main():
     elif operation.startswith("thermal-"):
         from . import thermal
 
-        if operation == "thermal-example":
-            result = thermal.example()
+        obj = world.decode(sys.stdin.buffer.read(core.LIMIT + 1))
+        if operation == "thermal-run":
+            result = thermal.run(obj)
+        elif operation == "thermal-replay":
+            result = thermal.replay(
+                obj, expected_sha256=sys.argv[2] if len(sys.argv) == 3 else None
+            )
         else:
-            obj = world.decode(sys.stdin.buffer.read(core.LIMIT + 1))
-            if operation == "thermal-run":
-                result = thermal.run(obj)
-            elif operation == "thermal-replay":
-                result = thermal.replay(
-                    obj, expected_sha256=sys.argv[2] if len(sys.argv) == 3 else None
-                )
-            else:
-                raise ValueError("unknown thermal operation")
+            raise ValueError("unknown thermal operation")
     elif operation.startswith("world-"):
-        if operation == "world-catalog":
-            result = world.catalog()
+        obj = world.decode(sys.stdin.buffer.read(core.LIMIT + 1))
+        if operation == "world-check":
+            result = world.check(obj).report()
+        elif operation == "world-run":
+            result = world.run(obj)
+        elif operation in ("world-open", "world-replay"):
+            result = world.replay(
+                obj, expected_sha256=sys.argv[2] if len(sys.argv) == 3 else None
+            )
+            if operation == "world-open":
+                result = result["record"]
         else:
-            obj = world.decode(sys.stdin.buffer.read(core.LIMIT + 1))
-            if operation == "world-check":
-                result = world.check(obj).report()
-            elif operation == "world-run":
-                result = world.run(obj)
-            elif operation in ("world-open", "world-replay"):
-                result = world.replay(
-                    obj, expected_sha256=sys.argv[2] if len(sys.argv) == 3 else None
-                )
-                if operation == "world-open":
-                    result = result["record"]
-            else:
-                raise ValueError("unknown world operation")
-    elif operation == "field-example":
-        result = field.example()
-    elif operation == "field-aqueous":
-        result = instrument.aqueous_example()
+            raise ValueError("unknown world operation")
     elif operation == "graph":
         result = graphs()
-    elif operation == "demos":
-        result = core.demos()
     else:
         raw = sys.stdin.buffer.read(core.LIMIT + 1)
         obj = core.decode(raw)

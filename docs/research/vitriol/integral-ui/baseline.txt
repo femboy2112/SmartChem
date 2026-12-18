@@ -1,0 +1,6 @@
+a305e061ea8f716ff200a808b39be13ad6f55934
+usage: __main__.py [-h]
+                   {serve,graph,demos,demo,field-example,field-aqueous,world-catalog,world-example,thermal-example,bridge-example,bridge-run,bridge-replay,bridge-open,thermal-run,thermal-replay,field-transfers,field-acidity,world-run,world-check,world-open,world-replay,run,replay,field-run,field-replay,field-bound}
+                   ...
+__main__.py: error: argument operation: invalid choice: 'field-integrals' (choose from serve, graph, demos, demo, field-example, field-aqueous, world-catalog, world-example, thermal-example, bridge-example, bridge-run, bridge-replay, bridge-open, thermal-run, thermal-replay, field-transfers, field-acidity, world-run, world-check, world-open, world-replay, run, replay, field-run, field-replay, field-bound)
+exit=2

@@ -162,8 +162,9 @@ fieldset { padding-inline: 16px }
   .cell small { left: 4px }
   #history svg { margin: auto }
 }
-#transfer, #bound { padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px }
+#transfer, #integral, #bound { padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px }
 #transfer > * + *, #transfer-report > * + *, #transfer-step > * + *,
+#integral > * + *, #integral-report > * + *, #integral-selection > * + *, #integral-step > * + *,
 #bound > * + *, #bound-report > * + * { margin-top: 8px }
 #bound-status, #sample-bound { color: var(--dark); font-weight: 580; overflow-wrap: anywhere }
 #bound-status.caution { color: #864615 }
@@ -175,6 +176,35 @@ fieldset { padding-inline: 16px }
 #acidity-values p { margin-top: 5px; font-size: 12px }
 @media(max-width: 670px) {
   #acidity-values { grid-template-columns: minmax(0, 1fr) }
+}
+
+#integral-position { color: var(--ink); font-weight: 600 }
+#integral-status { padding: 8px 10px; color: var(--dark); background: #ecf9f6; border-radius: 6px }
+#integral-status.caution { background: #fff4e6; color: #864615 }
+#integral-values td:nth-child(2) { color: var(--dark); font-weight: 580 }
+#integral-values td.uncertain { color: #864615 }
+#integral-values td:nth-child(n+3) { font: 12px var(--mono) }
+#integral-key { font-size: 12px }
+#integral-selection { container: integrals / inline-size }
+@container integrals (max-width: 620px) {
+  #integral-selection .pair { grid-template-columns: minmax(0, 1fr) }
+  #integral-step td:nth-child(n+3) { grid-column: 1 / -1 }
+  #integral-step table, #integral-step tbody { display: block }
+  #integral-step thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  #integral-step tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    padding: 9px;
+  }
+  #integral-step tr + tr { border-top: 1px solid var(--border) }
+  #integral-step td { border: 0; padding: 0; white-space: normal }
+  #integral-step td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font: 600 11px/1.5 system-ui, sans-serif;
+  }
 }
 
 #transfer-position, #face-step { color: var(--dark); font-weight: 600 }

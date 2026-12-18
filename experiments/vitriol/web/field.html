@@ -194,7 +194,7 @@
             <button id="transfer-download" hidden>Export history</button>
           </div>
         </div>
-        <p>Replay the tracer to reconstruct net amounts moved during each transport step. The solver stores no internal face integrals. A monolithic solve that includes reactions has no separate transport step.</p>
+        <p>Replay the tracer to reconstruct net amounts moved during each transport step. The solver stores no internal face integrals. A monolithic solve that includes reactions has no separate transport step. Use Step amounts below for the unsplit model.</p>
         <div id="transfer-report" hidden>
           <p id="transfer-position"></p>
           <div id="transfer-step">
@@ -219,6 +219,40 @@
             <p id="transfer-residual"></p>
           </div>
           <p>Faces use inventory changes and signed port accumulator differences. The dense comparison uses the same solver with matching subflow endpoints. These numerical checks give no error bounds or experimental evidence.</p>
+        </div>
+      </section>
+      <section id="integral" aria-label="Step amounts in the unsplit tracer model" hidden>
+        <div class="row">
+          <h3>Step amounts</h3>
+          <div class="actions">
+            <button id="integral-check">Bound step amounts</button>
+            <button id="integral-cancel" hidden>Cancel calculation</button>
+            <button id="integral-download" hidden>Export intervals</button>
+          </div>
+        </div>
+        <p>How much reacted, entered or left during a step? Check the unsplit tracer equations, where reaction and transport act together. These bounds describe the model on this grid. They give no bound on solver substeps or physical uncertainty.</p>
+        <div id="integral-report" hidden>
+          <p id="integral-status" role="status"></p>
+          <div id="integral-selection" hidden>
+            <div class="pair">
+              <label>Recorded frame<select id="integral-frame"></select></label>
+              <label>Cell or face<select id="integral-target"></select></label>
+            </div>
+            <p id="integral-position"></p>
+            <div id="integral-step" hidden>
+              <div class="scroll">
+                <table aria-label="Bounds on step amounts in mol">
+                  <thead><tr><th>Channel</th><th>Direction</th><th>Lower (mol)</th><th>Upper (mol)</th></tr></thead>
+                  <tbody id="integral-values"></tbody>
+                </table>
+              </div>
+              <p id="integral-key"></p>
+            </div>
+          </div>
+          <details>
+            <summary>All intervals &amp; source pins</summary>
+            <pre id="integral-receipt"></pre>
+          </details>
         </div>
       </section>
       <section id="bound" aria-label="Optional tracer error check" hidden>

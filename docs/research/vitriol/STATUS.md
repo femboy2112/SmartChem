@@ -20,8 +20,8 @@ The lab is an experimental source checkout. The 1.x releases exclude it.
 
 Main includes the browser workbench (#191) and [journal recovery](recovery/README.md)
 (#201) at db64c038d0ce705f4f36d0aa2bd28f1e88380ff2. See the [merge record](checks/ii/CONTINUATION.md#recovery-merge-and-guard-refresh).
-Use the [source preview](https://github.com/femboy2112/SmartChem/tree/d2c13533b979eb1127de2e36455e18ab99a0969d)
-for the new capabilities. Its [evidence register](checks/ii/CONTINUATION.md)
+Use the [source preview](https://github.com/femboy2112/SmartChem/tree/1eaf2a41c524b81d8e6e5caa5e7ada656055d7c4)
+for the new capabilities and [three starter files](playground/examples/README.md). Its [evidence register](checks/ii/CONTINUATION.md)
 distinguishes dates, trees, controls and outstanding checks. Preserve
 [donor boundaries](provider/DONORS.md) and the [earlier checkpoint](checks/ii/first-checkpoint.json).
 The research branch must never be merged as a unit.

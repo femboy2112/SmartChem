@@ -349,3 +349,40 @@ The corresponding #196 [branch](artifacts/50201407591.json) and
 and rejects nine mutations per run. Verify production jobs and live
 base state independently. The earlier production runs covering the
 old guards cannot authorize the updated code.
+
+## Combined preview with the optional worker
+
+The executable source is
+[d2c1353](https://github.com/femboy2112/SmartChem/tree/d2c13533b979eb1127de2e36455e18ab99a0969d).
+Its [science run](local/d2c1353/science-d2c1353.log)
+passed 2,519 sandbox cases with 88 overlapping designated cases,
+zero skips and four warnings. The [receipt](local/d2c1353/science-receipt.json)
+leaves empirical validation unverified. The [two package builds](build/d2c1353/sha256)
+match. The [eight installation cells](build/d2c1353/install_matrix.json)
+cover the existing 1.x artifacts only. The [payload comparison](build/members.json)
+also includes d2c1353.
+
+On the [fresh source installation](install/d2c1353/fresh9.log),
+[ten direct workflows](install/d2c1353/browser-quick.log) passed.
+The [optional run](install/d2c1353/warm_play_e2e.log) used the same
+Playground challenge in Chromium, completing 38 requests. The
+[Linux results and limits](../../play_speed/loopback.md) record processor
+costs, idle RSS, adverse observations and the two shutdown counterexamples.
+
+Use [1eaf2a4](https://github.com/femboy2112/SmartChem/tree/1eaf2a41c524b81d8e6e5caa5e7ada656055d7c4)
+to get [three reopenable examples](../../playground/examples/README.md).
+The source changes since d2c1353 are confined to documentation and its
+fixtures. The [archive check](install/1eaf2a4/archive-verify.log) reran
+the examples against the unpacked tree using the preceding environment.
+Python, CLI, browser import and browser re-export agreed with both
+server launch commands. See the [HTTP record](install/1eaf2a4/archive-http.log).
+
+The [local archive hash](install/1eaf2a4/SmartChem-lab-1eaf2a4.sha256)
+is specific to the command below. Two builds were identical.
+GitHub-generated ZIPs can use different compression and prefixes.
+
+```bash
+git diff --exit-code d2c1353 1eaf2a4 -- ':(exclude)**/*.md' ':(exclude)docs/**'
+git archive --format=zip --prefix=SmartChem-lab-1eaf2a4/ 1eaf2a4 > SmartChem-lab-1eaf2a4.zip
+sha256sum -c docs/research/vitriol/checks/ii/install/1eaf2a4/SmartChem-lab-1eaf2a4.sha256
+```

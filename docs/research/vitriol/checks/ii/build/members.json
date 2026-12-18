@@ -38,5 +38,25 @@
       }
     },
     "source_date_epoch": 1797561177
+  },
+  {
+    "archive_hashes": {
+      "SHA256SUMS": "97fd98acadf277929f5fc2d8a2af8df3b2f384adb239078f51e35d787095d6a7",
+      "release_manifest.json": "b68ded9c50324d945a11765b50773372ac124079ae0b73ea5b0b435604c9b881",
+      "smartchem-1.6.1-py3-none-any.whl": "04625282cedadf332eff59a28aba9f3b302137c3aa37394711086962ca8cc51a",
+      "smartchem-1.6.1.tar.gz": "e0323b3705c41202ef704f274c26e5ccef1be9a8d8f86a7f4413a5e73263c602"
+    },
+    "commit": "d2c13533b979eb1127de2e36455e18ab99a0969d",
+    "member_lists": {
+      "smartchem-1.6.1-py3-none-any.whl": {
+        "files": 203,
+        "payload_sha256": "1e3163ebaa5c39d8c60b65bcd642eb974476ba0862ebdfc96514944ae29c8c76"
+      },
+      "smartchem-1.6.1.tar.gz": {
+        "files": 210,
+        "payload_sha256": "b634e77bf02be7e178a5c55551a8f3501c11bb7f9a2ef3a7f47094aa18ba4a58"
+      }
+    },
+    "source_date_epoch": 1797562398
   }
 ]

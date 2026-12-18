@@ -123,7 +123,8 @@ pre {white-space:pre-wrap;word-break:break-all;max-height:400px;overflow:auto;ba
   .arrow {transform:rotate(90deg)}
 }
 #links button {margin-top:14px}
-.chain {font-size:20px;color:var(--deep);font-weight:680}
+.chain {margin:14px 0;padding-inline-start:1.5em;color:var(--deep);font-weight:680}
+.chain li {margin-top:8px;overflow-wrap:anywhere}
 #joint {background:#f0faf5}
 #new input {font-size:16px}
 input[type=number] {padding-inline:7px}

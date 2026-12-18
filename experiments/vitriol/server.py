@@ -292,6 +292,7 @@ def serve(port, *, warm_play=False):
             f"SmartChem research workbench at http://127.0.0.1:{server.server_port}/",
             flush=True,
         )
+        print(f"Simple mode at http://127.0.0.1:{server.server_port}/play", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

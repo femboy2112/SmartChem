@@ -319,9 +319,16 @@ function showPlan() {
   el.hidden=!plan;
   if (!plan) return;
   const spec=plan.data.spec;
-  const route=[spec.start,...spec.steps.map(s=>s.next)].map(id=>cards.get(id).name);
-  if (spec.direction==='into') route.reverse();
-  el.replaceChildren(text('h2','My path'),text('p',route.join(' → '),'chain'),
+  // Clicks can connect partners that share no atoms. Only the checked
+  // events have chemical arrows, in forward order even on a backward walk.
+  const steps=text('ol',undefined,'chain');
+  const side=ids=>ids.map(id=>cards.get(id).name).join(' + ');
+  for (const edge of plan.data.result.paths) {
+    steps.append(text('li',side(edge.inputs)+' → '+side(edge.outputs)));
+  }
+  el.replaceChildren(text('h2','My path'),
+    text('p','Each line shows one whole step. The names you clicked can be part of the same step without sharing any atoms.','small'),
+    steps,
     text('p','Including every partner, this sequence needs at least these starting copies:'),
     text('strong',stock(plan.data.result.required)),text('p','At the end the count is:'),
     text('strong',stock(plan.data.result.final)));

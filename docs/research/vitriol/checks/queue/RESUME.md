@@ -57,7 +57,7 @@ scientific correctness or substitute for the counts in the logs.
 - [#190](https://github.com/femboy2112/SmartChem/pull/190) and
   [#192](https://github.com/femboy2112/SmartChem/pull/192) were refreshed
   against f7b264a. [Observer science](../economy161/direct-science.json)
-  passed. [Search benchmark](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/v4-aligned.json).
+  passed. [Search benchmark](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/v4-aligned.json).
   The docs PR updates the 1.6.0 links in the release README. Update
   branch coordinates and receipts again as features land.
 - [#196](https://github.com/femboy2112/SmartChem/pull/196) passed

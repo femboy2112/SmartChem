@@ -9,11 +9,18 @@
 Run the [Workbench](experiments/vitriol/README.md) from source with
 `python -m experiments.vitriol serve`. At http://127.0.0.1:8765/
 start with carbonate exchange and compare the activity models.
-The [combined research preview](https://github.com/femboy2112/SmartChem/tree/8a78a6f17ca88c3fc910fd90f050d5804c9c2424)
-adds a composer for user-defined stocks and schedules, a second formal
-provider, tracer stage recovery and a signed transfer inspector. Open
-`/create` on that checkout to draft a system and `/field` to inspect it.
-The standalone heat model is at `/heat`.
+
+For a first experiment, download the separate
+[research preview](https://github.com/femboy2112/SmartChem/archive/1eaf2a41c524b81d8e6e5caa5e7ada656055d7c4.zip)
+and follow the [illustrated Simple mode guide](https://github.com/femboy2112/SmartChem/blob/1eaf2a41c524b81d8e6e5caa5e7ada656055d7c4/docs/research/vitriol/playground/README.md).
+Open `/play` on that checkout. Warm a glass of sugar water, separate the
+liquid from the crystals and try different changes on either portion.
+Use **Explore paths** to follow a formal transformation and see which
+other molecules it requires. Formal paths carry no synthesis instructions
+or feasibility claims.
+
+In that same preview, open `/create` for custom stock and schedules,
+`/field` to inspect spatial transfers and `/heat` for a separate heat model.
 The [execution ledger](docs/research/vitriol/STATUS.md) distinguishes
 the sources, their checks and limitations. The 1.x package excludes
 these experiments. Independent physical validation remains unverified.

@@ -1,0 +1,54 @@
+127.0.0.1 - - [18/Dec/2026 02:38:35] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:38:35] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:38:35] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:38:35] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:38:35] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:38:36] "GET /api/demos HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:38:36] "GET /play HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:38:36] "GET /play.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:38:36] "GET /play.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:38:36] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:38:36] "GET /api/play-catalog HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:38:36] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:38:39] "POST /api/sugar-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:38:43] "POST /api/sugar-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:38:48] "POST /api/sugar-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:38:50] "POST /api/sugar-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:38:53] "POST /api/sugar-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:38:58] "POST /api/sugar-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:39:00] "POST /api/sugar-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:39:04] "POST /api/sugar-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:39:07] "POST /api/sugar-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:39:12] "POST /api/sugar-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:39:16] "POST /api/sugar-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:39:22] "POST /api/sugar-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:39:26] "POST /api/sugar-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:39:31] "POST /api/sugar-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 02:39:35] "POST /api/sugar-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 02:39:39] "POST /api/sugar-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:39:45] "POST /api/discover-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:39:52] "POST /api/discover-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:39:57] "POST /api/discover-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:40:03] "POST /api/discover-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:40:09] "POST /api/discover-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:40:14] "POST /api/discover-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:40:21] "POST /api/discover-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:40:32] "POST /api/discover-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:40:39] "POST /api/discover-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:40:47] "POST /api/plan-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:40:55] "POST /api/discover-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:41:06] "POST /api/plan-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:41:16] "POST /api/discover-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:41:21] "POST /api/plan-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:41:26] "POST /api/discover-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:41:32] "POST /api/plan-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:41:40] "POST /api/discover-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:41:45] "POST /api/discover-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:41:49] "POST /api/plan-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:41:57] "POST /api/discover-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:42:04] "POST /api/plan-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:42:10] "POST /api/discover-run HTTP/1.1" 200 -
+Warm, cool, separate, switch, add, combine, undo, branch, compare, replay, cancel and refuse passed.
+Unknown, ambiguous, random, exact formula, controlled structure and both directions passed.
+Two-link prerequisite and product paths agree on overall inventory.
+Playground passed 156.0.8078.79 including joint paths

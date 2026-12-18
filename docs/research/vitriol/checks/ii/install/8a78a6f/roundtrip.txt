@@ -1,0 +1,70 @@
+Source snapshot, Git revision unavailable
+Kernel SHA-256 e4ecd2acdb7c61145edc7abab8ca3fbafdd8f17b21aed5361bfc4079c9544309
+Python 3.12.14
+completed=0 pin=a5eaf4d5dac51e8a2e1560224cc7da6c043a1c88917216a1c064ca46a91fd414
+completed=1 pin=d1dd2d81c9f555ac563a7a6803630e7ca1b4b6fd370afda407de8d19756f9482
+completed=2 pin=25a1e9d3a616e200cf6d55495825333d42f294399158e6bc6f4c81729ef9dbaf
+completed=3 pin=7d449b5967a58bfd93090a479cb8bcda6dc6f2842f5ac5add7da8962d474908e
+completed=0 pin=a5eaf4d5dac51e8a2e1560224cc7da6c043a1c88917216a1c064ca46a91fd414
+completed=1 pin=d1dd2d81c9f555ac563a7a6803630e7ca1b4b6fd370afda407de8d19756f9482
+completed=2 pin=25a1e9d3a616e200cf6d55495825333d42f294399158e6bc6f4c81729ef9dbaf
+completed=3 pin=7d449b5967a58bfd93090a479cb8bcda6dc6f2842f5ac5add7da8962d474908e
+{
+  "complete": true,
+  "completed": 3,
+  "members": [
+    "ff27478a832a0dec9212c9c36625196b9f3251959ede781dfd12ae33e4b2e6f3",
+    "86d8b530e54bdd567b28cc63eb05e0c809c5b9f4386888d7217eeb97f69a964a",
+    "0a2056917f3129041d5f880029d208c54f1b43d25997257192cde1a1826a6bdb"
+  ],
+  "pin": "7d449b5967a58bfd93090a479cb8bcda6dc6f2842f5ac5add7da8962d474908e",
+  "plan_sha256": "5147a7fdf3002754a9608785936df0d2f6b3f119d8f7d20e78278fbf6ff4fb22",
+  "runtime": {
+    "numpy": "2.5.5",
+    "python": "3.12.14",
+    "scipy": "1.18.1",
+    "smartchem": "1.6.1"
+  },
+  "schema": "vitriol-checkpoint/2",
+  "source_sha256": "e4ecd2acdb7c61145edc7abab8ca3fbafdd8f17b21aed5361bfc4079c9544309",
+  "total": 3,
+  "worker_sha256": {
+    "__init__.py": "b870b637193ad041799c8ed4760dd70a63ebe1a8ed7efe17f160567934f7c9fc",
+    "__main__.py": "a62618d16a88db435ecbe56ac3b84dad461dc55cbeb8236d6a2edc5411b4f41e",
+    "aqueous_certificate.py": "41605a12b39ec250eff724314dfc6962e1867a5b5fa6c36dae8b5e242f358254",
+    "bridge.py": "34f900c75ee91dfae3493e31e6e1b6743381f2eb9040e00003b716f7e975216e",
+    "bridge_e2e.py": "609c3445dbc0a91c3bf51b4e6af12832123a9f6de328da57f3ff54d16d3e84a4",
+    "core.py": "1ba9b5200e6ddc5b1dfbf5cf1c8a8df3071839b946e70d26244474e297ef0410",
+    "e2e.py": "f84fb4cb391507343bd03869dd3b589b7baa1062c86226c5284aa558f5d1ac6d",
+    "ensemble.py": "fb370dd44ed74d36727139a29d940c48ce81a368a186c61a9ca293228822e2b3",
+    "field.py": "f094c50f1e0a10d4604146c13d7617c598f3b93c205399dc5a233416b82f804c",
+    "field_bound.py": "7bee1d7a413fe94d487f9ac2dcdea1977d8ef32cacf4eacf8a2cc6959a4fcb70",
+    "field_bound_probe.py": "d26d8b091f25ff3dcc844d14b37c98ecd4291f7cc4b49a8b61ce123e5911f983",
+    "field_e2e.py": "feb9f3cf601d9a541ce89ccdab071af5b815825689c865d8a38cee2c5eb32412",
+    "field_restart.py": "269bb240e504928b7b36a252a1b5abc8885ff8b8b4e0a8b5b90f307376a4023e",
+    "geometry.py": "a258f647db875a65bca2882ddafcf59cdf329a74b33ebee0deb2ec8aa1929b56",
+    "instrument.py": "6087bb1b087b9ece8ad0076268700c8411ee65d46d548b5e822a0e8ad61b406b",
+    "journal.py": "6379f5e448c920263a33b4a96f0dad331dc4b65f36270bcf93e560255ee43d1c",
+    "liquid_reference.py": "b2a2cccd6dc7a60d3f05b8c83f99de3786a5ad8f99bf42fe309df74d7926846b",
+    "provider_e2e.py": "a73d97aa23a9a8426880a2e5cc256f4874e714f7889a6d56f7368c9df89bdaf7",
+    "restart_e2e.py": "ea59f91307776f7463d59fa5afbf1fc975a207ca6a3f5d8f499239fb1e6497a1",
+    "server.py": "f49deab18a4a6fc35160484d685969134080ce9b15cd849d3c7a3ae1f4aa82ac",
+    "thermal.py": "fcc24d9786f70a873492439e1a1c23f26d012237196fea90fd99f7191a029499",
+    "thermal_e2e.py": "ab57ebf35cf86084acc317cdebbc3a238f13a374a73388c340308ea38eec4034",
+    "transfers.py": "505c1fa00235542482d36b83a48d5bb3e1ed5a4cbac0f5bcad131117c9d6c6ec",
+    "transfers_e2e.py": "ef04c60c6126582d4b3e25db71f2d2c2c38f7451b4346cf42fab080ba25c19e1",
+    "worker.py": "3262cd6a67bd6bfbc191bda23c2596a3fa218ce22dd5a0b385dde69ef9004c46",
+    "world.py": "1000f01da4f30c19f2a7a8c18832600d6cfda6fc372726f108f20f6fe922a855",
+    "world_e2e.py": "fea161522176e7419615d2453586e921c9e708109564c66c6e5d34d7ce55cf3a"
+  }
+}
+320e91f46909da04098cf44fee65478aa4d87c13373593e569a84299062160ba  plan.json
+ff27478a832a0dec9212c9c36625196b9f3251959ede781dfd12ae33e4b2e6f3  copy/0001.json
+86d8b530e54bdd567b28cc63eb05e0c809c5b9f4386888d7217eeb97f69a964a  copy/0002.json
+0a2056917f3129041d5f880029d208c54f1b43d25997257192cde1a1826a6bdb  copy/0003.json
+2a529d91de82ac00f6bb27ce89f27b0471150dd24c5fa815dfb7573d903e8d76  copy/checkpoint.json
+b1d26dbc715c743110665fb29747be47dc22a536e6810f9ac52d121fdd82165e  copy/prefix-0000.json
+fe59f1c7cf79d7ba843144440eb9aafb141fb41ebf416fa1289948e0f2787ae9  copy/prefix-0001.json
+cf656e47c0879f800c5e1e7a054e98ee919eff81137e18515876859d72c042c1  copy/prefix-0002.json
+2a529d91de82ac00f6bb27ce89f27b0471150dd24c5fa815dfb7573d903e8d76  copy/prefix-0003.json
+Resumed, replayed and uninterrupted outputs match. Standalone exchange matches.

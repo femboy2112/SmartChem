@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspace/SmartChem/docs/research/vitriol/checks/ii/production/recount.py", line 174, in <module>
+    report, members = recount(path)
+                      ^^^^^^^^^^^^^
+  File "/workspace/SmartChem/docs/research/vitriol/checks/ii/production/recount.py", line 148, in recount
+    outcomes = inventory(data, raw)
+               ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/SmartChem/docs/research/vitriol/checks/ii/production/recount.py", line 86, in inventory
+    rows = read_batch(raw)
+           ^^^^^^^^^^^^^^^
+  File "/workspace/SmartChem/docs/research/vitriol/checks/ii/production/recount.py", line 35, in read_batch
+    require(element.tag == "testcase", "unexpected suite child")
+  File "/workspace/SmartChem/docs/research/vitriol/checks/ii/production/recount.py", line 14, in require
+    raise ValueError(reason)
+ValueError: unexpected suite child

@@ -1,0 +1,13 @@
+refused source mismatch
+refused channel mismatch
+refused window mismatch
+refused period mismatch
+refused article mismatch
+refused header missing
+header extraction independent of worksheet body
+refused figure schema changed
+122 synthetic amounts and two signed ion fluxes agree within 1e-11 mol
+paired amounts equal at all samples, integrated charge zero
+nominal packet mean agrees with geometric series within 1e-8
+continuous and raw five-second proxies differ by >0.02 normalized units
+missed report shifts six-second mean by >0.02, equal-count control agrees

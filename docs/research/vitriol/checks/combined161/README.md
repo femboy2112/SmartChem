@@ -61,8 +61,8 @@ kernel use the [migration guide](../../simulation-compatibility.md).
   browser fork. All sampled frames agree. The closed calcite result
   changes identity, provenance, ladder and receipt details. Each phase
   now carries the source domain, standard-state basis and verdict.
-  [Calcite evidence](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/basis/README.md) ·
-  [Reference mutations](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/integrity/README.md).
+  [Calcite evidence](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/basis/README.md) ·
+  [Reference mutations](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/integrity/README.md).
 
 These records concern the integrated checkout. The [narrower workbench
 branch](../workbench/README.md) has distinct source and record pins.

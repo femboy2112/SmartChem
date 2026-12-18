@@ -1,0 +1,15 @@
+{
+  "run": 50194279213,
+  "jobs": [
+    {
+      "name": "Live reference solver + history guards (CPython 3.12)",
+      "id": 154799179134,
+      "conclusion": "success",
+      "extract": [
+        "2026-12-18T01:52:25.5015203Z 04dcdf58dfe59339598ecb5d0a720d7be09b104a",
+        "2026-12-18T01:53:05.1016660Z 79 passed, 4 warnings in 24.81s",
+        "2026-12-18T02:01:20.9610248Z 2050 passed, 4 warnings in 495.24s (0:08:15)"
+      ]
+    }
+  ]
+}

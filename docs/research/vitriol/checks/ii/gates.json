@@ -1,24 +1,29 @@
 {
   "schema": "vitriol-acceptance/1",
-  "main": "af3590cf013ec903324f9d5c9a84cf851390fae4",
-  "preview": "8a78a6f17ca88c3fc910fd90f050d5804c9c2424",
+  "main": "db64c038d0ce705f4f36d0aa2bd28f1e88380ff2",
+  "preview": "d2c13533b979eb1127de2e36455e18ab99a0969d",
   "pr_heads": {
-    "188": "7a4067663c30484de78cec9d79084a14e167d770",
-    "189": "1b8b9d181682266ac203c21cf823c377ae8cafea",
+    "188": "7b99b0b057b817a66d6346e67206aac09f8ba783",
+    "189": "d23f2d70f8220cf8d715d8698ced9cff6b6bdc17",
     "190": "f598aa2a00d73a617be53a7c6d0b7832510924ad",
     "191": "8f4829744fd1d3546e5acf660743e48c37957d83",
     "193": "b07cf722a9e42197eb7ed5ad1c3b311249e27d87",
-    "196": "a5e771a071e6deda35c6c03a8f8c6844cea117f5",
-    "197": "3237f1385b0332edc49c0af63d7bc5fa91af383f",
+    "196": "c7fb9f3c5f61e1c4cdfdbd15c73d602fc0b168a1",
+    "197": "c966e56b5089f4a9814004dfc2d1c6ec055ba128",
     "198": "dc4e886107612079f63e946b350e1d193763a4b3",
     "199": "a08e891bf512e2401e575a8b515f9adb810d82f6",
     "200": "a13886765f5ca0047400cf6a0dca8eec3e29a462",
     "201": "98cae87926b316b381795a5dfa603dce842f6711",
     "202": "47da18f6bdb84b6942ab9297e3a91d55cb52dc03",
     "203": "e3c3e7c0f4c8951fb37fa081e2410238230d85fb",
-    "204": "1aa3e4f92b73687d65fa670677332d2155e5cea8",
+    "204": "ab240845a9713f788d70273c03bedc91cfb76750",
     "205": "66db09cf617a6526e5e2eca43720b81eba4dcbf8",
-    "206": "e94af73be6196b3e07cafa79c280a36ab1210c1e"
+    "206": "88ab02f6756de9ab91bedc06da871156943f752c",
+    "207": "d190e00654d9918d77e13e6b5e27268d83cf36f2",
+    "208": "672e526fa5c6c5d5863ef50ad3744aafbb586b77",
+    "209": "8b34d6775701678b38feddb182bb69e99f0c52f2",
+    "210": "68aeb4697db568dd34ea204b42cbfc2cda24e308",
+    "211": "8a016743a094649982a9ed7684d491d032b72377"
   },
   "release": "1.6.1",
   "alpha": "BLOCKED",
@@ -58,7 +63,7 @@
     },
     "EMP": {
       "status": "UNVERIFIED",
-      "next_check": "No eligible measured family. Obtain the full method, independent calibration and replicate uncertainty for acetate or liquid transport before registration."
+      "next_check": "No eligible measured family. Obtain full protocol, independent parameter sources and replicates with uncertainty. For MOSTR require an authenticated run manifest and sensor aggregation chain. For sucrose seek linked pure-water saturation observations, traceable bath temperatures and independent uncertainty budgets. Exclude reused solution denominators."
     },
     "EVID": {
       "status": "PARTIAL",
@@ -66,11 +71,11 @@
     },
     "WORK": {
       "status": "PARTIAL",
-      "next_check": "#190 and #205 include pressure, cold and slower cases. #201 covers journal recovery. Repeat on the target CPU under memory limits."
+      "next_check": "#190 and #205 include pressure, cold and slower cases. #201 covers journal recovery. Repeat on the target CPU under memory limits. #211 loopback timings cover six repeats, with no independent laptop trial or total memory bound. Keep opt-in only."
     },
     "UI": {
       "status": "PARTIAL",
-      "next_check": "Workflows in Chromium include custom stocks, native replay and stage recovery. Independent user trials and cross-host restoration pending."
+      "next_check": "Repeat #210 on a second host from the pinned preview. Check independent first-user comprehension of separation, path inventory, unknown formulas and empirical limits. Retest all flows from a supported distribution."
     },
     "RELEASE": {
       "status": "BLOCKED",
@@ -92,7 +97,7 @@
     },
     "S-MASS": {
       "status": "PARTIAL",
-      "next_check": "#203 signed transfers reconstruct split flows. Require independently recorded native integrals and coupled monolithic support."
+      "next_check": "#203 reconstructs separate subflows and #209 encloses continuous model channel integrals. Compare these with independently recorded native solver channel accumulations under a new solver contract."
     },
     "S-NUM": {
       "status": "PARTIAL",
@@ -120,7 +125,7 @@
     }
   },
   "candidate": null,
-  "preview_tree": "61cc34298daa700b6b376a55742a358435d24ac0",
+  "preview_tree": "6ab50e4544745fb1c6fcaf65da85c1ae1734d30f",
   "next_milestone": "2.0-alpha",
   "ladder": {
     "2.0-alpha": "BLOCKED",
@@ -130,5 +135,10 @@
     "3.0-beta": "BLOCKED"
   },
   "ledger_pr": 192,
-  "uploader_note": "Ledger updates change the head of #192. Inspect its current GitHub head independently."
+  "uploader_note": "Ledger updates change the head of #192. Inspect its current GitHub head independently.",
+  "merged": {
+    "191": "af3590cf013ec903324f9d5c9a84cf851390fae4",
+    "201": "db64c038d0ce705f4f36d0aa2bd28f1e88380ff2"
+  },
+  "starter_checkout": "1eaf2a41c524b81d8e6e5caa5e7ada656055d7c4"
 }

@@ -39,7 +39,7 @@ Earlier checks on #190, #192 and #197 predate the new lab base.
   missing stock and a forged round-trip flag.
 - [Tracer bounds route](bounds-route.log) passed after [initial
   refusal](bounds-route-red.log). Scientific scope and costs appear
-  in the [switched enclosure report](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/trajectory/field.md).
+  in the [switched enclosure report](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/trajectory/field.md).
 
 To repeat the comparison use a fresh directory as RECEIPTS, one checkout
 per commit in the listed order, the identical Python 3.12 environment,

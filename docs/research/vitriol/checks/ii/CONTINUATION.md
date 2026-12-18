@@ -11,16 +11,16 @@ checkpoint is af3590c, including the workbench and #194.
 
 The 8539869 and 9cc85c2 checks in pr189 and pr196 are historical. Four
 independent probes exposed false passes despite green science workflows.
-The [second challenge](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/hostile-integrity/README.md) produced twelve
+The [second challenge](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/hostile-integrity/README.md) produced twelve
 counterexamples and three positive controls on each old head. A separate
 local Git replacement hid an intervening adverse report. Keep the new
-1b8b9d1 and a5e771a reviews separate. The [85](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/hostile-integrity/guard-updated.txt)
+1b8b9d1 and a5e771a reviews separate. The [85](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/hostile-integrity/guard-updated.txt)
 and [90](integrity-updated.txt) combined focused runs overlap. The latter
 adds the five original archived probes. The cumulative branch includes
 both sets of fixes and 1,594 minimum sandbox tests, 88 designated.
 Recheck complete hosted coverage, installed byte verification, protections,
 merge checkout, base freshness and post-merge workflows before issue closure.
-The [exact rational audit](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/hostile-integrity/arithmetic.json)
+The [exact rational audit](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/hostile-integrity/arithmetic.json)
 checks the published transform independently from the live solver.
 
 ## Selective PRs
@@ -29,11 +29,11 @@ checks the published transform independently from the live solver.
 |---|---|---|
 | #199 | af3590c | [116 provider tests](provider-updated.txt). Keep both donors in draft pending their residual obligations. |
 | #200 | #188 with #197 | [68 tests](bounds-tests.txt) of switched intermediate and endpoint enclosures. |
-| #201 | af3590c | [Journal controls](recovery-updated.txt) and [crash probes](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/recovery/README.md). |
+| #201 | af3590c | [Journal controls](recovery-updated.txt) and [crash probes](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/recovery/README.md). |
 | #202 | af3590c | [191 tests](fv-tests.txt) after correcting a [bad file glob](fv-badglob.txt) that ran zero tests. Tracer and separate heat law. |
 | #203 | #202 | [155 controls](spatial-audit.txt). Stage resume and reconstructed signed histories. |
-| #204 | #202 | [186 controls](world-compiler.txt). [Stock transfer across the CLI](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/world/README.md) with exact replay. |
-| #205 | #190 | [Isolated donor differential](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/cache/README.md). No installed cache rollout. |
+| #204 | #202 | [186 controls](world-compiler.txt). [Stock transfer across the CLI](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/world/README.md) with exact replay. |
+| #205 | #190 | [Isolated donor differential](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/cache/README.md). No installed cache rollout. |
 
 The numerical overlay, combined worker and browser are separate review
 work. Retain the staged branches and combine only the applicable dependencies.
@@ -80,8 +80,8 @@ hash reports and lane receipt are in local/ under each short commit ID.
 
 PR #206 depends on #204. Its [isolated composition](stock-isolated.txt)
 passed 88 checks before the reference report and guide were added. The
-[graph reference](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/bridge/README.md) independently checks the chosen
-atom correspondence and localized edits. The [handoff guide](https://github.com/femboy2112/SmartChem/blob/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0/docs/research/vitriol/bridge-ui/README.md)
+[graph reference](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/bridge/README.md) independently checks the chosen
+atom correspondence and localized edits. The [handoff guide](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/bridge-ui/README.md)
 includes the CLI and the additional composer controls in the source preview.
 No formal record supplies a dose, kinetics or empirical support.
 
@@ -92,3 +92,297 @@ The local archive used for installation had SHA-256
 `c10cfc64a1f7b7888df3422d697f0e071fe9a3d0a76cc872739e26e458274d91`.
 GitHub-generated downloads can have a different enclosing directory and
 compression. This is a source snapshot outside the release ladder.
+
+## Verified merged main and subsequent checkpoints
+
+All nine [CI jobs](main-af3590c/push-ci-50183445959-logs.json)
+completed successfully on [af3590c](main-af3590c/push-ci-50183445959-trees.txt).
+The ordinary core jobs on both Python versions each passed 8,315 and
+skipped 88. The optional PySCF smoke job passed 8,356 and skipped 51.
+Both broad sandbox jobs passed 1,598 and skipped 11 with four warnings
+each. CI also tested four wheel environments. The separate [science
+workflow](artifacts/50183468498.json) ran all 1,644 cases including
+the 79 designated cases, with no skips. Its production status reflects
+the earlier workflow time. Do not edit the historic receipt to reflect
+later CI. The [archive audit](ARCHIVE.md) tests the two different
+source identities of head and checkout against Git and the actual XML.
+
+| Preview source | Local sandbox | Overlapping designated | Scope |
+|---|---:|---:|---|
+| [da145dc](local/da145dc/science-receipt.json) | 2,136 | 88 | Transfer inspector before verifier repair |
+| [474adda](local/474adda/science-receipt.json) | 2,159 | 88 | Includes verifier repair before compiler handoff |
+
+Each of these invocations had zero skips and four warnings. The [next
+fresh installation](install/8a78a6f/commit.txt) passed [eight workflows](install/8a78a6f/browser-last.log),
+including [setting a stock in two families](install/8a78a6f/bridge_e2e.log),
+[cancellation and restart](install/8a78a6f/restart_e2e.log), [mobile transfer inspection](install/8a78a6f/transfers_e2e.log)
+and a [complete workbench repeat](install/8a78a6f/repeat-result.txt).
+The installed source is taken from an independent archive. Its [environment](install/8a78a6f/freeze.txt),
+[command transcript](install/8a78a6f/fresh4.log), hashes and screenshots
+are kept under install/8a78a6f. See the [illustrated tour](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/experiments/vitriol/TOUR.md).
+
+### Draft review bases
+
+* #207 introduces numerical checks at d190e00654d9918d77e13e6b5e27268d83cf36f2
+  with [89 focused checks](certified-composition.txt). Comparison base
+  de06499e4f5c0d7639108792f365d6b18d22641b contains #204 and #200.
+* #208 isolates the composer, local browser and worker integration at
+  213ae8eebd329df2339558c791d3fdc0e50a67ac. Comparison base
+  a0417319be607ad2a764e99fa0195ec26d9d7c3b combines #207, #206, #203
+  and #199. It excludes the separate Linux journal and donor experiments.
+
+Both are review-only comparisons. Once their dependencies qualify and
+land, retarget to protected main, refresh the exact tree and repeat
+validation. Never substitute a temporary branch for a protected merge.
+
+### Independent composition and install matrix
+
+The [isolated workbench run](bench-smoke.log) tested 213ae8e, without
+the later ensemble journal. It passed all 28 selected tests and all
+eight Chromium workflows. The [runner](bench-smoke.sh) assumes the
+pinned checkout as working directory, a development environment with
+Playwright at /workspace/venv and a chromium executable on PATH. The
+workbench writes screenshots one directory above that checkout. An
+expected 422 or 409 response in an adverse probe cannot certify a
+successful solve. The tests also require the corresponding valid controls.
+
+The [matrix for 8a78a6f](build/8a78a6f/install_matrix.md) tested both
+wheel and sdist with Python 3.10, 3.11, 3.12 and 3.13. All eight matched
+the source implementation digest. Two builds at this same head matched
+[byte for byte](build/8a78a6f/sha256). The archives exercise packaging
+on the existing version only. No candidate tag or package was published.
+
+### Third integrated composition
+
+The exact [8a78a6f science run](local/8a78a6f/science-8a78a6f.log) passed
+2,197 sandbox tests, including 88 designated reference tests. Each
+invocation reported four warnings and zero skips. These tests include
+the corrected verifier and the molecular stock handoff. The
+[four lanes](local/8a78a6f/science-receipt.json) keep the measured
+status UNVERIFIED and the local production lane NOT_EVALUATED.
+For an independent recount use the science and sandbox JUnit files in
+the same directory, with the manifest and expected hashes at 8a78a6f.
+
+The successful [earlier #196 CI job set](pr196/pull_request-ci-50183627959-logs.json)
+targeted 9cc85c2. The [earlier #189 jobs](pr189/pull_request-ci-50183625547-logs.json)
+targeted 8539869. They cannot discharge a5e771a or 1b8b9d1.
+
+## Recovery merge and guard refresh
+
+[PR #201](https://github.com/femboy2112/SmartChem/pull/201)
+landed as [db64c03](pr201/merged.txt). The [CI checkout](pr201/pull_request-ci-50187360145-trees.txt),
+[science checkout](pr201/pull_request-science-50187360258-trees.txt),
+proposed commit and merged commit all have tree
+8da4b8931a4fd8908433edeb1954fed9ed020cf1. [Nine CI jobs](pr201/pull_request-ci-50187360145-logs.json)
+passed. The [science receipt](artifacts/50187360258.json) has 1,697
+sandbox cases including 79 designated cases and no skips. The regular
+core jobs each skipped 88, PySCF skipped 51 and each ordinary sandbox
+job skipped 11. The initial review applied the seven protected contexts.
+The administration endpoint was unavailable to the installation. The
+public main branch protection listing, current PR status, all jobs and
+both actual checkouts were independently checked. No override was used.
+
+The merge advances main, so the next pair needs fresh checks. 1b8b9d1
+passed [PR science](artifacts/50191147446.json), and a5e771a passed
+[its direct branch run](artifacts/50191241383.json), but both now have
+successors. The refreshed [#189 controls](guard-db64.txt) ran 90 cases
+on d23f2d7. The [#196 composition](integrity-db64.txt) ran 104 on c7fb9f3.
+These overlap. The new base changes no scientific verifier code.
+Preview merge 14d5590858a8c45c05428e219b03e32a0be33256 records the
+same ancestry with exactly the existing preview tree, checked by Git.
+
+## Post-merge recovery check
+
+[Local science](local/db64c03/science-db64c03.log) on the exact merged
+db64c038d0ce705f4f36d0aa2bd28f1e88380ff2 passed 1,697 sandbox cases,
+including 79 selected reference cases. Both sets had four warnings,
+zero skips. [Fresh source, journal and Chromium](install/db64c03/README.md)
+reproduced a resumed series, imported records and opposite-screen tests.
+The initial attempt from outside the source root failed as expected for
+the experimental modules. No separate experiment distribution exists.
+The hosted main jobs were still queued at this local checkpoint.
+
+The earlier [branch #189](artifacts/50191245563.json) and
+[PR #196](artifacts/50191252848.json) runs concern the pre-refresh trees.
+[PR #207 science](artifacts/50193983945.json) on the
+[matching tree](pr207/pull_request-science-50193983945-trees.txt) passed
+1,972 sandbox cases including 79 designated tests. No metrology,
+nested binding or integral follow-ups are covered by that older run.
+
+## Follow-up source at 870a44f
+
+[Executable tree](https://github.com/femboy2112/SmartChem/tree/870a44f0abdb16f3d174865664fc69c8feb3fb62).
+Three changes to the earlier integrated lab warranted a new source pin.
+
+* The [reference correction](metrology/README.md) distinguishes a
+  dissolved amount, final solvent mass and solution volume. The actual
+  solution comparison and the earlier dilute benchmark stay distinct.
+* [Nested result checks](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/child-bindings/README.md) reproduce a
+  mismatched input under injected dispatcher faults. They bind the exact
+  child request before projection and fix an initial concentration
+  boundary disagreement. The reviewer had contributed to the geometry
+  and bridge code. This is method-level fault testing, not an independent
+  external review. [Earlier science on #206](artifacts/50192958281.json)
+  predates this repair. The new #204 and #206 tests include the direct
+  [world check](https://github.com/femboy2112/SmartChem/blob/ab240845a9713f788d70273c03bedc91cfb76750/docs/research/vitriol/child-bindings/world-only.txt)
+  and [stock check](https://github.com/femboy2112/SmartChem/blob/88ab02f6756de9ab91bedc06da871156943f752c/docs/research/vitriol/child-bindings/stock.txt).
+* [#209](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/integrals/README.md) is an independent comparison of
+  integrated model amounts. It includes cases where reaction and transport
+  act simultaneously. The original BDF execution is unchanged.
+
+The [two builds](build/870a44f/sha256) agree at this tree, with
+[eight install checks](build/870a44f/install_matrix.json).
+This verifies the current 1.x package surface. Research-only modules
+remain outside the wheel and sdist. For offline source use see
+[the verified cache](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/offline/README.md). Do not install a lab by
+running commands embedded in a submitted notebook.
+
+The [additional primary-source screen](../../empirical/stirred/README.md)
+verified nineteen input objects and identified sensor aggregation and
+trial-linkage gaps. It supplied no eligible independent holdout.
+
+## Main science and later preview checks
+
+[Run 50201263226](main-db64c03/workflow_dispatch-science-50201263226-trees.txt)
+passed on db64c038d0ce705f4f36d0aa2bd28f1e88380ff2.
+The [downloaded receipt](artifacts/50201263226.json) covers 1,697 sandbox
+tests including 79 designated references, no skips. Each lane's
+[archive check](recheck-latest.json) is specific to the recorded run.
+[CI for #193](pr193/pull_request-ci-50185594250-trees.txt) and
+[CI for #200](pr200/pull_request-ci-50187303154-trees.txt) refer to their
+previous combinations. [#208 science](artifacts/50194279213.json)
+predates its step inspector. None authorizes a merge on a changed base.
+
+The [interrupted attempt](local/870a44f/science-870a44f-interrupted.log)
+on 870a44f produced no verdict. The [complete run](local/870a44f/science-870a44f.log)
+passed 2,233 sandbox tests, including 88 reference tests. The next
+[checkout](install/28db337/commit.txt) added step intervals to the CLI
+and browser. It passed [2,236 including 88](local/28db337/science-28db337.log)
+with the same four warnings and zero skips. Its [new environment](install/28db337/fresh6.log)
+reproduced the nine pinned outputs. [Nine Chromium workflows](install/28db337/browser-28db337.log)
+included the [interval inspector](install/28db337/integrals_e2e.log).
+See [#208](https://github.com/femboy2112/SmartChem/pull/208) for its
+selective base. The source preview includes additional research.
+
+## Simple mode
+
+[PR #210](https://github.com/femboy2112/SmartChem/pull/210) adds
+[a two-glass trial and linked formal paths](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/playground/README.md)
+above #208. Keep 17 reviewed cards separate from the formula reader.
+The [path audit](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/discover/README.md) checks inventories. It
+cannot establish synthesis feasibility. In the sugar trial the table
+is an input to the model. No table row serves as a validation point.
+
+**Use b345ae9c3ccf629e860bdec5d09477cada1ae3a8 or its corrected
+descendants for new lookups.** In cb988ff, an alias could send a query
+containing cobalt to acetic acid. [The failure](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/playground/alias-red.log)
+and [targeted retest](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/playground/alias-test.log) use the selective
+branch. Reproducing a historical wrong match with its historical code
+cannot validate that match. Advance the next discriminator by checking
+an unseen formula/name collision against an independent structural
+parse and verifying the browser clears paths across lookups.
+
+### Sucrose evidence screen
+
+The [pure-reference search](../../empirical/sucrose/README.md)
+identified 79 paired property declarations across 43 papers in the
+previously pinned archive. Eight further document pins and eight
+mutations were checked against both cached retrievals. The 2026
+study covers three relevant bath settings. Thirteen molasses dilutions
+cannot supply the missing independent measurements for pure water.
+No eligible cohort was declared, fitted or scored.
+
+## Integrated browser evidence and worker review
+
+At [b345ae9](install/b345ae9/commit.txt), [fresh CLI output](install/b345ae9/fresh8.log)
+matched 870a44f byte for byte on nine common files. This checks ongoing
+compatibility of the examples across UI additions. In the clean source
+install Chromium 156.0.8078.79 exercised [ten workflows](install/b345ae9/browser-alias.log),
+including [a corrected formula transition](install/b345ae9/play_e2e.log),
+[mobile files](install/b345ae9/browser.json) and
+[stage recovery](install/b345ae9/restart_e2e.log). The earlier
+[cb988ff tests](install/cb988ff/play_e2e.log) passed while missing the
+cobalt case. Its [installation matrix](build/cb988ff/install_matrix.json)
+covers the wheel and sdist, which exclude experiments.
+
+[PR #211](https://github.com/femboy2112/SmartChem/pull/211) adds
+[optional Linux execution](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/play_speed/loopback.md). Read the
+failure history and resource tradeoff before enabling it. Default direct
+execution remains available. The combined test tree is
+d2c13533b979eb1127de2e36455e18ab99a0969d. Changes through 5d2eb63
+from that merge modify evidence and documentation only. Keep journals
+bound to their original source tree, including the original worker.
+
+The [science merge checkout for #196](pr196/pull_request-science-50201415007-trees.txt)
+has the same tree as c7fb9f3, including #189. The
+[artifact](artifacts/50201415007.json) records 1,757 sandbox cases
+including 88 designated references. No empirical verdict follows.
+CI for [#199](pr199/pull_request-ci-50185817463-trees.txt)
+completed against an older main, and completed CI for
+[#188](pr188/pull_request-ci-50185612637-trees.txt),
+[#204](pr204/pull_request-ci-50190352122-trees.txt) and
+[#206](pr206/pull_request-ci-50192958305-trees.txt)
+does not test their corrected heads.
+
+### Verification after the alias fix
+
+[cb988ff](local/cb988ff/science-cb988ff.log) passed 2,496 sandbox
+tests before the discrimination failure was identified.
+[b345ae9](local/b345ae9/science-b345ae9.log) passed 2,514, including 88
+live-reference and history checks, four warnings, zero skips.
+[Installation](build/b345ae9/install_matrix.json) exercised the wheel and
+sdist on 3.10 through 3.13. The [two builds](build/b345ae9/sha256) in
+each revision match exactly. Their commit-derived timestamps differ
+between revisions. An [independent inventory](build/compare_members.py)
+compared the actual archives to their pinned hashes and manifests,
+then compared the sorted member names, lengths and SHA-256s. All
+[203 wheel and 210 sdist files](build/members.json) match across the
+change. This is a research rebuild of the current version. No new
+package was published. To repeat, pass one build root per revision
+with its head file and clean one/ and two/ output directories.
+
+On the current base db64c03, both [branch](artifacts/50201411466.json)
+and [PR merge](artifacts/50201414998.json) science passed for #189.
+The corresponding #196 [branch](artifacts/50201407591.json) and
+[PR merge](artifacts/50201415007.json) passed. The
+[offline reconciliation](recheck-latest.json) checks the artifacts
+and rejects nine mutations per run. Verify production jobs and live
+base state independently. The earlier production runs covering the
+old guards cannot authorize the updated code.
+
+## Combined preview with the optional worker
+
+The executable source is
+[d2c1353](https://github.com/femboy2112/SmartChem/tree/d2c13533b979eb1127de2e36455e18ab99a0969d).
+Its [science run](local/d2c1353/science-d2c1353.log)
+passed 2,519 sandbox cases with 88 overlapping designated cases,
+zero skips and four warnings. The [receipt](local/d2c1353/science-receipt.json)
+leaves empirical validation unverified. The [two package builds](build/d2c1353/sha256)
+match. The [eight installation cells](build/d2c1353/install_matrix.json)
+cover the existing 1.x artifacts only. The [payload comparison](build/members.json)
+also includes d2c1353.
+
+On the [fresh source installation](install/d2c1353/fresh9.log),
+[ten direct workflows](install/d2c1353/browser-quick.log) passed.
+The [optional run](install/d2c1353/warm_play_e2e.log) used the same
+Playground challenge in Chromium, completing 38 requests. The
+[Linux results and limits](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/play_speed/loopback.md) record processor
+costs, idle RSS, adverse observations and the two shutdown counterexamples.
+
+Use [1eaf2a4](https://github.com/femboy2112/SmartChem/tree/1eaf2a41c524b81d8e6e5caa5e7ada656055d7c4)
+to get [three reopenable examples](https://github.com/femboy2112/SmartChem/blob/f027b64b702bf28d19d58ee97946765b23644daf/docs/research/vitriol/playground/examples/README.md).
+The source changes since d2c1353 are confined to documentation and its
+fixtures. The [archive check](install/1eaf2a4/archive-verify.log) reran
+the examples against the unpacked tree using the preceding environment.
+Python, CLI, browser import and browser re-export agreed with both
+server launch commands. See the [HTTP record](install/1eaf2a4/archive-http.log).
+
+The [local archive hash](install/1eaf2a4/SmartChem-lab-1eaf2a4.sha256)
+is specific to the command below. Two builds were identical.
+GitHub-generated ZIPs can use different compression and prefixes.
+
+```bash
+git diff --exit-code d2c1353 1eaf2a4 -- ':(exclude)**/*.md' ':(exclude)docs/**'
+git archive --format=zip --prefix=SmartChem-lab-1eaf2a4/ 1eaf2a4 > SmartChem-lab-1eaf2a4.zip
+sha256sum -c docs/research/vitriol/checks/ii/install/1eaf2a4/SmartChem-lab-1eaf2a4.sha256
+```

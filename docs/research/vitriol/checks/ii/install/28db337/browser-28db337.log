@@ -1,0 +1,17 @@
+Fri Dec 18 02:08:31 UTC 2026 integrals_e2e
+Step amount inspector passed.
+Fri Dec 18 02:09:37 UTC 2026 field_e2e
+Spatial browser controls passed.
+Fri Dec 18 02:12:02 UTC 2026 world_e2e
+Composer browser controls passed.
+Fri Dec 18 02:13:08 UTC 2026 bridge_e2e
+Stock transfer and independent world checks passed.
+Fri Dec 18 02:13:47 UTC 2026 transfers_e2e
+Signed transfer inspector passed.
+Fri Dec 18 02:14:40 UTC 2026 restart_e2e
+Stage recovery controls passed.
+Fri Dec 18 02:15:29 UTC 2026 provider_e2e
+desktop and mobile, both registries, file parity, inverse, bounded search, refusal and mutation passed
+Fri Dec 18 02:16:06 UTC 2026 thermal_e2e
+Thermal browser controls passed.
+Fri Dec 18 02:16:35 UTC 2026 e2e

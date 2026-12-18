@@ -89,11 +89,6 @@ and inadmissible public volume must be refused.
 
 ## Replay from the repository root
 
-For this replay use [the integrated source tree](https://github.com/femboy2112/SmartChem/tree/ed44dd7819df5304fc27f4a4123b1d17bfbc43f0).
-The synthetic control imports the experimental field and geometry modules
-from the preview. This ledger branch carries their receipt and replication
-script, while the executable solver is reviewed separately.
-
 The regression receipt used Python 3.12.14, pytest 9.2.0, NumPy 2.5.5
 and SciPy 1.18.1. The methods check used Poppler `pdftotext` 25.03.0. Only pinned metadata, hashes and receipts are archived.
 The opt-in fetch stores third-party files locally. Omit `--fetch` for

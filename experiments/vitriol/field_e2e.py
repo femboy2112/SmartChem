@@ -421,6 +421,29 @@ def acidity_check(page, record, directory, stale=None):
     return raw
 
 
+def liquid_brush(page):
+    """Paint exact decimal endpoints on both sides of a rounded product."""
+    loc = page.locator
+    loc("#examples").click()
+    loc("#sample-aqueous").click()
+    expect(loc("#model")).to_have_value("acetate-ideal")
+    loc("[data-tool=paint]").click()
+    for volume, allowed, excess in [
+        ("0.142", "0.00355", "0.0035500000000000006"),
+        ("0.1", "0.0025", "0.0025000000000000005"),
+    ]:
+        loc("#volume").fill(volume)
+        loc("#amount").fill(allowed)
+        loc("#cell-0").click()
+        assert loc("#amount").evaluate("e => e.checkValidity()")
+        expect(loc("#reading")).to_have_attribute("title", allowed)
+        loc("#amount").fill(excess)
+        loc("#cell-0").click()
+        assert not loc("#amount").evaluate("e => e.checkValidity()")
+        expect(loc("#reading")).to_have_attribute("title", allowed)
+    print("Liquid brush endpoints passed", flush=True)
+
+
 def aqueous(page, directory):
     loc = page.locator
     loc("#examples").click()
@@ -567,6 +590,7 @@ def exercise(browser, url, out):
     check_bound(page, custom, core.decode(example), out)
     fork = fork_and_restore(page, custom)
     hostile(page, core.encode(custom), fork)
+    liquid_brush(page)
     solution = aqueous(page, out)
     fresh = visit(browser, url, 390, errors)
     assert fresh.evaluate("localStorage.length") == 0

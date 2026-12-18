@@ -228,10 +228,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--screenshots", type=Path)
     parser.add_argument("--one-step", action="store_true")
+    parser.add_argument("--warm-play", action="store_true")
     args = parser.parse_args()
     expect.set_options(timeout=65000)
     errors = []
-    with tempfile.TemporaryDirectory() as tmp, LabServer(0) as server, sync_playwright() as pw:
+    with tempfile.TemporaryDirectory() as tmp, LabServer(0, warm_play=args.warm_play) as server, sync_playwright() as pw:
         out = args.screenshots or Path(tmp)
         out.mkdir(exist_ok=True, parents=True)
         Thread(target=server.serve_forever, daemon=True).start()
@@ -253,6 +254,9 @@ def main():
             invoke(page, "#mix-tab")
             expect_crystals(page, 9.025)
             assert not errors, errors
+            if args.warm_play:
+                assert server.warm.completed >= 25 and not server.warm.disabled
+                print("Warm requests", server.warm.completed)
             print("Playground passed", browser.version, "one-step only" if args.one_step else "including joint paths")
         finally:
             browser.close()

@@ -1,0 +1,29 @@
+{
+  "checkout": "b23d551884d04c3d27f58a67801f65c0d4d4f586",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "probe_sha256": "d6b561933d45967dcda6627b3417325870f6f0443f8997625fa6c8d560521e41",
+  "source_sha256": {
+    "experiments/vitriol/server.py": "ca3356ec8a5a18d12df0bb4e9706064c3308d82573ac36b4202e47a46b8b902e",
+    "experiments/vitriol/warm_play.py": "d26c03502d1205f95529883338eda78282d6acbcf1ace85ebb32fb662e174a07",
+    "experiments/vitriol/worker.py": "1b15bbe3ddadd1a4cfb700743b7af949c2b71a678413b143b628c0c418bd0bbc"
+  },
+  "supervisor_death": {
+    "supervisor_pid": 226704,
+    "supervisor_returncode": -9,
+    "channel_eof": true,
+    "child_pid": 226705,
+    "child_exited_within_1s": true,
+    "probe_kill_needed": false,
+    "reaped_pid": 226705,
+    "child_returncode": -9,
+    "passed": true
+  },
+  "late_request": {
+    "handler_started_before_close": true,
+    "status_line_after_close": "HTTP/1.0 503 Service Unavailable",
+    "dispatched_after_close": [],
+    "passed": true
+  },
+  "passed": true
+}

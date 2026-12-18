@@ -1,0 +1,100 @@
+.F...................................................................... [ 96%]
+...                                                                      [100%]
+=================================== FAILURES ===================================
+__________________________ test_post_bytes_and_errors __________________________
+
+    def test_post_bytes_and_errors():
+        with server.LabServer(0, warm_play=True) as lab:
+            thread = Thread(target=lab.serve_forever, daemon=True)
+            thread.start()
+            try:
+                for action, question in (
+                    ("sugar", sugar.example()),
+                    ("discover", {"schema": "vitriol-discover/1", "query": "CH3CoOH"}),
+                    ("plan", path()),
+                ):
+                    raw = core.encode(question)
+                    for operation in (action + "-run", action + "-replay"):
+                        direct = server.execute(operation, raw)
+                        assert send(lab.server_port, operation, raw) == (200, direct)
+                        raw = direct
+                    forged = core.decode(raw)
+                    forged["result"]["changed"] = True
+                    checks = forged["verification"]
+                    del checks["record_sha256"]
+                    checks["record_sha256"] = core._sha(core.encode(forged))
+                    for bad in (core.encode(forged), b'{"x":0,"x":0}'):
+                        status, data = send(lab.server_port, operation, bad)
+                        assert status == 422
+                        with pytest.raises(ValueError) as refused:
+                            server.execute(operation, bad)
+                        assert json.loads(data)["error"] == str(refused.value)
+>               assert send(lab.server_port, "sugar-run", b"x" * (core.LIMIT + 1))[0] == 413
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+experiments/sandbox_foundation/tests/test_vii_warm_play.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/sandbox_foundation/tests/test_vii_warm_play.py:38: in send
+    conn.request(
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py:1386: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py:1432: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py:1381: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py:1180: in _send_output
+    self.send(chunk)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <http.client.HTTPConnection object at 0x7f9a61214e30>
+data = b'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+
+    def send(self, data):
+        """Send `data' to the server.
+        ``data`` can be a string object, a bytes object, an array object, a
+        file-like object that supports a .read() method, or an iterable object.
+        """
+    
+        if self.sock is None:
+            if self.auto_open:
+                self.connect()
+            else:
+                raise NotConnected()
+    
+        if self.debuglevel > 0:
+            print("send:", repr(data))
+        if hasattr(data, "read") :
+            if self.debuglevel > 0:
+                print("sending a readable")
+            encode = self._is_textIO(data)
+            if encode and self.debuglevel > 0:
+                print("encoding file using iso-8859-1")
+            while datablock := data.read(self.blocksize):
+                if encode:
+                    datablock = datablock.encode("iso-8859-1")
+                sys.audit("http.client.send", self, datablock)
+                self.sock.sendall(datablock)
+            return
+        sys.audit("http.client.send", self, data)
+        try:
+>           self.sock.sendall(data)
+E           BrokenPipeError: [Errno 32] Broken pipe
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py:1105: BrokenPipeError
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [18/Dec/2026 02:46:53] "POST /api/sugar-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:46:55] "POST /api/sugar-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:46:55] "POST /api/sugar-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 02:47:00] "POST /api/sugar-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 02:47:07] "POST /api/discover-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:47:13] "POST /api/discover-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:47:16] "POST /api/discover-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 02:47:25] "POST /api/discover-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 02:47:48] "POST /api/plan-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:47:56] "POST /api/plan-replay HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 02:47:58] "POST /api/plan-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 02:48:06] "POST /api/plan-replay HTTP/1.1" 422 -
+127.0.0.1 - - [18/Dec/2026 02:48:11] "POST /api/sugar-run HTTP/1.1" 413 -
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vii_warm_play.py::test_post_bytes_and_errors
+1 failed, 74 passed in 326.43s (0:05:26)

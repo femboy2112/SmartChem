@@ -1,0 +1,181 @@
+{
+  "git_head": "4bb6eb1039a48e5fff366d90241acf53f23bf468",
+  "script_sha256": "771b806193b8fd7bfa36c7763bb2046be19a73d886dfa4652360158504010325",
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "parent_import_ms": 4426.0208630003035,
+  "preloaded_parent_rss_kib": 87892,
+  "source_sha256": "5d03b2316842e22fe08def493a22a352b627dc54bfe7e2557ddb1fcc0f23eede",
+  "trials": [
+    {
+      "input_sha256": "c25f9eb6d8b69a008f8858de3063f39c90118503ae74f5d3ed1c3410bc8a1dc2",
+      "operation": "sugar-run",
+      "direct_ms": 2475.4371229937533,
+      "fork_child_rss_kib": 63640,
+      "forked_ms": 17.772318002243992,
+      "result": "success",
+      "output_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "first": "direct"
+    },
+    {
+      "input_sha256": "c25f9eb6d8b69a008f8858de3063f39c90118503ae74f5d3ed1c3410bc8a1dc2",
+      "operation": "sugar-run",
+      "fork_child_rss_kib": 63640,
+      "forked_ms": 21.40499399683904,
+      "direct_ms": 1942.5578279988258,
+      "result": "success",
+      "output_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "first": "forked"
+    },
+    {
+      "input_sha256": "c25f9eb6d8b69a008f8858de3063f39c90118503ae74f5d3ed1c3410bc8a1dc2",
+      "operation": "sugar-run",
+      "direct_ms": 1336.3511559946346,
+      "fork_child_rss_kib": 63640,
+      "forked_ms": 12.26021099864738,
+      "result": "success",
+      "output_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "first": "direct"
+    },
+    {
+      "input_sha256": "c25f9eb6d8b69a008f8858de3063f39c90118503ae74f5d3ed1c3410bc8a1dc2",
+      "operation": "sugar-run",
+      "fork_child_rss_kib": 63640,
+      "forked_ms": 46.962990003521554,
+      "direct_ms": 2448.9226910009165,
+      "result": "success",
+      "output_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "first": "forked"
+    },
+    {
+      "input_sha256": "c25f9eb6d8b69a008f8858de3063f39c90118503ae74f5d3ed1c3410bc8a1dc2",
+      "operation": "sugar-run",
+      "direct_ms": 3676.528606003558,
+      "fork_child_rss_kib": 63640,
+      "forked_ms": 11.65930799470516,
+      "result": "success",
+      "output_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "first": "direct"
+    },
+    {
+      "input_sha256": "c25f9eb6d8b69a008f8858de3063f39c90118503ae74f5d3ed1c3410bc8a1dc2",
+      "operation": "sugar-run",
+      "fork_child_rss_kib": 63640,
+      "forked_ms": 9.086467005545273,
+      "direct_ms": 2307.352855998033,
+      "result": "success",
+      "output_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "first": "forked"
+    },
+    {
+      "input_sha256": "c25f9eb6d8b69a008f8858de3063f39c90118503ae74f5d3ed1c3410bc8a1dc2",
+      "operation": "sugar-run",
+      "direct_ms": 4105.685242997424,
+      "fork_child_rss_kib": 63640,
+      "forked_ms": 45.65150599955814,
+      "result": "success",
+      "output_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "first": "direct"
+    }
+  ],
+  "direct_repeat_ms": {
+    "median": 2378.137773499475,
+    "max": 4105.685242997424
+  },
+  "forked_repeat_ms": {
+    "median": 16.83260249774321,
+    "max": 46.962990003521554
+  },
+  "controls": {
+    "cancel": "reaped",
+    "timeout": "reaped",
+    "stale": "Sucrose model source changed after import.",
+    "recovery": {
+      "input_sha256": "c25f9eb6d8b69a008f8858de3063f39c90118503ae74f5d3ed1c3410bc8a1dc2",
+      "operation": "sugar-run",
+      "fork_child_rss_kib": 63640,
+      "forked_ms": 23.836678999941796,
+      "direct_ms": 4316.93618799909,
+      "result": "success",
+      "output_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "first": "forked"
+    },
+    "24-additions": {
+      "input_sha256": "1695f1dfc858bc92d1fdb72a056e295ceed83ddf6d3b6e964f9194a0d0849130",
+      "operation": "sugar-run",
+      "direct_ms": 2577.0354960041004,
+      "fork_child_rss_kib": 63640,
+      "forked_ms": 23.551999001938384,
+      "result": "success",
+      "output_sha256": "895668d9c094c5821af9139b9e82bb9696d040240e3bf40f71788cd220faf50c",
+      "first": "direct"
+    },
+    "replay": {
+      "input_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "operation": "sugar-replay",
+      "fork_child_rss_kib": 63640,
+      "forked_ms": 10.737445998529438,
+      "direct_ms": 1937.437343003694,
+      "result": "success",
+      "output_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "first": "forked"
+    },
+    "wrong-pin": {
+      "input_sha256": "941db93a316987225b8f8d70b904b76c9393d6e9d6344587aca0e3a1295aa3c2",
+      "operation": "sugar-replay",
+      "direct_ms": 3145.293522000429,
+      "forked_ms": 18.844642996555194,
+      "result": "refusal",
+      "output_sha256": "254f13eaa18d37d3ab302ce7d7abf20179fefc67bfc60c73782da58b5dcb83e1",
+      "first": "direct",
+      "message": "External record pin mismatch."
+    },
+    "forged": {
+      "input_sha256": "cd49302028cbab01efe81e49166b05e926cabb659e7e0d2599b878414a67e84d",
+      "operation": "sugar-replay",
+      "forked_ms": 32.568615999480244,
+      "direct_ms": 2156.7828970000846,
+      "result": "refusal",
+      "output_sha256": "254f13eaa18d37d3ab302ce7d7abf20179fefc67bfc60c73782da58b5dcb83e1",
+      "first": "forked",
+      "message": "External record pin mismatch."
+    },
+    "duplicate": {
+      "input_sha256": "592c5ce7598bfb2fa60bef162ce1dc4ea00fd0753338a9222ad12ca9661d54c6",
+      "operation": "sugar-run",
+      "direct_ms": 4112.512104002235,
+      "forked_ms": 67.40275999618461,
+      "result": "refusal",
+      "output_sha256": "c46edc312588ced8b52078557cf9c2c67f1706ed09fc90516819d279cd8ce2cc",
+      "first": "direct",
+      "message": "duplicate JSON field"
+    },
+    "precision": {
+      "input_sha256": "d8b77319f4f7836591b9fd777d07278aff881d55e67d0cb6b230cde834447c29",
+      "operation": "sugar-run",
+      "forked_ms": 22.940978000406176,
+      "direct_ms": 5061.291709003854,
+      "result": "refusal",
+      "output_sha256": "0f20ea0742883bf634f2955b571b9317a29175ddefb499194a8672dd3e508da1",
+      "first": "forked",
+      "message": "excess decimal precision for the native wire"
+    },
+    "temperature": {
+      "input_sha256": "dfebd2831ad51662ae4c98e18df2365a6b1a7f24bc8bdd24e8a70f0ce5958ddd",
+      "operation": "sugar-run",
+      "direct_ms": 4271.508079997147,
+      "forked_ms": 22.87094300118042,
+      "result": "refusal",
+      "output_sha256": "60f18b4c9759e8a470fa31e69670653e44dc840f4d52bb60c11cd6b94a3c44d2",
+      "first": "direct",
+      "message": "Step 1. Choose a table temperature of 10, 20, 30, 40, 50 or 60 \u00b0C."
+    }
+  },
+  "parent_rss_kib": 87892,
+  "all_children_peak_rss_kib": 87892
+}

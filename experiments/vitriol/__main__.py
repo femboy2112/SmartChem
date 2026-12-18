@@ -10,7 +10,9 @@ from .server import execute, serve
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="operation", required=True)
-    commands.add_parser("serve", help="start a loopback workbench").add_argument(
+    start = commands.add_parser("serve", help="start a loopback workbench")
+    start.add_argument("--warm-play", action="store_true", help="Linux only, retain one import process for Simple mode")
+    start.add_argument(
         "--port", type=int, default=8765
     )
     commands.add_parser("graph", help="inspect a formal marked history")
@@ -65,7 +67,7 @@ def main():
         if args.operation == "serve":
             if not 0 <= args.port <= 65535:
                 parser.error("invalid port")
-            return serve(args.port)
+            return serve(args.port, warm_play=args.warm_play)
         if args.operation == "world-example":
             from . import world
 

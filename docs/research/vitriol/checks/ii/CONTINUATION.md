@@ -281,3 +281,13 @@ branch. Reproducing a historical wrong match with its historical code
 cannot validate that match. Advance the next discriminator by checking
 an unseen formula/name collision against an independent structural
 parse and verifying the browser clears paths across lookups.
+
+### Sucrose evidence screen
+
+The [pure-reference search](../../empirical/sucrose/README.md)
+identified 79 paired property declarations across 43 papers in the
+previously pinned archive. Eight further document pins and eight
+mutations were checked against both cached retrievals. The 2026
+study covers three relevant bath settings. Thirteen molasses dilutions
+cannot supply the missing independent measurements for pure water.
+No eligible cohort was declared, fitted or scored.

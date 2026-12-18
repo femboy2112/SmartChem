@@ -62,7 +62,7 @@
     },
     "EMP": {
       "status": "UNVERIFIED",
-      "next_check": "No eligible measured family. Obtain full protocol, independent parameter sources and replicates with uncertainty. For MOSTR require an authenticated run manifest and sensor aggregation chain."
+      "next_check": "No eligible measured family. Obtain full protocol, independent parameter sources and replicates with uncertainty. For MOSTR require an authenticated run manifest and sensor aggregation chain. For sucrose seek linked pure-water saturation observations, traceable bath temperatures and independent uncertainty budgets. Exclude reused solution denominators."
     },
     "EVID": {
       "status": "PARTIAL",

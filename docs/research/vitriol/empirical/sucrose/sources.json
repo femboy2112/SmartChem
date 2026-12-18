@@ -1,0 +1,76 @@
+{
+  "bra.pdf": {
+    "url": "https://periodicos.ufv.br/jcec/article/download/24769/12838",
+    "sha256": "2ed0bbd7d497513fa887713da1a128930726ff42b5714a5f4eeb29a934243e37",
+    "scope": "full file",
+    "anchors": [
+      "Thirteen samples",
+      "Saturated molasses and pure sucrose solution",
+      "40°C, 50°C, and 60°C"
+    ]
+  },
+  "bra.html": {
+    "url": "https://doi.org/10.18540/jcecvl12iss1pp24769",
+    "sha256": "74c9fb03d775a35638091f3826e177f243e3e5a5e335f0dd79304765168e2671",
+    "scope": "full file",
+    "anchors": [
+      "https://creativecommons.org/licenses/by/4.0",
+      "10.18540/jcecvl12iss1pp24769"
+    ]
+  },
+  "tur3.html": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8017078/",
+    "sha256": "82000e44580c439f8592f3c15aae6042d62aaf16071e23837703a6d4ef858574",
+    "scope": "Par7 HTML only",
+    "anchors": [
+      "Water solubility of turanose was analyzed at 25 °C",
+      "each sugar sample",
+      "until the precipitation occurred"
+    ]
+  },
+  "pure2.xml": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11995376.1/PMC11995376.1.xml",
+    "sha256": "2af4c4a6f2fdbe9e430c0624f5c6387ec38f95a2e33524f2bf8eb9be3973e332",
+    "scope": "full file",
+    "anchors": [
+      "10.1021/acs.jpcb.4c08616",
+      "Preparation of lactose solutions and dissolution experiments"
+    ]
+  },
+  "gav.html": {
+    "url": "https://repositorio.udesc.br/handle/UDESC/7431",
+    "sha256": "8a837ab1e098e00f06c448e46291d74c161784a5a13cac56af7650a2188e20c1",
+    "scope": "full file",
+    "anchors": [
+      "<title>DSpace</title>",
+      "<ds-app></ds-app>"
+    ]
+  },
+  "across.j": {
+    "url": "https://api.crossref.org/works/10.1021/acs.jced.5b01102",
+    "sha256": "6f9089475c440ebe630424e902e06c131a659153a4deb97dc671f4c2f2d46568",
+    "scope": "full file",
+    "anchors": [
+      "10.1021",
+      "at 303 and 313 K"
+    ]
+  },
+  "je.j": {
+    "url": "https://api.crossref.org/works/10.1021/je700190m",
+    "sha256": "1c68a12c2efeb2a330d9ddd4cf4771fdc7874dd0ad2c4b5647e0ba591d33a74a",
+    "scope": "full file",
+    "anchors": [
+      "je700190m",
+      "Properties of Sugar"
+    ]
+  },
+  "fl.j": {
+    "url": "https://api.crossref.org/works/10.1016/j.fluid.2017.12.006",
+    "sha256": "8e3f2255621efb401de4e52fd473cc19dc085a43abab1ef1a2ba3f4bf915dfa4",
+    "scope": "full file",
+    "anchors": [
+      "j.fluid.2017.12.006",
+      "aqueous solutions"
+    ]
+  }
+}

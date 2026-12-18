@@ -42,7 +42,7 @@ the earlier interface. Measurements and release claims remain gated.
 | Numerical accuracy | [Switched affine proof](trajectory/README.md), [tracer controls](trajectory/field.md) and [nonlinear pH checks](acidity/README.md). These checks concern the selected equations. |
 | Recovery | [Linux journal](recovery/README.md) between members and [switched tracer checkpoints](field-restart/README.md) between complete stages. |
 | Runtime | [Offline dependency cache](offline/README.md), source-only Linux, Python 3.12. The wheel still excludes experiments. |
-| Empirical | [ThermoML and oxygen](empirical/ii/README.md), [acetate and calibration](empirical/standards/README.md), [liquid diffusion](empirical/transport/README.md) and [stirred systems](empirical/stirred/README.md). No eligible measured holdout, no fitting or scoring. |
+| Empirical | [ThermoML and oxygen](empirical/ii/README.md), [acetate and calibration](empirical/standards/README.md), [liquid diffusion](empirical/transport/README.md), [stirred systems](empirical/stirred/README.md) and [sucrose](empirical/sucrose/README.md). No eligible measured holdout, no fitting or scoring. |
 | Evidence integrity | [False passes and repairs](hostile-integrity/README.md) and [input challenges](hostile/SCOPE.md), [child receipt substitution](child-bindings/README.md) and [the corrected reference units](metrology/README.md). #189 and #196 need fresh checks on the repaired commits. |
 
 ## Run the lab

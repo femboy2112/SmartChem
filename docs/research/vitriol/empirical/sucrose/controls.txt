@@ -1,0 +1,2 @@
+Verified 8 source pins and anchors.
+Rejected 8 changed documents or method fragments.

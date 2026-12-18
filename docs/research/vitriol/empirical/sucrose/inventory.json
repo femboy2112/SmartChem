@@ -1,0 +1,840 @@
+{
+  "archive_sha256": "231161b5e443dc1ae0e5da8429d86a88474cb722016e5b790817bb31c58d7ec2",
+  "columns": [
+    "source",
+    "block",
+    "property",
+    "name",
+    "slots",
+    "with_combined_uncertainty",
+    "evaluator",
+    "phase"
+  ],
+  "composition_methods_json": {
+    "10.1016/j.fluid.2017.12.006": "Anton Paar Gyromat Digital Automatic Polarimeter",
+    "10.1021/acs.jced.5b01102": "Gravimetric",
+    "10.1021/je700190m": "Gravimetry"
+  },
+  "declarations": 79,
+  "matching_blocks": 79,
+  "matching_documents": 43,
+  "property_types": {
+    "(Relative) activity": 6,
+    "Apparent molar heat capacity, J/K/mol": 1,
+    "Apparent molar volume, m3/mol": 1,
+    "Binary diffusion coefficient, m2/s": 4,
+    "Electrical conductivity, S/m": 1,
+    "Mass density, kg/m3": 25,
+    "Mass fraction": 2,
+    "Molality, mol/kg": 1,
+    "Osmotic coefficient": 1,
+    "Refractive index (Na D-line)": 2,
+    "Relative permittivity at various frequencies": 1,
+    "Solid-liquid equilibrium temperature, K": 1,
+    "Speed of sound, m/s": 15,
+    "Surface tension liquid-gas, N/m": 2,
+    "Viscosity, Pa*s": 16
+  },
+  "records": [
+    [
+      "10.1016/j.fluid.2016.02.030",
+      "9",
+      "1",
+      "Osmotic coefficient",
+      23,
+      23,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.fluid.2016.08.025",
+      "3",
+      "1",
+      "(Relative) activity",
+      19,
+      19,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.fluid.2016.12.024",
+      "4",
+      "1",
+      "(Relative) activity",
+      26,
+      26,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.fluid.2017.12.006",
+      "32",
+      "1",
+      "(Relative) activity",
+      20,
+      20,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.fluid.2017.12.006",
+      "33",
+      "1",
+      "Molality, mol/kg",
+      1,
+      1,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2004.12.004",
+      "1",
+      "1",
+      "Apparent molar heat capacity, J/K/mol",
+      216,
+      216,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2004.12.004",
+      "2",
+      "1",
+      "Apparent molar volume, m3/mol",
+      132,
+      132,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2004.12.015",
+      "2",
+      "1",
+      "Mass density, kg/m3",
+      10,
+      10,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2008.11.009",
+      "11",
+      "1",
+      "Mass density, kg/m3",
+      18,
+      18,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2012.11.001",
+      "4",
+      "1",
+      "Mass density, kg/m3",
+      24,
+      24,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2012.11.001",
+      "5",
+      "1",
+      "Speed of sound, m/s",
+      24,
+      24,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2012.11.001",
+      "6",
+      "1",
+      "Viscosity, Pa*s",
+      24,
+      24,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2013.05.012",
+      "5",
+      "1",
+      "Mass density, kg/m3",
+      24,
+      24,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2013.05.012",
+      "6",
+      "1",
+      "Speed of sound, m/s",
+      20,
+      20,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2013.05.012",
+      "7",
+      "1",
+      "Viscosity, Pa*s",
+      20,
+      20,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2013.09.008",
+      "22",
+      "1",
+      "Mass density, kg/m3",
+      12,
+      12,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2013.09.008",
+      "23",
+      "1",
+      "Speed of sound, m/s",
+      12,
+      12,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2013.09.008",
+      "24",
+      "1",
+      "Viscosity, Pa*s",
+      10,
+      10,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2014.05.015",
+      "11",
+      "1",
+      "Mass density, kg/m3",
+      15,
+      15,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2014.05.015",
+      "12",
+      "1",
+      "Speed of sound, m/s",
+      15,
+      15,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2015.09.021",
+      "4",
+      "1",
+      "Mass density, kg/m3",
+      28,
+      28,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2015.09.021",
+      "5",
+      "1",
+      "Speed of sound, m/s",
+      28,
+      28,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2015.09.021",
+      "6",
+      "1",
+      "Viscosity, Pa*s",
+      28,
+      28,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2017.08.023",
+      "5",
+      "1",
+      "(Relative) activity",
+      8,
+      8,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2017.08.027",
+      "45",
+      "1",
+      "Electrical conductivity, S/m",
+      1,
+      1,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2017.08.027",
+      "46",
+      "1",
+      "Surface tension liquid-gas, N/m",
+      1,
+      1,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2017.08.027",
+      "47",
+      "1",
+      "Mass density, kg/m3",
+      4,
+      4,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2017.08.027",
+      "48",
+      "1",
+      "Speed of sound, m/s",
+      4,
+      4,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2018.05.004",
+      "5",
+      "1",
+      "Mass density, kg/m3",
+      44,
+      44,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.jct.2018.05.004",
+      "6",
+      "1",
+      "Speed of sound, m/s",
+      44,
+      44,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.tca.2010.11.013",
+      "1",
+      "1",
+      "Speed of sound, m/s",
+      15,
+      15,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.tca.2010.11.013",
+      "2",
+      "1",
+      "Mass density, kg/m3",
+      15,
+      15,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.tca.2011.03.024",
+      "3",
+      "1",
+      "Speed of sound, m/s",
+      6,
+      6,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.tca.2011.03.024",
+      "4",
+      "1",
+      "Mass density, kg/m3",
+      6,
+      6,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.tca.2011.10.013",
+      "3",
+      "1",
+      "Speed of sound, m/s",
+      6,
+      6,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.tca.2011.10.013",
+      "4",
+      "1",
+      "Mass density, kg/m3",
+      6,
+      6,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.tca.2013.11.006",
+      "8",
+      "1",
+      "Viscosity, Pa*s",
+      6,
+      6,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.tca.2014.05.014",
+      "7",
+      "1",
+      "Mass density, kg/m3",
+      20,
+      20,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1016/j.tca.2014.05.014",
+      "8",
+      "1",
+      "Speed of sound, m/s",
+      20,
+      20,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.5b00845",
+      "63",
+      "1",
+      "Viscosity, Pa*s",
+      32,
+      32,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.5b01102",
+      "8",
+      "1",
+      "Mass fraction",
+      2,
+      2,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.6b00232",
+      "5",
+      "1",
+      "Mass density, kg/m3",
+      55,
+      55,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.6b00232",
+      "6",
+      "1",
+      "Speed of sound, m/s",
+      55,
+      55,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.6b00343",
+      "1",
+      "1",
+      "Mass density, kg/m3",
+      6,
+      6,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.6b00343",
+      "2",
+      "1",
+      "Viscosity, Pa*s",
+      6,
+      6,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.6b00343",
+      "3",
+      "1",
+      "Relative permittivity at various frequencies",
+      6,
+      6,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.6b00695",
+      "16",
+      "1",
+      "Mass density, kg/m3",
+      3,
+      3,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.6b00695",
+      "17",
+      "1",
+      "Speed of sound, m/s",
+      3,
+      3,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.6b00695",
+      "18",
+      "1",
+      "Viscosity, Pa*s",
+      3,
+      3,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.6b00695",
+      "19",
+      "1",
+      "Surface tension liquid-gas, N/m",
+      3,
+      3,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.7b00682",
+      "5",
+      "1",
+      "(Relative) activity",
+      7,
+      7,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.8b00370",
+      "7",
+      "1",
+      "Mass density, kg/m3",
+      40,
+      40,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.8b00370",
+      "8",
+      "1",
+      "Speed of sound, m/s",
+      40,
+      40,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.8b00678",
+      "18",
+      "1",
+      "Refractive index (Na D-line)",
+      1,
+      1,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/acs.jced.9b00694",
+      "9",
+      "1",
+      "(Relative) activity",
+      8,
+      8,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je049582g",
+      "2",
+      "1",
+      "Binary diffusion coefficient, m2/s",
+      4,
+      4,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je0503608",
+      "5",
+      "1",
+      "Viscosity, Pa*s",
+      7,
+      7,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je0503608",
+      "6",
+      "1",
+      "Mass density, kg/m3",
+      7,
+      7,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je060092t",
+      "1",
+      "1",
+      "Binary diffusion coefficient, m2/s",
+      1,
+      1,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je0601816",
+      "6",
+      "1",
+      "Binary diffusion coefficient, m2/s",
+      6,
+      6,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je0602061",
+      "2",
+      "1",
+      "Binary diffusion coefficient, m2/s",
+      20,
+      20,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je2000099",
+      "7",
+      "1",
+      "Viscosity, Pa*s",
+      14,
+      14,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je2000099",
+      "8",
+      "1",
+      "Mass density, kg/m3",
+      14,
+      14,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je2000205",
+      "10",
+      "1",
+      "Mass density, kg/m3",
+      6,
+      6,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je2000205",
+      "11",
+      "1",
+      "Speed of sound, m/s",
+      6,
+      6,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je2000205",
+      "12",
+      "1",
+      "Viscosity, Pa*s",
+      6,
+      6,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je200226z",
+      "2",
+      "1",
+      "Mass density, kg/m3",
+      6,
+      6,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je200421s",
+      "5",
+      "1",
+      "Refractive index (Na D-line)",
+      6,
+      6,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je200421s",
+      "6",
+      "1",
+      "Mass density, kg/m3",
+      30,
+      30,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je500886a",
+      "51",
+      "1",
+      "Mass density, kg/m3",
+      24,
+      24,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je500886a",
+      "52",
+      "1",
+      "Viscosity, Pa*s",
+      24,
+      24,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je700062x",
+      "3",
+      "1",
+      "Solid-liquid equilibrium temperature, K",
+      8,
+      8,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je700062x",
+      "4",
+      "1",
+      "Viscosity, Pa*s",
+      31,
+      31,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je700190m",
+      "12",
+      "1",
+      "Viscosity, Pa*s",
+      1,
+      1,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je700190m",
+      "13",
+      "1",
+      "Viscosity, Pa*s",
+      1,
+      1,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je700190m",
+      "14",
+      "1",
+      "Mass fraction",
+      1,
+      1,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je700732u",
+      "5",
+      "1",
+      "Viscosity, Pa*s",
+      6,
+      6,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je700732u",
+      "6",
+      "1",
+      "Mass density, kg/m3",
+      6,
+      6,
+      "Data file compiler",
+      "Liquid"
+    ],
+    [
+      "10.1021/je800622e",
+      "4",
+      "1",
+      "Mass density, kg/m3",
+      6,
+      6,
+      "Data file compiler",
+      "Liquid"
+    ]
+  ],
+  "slot_count": 1466,
+  "source_records": 11923,
+  "transition_crystal_keys_json": [
+    [
+      "10.1021/je700062x",
+      "3",
+      "1",
+      "XLYOFNOQVPJJNP-UHFFFAOYSA-N"
+    ]
+  ]
+}

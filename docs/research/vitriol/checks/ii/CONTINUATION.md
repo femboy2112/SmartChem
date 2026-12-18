@@ -480,3 +480,23 @@ wheel jobs passed. [Science 50201263226](artifacts/50201263226.json)
 separately passed 1,697 including 79 designated cases, zero skips.
 These totals overlap and use different dependencies. No new version,
 measured qualification or accuracy tier follows.
+
+## Search integration on the development branch
+
+#205 merged into #190 as [32bee65](pr205/merged.txt). Its ordered
+parents and tree match the [nine CI jobs](pr205/pull_request-ci-50190428979-trees.txt).
+The [science run](artifacts/50218214344.json) on the contributing head
+also used tree 42a918d83950b29557c6e18d4550d492938d26a2.
+[12 focused checks](post-205.log) are part of the
+[32 post-merge controls](cache-merged.log). [Local science](local/32bee65/science-32bee65.log)
+passed 1,644 sandbox cases, including 79 designated checks, four warnings
+and zero skips on the actual merge.
+
+```bash
+git diff --exit-code 66db09c 32bee65
+PY="$(command -v python)" bash scripts/run_suite.sh tests/test_event_search_123.py tests/test_event_search_probe.py tests/test_principia_event_rank.py tests/test_vii_event_control.py
+```
+
+Keep direct search as default. The [experiment](../../cache/README.md)
+retains slower cases. Refresh #190 against current main and repeat both
+hosted workflows before any main integration.

@@ -66,7 +66,11 @@ entry from the same collection. Try these questions.
   conditions in the full lab. No hypothetical product becomes stock
   or supplies a physical rate.
 
-![A two-link path with its joint starting and ending inventories](chain.png)
+![Two complete formal steps with starting and ending inventories](equations/chain.png)
+
+Try **Water** and choose **¹³C-lactate**. The water takes a proton
+and becomes hydronium in this drawing. [See the full equation](equations/README.md)
+to find where the atoms of lactate come from.
 
 The [material collection and path checks](../discover/README.md)
 verify a chosen sequence of at most eight links. This checks atom

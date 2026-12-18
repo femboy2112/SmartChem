@@ -1,0 +1,35 @@
+125ed865088f47cdd73fef2890f7779a235f7c70
+Python 3.12.14
+Chromium 156.0.8078.79
+127.0.0.1 - - [18/Dec/2026 05:43:25] "GET /play HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 05:43:25] "GET /play.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 05:43:25] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 05:43:25] "GET /play.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 05:43:25] "GET /api/play-catalog HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 05:43:25] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 05:43:27] "POST /api/sugar-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 05:43:31] "POST /api/discover-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 05:43:34] "POST /api/plan-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 05:43:37] "POST /api/discover-run HTTP/1.1" 200 -
+One-step path My path
+
+Water → ¹³C-lactate
+
+Including every partner, this sequence needs at least these starting copies:
+
+1 × ¹³C-lactic acid + 1 × Water
+
+At the end the count is:
+
+1 × Hydronium + 1 × ¹³C-lactate
+Back one link
+Start here instead
+
+This is a count of molecules in a formal drawing. It gives no rates, yields or instructions.
+Traceback (most recent call last):
+  File "/workspace/vii/challenge-loop/partnercheck.py", line 13, in <module>
+    partners(page, Path(os.environ["TMPDIR"]) / "red")
+  File "/workspace/vii/play/experiments/vitriol/play_e2e.py", line 185, in partners
+    assert "Water → ¹³C-lactate" not in joint.inner_text().splitlines()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

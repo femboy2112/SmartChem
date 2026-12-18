@@ -799,6 +799,19 @@ def _matches_index(index, columns) -> bool:
     return True
 
 
+def _matches_basis(cached, rows, matrix) -> bool:
+    """Bind the integer proof and its float64 execution view to the same rows.
+
+    NumPy equality can consider float64(2**53) equal to the integer 2**53+1.
+    An array subclass may override arithmetic without changing its bytes.
+    """
+    return (type(cached) is tuple
+            and all(type(row) is tuple and all(type(x) is int for x in row) for row in cached)
+            and cached == rows
+            and type(matrix) is np.ndarray and matrix.dtype == np.dtype(float)
+            and np.array_equal(matrix, np.asarray(rows, dtype=float)))
+
+
 def _element_charge_rows(species, elements):
     rows = [tuple(sp.count(element) for sp in species) for element in elements]
     rows.append(tuple(sp.charge for sp in species))
@@ -949,8 +962,7 @@ class ChemicalSystem:
             e_live = _element_charge_rows(self.species, elements)
             if (self.component_labels != (*elements, "charge") or "charge" in elements
                     or any(not sp.composition for sp in self.species)
-                    or self.elements != elements or self._E_int != e_live
-                    or not np.array_equal(self.E, np.asarray(e_live, dtype=float))):
+                    or self.elements != elements or not _matches_basis(self._E_int, e_live, self.E)):
                 raise StaleCertificateError("component basis disagrees with the declared species")
         except StaleCertificateError:
             raise
@@ -962,10 +974,7 @@ class ChemicalSystem:
             raise StaleCertificateError(
                 "the model's execution basis (species / E / N / volume / reactions) was mutated after certification; "
                 "refusing to integrate under a stale certificate (XVIII-2 deep-immutability, XXIII-2b).")
-        n_float = (np.array(n_live, dtype=float) if self.reactions
-                   else np.zeros((len(self.species), 0), dtype=float))
-        if n_live != self._N_int or np.asarray(self.N).shape != n_float.shape \
-                or not np.array_equal(np.asarray(self.N, dtype=float), n_float):
+        if not _matches_basis(self._N_int, n_live, self.N):
             raise StaleCertificateError(
                 "the stored stoichiometric matrix N no longer equals the N re-derived from the current reactions; the "
                 "exact conservation proof covers a stoichiometry that is no longer the one declared -- refusing to "

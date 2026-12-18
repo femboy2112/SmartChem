@@ -272,3 +272,28 @@ def test_stale_source_guard(monkeypatch):
     ):
         with pytest.raises(ValueError, match="source"):
             fn()
+
+
+@pytest.mark.parametrize("text", [
+    "CH3CoOH", "CH3CoO-", "name:CH3CoOH", "name:CH3CoO-",
+    "h₂o", "HCo3^-", "h3o^+", "C4H2o4²⁻", "H2¹⁸o", "C4H4o5²⁻",
+])
+def test_formula_alias_must_retain_element_case(text):
+    result = query(text)["result"]
+    assert result["status"] == "UNKNOWN"
+    assert result["matches"] == result["paths"] == []
+    if text == "CH3CoOH":
+        assert result["composition"]["atoms"] == {"C": 1, "Co": 1, "H": 4, "O": 1}
+
+
+@pytest.mark.parametrize(("text", "matches"), [
+    ("CH3COOH", ["acetic_acid"]), ("CH3COO-", ["acetate"]),
+    ("H₂O", ["water"]), ("HCO3^-", ["bicarbonate"]), ("H3O^+", ["hydronium"]),
+    ("C4H2O4²⁻", ["fumarate"]), ("H2¹⁸O", ["water18"]), ("C4H4O5²⁻", ["S", "R"]),
+])
+def test_exact_alias_is_a_formula(text, matches):
+    for prefix in ("", "formula:"):
+        result = query(prefix + text)["result"]
+        assert result["matches"] == matches
+        assert result["match_by"] == "FORMULA"
+    assert not query("name:" + text)["result"]["matches"]

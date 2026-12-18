@@ -22,26 +22,39 @@ _SCOPE = (
 # The formulas are labels for this finite index. The marked source spellings
 # below select the actual structures, including isotope and stereochemistry.
 _LABELS = {
-    "water": ("H2O", ("H₂O",)),
+    "water": ("H2O", ()),
     "sucrose": ("C12H22O11", ("table sugar", "sugar", "saccharose")),
-    "acetic_acid": ("C2H4O2", ("ethanoic acid", "CH3COOH")),
-    "acetate": ("C2H3O2-", ("ethanoate", "acetate ion", "CH3COO-")),
+    "acetic_acid": ("C2H4O2", ("ethanoic acid",)),
+    "acetate": ("C2H3O2-", ("ethanoate", "acetate ion")),
     "sodium_bicarbonate": (
         "NaHCO3",
         ("baking soda", "sodium hydrogen carbonate", "bicarbonate of soda"),
     ),
-    "bicarbonate": ("HCO3-", ("hydrogen carbonate", "bicarbonate ion", "HCO3^-")),
+    "bicarbonate": ("HCO3-", ("hydrogen carbonate", "bicarbonate ion")),
     "carbonic": ("H2CO3", ()),
-    "hydronium": ("H3O+", ("hydronium ion", "H3O^+")),
+    "hydronium": ("H3O+", ("hydronium ion",)),
     "calcite": ("CaCO3", ("calcium carbonate",)),
     "acid": ("[13C]C2H6O3", ("13C-lactic acid",)),
     "lactate": ("[13C]C2H5O3-", ("13C-lactate",)),
-    "fumarate": ("C4H2O4^2-", ("fumarate", "fumarate ion", "C4H2O4²⁻")),
-    "water18": ("H2[18O]", ("18O-water", "oxygen-18 water", "H2¹⁸O")),
-    "S": ("C4H4O5^2-", ("malate", "S-malate", "C4H4O5²⁻")),
-    "R": ("C4H4O5^2-", ("malate", "R-malate", "C4H4O5²⁻")),
+    "fumarate": ("C4H2O4^2-", ("fumarate", "fumarate ion")),
+    "water18": ("H2[18O]", ("18O-water", "oxygen-18 water")),
+    "S": ("C4H4O5^2-", ("malate", "S-malate")),
+    "R": ("C4H4O5^2-", ("malate", "R-malate")),
     "S18": ("C4H4O4[18O]^2-", ("malate", "18O-malate", "S-malate-18O")),
     "R18": ("C4H4O4[18O]^2-", ("malate", "18O-malate", "R-malate-18O")),
+}
+# Formula spellings must never enter the case-insensitive name index.
+# CH3CoOH contains cobalt. CH3COOH contains a second carbon and oxygen.
+_FORMULA_ALIASES = {
+    "water": ("H₂O",),
+    "acetic_acid": ("CH3COOH",),
+    "acetate": ("CH3COO-",),
+    "bicarbonate": ("HCO3^-",),
+    "hydronium": ("H3O^+",),
+    "fumarate": ("C4H2O4²⁻",),
+    "water18": ("H2¹⁸O",),
+    "S": ("C4H4O5²⁻",),
+    "R": ("C4H4O5²⁻",),
 }
 _MATERIALS = (
     ("sucrose", "Sucrose", None),
@@ -90,7 +103,7 @@ def _cards():
             "id": key,
             "name": name,
             "formula": formula,
-            "aliases": list(aliases),
+            "aliases": list(aliases + _FORMULA_ALIASES.get(key, ())),
             "smiles": smiles,
         }
 
@@ -121,10 +134,13 @@ def _lookup(query, cards):
         # drop a stereochemical mark or erase an isotope to force a match.
         if kind in ("", "smiles") and text == row["smiles"]:
             hit = "SMILES"
-        elif kind in ("", "formula") and text.translate(_DIGITS) == row["formula"]:
+        elif kind in ("", "formula") and (
+            text.translate(_DIGITS) == row["formula"]
+            or text in _FORMULA_ALIASES.get(row["id"], ())
+        ):
             hit = "FORMULA"
         elif kind in ("", "name") and text.casefold() in {
-            x.casefold() for x in (row["name"], *row["aliases"])
+            x.casefold() for x in (row["name"], *_LABELS[row["id"]][1])
         }:
             hit = "NAME"
         else:

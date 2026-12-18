@@ -6,6 +6,7 @@ Nothing here models charged diffusion or finite-rate acid-base kinetics.
 """
 
 import math
+from fractions import Fraction
 from pathlib import Path
 
 from experiments.sandbox_foundation import coupled_equilibrium as laws
@@ -64,6 +65,50 @@ def aqueous_example():
     return spec
 
 
+def _child(native, dispatch):
+    """Bind each delegated solve to the pre-dispatch input and expected authority."""
+    expected = core.encode(native)
+    if native["schema"] == field.SCHEMA:
+        source = field._IMPORTED_SOURCE if native["model"] == "tracer" else _IMPORTED
+    else:
+        source = core._IMPORTED_SOURCE
+    # Preserve the parent's declaration even if a solver mutates its input.
+    child = dispatch(core.decode(expected))
+    core._fields(child, "spec result verification")
+    checks = child["verification"]
+    if (
+        type(checks) is not dict
+        or type(child["result"]) is not dict
+        or core.encode(child["spec"]) != expected
+    ):
+        raise ValueError("native child differs from the requested experiment")
+    scope = {
+        "source_sha256": source,
+        "spec_sha256": core._sha(expected),
+        "empirical": "UNVERIFIED",
+        "uncertainty": "UNKNOWN",
+        "disposition": "MODELED",
+    }
+    if any(checks.get(k) != v for k, v in scope.items()):
+        raise ValueError("native child has incorrect source, specification or scope")
+    own = dict(checks)
+    pin = own.pop("record_sha256", None)
+    if pin != core._sha(core.encode({**child, "verification": own})):
+        raise ValueError("native child record digest mismatch")
+    return child
+
+
+def _check_initial(s, volume):
+    # Exact wire decimals. Multiplying 0.025 by binary64 volume can admit
+    # the first excess or refuse equality. Sampled solves have separate slack.
+    if any(
+        40 * Fraction(str(n)) > volume
+        for key in ("A", "B")
+        for n in s["initial_mol"][key]
+    ):
+        raise ValueError("component input exceeds 0.025 M")
+
+
 def _transport(s):
     if s.get("model") not in tuple(_LAWS):
         raise ValueError("unsupported liquid model")
@@ -81,12 +126,7 @@ def _transport(s):
         raise ValueError(
             "liquid fields require equal bulk exchange, sealed boundaries, zero solids and no kinetic terms"
         )
-    if any(
-        n > 0.025 * s["cell_volume_L"]
-        for key in ("A", "B")
-        for n in s["initial_mol"][key]
-    ):
-        raise ValueError("component input exceeds 0.025 M")
+    _check_initial(s, Fraction(str(s["cell_volume_L"])))
     return projected
 
 
@@ -139,7 +179,8 @@ def _cell(op, v, a, b):
 def _aqueous(s):
     if _source() != _IMPORTED:
         raise ValueError("source changed after import")
-    transported = field.run(_transport(s))
+    # Enrich a private copy only after authenticating the complete tracer receipt.
+    transported = field._snapshot(_child(_transport(s), field.run))
     v = s["cell_volume_L"]
     op = eq.MixedAcetateCarbonateEquilibriumOperator(activity_model=_LAWS[s["model"]])
     result = transported["result"]

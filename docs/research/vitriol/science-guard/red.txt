@@ -1,0 +1,47 @@
+.............F..FFFF..................                                   [100%]
+=================================== FAILURES ===================================
+_ test_malformed_qualified_entries_invalidate_and_a_verified_fail_beats_a_pass _
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:277: in test_malformed_qualified_entries_invalidate_and_a_verified_fail_beats_a_pass
+    assert _lane(h, [_entry(h, outcome="PENDING")])["status"] == sr.INVALID_REGISTRY  # published result
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert 'UNVERIFIED' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + UNVERIFIED
+_________________ test_worktree_cannot_omit_a_verified_failure _________________
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:308: in test_worktree_cannot_omit_a_verified_failure
+    assert lane["status"] == sr.INVALID_REGISTRY
+E   AssertionError: assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+______ test_cannot_relabel_or_substitute_receipts_or_reuse_a_registration ______
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:317: in test_cannot_relabel_or_substitute_receipts_or_reuse_a_registration
+    assert _lane(h, [_entry(h, **override)])["status"] == sr.INVALID_REGISTRY, override
+E   AssertionError: {'id': 'weak'}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+__________________ test_hashed_but_unbound_receipt_is_refused __________________
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:333: in test_hashed_but_unbound_receipt_is_refused
+    assert _lane(h, [entry])["status"] == sr.INVALID_REGISTRY, bad
+E   AssertionError: {}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+__________ test_preregistered_bytes_are_checked_at_the_frozen_commit ___________
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:345: in test_preregistered_bytes_are_checked_at_the_frozen_commit
+    assert _lane(h, [entry])["status"] == sr.INVALID_REGISTRY
+E   AssertionError: assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_malformed_qualified_entries_invalidate_and_a_verified_fail_beats_a_pass
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_worktree_cannot_omit_a_verified_failure
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_cannot_relabel_or_substitute_receipts_or_reuse_a_registration
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_hashed_but_unbound_receipt_is_refused
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_preregistered_bytes_are_checked_at_the_frozen_commit
+5 failed, 33 passed in 11.88s

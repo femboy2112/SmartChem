@@ -7,7 +7,7 @@ from math import nextafter
 
 import pytest
 
-from experiments.vitriol import core, field, geometry, instrument, world
+from experiments.vitriol import bridge, core, field, geometry, instrument, world
 
 
 def _liquid(model="acetate-ideal", volume=1):
@@ -66,17 +66,21 @@ def test_round_up_cannot_expand_liquid_domain(model, key, index):
 
 
 @pytest.mark.parametrize("volume,amount", [(0.1, 0.0025), (0.142, 0.00355), (2, 0.05)])
-def test_exact_boundary_through_world_and_native(volume, amount):
+def test_exact_boundary_through_stock_and_native(volume, amount):
     s = _liquid(volume=volume)
     s["initial_mol"]["A"][0] = amount
     s["initial_mol"]["B"][1] = amount
     assert 40 * F(str(amount)) == F(str(volume))
-    draft = _world(s)
+    request = bridge.example()
+    request["world"] = _world(s)
+    request["stock"].update(amount=amount, unit="mol")
+    draft = bridge.run(request)["world"]
     assert core.encode(world.compile_spec(draft)) == core.encode(s)
     projected = world.run(draft)
     assert projected["record"] == instrument.run(s)
-    s["initial_mol"]["A"][0] = nextafter(amount, 1)
-    assert not world.check(_world(s)).accepted
+    request["stock"]["amount"] = nextafter(amount, 1)
+    with pytest.raises(ValueError):
+        bridge.run(request)
 
 
 def test_geometric_rounding_cannot_admit_excess():

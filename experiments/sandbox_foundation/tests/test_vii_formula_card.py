@@ -54,7 +54,7 @@ def test_nested_groups_by_direct_enumeration():
     "H2 O", "O H", "H 2O", "H\nO", "H\x00O", "H\u200dO", "Н2О", "Ｈ２Ｏ", "H٢O",
     "1H", "2H2O", "¹³C", "[13C]", "(13C)", "C-13", "D2O", "T2O", "H₂⁺", "NH4+",
     "NH₄⁺", "SO4^2-", "Cl−", "Fe++", "Fe(III)+", "[OH-]", "CuSO4·5H2O", "H2O.NaCl",
-    "B0.5", "C₁.₅", "C0", "C01", "(H)0002", "H₂1", "Na+", "NaCl(aq)", "aqua", "Q",
+    "B0.5", "C₁.₅", "C0", "C01", "(H)0002", "H₂1", "Na+", "NaCl(aq)", "Fe(III)", "Pb(IV)", "aqua", "Q",
     "Xx2", "Uuo", "H2O/CO2", "C+O", "A+B", "()", "H()", "(O", ")H(", "(H2)n",
     "SO4[OH]", "H2O*", "H2O;", "<img>", "C99999", "H5000C5000", "((H99)99)99",
     "(((((H)))))", "H"*81, "1"*100000,

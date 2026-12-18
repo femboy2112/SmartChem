@@ -16,6 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from . import worker
+from .warm_play import ACTIONS, WarmPlay
 from .core import LIMIT, decode
 
 WEB = Path(__file__).parent / "web"
@@ -74,9 +75,13 @@ def _supervise(cmd, stream, env, deadline, cancelled):
             if job.poll() is None:
                 job.kill()
                 job.wait()
-    if job.returncode == 2 and output:
+    return _answer(job.returncode, output)
+
+
+def _answer(code, output):
+    if code == 2 and output:
         raise ValueError(json.loads(output)["error"])
-    if job.returncode or not output or len(output) > LIMIT:
+    if code or not output or len(output) > LIMIT:
         raise RuntimeError("worker failed or exhausted its budget, incomplete")
     return output
 
@@ -84,7 +89,8 @@ def _supervise(cmd, stream, env, deadline, cancelled):
 class LabServer(ThreadingHTTPServer):
     """Cap live socket handlers as well as expensive child processes."""
 
-    def __init__(self, port, *, local_declarations=True):
+    def __init__(self, port, *, local_declarations=True, warm_play=False):
+        self.warm = WarmPlay() if warm_play else None
         self.local_declarations = local_declarations
         self.slots = threading.BoundedSemaphore(8)
         self.jobs = threading.BoundedSemaphore(1)
@@ -92,6 +98,12 @@ class LabServer(ThreadingHTTPServer):
         # checkpoint can recover by replaying its prefix with field-verify.
         self.pauses = deque(maxlen=128)
         super().__init__(("127.0.0.1", port), Handler)
+
+    def server_close(self):
+        super().server_close()
+        if self.warm is not None:
+            with self.jobs:
+                self.warm.close()
 
     def process_request(self, request, client_address):
         if not self.slots.acquire(blocking=False):
@@ -175,7 +187,13 @@ class Handler(BaseHTTPRequestHandler):
                             "untrusted pause. Open the saved progress to verify it again."
                         )
                     data = request["resume"].encode("utf-8")
-            output = execute(operation, data, pin=pin, cancelled=self._gone)
+            quick = self.server.warm
+            if quick and not quick.disabled and operation in ACTIONS and pin is None:
+                output = _answer(*quick.run(
+                    operation, data, time.monotonic() + TIMEOUT, self._gone, LIMIT
+                ))
+            else:
+                output = execute(operation, data, pin=pin, cancelled=self._gone)
             if operation in ("field-advance", "field-verify"):
                 progress = decode(output)
                 if progress["status"] == "PAUSED":
@@ -261,8 +279,8 @@ class Handler(BaseHTTPRequestHandler):
         return self._job(self.path.split("/")[-1], body)
 
 
-def serve(port):
-    with LabServer(port) as server:
+def serve(port, *, warm_play=False):
+    with LabServer(port, warm_play=warm_play) as server:
         print(
             f"SmartChem research workbench at http://127.0.0.1:{server.server_port}/",
             flush=True,

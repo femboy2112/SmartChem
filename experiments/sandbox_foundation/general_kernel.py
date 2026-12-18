@@ -139,7 +139,8 @@ class Species:
     """A typed chemical species: its identity is (name, composition, charge, phase, substance) TOGETHER -- never
     formula alone.
 
-    ``composition`` is stored as a sorted tuple of (element, count) pairs with UNIQUE elements (XV-1B), so the species
+    ``composition`` is a nonempty sorted tuple of (element, count) pairs with UNIQUE elements (XV-1B).
+    The component label "charge" is reserved for the signed charge row. The species
     is hashable and its elemental content is explicit, canonical and conserved.  ``data_status`` records whether the
     thermodynamic/transport data a future model would need is present; ``NONE`` is a first-class value, never silently
     treated as 0 (missing data stays missing).
@@ -172,12 +173,14 @@ class Species:
             object.__setattr__(self, "substance", self.name)     # fail-closed default: each species is its own substance
         elif not isinstance(self.substance, str) or not self.substance.strip():
             raise KernelError("substance must be a non-empty string (a phase-independent substance identity) or None")
-        if type(self.composition) is not tuple or not all(
-                type(p) is tuple and len(p) == 2 and isinstance(p[0], str) and p[0].strip()
+        if type(self.composition) is not tuple or not self.composition or not all(
+                type(p) is tuple and len(p) == 2 and type(p[0]) is str and p[0].strip()
                 and type(p[1]) is int and not isinstance(p[1], bool) and p[1] > 0
                 for p in self.composition):
-            raise KernelError("composition must be a tuple of (element:str, count:int>0) pairs")
+            raise KernelError("composition must be a nonempty tuple of (element:str, count:int>0) pairs")
         elems = [e for e, _ in self.composition]
+        if "charge" in elems:
+            raise KernelError("the component label 'charge' is reserved for net charge")
         if elems != sorted(elems):
             raise KernelError("composition elements must be sorted (use Species.of)")
         if len(set(elems)) != len(elems):                     # XV-1B: no duplicate element hiding a larger count
@@ -733,7 +736,9 @@ class VerificationReceipt:
     positivity_verdict: str = "HELD"      # XXIV-1B: HELD | HELD_WITHIN_PHYSICAL_FLOOR | UNRESOLVED_AT_REQUESTED_TOLERANCE | VIOLATED (caller-independent floor)
     negative_minima: dict = field(default_factory=dict)   # XXIV-1B: {species name: raw most-negative amount (mol)} -- preserved, never clipped
     charge_validity: object = None        # XXIV-1C: admissibility.ChargeValidity (three separate charge claims)
-    source_domain: str = "NO_SOURCED_CONSTANTS"   # XXIV-2A: SUPPORTED... | NO_SOURCED_CONSTANTS (an off-domain run is REFUSED)
+    source_domain: str = _adm.SOURCE_DOMAIN_NONE
+    standard_state_basis: str | None = None
+    standard_state_verdict: _adm.StandardStateVerdict | None = None
 
 
 @dataclass(frozen=True)
@@ -917,6 +922,12 @@ class ChemicalSystem:
         try:
             current = self._compute_certificate()
             n_live = self._rederive_N_int()
+            # The hash binds the species and E. Check the cached names
+            # independently so every E row keeps its declared meaning.
+            elements = sorted({e for sp in self.species for e in sp.elements})
+            if (self.component_labels != (*elements, "charge") or "charge" in elements
+                    or any(not sp.composition for sp in self.species)):
+                raise StaleCertificateError("component basis disagrees with the declared species")
         except StaleCertificateError:
             raise
         except (AttributeError, TypeError, ValueError, KeyError) as exc:   # a malformed rebind cannot be re-derived
@@ -1059,13 +1070,15 @@ class ChemicalSystem:
         admitted_tier = weakest(structural_tier, declared_kinetic_tier)
         if cv.floors_admitted_tier:                                     # XXIV-1C: physically unsupported net charge
             admitted_tier = REFUSED
+        domain = _adm.source_domain(owned, temperature_K)
         receipt = VerificationReceipt(
             solver_completed=solver_completed, positivity_held=positivity_held,
             external_ledger_closed=external_ledger_closed, conservation_residual=max_drift,
             external_ledger_residual=max_ledger_residual, min_inventory=min_amount, tolerance=ledger_tol,
             structural_tier=structural_tier, declared_kinetic_tier=declared_kinetic_tier,
             admitted_tier=admitted_tier, notes=notes, positivity_verdict=pos.verdict, negative_minima=negative_minima,
-            charge_validity=cv, source_domain=_adm.source_domain_label(owned, temperature_K))
+            charge_validity=cv, source_domain=domain.label,
+            standard_state_basis=domain.basis, standard_state_verdict=domain.verdict)
 
         caveats = ()
         if not positivity_held:

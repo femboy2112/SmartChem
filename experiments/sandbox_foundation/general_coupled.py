@@ -485,7 +485,9 @@ class CoupledReceipt:
     positivity_verdict: str = "HELD"                             # XXIV-1B: HELD | HELD_WITHIN_PHYSICAL_FLOOR | UNRESOLVED_AT_REQUESTED_TOLERANCE | VIOLATED (caller-independent floor)
     negative_minima: dict = field(default_factory=dict)          # XXIV-1B: {"compartment/species": raw most-negative amount (mol)} -- preserved, never clipped
     charge_validity: object = None                               # XXIV-1C: admissibility.ChargeValidity (three separate charge claims)
-    source_domain: str = "NO_SOURCED_CONSTANTS"                  # XXIV-2A: SUPPORTED... | NO_SOURCED_CONSTANTS (an off-domain world is REFUSED)
+    source_domain: str = _adm.SOURCE_DOMAIN_NONE
+    standard_state_basis: str | None = None
+    standard_state_verdict: _adm.StandardStateVerdict | None = None
 
 
 @dataclass(frozen=True)
@@ -509,6 +511,20 @@ class CoupledTrajectory:
     # the chemical solver computed, so an observer reads them instead of recomputing an approximate pH in the renderer.
     # {compartment_name: (per-sample {scalar: value}, ...)}; a compartment with no fast equilibrium maps to ({}, ...).
     equilibrium_derived: dict = field(default_factory=dict)
+
+
+def _component_basis(compartments, slots):
+    """Derive the global element and charge rows and implicit-reservoir exemptions."""
+    elements = {e for _, sp in slots for e in sp.elements}
+    labels = (*sorted(elements), "charge")
+    reservoir = frozenset(label for c in compartments if c.equilibrium is not None
+                          for label in c.equilibrium.reservoir_components)
+    conserved = tuple(label for label in labels if label not in reservoir)
+    matrix = np.zeros((len(labels), len(slots)))
+    for j, (_, sp) in enumerate(slots):
+        for i, label in enumerate(labels):
+            matrix[i, j] = float(sp.charge) if label == "charge" else float(sp.count(label))
+    return labels, reservoir, conserved, matrix
 
 
 class CoupledWorld:
@@ -609,23 +625,8 @@ class CoupledWorld:
         self._slot = {key: i for i, key in enumerate(self._slots)}
         self.n_slots = len(self._slots)
 
-        # the union of components (elements + charge), and which are reservoir-coupled by SOME compartment
-        comp_labels = set()
-        reservoir = set()
-        for c in self.compartments:
-            comp_labels.update(c.system.component_labels)
-            if c.equilibrium is not None:
-                reservoir.update(c.equilibrium.reservoir_components)
-        self.component_labels = tuple(sorted(lab for lab in comp_labels if lab != "charge")) + \
-            (("charge",) if "charge" in comp_labels else ())
-        self.reservoir_components = frozenset(reservoir)
-        self.conserved_components = tuple(c for c in self.component_labels if c not in self.reservoir_components)
-
-        # global component matrix E_glob (component x slot): element/charge content of each slot's species
-        self._Eg = np.zeros((len(self.component_labels), self.n_slots))
-        for j, (_cname, sp) in enumerate(self._slots):
-            for i, lab in enumerate(self.component_labels):
-                self._Eg[i, j] = float(sp.charge) if lab == "charge" else float(sp.count(lab))
+        (self.component_labels, self.reservoir_components, self.conserved_components,
+         self._Eg) = _component_basis(self.compartments, self._slots)
         self._has_equilibrium = any(c.equilibrium is not None for c in self.compartments)
 
         # XIX-1D: snapshot a world-level execution certificate NOW -- every compartment's kernel certificate + species
@@ -734,6 +735,20 @@ class CoupledWorld:
                 "the coupled world's execution basis (compartments / interfaces / boundaries / operators / "
                 "temperature) no longer matches the certificate proven at construction; it was mutated afterward and "
                 "must not integrate under the stale world certificate (XIX-1D).")
+
+        # The digest binds declarations. Rebuild the derived slot and component
+        # caches before trusting the scale and membership of each material check.
+        slots = [(c.name, sp) for c in self.compartments for sp in c.system.species]
+        if (self.n_slots != len(slots) or self._slots != slots
+                or self._slot != {key: i for i, key in enumerate(slots)}
+                or self._comp != {c.name: c for c in self.compartments}):
+            raise StaleCertificateError("coupled slot map disagrees with the declared compartments")
+        labels, reservoir, conserved, matrix = _component_basis(self.compartments, slots)
+        if (self.component_labels != labels or self.reservoir_components != reservoir
+                or self.conserved_components != conserved or type(self._Eg) is not np.ndarray
+                or self._Eg.dtype != matrix.dtype or not np.array_equal(self._Eg, matrix)
+                or self._has_equilibrium is not any(c.equilibrium is not None for c in self.compartments)):
+            raise StaleCertificateError("coupled component basis disagrees with the declared compartments")
 
     # ---------------------------------------------------------------- state <-> global vector
     def _pack(self, initial: dict) -> np.ndarray:
@@ -1496,6 +1511,7 @@ class CoupledWorld:
                 note += "; " + charge_balance_claim
             notes += (note,)
 
+        domain = _adm.source_domain(owned, self.temperature_K)
         receipt = CoupledReceipt(
             solver_completed=solver_completed, positivity_held=positivity_held,
             conserved_components_held=conserved_components_held, feed_ledger_closed=feed_ledger_closed,
@@ -1526,7 +1542,8 @@ class CoupledWorld:
             compartment_max_charge_separation=compartment_max_charge_separation,
             local_electroneutrality_held=local_electroneutrality_held, positivity_verdict=pos.verdict,
             negative_minima=negative_minima, charge_validity=charge_validity,
-            source_domain=_adm.source_domain_label(owned, self.temperature_K))
+            source_domain=domain.label,
+            standard_state_basis=domain.basis, standard_state_verdict=domain.verdict)
 
         amounts = {c.name: tuple({sp: float(yj[self._slot[(c.name, sp)]]) for sp in c.system.species} for yj in ys)
                    for c in self.compartments}

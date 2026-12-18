@@ -1,0 +1,84 @@
+{
+  "before_sha256": "f540d91c5e5631ce83cd3bd1601338bb1046902fc3444e4453f31293cbb07365",
+  "environment": {
+    "numpy": "2.5.5",
+    "phreeqpython": "1.6.2",
+    "python": "3.12.14",
+    "scipy": "1.18.1"
+  },
+  "log10K_shift_error": {
+    "CO2 formation": -1.6371452804531117e-16,
+    "CaCO3(aq) pair": -1.6371452804531117e-16,
+    "CaHCO3+ pair": -2.237793284010081e-16,
+    "CaOH+ formation (reverse)": 7.977559585148342e-16,
+    "HCO3 formation": 7.977559585148342e-16,
+    "calcite dissolution": 1.947227101783966e-16,
+    "water": -2.237793284010081e-16
+  },
+  "phreeqc_Ca_total_molal": 0.00012300690436987488,
+  "phreeqc_SI_calcite": 0.0,
+  "raw_verdict_distinguishes_basis": true,
+  "runs": {
+    "as_tabulated_molal": {
+      "api_phase_source_domain": "LEGACY REPLAY ONLY: molal K on molar activities, outside formula domain [as_tabulated_molal, LEGACY_REPLAY_BASIS_MISMATCH], temperature matched (298.15 K vs world 298.15 K, tol 0.01 K)",
+      "api_verdict": {
+        "detail": "molal-basis log K applied in a MOLAR activity law (dlog K = sum(nu_aq) * log10(0.997047)); executable for replay of XXIII/XXIV receipts only, NOT formula-domain valid",
+        "holds": false,
+        "reason": "LEGACY_REPLAY_BASIS_MISMATCH",
+        "source_domain": "LEGACY REPLAY ONLY: molal K on molar activities, outside formula domain [as_tabulated_molal, LEGACY_REPLAY_BASIS_MISMATCH], temperature matched (298.15 K vs world 298.15 K, tol 0.01 K)",
+        "standard_state_basis": "as_tabulated_molal",
+        "standard_state_verdict": "LEGACY_REPLAY_BASIS_MISMATCH"
+      },
+      "calcium_M": 0.00012300896033886222,
+      "digests": {
+        "evidence_digest": "3ab8eba9c736f4456121a993555019c80d92dd8e4c3b2a2fec055ac5c4feba4c",
+        "model_digest": "54ee4fb3c1e4a98e16fbdfe3ee4ffac697f060a039a6317ee153397f6a77a531",
+        "observation_digest": "1de9dbd37b8c07e4446919143323eb48fe346779f47a9cd38ba68899684f9621",
+        "run_digest": "2b548445b8de54d7c46aa6ce1cf68ac8deb4490c31de170095f866db77cd098f"
+      },
+      "raw_kernel_ca_M": 0.00012300896033886222,
+      "raw_source_domain": "LEGACY REPLAY ONLY: molal K on molar activities, outside formula domain [as_tabulated_molal, LEGACY_REPLAY_BASIS_MISMATCH], temperature matched (298.15 K vs world 298.15 K, tol 0.01 K)",
+      "residual": 0.0029785097962242713,
+      "resolution": {
+        "C": "VERIFIED_WITHIN_RESOLUTION",
+        "Ca": "VERIFIED_WITHIN_RESOLUTION",
+        "H": "VERIFIED_WITHIN_RESOLUTION",
+        "O": "VERIFIED_WITHIN_RESOLUTION",
+        "charge": "VERIFIED_WITHIN_RESOLUTION"
+      }
+    },
+    "converted_to_molar": {
+      "api_phase_source_domain": "SUPPORTED: molar activity basis [converted_to_molar, SOURCE_CONSISTENT_MOLAR], temperature matched (298.15 K vs world 298.15 K, tol 0.01 K)",
+      "api_verdict": {
+        "detail": "log K transported molal->molar for the molar activity law (XXIV-2B); I <= ionic_strength_max (OutOfDomainError above); T = 298.15 K (refused at the spec)",
+        "holds": true,
+        "reason": "SOURCE_CONSISTENT_MOLAR",
+        "source_domain": "SUPPORTED: molar activity basis [converted_to_molar, SOURCE_CONSISTENT_MOLAR], temperature matched (298.15 K vs world 298.15 K, tol 0.01 K)",
+        "standard_state_basis": "converted_to_molar",
+        "standard_state_verdict": "SOURCE_CONSISTENT_MOLAR"
+      },
+      "calcium_M": 0.00012263505264458626,
+      "digests": {
+        "evidence_digest": "b7785fa895334efd27e70a889c794f700b97900d378b8c095eef1731dea358e9",
+        "model_digest": "e97c21f9d882e0b1349021d37983d018e5a6438535ddb635bbd67f989b5d50fd",
+        "observation_digest": "ccc639fbea0b4204caf12c01f3b6dee862ec74f46404151993c65013a25120fc",
+        "run_digest": "f37c1d775434b2713ce784ffe82ec9338886c9c346691e0a4cd6888cf9d781e7"
+      },
+      "raw_kernel_ca_M": 0.00012263505264458626,
+      "raw_source_domain": "SUPPORTED: molar activity basis [converted_to_molar, SOURCE_CONSISTENT_MOLAR], temperature matched (298.15 K vs world 298.15 K, tol 0.01 K)",
+      "residual": -7.022243412002638e-05,
+      "resolution": {
+        "C": "VERIFIED_WITHIN_RESOLUTION",
+        "Ca": "VERIFIED_WITHIN_RESOLUTION",
+        "H": "VERIFIED_WITHIN_RESOLUTION",
+        "O": "VERIFIED_WITHIN_RESOLUTION",
+        "charge": "VERIFIED_WITHIN_RESOLUTION"
+      }
+    }
+  },
+  "source_sha256": {
+    "minteq.v4.dat": "4a48bf5c357b3da3084606a5e322426c3ab1e969dd1c86f9c62a3a7995836ca3",
+    "phreeqc.dat": "6bb5ebc1d0ecca0e921c13a2241d05d3a3333b142d1d740b2ed03a786442bdf5",
+    "wateq4f_PWN.dat": "1c4de8335cd87b4227ffe562a838c485669801273a8e43d4724b834d51aa61f4"
+  }
+}

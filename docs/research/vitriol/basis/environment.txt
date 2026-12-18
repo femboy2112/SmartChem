@@ -1,0 +1,10 @@
+CPython 3.12.14 Linux x86_64
+pytest 9.2.0
+scipy 1.18.1
+numpy 2.5.5
+phreeqpython 1.6.2
+CPython 3.10.22 Linux x86_64
+pytest 9.2.0
+scipy 1.15.3
+numpy 2.2.6
+phreeqpython unavailable

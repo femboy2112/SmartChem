@@ -1,0 +1,13 @@
+{
+  "unequal_volume_sample_checks": 9,
+  "one_way_flow_mutant_exceeds_1e-5_mol": true,
+  "chamber_L": "1/312500",
+  "public_volume_refused": true,
+  "charged_tracer_refused": true,
+  "inconsistent_volume_refused": true,
+  "synthetic_cell_time_checks": 35,
+  "maximum_error_below_1e-11_mol": true,
+  "maximum_drift_below_1e-13_mol": true,
+  "litre_mutant_exceeds_1e-5_mol": true,
+  "holdout_scored": false
+}

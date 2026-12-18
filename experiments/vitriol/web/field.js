@@ -757,7 +757,10 @@ function transferRow(body, selected, labels, amounts) {
     td.title = value;
     tr.append(td);
   }
-  $(body).append(tr);
+  const rows = $(body);
+  const labelsForPhone = rows.closest('table').tHead.rows[0].cells;
+  for (const td of tr.cells) td.dataset.label = labelsForPhone[td.cellIndex].textContent;
+  rows.append(tr);
 }
 
 function transferSample(f) {
@@ -775,8 +778,9 @@ function transferSample(f) {
     $('transfer-position').textContent = where + 'No transport step ends at this stage start.';
     return;
   }
+  const scheme = [...$('scheme').options].find(o => o.value === spec().scheme).textContent;
   $('transfer-position').textContent = where +
-    `Step ${step.step} · ${$('scheme').querySelector(`option[value="${spec().scheme}"]`).textContent} · ${fmt(step.subflow_duration_s)} s of transport`;
+    `Step ${step.step} · ${scheme} · ${fmt(step.subflow_duration_s)} s of transport`;
   for (const e of step.faces) {
     const {tail, head, transfer_mol: net, dense_estimate_mol: dense} = e;
     transferRow('transfer-faces', !!face && sameFace(face, [tail,head]), [`${tail} → ${head}`, e.state],

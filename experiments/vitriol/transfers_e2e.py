@@ -92,6 +92,9 @@ def inspect(page, record, history, out, width):
                 else cell_number(row, 2) < 0
             )
         check_width(page)
+        assert loc("#transfer-step .scroll").evaluate_all(
+            "nodes => nodes.every(s => s.scrollWidth <= s.clientWidth)"
+        )
         if i == 6:
             loc("#transfer").screenshot(path=out / f"transfers-{width}.png")
             loc("#probe").screenshot(path=out / f"inspector-{width}.png")

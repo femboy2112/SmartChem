@@ -17,7 +17,7 @@ def _liquid(model="acetate-ideal", volume=1):
         nx=2,
         ny=1,
         cell_volume_L=volume,
-        initial_mol={"A": [0.001, 0], "B": [0, 0.001], "S": [0, 0]},
+        initial_mol={"A": [0.001, 0.0], "B": [0.0, 0.001], "S": [0.0, 0.0]},
         walls=[],
         valves=[],
         inlet_mol_s=[0, 0],
@@ -75,7 +75,7 @@ def test_exact_boundary_through_stock_and_native(volume, amount):
     request["world"] = _world(s)
     request["stock"].update(amount=amount, unit="mol")
     draft = bridge.run(request)["world"]
-    assert world.compile_spec(draft) == s
+    assert core.encode(world.compile_spec(draft)) == core.encode(s)
     projected = world.run(draft)
     assert projected["record"] == instrument.run(s)
     request["stock"]["amount"] = nextafter(amount, 1)

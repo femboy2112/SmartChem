@@ -1,0 +1,10 @@
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+_______________ test_nonbinary_clock_multiport_external_rounding _______________
+experiments/sandbox_foundation/tests/test_vii_transfers.py:170: in test_nonbinary_clock_multiport_external_rounding
+    result = transfers.history(s, record)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/vitriol/transfers.py:261: in history
+    raise ValueError("native stage external accumulator mismatch")
+E   ValueError: native stage external accumulator mismatch
+1 failed, 2 passed, 11 deselected in 9.03s

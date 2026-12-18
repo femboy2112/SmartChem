@@ -1,0 +1,19 @@
+Chromium 156.0.8078.79
+Width 1390
+127.0.0.1 - - [18/Dec/2026 01:38:54] "GET /field HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:38:54] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:38:54] "GET /field.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:38:54] "GET /field.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:38:54] "GET /restart.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:38:54] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:38:55] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:38:56] "GET /api/field-example HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:39:06] "POST /api/field-run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:39:07] "GET /api/field-aqueous HTTP/1.1" 200 -
+Traceback (most recent call last):
+  File "/tmp/vii-brush-probe.py", line 15, in <module>
+    liquid_brush(page)
+  File "/workspace/vii/hostile-bridge/experiments/vitriol/field_e2e.py", line 438, in liquid_brush
+    assert loc("#amount").evaluate("e => e.checkValidity()")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

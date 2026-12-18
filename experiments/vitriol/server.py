@@ -11,13 +11,25 @@ import sys
 import tempfile
 import threading
 import time
+from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from .core import LIMIT
+from . import worker
+from .core import LIMIT, decode
 
 WEB = Path(__file__).parent / "web"
 ASSETS = {
+    "/restart.js": ("restart.js", "text/javascript"),
+    "/heat": ("heat.html", "text/html"),
+    "/heat.js": ("heat.js", "text/javascript"),
+    "/heat.css": ("heat.css", "text/css"),
+    "/create": ("create.html", "text/html"),
+    "/create.js": ("create.js", "text/javascript"),
+    "/create.css": ("create.css", "text/css"),
+    "/field": ("field.html", "text/html"),
+    "/field.js": ("field.js", "text/javascript"),
+    "/field.css": ("field.css", "text/css"),
     "/": ("index.html", "text/html"),
     "/favicon.ico": ("favicon.svg", "image/svg+xml"),
     "/app.js": ("app.js", "text/javascript"),
@@ -69,9 +81,13 @@ def _supervise(cmd, stream, env, deadline, cancelled):
 class LabServer(ThreadingHTTPServer):
     """Cap live socket handlers as well as expensive child processes."""
 
-    def __init__(self, port):
+    def __init__(self, port, *, local_declarations=True):
+        self.local_declarations = local_declarations
         self.slots = threading.BoundedSemaphore(8)
         self.jobs = threading.BoundedSemaphore(1)
+        # Only the single job holder mutates this cache. An evicted or copied
+        # checkpoint can recover by replaying its prefix with field-verify.
+        self.pauses = deque(maxlen=128)
         super().__init__(("127.0.0.1", port), Handler)
 
     def process_request(self, request, client_address):
@@ -133,7 +149,37 @@ class Handler(BaseHTTPRequestHandler):
         if not self.server.jobs.acquire(timeout=0.5):
             return self._error(429, "A computation is already in progress.")
         try:
-            self._reply(200, execute(operation, data, cancelled=self._gone))
+            if (
+                self.server.local_declarations
+                and not data
+                and operation in worker.DECLARATIONS
+            ):
+                # No submitted data and no cache. Keep the regular slot so a burst
+                # cannot overlap interactive jobs. All POST routes stay supervised.
+                return self._reply(200, worker.declaration(operation))
+            pin = None
+            if operation == "field-advance":
+                request = decode(data)
+                if "resume" in request:
+                    pin = request.get("pin")
+                    if (
+                        set(request) != {"resume", "pin"}
+                        or type(pin) is not str
+                        or pin not in self.server.pauses
+                        or type(request["resume"]) is not str
+                    ):
+                        raise ValueError(
+                            "untrusted pause. Open the saved progress to verify it again."
+                        )
+                    data = request["resume"].encode("utf-8")
+            output = execute(operation, data, pin=pin, cancelled=self._gone)
+            if operation in ("field-advance", "field-verify"):
+                progress = decode(output)
+                if progress["status"] == "PAUSED":
+                    digest = progress["sha256"]
+                    if digest not in self.server.pauses:
+                        self.server.pauses.append(digest)
+            self._reply(200, output)
         except (InterruptedError, ConnectionError):
             return
         except ValueError as exc:
@@ -149,14 +195,42 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in ASSETS:
             name, mime = ASSETS[self.path]
             return self._reply(200, (WEB / name).read_bytes(), mime)
-        if self.path in ("/api/demos", "/api/graph"):
+        if self.path in (
+            "/api/demos",
+            "/api/graph",
+            "/api/thermal-example",
+            "/api/world-catalog",
+            "/api/field-example",
+            "/api/field-aqueous",
+        ):
             return self._job(self.path.split("/")[-1])
         return self._error(404, "Unknown resource.")
 
     def do_POST(self):
         if not self._allowed() or self.headers.get("X-Vitriol") != "1":
             return self._error(403, "Local application requests only.")
-        if self.path not in ("/api/run", "/api/replay"):
+        if self.path not in (
+            "/api/run",
+            "/api/replay",
+            "/api/formal-run",
+            "/api/formal-replay",
+            "/api/thermal-run",
+            "/api/thermal-replay",
+            "/api/field-acidity",
+            "/api/bridge-run",
+            "/api/bridge-replay",
+            "/api/world-run",
+            "/api/world-check",
+            "/api/world-open",
+            "/api/world-replay",
+            "/api/field-run",
+            "/api/field-advance",
+            "/api/field-verify",
+            "/api/field-transfers",
+            "/api/field-integrals",
+            "/api/field-bound",
+            "/api/field-replay",
+        ):
             return self._error(404, "Unknown operation.")
         if self.headers.get_content_type() != "application/json":
             return self._error(415, "JSON required.")

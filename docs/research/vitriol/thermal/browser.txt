@@ -1,0 +1,43 @@
+12108059453bba25fc5f100196c0f513827aae59
+Local server, worker and world.py overlays from e198b296d3c62379f11c3937c4ade576bd83cbd0
+447c89adb0bfd2f2c5160c09681d88d79902db149c649e87b58e15d3ce91513c  experiments/vitriol/server.py
+c9b3c9718ea226a80d883b1b3caf8bcb760620d231023aad5af3fa0510c72b10  experiments/vitriol/worker.py
+1000f01da4f30c19f2a7a8c18832600d6cfda6fc372726f108f20f6fe922a855  experiments/vitriol/world.py
+fcc24d9786f70a873492439e1a1c23f26d012237196fea90fd99f7191a029499  experiments/vitriol/thermal.py
+ab57ebf35cf86084acc317cdebbc3a238f13a374a73388c340308ea38eec4034  experiments/vitriol/thermal_e2e.py
+bc72a348f470ed17ec81cc03622ddf0e5cd14de12b099902c85c6e128ec8ce51  experiments/vitriol/web/heat.html
+75ec598014dddd129b61070c7581add75dccec8b461f7ec1e5a0f524c0490917  experiments/vitriol/web/heat.css
+7f8bca2a30b57c3726f2ef2dac3825db6d324e645d61bfcfb0417ff15edf0a9b  experiments/vitriol/web/heat.js
+7394dada9e2f3fec3a3083175877e93a0125390646e27d902bd005396598e620  experiments/vitriol/web/field.html
+2b94cf12f8f64c151e326bb148d15a85c37e5bd128ca86162a9ef0827366bc0a  experiments/vitriol/web/style.css
+Python 3.12.14
+Version 1.66.0
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m experiments.vitriol.thermal_e2e --screenshots ../heat-shots
+Chromium 156.0.8078.79
+127.0.0.1 - - [17/Dec/2026 23:59:26] "GET /heat HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:59:26] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:59:26] "GET /heat.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:59:26] "GET /heat.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:59:26] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:59:26] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:59:27] "GET /api/thermal-example HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:59:28] "POST /api/thermal-run HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:59:30] "POST /api/thermal-replay HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:59:34] "POST /api/thermal-run HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:59:37] "POST /api/thermal-replay HTTP/1.1" 422 -
+127.0.0.1 - - [17/Dec/2026 23:59:38] "POST /api/thermal-replay HTTP/1.1" 422 -
+127.0.0.1 - - [17/Dec/2026 23:59:39] "POST /api/thermal-replay HTTP/1.1" 422 -
+127.0.0.1 - - [17/Dec/2026 23:59:41] "POST /api/thermal-replay HTTP/1.1" 422 -
+127.0.0.1 - - [17/Dec/2026 23:59:42] "POST /api/thermal-replay HTTP/1.1" 422 -
+127.0.0.1 - - [17/Dec/2026 23:59:43] "GET /heat HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:59:43] "GET /heat.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:59:43] "GET /heat.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:59:43] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:59:43] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:59:43] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:59:45] "GET /api/thermal-example HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:59:46] "POST /api/thermal-run HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:59:47] "POST /api/thermal-replay HTTP/1.1" 200 -
+example 15143 bytes 91f974f540b37758a91886cee02c8c946a679b59905bdfcc7f178db09aab42c9
+custom 12400 bytes e2893786bec0979c022e02f42929e6433b25557f6305300e957433056e530395
+Thermal browser controls passed.

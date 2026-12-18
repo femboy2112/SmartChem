@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/create.css">
+  <script defer src="/create.js"></script>
+  <title>Experiment composer · SmartChem</title>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><img alt="" src="/favicon.ico" width="34" height="38">SmartChem</div>
+    <nav aria-label="Laboratory">
+      <a href="/">Workbench</a>
+      <a href="/#compiler">Compiler</a>
+      <a href="/field">Spatial</a>
+      <a href="/create" aria-current="page">Create</a>
+    </nav>
+    <div class="actions">
+      <button id="import">Import result</button>
+      <input id="file" type="file" accept="application/json,.json" hidden>
+      <button id="book">Notebook</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="heading">
+    <div>
+      <p class="kicker">Research preview · Local simulation</p>
+      <h1>Experiment composer</h1>
+    </div>
+    <div class="actions">
+      <a href="#review" class="mobile">Review draft ↓</a>
+      <button id="reset">Load example</button>
+      <button id="clear">Clear inventory</button>
+    </div>
+  </div>
+  <p id="notice" role="status" hidden></p>
+  <p id="failure" role="alert" hidden></p>
+  <div class="columns">
+    <fieldset id="editor" disabled>
+      <section class="panel">
+        <div class="row"><h2>System</h2><span class="tag">298.15 K</span></div>
+        <div class="trio">
+          <label>World<select id="family"></select></label>
+          <label>Model<select id="model"></select></label>
+          <label>Integrator<select id="scheme"></select></label>
+        </div>
+        <p id="domain"></p>
+        <div id="geometry"></div>
+      </section>
+      <section class="panel">
+        <div class="row">
+          <h2>Initial inventory</h2>
+          <button class="link" id="add-stock">＋ Add material</button>
+        </div>
+        <p id="material-hint"></p>
+        <div id="stocks"></div>
+        <details id="molecule" hidden>
+          <summary>From the compiler · acetic acid</summary>
+          <p>Acetic acid + water → acetate + hydronium</p>
+          <p>Check the atom map, then set one aqueous input from the left side. This replaces the selected acid stock. The model treats water as solvent. The arrow supplies no reaction law.</p>
+          <div class="trio">
+            <label>Location<select id="place"></select></label>
+            <label>Amount<input id="dose" value="8" inputmode="decimal" autocomplete="off"></label>
+            <label>Unit<select id="dose-unit"><option>mmol</option><option>mol</option><option value="umol">µmol</option></select></label>
+          </div>
+          <div class="actions">
+            <button id="preview-stock">Check stock transfer</button>
+            <button id="ask-law">Can this arrow give rates?</button>
+          </div>
+          <div id="handoff" hidden>
+            <p id="response" role="status"></p>
+            <details><summary>Atom map, projection and verification</summary><pre id="mapped"></pre></details>
+            <div class="actions">
+              <button id="use-stock" class="primary">Apply stock</button>
+              <button id="save-map">Export proof</button>
+            </div>
+          </div>
+        </details>
+      </section>
+      <section class="panel">
+        <div class="row"><h2>Boundary schedule</h2><button class="link" id="add-stage">＋ Add stage</button></div>
+        <p id="timing"></p>
+        <div id="stages"></div>
+      </section>
+    </fieldset>
+    <aside>
+      <section id="review" class="panel">
+        <div class="row">
+          <h2>Draft review</h2><span class="badge" id="status">Unchecked</span>
+        </div>
+        <div id="map" aria-label="Material locations"></div>
+        <p id="map-hint"></p>
+        <p id="destination"></p>
+        <ol id="decisions" aria-live="polite"></ol>
+        <div class="actions">
+          <button id="check">Check inputs</button>
+          <button class="primary" id="run" disabled>Run experiment</button>
+          <button id="cancel" hidden>Cancel</button>
+        </div>
+        <p>Every sample is retained. Inputs must pass the local model checks before execution. A run can still fail its numerical checks or resource limits.</p>
+        <details><summary>Draft JSON</summary><pre id="draft"></pre></details>
+      </section>
+      <section id="completed" class="panel">
+        <div class="row"><h2>Last result</h2><span class="badge" id="disposition" hidden></span></div>
+        <p id="empty">Run a world or import a saved result. Editing the draft preserves the last result.</p>
+        <div id="record" hidden>
+          <h3 id="title"></h3>
+          <p id="summary"></p>
+          <p class="caution" id="claim"></p>
+          <code id="digest"></code>
+          <button class="primary" id="open"></button>
+          <p>Opening replays the entire world and verifies the child record again in its viewer.</p>
+          <div class="actions">
+            <button id="save">Save</button>
+            <button id="replay">Replay</button>
+            <button id="export">Export</button>
+          </div>
+          <details><summary>Inputs &amp; verification</summary><pre id="receipt"></pre></details>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer>SmartChem · Modeled results only · No equipment control</footer>
+<dialog id="notebook" aria-labelledby="book-title">
+  <div class="row"><h2 id="book-title">Composer notebook</h2><button class="link" id="close">Close</button></div>
+  <p>Saved results stay in this browser at this address. Export each result for use elsewhere. Notebook entries are replayed before display.</p>
+  <div id="saved"></div>
+</dialog>
+</body>
+</html>

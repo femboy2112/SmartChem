@@ -116,3 +116,52 @@ python -m pytest -q -s -rs -p no:cacheprovider experiments/sandbox_foundation/te
 The next discriminator for extension would use unequal capacities
 and the corresponding weighted symmetric operator. No chemical
 temperature coupling is authorized by these calculations.
+
+## Local browser
+
+From the integrated source tree, run `python -m experiments.vitriol serve`
+and open **http://127.0.0.1:8765/heat**. The same screen is linked at the foot
+of the spatial laboratory. It uses the standalone model above. No thermal
+output feeds the chemical solver.
+
+1. Select a cell and enter its starting temperature. **Grid & internal
+   faces** lets you replace the grid or set walls and scheduled valves.
+   A new grid clears the network's contacts, barriers and stages.
+2. Select each stage to edit its step count, valve openings and exterior
+   baths. N, E, S and W refer to the top, right, bottom and left edges.
+   The green edge marks a bath. The cell heat capacity and internal link
+   conductance apply throughout.
+3. Choose **Run model**. Editing the draft hides the last result until
+   you run again or use **Restore result**. Refused imports never become
+   a display source.
+4. Inspect temperature and signed heat by sample. Move the slider through
+   consecutive END and START samples to inspect the switch at a common
+   time. Select any internal face, stage bath or total external heat.
+   The signed bars represent joules over the previous interval. An inactive
+   bath leaves a gap. The watt reading is instantaneous for an individual
+   face or contact. No aggregate power is inferred from a heat integral.
+5. Inspect **Energy balances** and **Source & verification pins**. Keep the
+   original **Download JSON** file. **Import & verify** recomputes a record
+   before showing it. Compare the displayed record pin to a trusted copy.
+
+The [Chromium log](browser.txt) records the UI from
+`12108059453bba25fc5f100196c0f513827aae59` on
+`f32130050737587eabf881f07395224a2a0c820f`, tested with the HTTP server,
+worker and world decoder from `e198b296d3c62379f11c3937c4ade576bd83cbd0`.
+The commands below require the integrated tree, Playwright and Chromium.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m experiments.vitriol.thermal_e2e --screenshots /tmp/smartchem-heat
+```
+
+The harness checks both 1440 and 390 px viewports. It compares every
+displayed custom face sample and cell temperature to the replayed JSON.
+It exercises layout, per-stage contacts and signs, keyboard selection,
+event continuity, typed decimal guards, client cancellation, an unchanged
+prior result after rejection and byte-identical Python replay of browser
+downloads. Five HTTP 422 responses are intentional. They cover a
+freshly rehashed transfer mutation, excess decimal precision, underflow,
+a duplicate field and unknown input. A sixth oversized upload is refused
+locally. The synchronous cancellation control checks the client outcome
+only. It does not measure termination latency of an active solver.

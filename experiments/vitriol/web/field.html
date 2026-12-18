@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="/favicon.ico">
+  <title>Spatial laboratory · SmartChem</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/field.css">
+  <script defer src="/field.js"></script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><img alt="" src="/favicon.ico" width="34" height="38">SmartChem</div>
+    <nav aria-label="Laboratory">
+      <a href="/">Workbench</a>
+      <a href="/#compiler">Compiler</a>
+      <a aria-current="page" href="/field">Spatial</a>
+    </nav>
+    <div class="actions">
+      <button id="open" data-icon="upload">Import</button>
+      <input id="file" type="file" accept="application/json,.json" hidden>
+      <button id="book" data-icon="book">Notebook</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="heading">
+    <div>
+      <p class="kicker">Research preview · 2D compartments</p>
+      <h1>Spatial laboratory</h1>
+    </div>
+    <div class="actions" id="record-actions">
+      <button id="fork" title="Replace draft with the last result’s inputs and use that result as reference" data-icon="fork">Fork</button>
+      <button id="replay" data-icon="replay">Replay</button>
+      <button id="save" data-icon="book">Save frame</button>
+      <button id="export" data-icon="download">Export</button>
+    </div>
+  </div>
+  <div id="notice" role="status" hidden></div>
+  <div id="failure" role="alert" hidden></div>
+  <div id="comparison" hidden>
+    <div id="compared"></div>
+    <button id="unpin" class="link">Remove reference</button>
+  </div>
+  <div class="workspace">
+    <section class="panel" id="composer" aria-label="Experiment composer">
+      <fieldset id="inputs">
+        <div class="row">
+          <h2>Draft setup</h2>
+          <button id="examples" class="link">Load example</button>
+        </div>
+        <div>
+          <label>Model
+            <select id="model">
+              <option value="tracer">Synthetic tracer</option>
+              <option value="acetate-ideal">Acetate · ideal</option>
+              <option value="acetate-davies">Acetate · Davies</option>
+            </select>
+          </label>
+          <p id="domain"></p>
+          <p>Use Load example to switch families.</p>
+        </div>
+        <div class="pair">
+          <label>Cell volume (L)<input id="volume" type="number" required min=".1" max="2" step="any"></label>
+          <label>Step size (s)<input id="dt" type="number" required min=".01" max="2" step="any"></label>
+        </div>
+        <label>Integrator
+          <select id="scheme">
+            <option value="strang">Strang splitting</option>
+            <option value="lie">Lie splitting</option>
+            <option value="monolithic">Monolithic</option>
+          </select>
+        </label>
+        <details>
+          <summary id="grid-size">New grid</summary>
+          <div class="pair">
+            <label>Columns<input id="nx" type="number" required min="1" max="8"></label>
+            <label>Rows<input id="ny" type="number" required min="1" max="8"></label>
+          </div>
+          <p>Up to 36 cells. Clears stocks, barriers, boundaries and stages. Keeps the rates and cell volume.</p>
+          <button id="clear-grid">Create empty grid</button>
+        </details>
+        <details>
+          <summary id="rates-title">Transport &amp; kinetics</summary>
+          <p>Conductance in L/s. Exterior sealed except for declared sources and sinks.</p>
+          <div class="pair">
+            <label><span id="conductance">A</span><input id="ga" required type="number" min="0" max="1" step="any"></label>
+            <label class="kinetics">B<input id="gb" type="number" min="0" max="1" step="any" required></label>
+          </div>
+          <div class="kinetics">
+            <p>Rate constants in s⁻¹. A ⇌ B only in marked cells. S → A everywhere.</p>
+            <div class="fields">
+              <label>A → B<input id="kf" type="number" min="0" max="1" step="any" required></label>
+              <label>B → A<input id="kr" type="number" min="0" max="1" step="any" required></label>
+              <label>S → A<input id="kd" type="number" min="0" max="1" step="any" required></label>
+            </div>
+          </div>
+        </details>
+        <div id="schedule">
+          <div class="row"><h3>Valve schedule</h3><span id="budget"></span></div>
+          <p>Check a valve to open it for that stage.</p>
+          <div id="stages"></div>
+          <button id="add" class="link" data-icon="plus">Add stage</button>
+        </div>
+      </fieldset>
+      <div class="run-actions">
+        <button class="primary" id="run" data-icon="play"><span id="run-label">Run draft</span></button>
+        <button id="cancel" hidden>Cancel</button>
+      </div>
+    </section>
+    <section class="panel" id="canvas" aria-label="Spatial scene">
+      <div class="row top">
+        <div class="tabs">
+          <button id="draft">Edit draft</button>
+          <button id="record">Result</button>
+        </div>
+        <label class="property"><span class="sr">Map quantity</span><select id="metric"></select></label>
+      </div>
+      <div id="edit" hidden>
+        <div id="tools" role="group" aria-label="Grid tools" class="actions">
+          <button data-tool="inspect">Inspect</button>
+          <button data-tool="paint" data-icon="paint">Paint</button>
+          <button class="kinetics" data-tool="react">Reaction</button>
+          <button data-tool="wall">Wall</button>
+          <button data-tool="valve">Valve</button>
+          <button data-tool="erase">Open face</button>
+        </div>
+        <div id="brush" class="pair" hidden>
+          <label>Material or boundary<select id="ink"></select></label>
+          <label><span id="amount-label">Amount (mol)</span><input id="amount" type="number" value="0.01" step="any" required min="0" max=".1"></label>
+        </div>
+        <p id="hint"></p>
+      </div>
+      <div class="surface">
+        <div class="row">
+          <span class="kicker" id="scene"></span>
+          <span id="frame-label"></span>
+        </div>
+        <div class="viewport">
+          <div id="grid" role="group" aria-label="Cells and internal faces"></div>
+        </div>
+        <div id="scale"><span id="low"></span><div></div><span id="high"></span></div>
+        <div class="symbols">
+          <span><b>━</b> Wall</span>
+          <span><b class="valve">◆</b> Closed</span>
+          <span><b class="valve">◇</b> Open valve</span>
+          <span class="kinetic-key">⇌ Reactive</span>
+          <span class="kinetic-key">+ / − Source / sink</span>
+        </div>
+      </div>
+      <div id="timeline" hidden>
+        <div class="row frame">
+          <button id="play">Play</button>
+          <button id="prev" aria-label="Previous frame">‹</button>
+          <input id="frame" type="range" aria-label="Recorded frame" min="0" step="1">
+          <button id="next" aria-label="Next frame">›</button>
+          <output id="time" for="frame"></output>
+        </div>
+        <p id="event"></p>
+        <p id="sample-bound" hidden></p>
+      </div>
+      <div class="row bottom">
+        <p id="caption"></p>
+        <a class="mobile" href="#composer">Experiment settings ↓</a>
+      </div>
+    </section>
+    <aside class="panel" id="probe" aria-label="Inspector">
+      <div class="row"><h2 id="inspecting">Inspector</h2><span id="coordinate"></span></div>
+      <div>
+        <p id="variable"></p>
+        <output id="reading"></output>
+        <p id="relative"></p>
+      </div>
+      <div id="history" hidden></div>
+      <section id="face-data" hidden></section>
+      <section id="cell-data"></section>
+      <section id="chemistry" hidden></section>
+    </aside>
+    <section class="panel" id="audit" hidden>
+      <div class="row">
+        <h2>Evidence &amp; numerical checks</h2>
+        <code id="digest"></code>
+      </div>
+      <p id="scope-note"></p>
+      <div id="checks"></div>
+      <section id="transfer" aria-label="Optional signed transport history" hidden>
+        <div class="row">
+          <h3>Signed transfers</h3>
+          <div class="actions">
+            <button id="transfer-check">Reconstruct transfers</button>
+            <button id="transfer-cancel" hidden>Cancel reconstruction</button>
+            <button id="transfer-download" hidden>Export history</button>
+          </div>
+        </div>
+        <p>Replay the tracer to reconstruct net amounts moved during each transport step. The solver stores no internal face integrals. A monolithic solve that includes reactions has no separate transport step. Use Step amounts below for the unsplit model.</p>
+        <div id="transfer-report" hidden>
+          <p id="transfer-position"></p>
+          <div id="transfer-step">
+            <p>Choose a face on the grid to inspect its signed amount. Positive points from tail to head. A negative value means net flow in reverse. No solid S crosses a face.</p>
+            <details>
+              <summary>All faces · Gradient reconstruction and dense estimate (mol)</summary>
+              <div class="scroll" tabindex="0">
+                <table aria-label="Signed face transfers in mol">
+                  <thead><tr><th>Tail → Head</th><th>State</th><th>Net A</th><th>Net B</th><th>Dense A</th><th>Dense B</th></tr></thead>
+                  <tbody id="transfer-faces"></tbody>
+                </table>
+              </div>
+            </details>
+            <h3>External ports · Positive into cell</h3>
+            <p id="transfer-closed">No external ports</p>
+            <div id="transfer-boundary" class="scroll" tabindex="0">
+              <table aria-label="Signed port transfers in mol">
+                <thead><tr><th>Cell</th><th>Port</th><th>Net (mol)</th><th>Dense (mol)</th></tr></thead>
+                <tbody id="transfer-ports"></tbody>
+              </table>
+            </div>
+            <p id="transfer-residual"></p>
+          </div>
+          <p>Faces use inventory changes and signed port accumulator differences. The dense comparison uses the same solver with matching subflow endpoints. These numerical checks give no error bounds or experimental evidence.</p>
+        </div>
+      </section>
+      <section id="integral" aria-label="Step amounts in the unsplit tracer model" hidden>
+        <div class="row">
+          <h3>Step amounts</h3>
+          <div class="actions">
+            <button id="integral-check">Bound step amounts</button>
+            <button id="integral-cancel" hidden>Cancel calculation</button>
+            <button id="integral-download" hidden>Export intervals</button>
+          </div>
+        </div>
+        <p>How much reacted, entered or left during a step? Check the unsplit tracer equations, where reaction and transport act together. These bounds describe the model on this grid. They give no bound on solver substeps or physical uncertainty.</p>
+        <div id="integral-report" hidden>
+          <p id="integral-status" role="status"></p>
+          <div id="integral-selection" hidden>
+            <div class="pair">
+              <label>Recorded frame<select id="integral-frame"></select></label>
+              <label>Cell or face<select id="integral-target"></select></label>
+            </div>
+            <p id="integral-position"></p>
+            <div id="integral-step" hidden>
+              <div class="scroll">
+                <table aria-label="Bounds on step amounts in mol">
+                  <thead><tr><th>Channel</th><th>Direction</th><th>Lower (mol)</th><th>Upper (mol)</th></tr></thead>
+                  <tbody id="integral-values"></tbody>
+                </table>
+              </div>
+              <p id="integral-key"></p>
+            </div>
+          </div>
+          <details>
+            <summary>All intervals &amp; source pins</summary>
+            <pre id="integral-receipt"></pre>
+          </details>
+        </div>
+      </section>
+      <section id="bound" aria-label="Optional tracer error check" hidden>
+        <div class="row">
+          <h3>Inventory error bound</h3>
+          <div class="actions">
+            <button id="bound-check">Check error bound</button>
+            <button id="bound-cancel" hidden>Cancel check</button>
+            <button id="bound-download" hidden>Export certificate</button>
+          </div>
+        </div>
+        <p>Replay the tracer and bound the largest absolute amount error across cells and species at each sample. This check assumes the same grid and declared inputs. It gives no bound on flux, error between frames, spatial truncation or physical prediction.</p>
+        <div id="bound-report" hidden>
+          <p id="bound-status" role="status"></p>
+          <p id="bound-scope"></p>
+          <details>
+            <summary>Certificate &amp; exact sample bounds</summary>
+            <pre id="bound-receipt"></pre>
+          </details>
+        </div>
+      </section>
+      <section id="acidity" hidden aria-label="Optional sampled pH bounds">
+        <div class="row">
+          <h3>Numerical pH bounds</h3>
+          <div class="actions">
+            <button id="acidity-check">Check pH bounds</button>
+            <button id="acidity-cancel" hidden>Cancel check</button>
+            <button id="acidity-download" hidden>Export certificate</button>
+          </div>
+        </div>
+        <p>Conditional bounds hold at recorded component totals. Propagated bounds also include numerical transport error on the same grid. Both apply to recorded samples only. Neither covers model choice, parameters, spatial resolution or measured behavior.</p>
+        <div id="acidity-report" hidden>
+          <p id="acidity-scope"></p>
+          <p id="acidity-position"></p>
+          <div id="acidity-values" class="pair"></div>
+          <details>
+            <summary>pH certificate &amp; sample bounds</summary>
+            <pre id="acidity-receipt"></pre>
+          </details>
+        </div>
+      </section>
+      <details>
+        <summary>Stage balances &amp; model scope</summary>
+        <p id="model-domain"></p>
+        <p id="material"></p>
+        <div class="scroll"><table>
+          <thead><tr>
+            <th>Stage</th><th>Change (mol)</th><th>External (mol)</th><th>Residual (mol)</th>
+            <th>Tolerance (mol)</th><th>Positivity</th>
+          </tr></thead>
+          <tbody id="balances"></tbody>
+        </table></div>
+        <p id="method"></p>
+      </details>
+      <details>
+        <summary>Inputs &amp; verification receipt</summary>
+        <pre id="receipt"></pre>
+        <p>Export contains every frame and ledger. A digest identifies content. It cannot attest to an author's identity.</p>
+      </details>
+    </section>
+  </div>
+</main>
+<footer>SmartChem · Local simulation · No equipment control · 298.15 K · <a href="/heat">Explore heat diffusion separately</a></footer>
+<dialog id="notebook" aria-labelledby="book-title">
+  <div class="row"><h2 id="book-title">Spatial notebook</h2><button class="link" id="close">Close</button></div>
+  <p>Completed records and viewing positions stay in this browser at this local address. Opening or comparing replays the full record. Export a copy before changing ports or clearing storage.</p>
+  <div id="saved"></div>
+</dialog>
+<dialog id="seeds" aria-labelledby="seed-title">
+  <div class="row"><h2 id="seed-title">Load example</h2><button class="link" id="dismiss">Close</button></div>
+  <p>Loading replaces your draft. Your last completed result stays available.</p>
+  <div class="actions">
+    <button id="sample-tracer">Tracer &amp; solid</button>
+    <button id="sample-aqueous">Acetate mixing</button>
+  </div>
+</dialog>
+<template id="restart-template">
+  <fieldset class="view" id="restart-group">
+  <details id="restart">
+    <summary>Stage checkpoints · Tracer</summary>
+    <p id="restart-help">Run one stage at a time. A pause stores work separately from the last complete result.</p>
+    <div class="actions">
+      <button id="restart-start">Run first stage</button>
+      <button id="restart-recover" hidden>Verify tab copy</button>
+    </div>
+    <section class="view" id="restart-paused" hidden aria-label="Paused tracer experiment">
+      <div class="row">
+        <h3 id="restart-state"></h3>
+        <progress id="restart-progress" aria-label="Completed stages"></progress>
+      </div>
+      <p id="restart-description"></p>
+      <div class="actions">
+        <button id="restart-resume" class="primary">Resume one stage</button>
+        <button id="restart-download">Download pause</button>
+        <button id="restart-load">Load paused inputs</button>
+      </div>
+      <p>Resume requires matching inputs. Loading the paused inputs replaces your draft.</p>
+      <details>
+        <summary>Checkpoint &amp; inputs</summary>
+        <p>Checkpoint SHA-256</p>
+        <code id="restart-pin"></code>
+        <pre id="restart-spec"></pre>
+      </details>
+    </section>
+    <p id="restart-info" role="status"></p>
+    <div class="actions">
+      <button id="restart-clear" hidden>Discard pause</button>
+      <button id="restart-import">Verify pause file</button>
+      <input id="restart-file" type="file" accept="application/json,.json" hidden>
+    </div>
+    <label>Expected checkpoint SHA-256 (optional)
+      <input id="restart-expected" type="text" autocomplete="off" spellcheck="false">
+    </label>
+    <p>Verification recomputes the saved stages. A verified file replaces the current pause. Keep a separate pin to detect replacement.</p>
+  </details>
+  </fieldset>
+</template>
+<script src="/restart.js" defer></script>
+</body>
+</html>

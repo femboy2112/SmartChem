@@ -18,6 +18,7 @@
       <nav aria-label="Laboratory">
         <button id="workbench" aria-pressed="true" data-icon="lab">Workbench</button>
         <button id="compiler" aria-pressed="false" data-icon="network">Compiler</button>
+        <button id="spatial" data-icon="grid">Spatial</button>
       </nav>
       <div class="actions">
         <button id="open" data-icon="import">Import</button>
@@ -50,6 +51,7 @@
             <fieldset id="inputs" disabled>
               <div class="row">
                 <h2>Experiment setup</h2>
+                <button id="create" type="button" class="link">New world</button>
                 <button type="button" id="reset" class="link" data-icon="reset">Reset</button>
               </div>
               <label>Starting template
@@ -122,8 +124,36 @@
           <h1 id="graph-title">Marked history</h1>
         </div>
       </div>
-      <p id="scope"></p>
       <div class="graph-controls">
+        <label>Formal provider<select id="provider">
+          <option value="proton">Acid and bicarbonate · marked exchange</option>
+          <option value="addition">Fumarate and water · formal addition</option>
+        </select></label>
+      </div>
+      <p id="scope"></p>
+      <div id="addition" hidden>
+        <fieldset id="formal-setup">
+          <div class="graph-controls">
+            <label>Operation<select id="formal-op">
+              <option value="recompile">Recompile</option><option value="decompile">Decompile</option>
+              <option value="search">Search · depth 2</option>
+            </select></label>
+            <label>Water origin<select id="water-cell"><option>B</option><option>A</option><option value="">None</option></select></label>
+            <label>Oxygen<select id="isotope"><option value="18">¹⁸O</option><option value="">Unmarked</option></select></label>
+            <label>Malate configuration<select id="configuration"><option>S</option><option>R</option></select></label>
+            <label id="formal-limit" hidden>Work limit<select id="formal-budget"><option>128</option><option>2</option><option>0</option></select></label>
+            <button id="formal-run" class="primary">Check route</button>
+          </div>
+        </fieldset>
+        <div class="actions">
+          <button id="formal-read" data-icon="import">Replay file</button>
+          <input type="file" id="formal-file" hidden accept=".json,application/json">
+          <span id="formal-output" hidden><button id="formal-export" data-icon="export">Export record</button></span>
+          <button id="formal-stop" hidden>Cancel</button>
+          <small role="status" id="formal-status"></small>
+        </div>
+      </div>
+      <div class="graph-controls" id="proton">
         <label>Water in stock<select id="stock"><option value="yes">1 molecule</option><option value="no">None</option></select></label>
         <label>Work limit<select id="budget"><option>12</option><option>3</option></select></label>
         <label>Candidate history<select id="route"></select></label>

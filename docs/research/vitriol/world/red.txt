@@ -1,0 +1,9 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________ test_independent_stock_projection _______________________
+experiments/sandbox_foundation/tests/test_vii_world.py:41: in test_independent_stock_projection
+    from experiments.vitriol import instrument, world
+E   ImportError: cannot import name 'world' from 'experiments.vitriol' (/workspace/vii/world/experiments/vitriol/__init__.py)
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vii_world.py::test_independent_stock_projection
+1 failed in 1.72s

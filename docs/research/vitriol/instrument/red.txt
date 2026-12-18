@@ -1,0 +1,26 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+__________ test_valve_changes_mass_distribution_and_pH[acetate-ideal] __________
+
+model = 'acetate-ideal'
+
+    @pytest.mark.parametrize("model", ["acetate-ideal", "acetate-davies"])
+    def test_valve_changes_mass_distribution_and_pH(model):
+>       from experiments.vitriol import instrument
+E       ImportError: cannot import name 'instrument' from 'experiments.vitriol' (/workspace/vii/instrument/experiments/vitriol/__init__.py)
+
+experiments/sandbox_foundation/tests/test_vii_instrument.py:37: ImportError
+_________ test_valve_changes_mass_distribution_and_pH[acetate-davies] __________
+
+model = 'acetate-davies'
+
+    @pytest.mark.parametrize("model", ["acetate-ideal", "acetate-davies"])
+    def test_valve_changes_mass_distribution_and_pH(model):
+>       from experiments.vitriol import instrument
+E       ImportError: cannot import name 'instrument' from 'experiments.vitriol' (/workspace/vii/instrument/experiments/vitriol/__init__.py)
+
+experiments/sandbox_foundation/tests/test_vii_instrument.py:37: ImportError
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vii_instrument.py::test_valve_changes_mass_distribution_and_pH[acetate-ideal]
+FAILED experiments/sandbox_foundation/tests/test_vii_instrument.py::test_valve_changes_mass_distribution_and_pH[acetate-davies]
+2 failed in 1.12s

@@ -1,0 +1,28 @@
+37e29dec6c2d2f89390e9784eb5994edb015370a
+Overlay only
+385931bdebf54bf31c5a85ab6a961ea1750cecad
+a258f647db875a65bca2882ddafcf59cdf329a74b33ebee0deb2ec8aa1929b56  experiments/vitriol/geometry.py
+6087bb1b087b9ece8ad0076268700c8411ee65d46d548b5e822a0e8ad61b406b  experiments/vitriol/instrument.py
+f094c50f1e0a10d4604146c13d7617c598f3b93c205399dc5a233416b82f804c  experiments/vitriol/field.py
+c3618d9be520ce108b2ba44dbf03f57c2174f2c79d717f180eb5f90f043745b2  experiments/sandbox_foundation/tests/test_vii_geometry.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] Linux-6.18.64-x86_64-with-glibc2.41
+NumPy 2.5.5 SciPy 1.18.1 pytest 9.2.0
+python -m pytest experiments/sandbox_foundation/tests/test_vii_geometry.py -q -s -rs -p no:cacheprovider
+..two-cell h,b,D 0.1 0.04 0.001 max discrepancy mol 7.542300117791001e-13
+.two-cell h,b,D 0.1 0.08 0.001 max discrepancy mol 7.542300117791001e-13
+.two-cell h,b,D 0.2 0.04 0.001 max discrepancy mol 8.710594094976654e-14
+.two-cell h,b,D 0.1 0.04 0.002 max discrepancy mol 1.388049397643698e-12
+.0.4 m strip n=2,4,8 RMS discrepancies mol/L [0.00022114812013197468, 5.798610647113477e-05, 1.4667035503137673e-05]
+..........................
+32 passed in 9.98s
+3.10.22 (main, Oct  9 2026, 15:21:30) [Clang 22.1.3 ] Linux-6.18.64-x86_64-with-glibc2.41
+NumPy 2.2.6 SciPy 1.15.3 pytest 9.2.0
+python -m pytest experiments/sandbox_foundation/tests/test_vii_geometry.py -q -s -rs -p no:cacheprovider
+..two-cell h,b,D 0.1 0.04 0.001 max discrepancy mol 7.542300117791001e-13
+.two-cell h,b,D 0.1 0.08 0.001 max discrepancy mol 7.542300117791001e-13
+.two-cell h,b,D 0.2 0.04 0.001 max discrepancy mol 8.710594094976654e-14
+.two-cell h,b,D 0.1 0.04 0.002 max discrepancy mol 1.388049397643698e-12
+.0.4 m strip n=2,4,8 RMS discrepancies mol/L [0.00022114812013197468, 5.798610647113477e-05, 1.4667035503137673e-05]
+..........................
+32 passed in 6.77s

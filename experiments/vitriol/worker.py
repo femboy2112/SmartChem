@@ -32,6 +32,34 @@ def graphs():
     return variants
 
 
+DECLARATIONS = (
+    "demos",
+    "world-catalog",
+    "field-example",
+    "field-aqueous",
+    "thermal-example",
+)
+
+
+def declaration(operation):
+    """Read only shipped inputs. Never execute a plan or accept user data here."""
+    from . import core, field, instrument, thermal, world
+
+    readers = {
+        "demos": core.demos,
+        "world-catalog": world.catalog,
+        "field-example": field.example,
+        "field-aqueous": instrument.aqueous_example,
+        "thermal-example": thermal.example,
+    }
+    if operation not in readers:
+        raise ValueError("unknown declaration")
+    result = core.encode(readers[operation]())
+    if not result or len(result) > core.LIMIT:
+        raise RuntimeError("invalid declaration size")
+    return result
+
+
 def main():
     if sys.platform == "linux":
         import resource
@@ -41,20 +69,56 @@ def main():
             limit = maximum if soft == resource.RLIM_INFINITY else min(soft, maximum)
             resource.setrlimit(kind, (limit, hard))
 
-    from . import core
+    from . import core, field, instrument, world
 
     operation = sys.argv[1]
-    if operation == "graph":
+    if operation in DECLARATIONS:
+        sys.stdout.buffer.write(declaration(operation))
+        return
+    if operation.startswith("thermal-"):
+        from . import thermal
+
+        obj = world.decode(sys.stdin.buffer.read(core.LIMIT + 1))
+        if operation == "thermal-run":
+            result = thermal.run(obj)
+        elif operation == "thermal-replay":
+            result = thermal.replay(
+                obj, expected_sha256=sys.argv[2] if len(sys.argv) == 3 else None
+            )
+        else:
+            raise ValueError("unknown thermal operation")
+    elif operation.startswith("world-"):
+        obj = world.decode(sys.stdin.buffer.read(core.LIMIT + 1))
+        if operation == "world-check":
+            result = world.check(obj).report()
+        elif operation == "world-run":
+            result = world.run(obj)
+        elif operation in ("world-open", "world-replay"):
+            result = world.replay(
+                obj, expected_sha256=sys.argv[2] if len(sys.argv) == 3 else None
+            )
+            if operation == "world-open":
+                result = result["record"]
+        else:
+            raise ValueError("unknown world operation")
+    elif operation == "graph":
         result = graphs()
-    elif operation == "demos":
-        result = core.demos()
     else:
         raw = sys.stdin.buffer.read(core.LIMIT + 1)
         obj = core.decode(raw)
-        if operation == "run":
-            result = core.run(obj)
-        elif operation == "replay":
-            result = core.replay(
+        spec = obj if operation in ("run", "field-run") else obj.get("spec")
+        if operation.startswith("field-") or (
+            type(spec) is dict and spec.get("schema") == field.SCHEMA
+        ):
+            obj = world.decode(raw)
+        if operation.startswith("field-"):
+            spec = obj if operation == "field-run" else obj.get("spec")
+            if type(spec) is not dict or spec.get("schema") != field.SCHEMA:
+                raise ValueError("expected a field experiment")
+        if operation in ("run", "field-run"):
+            result = instrument.run(obj)
+        elif operation in ("replay", "field-replay"):
+            result = instrument.replay(
                 obj, expected_sha256=sys.argv[2] if len(sys.argv) == 3 else None
             )
         else:

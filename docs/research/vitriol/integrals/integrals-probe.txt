@@ -1,0 +1,10 @@
+e424e52c422e4614de7c59e0a926abc80210afc7
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+strang including replay {'first_s': 2.66434, 'warm_median_s': 2.718461, 'worst_s': 2.756827, 'all_s': [2.66434, 2.680095, 2.756827], 'sha256': 'c50312fbba15da56aa17acd06f0dfcee58ddfa86ca670b1ea6422148f3062d84', 'peak_process_KiB': 94312}
+record e287372f4436e1a52ef3df7ce3c77b243b3faf52bec221b02924e84e2a70c4f5 bytes 48960
+monolithic including replay {'first_s': 1.903745, 'warm_median_s': 2.031067, 'worst_s': 2.035015, 'all_s': [1.903745, 2.035015, 2.027119], 'sha256': 'cd5f2af2e1af46d0f076bd98c86f27d131fe73a0964ddf522371b128fabbde6d', 'peak_process_KiB': 96232}
+record 08280146dc2fdc6f0c7d1420e6159f1c0c249fea7cd0a09fca18b7bc0bc26b11 bytes 48960
+sparse {'first_s': 0.217041, 'warm_median_s': 0.216025, 'worst_s': 0.317103, 'all_s': [0.217041, 0.216379, 0.207845, 0.226809, 0.317103, 0.208201, 0.212549, 0.209261, 0.216025, 0.217122], 'sha256': '8e3c9fe52fc212ded896a2cc2394c30dc07c80c83220aa20efea63220ac48054', 'peak_process_KiB': 96232} products 23168
+direct rational {'first_s': 1.22661, 'warm_median_s': 1.2840785000000001, 'worst_s': 1.291938, 'all_s': [1.22661, 1.27851, 1.288449, 1.279708, 1.291938], 'sha256': '8e3c9fe52fc212ded896a2cc2394c30dc07c80c83220aa20efea63220ac48054', 'peak_process_KiB': 96232} products 23168
+stiff {'first_s': 8.593337, 'warm_median_s': 8.940905, 'worst_s': 8.940905, 'all_s': [8.593337, 8.940905], 'sha256': '7737507ee1d99b0b02577401dcf8bbf4b424f4a8d4d250a6162c69277fc3e380', 'peak_process_KiB': 96232} INCOMPLETE_REFERENCE 1499980 0
+sparse product budget

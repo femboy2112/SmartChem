@@ -1,0 +1,152 @@
+FFFFFFFFFFFFFFFFFFFFFF                                                   [100%]
+=================================== FAILURES ===================================
+_________ test_round_up_cannot_expand_liquid_domain[A-0-acetate-ideal] _________
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:64: in test_round_up_cannot_expand_liquid_domain
+    with pytest.raises(ValueError, match="0.025"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+________ test_round_up_cannot_expand_liquid_domain[A-0-acetate-davies] _________
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:64: in test_round_up_cannot_expand_liquid_domain
+    with pytest.raises(ValueError, match="0.025"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+_________ test_round_up_cannot_expand_liquid_domain[B-1-acetate-ideal] _________
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:64: in test_round_up_cannot_expand_liquid_domain
+    with pytest.raises(ValueError, match="0.025"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+________ test_round_up_cannot_expand_liquid_domain[B-1-acetate-davies] _________
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:64: in test_round_up_cannot_expand_liquid_domain
+    with pytest.raises(ValueError, match="0.025"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+___________ test_exact_boundary_through_stock_and_native[0.1-0.0025] ___________
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:80: in test_exact_boundary_through_stock_and_native
+    assert projected["record"] == instrument.run(s)
+E   AssertionError: assert {'result': {'...ODELED', ...}} == {'result': {'...ODELED', ...}}
+E
+E     Omitting 2 identical items, use -vv to show
+E     Differing items:
+E     {'verification': {'boundary': 'sealed', 'concentration': 'well-mixed cell, mol/L, acetate-ideal', 'conversion': 'Instantaneous local aqueous equilibrium on the transported component totals', 'disposition': 'MODELED', ...}} != {'verification': {'boundary': 'sealed', 'concentration': 'well-mixed cell, mol/L, acetate-ideal', 'conversion': 'Instantaneous local aqueous equilibrium on the transported component totals', 'disposition': 'MODELED', ...}}
+E     Use -v to get more diff
+_________ test_exact_boundary_through_stock_and_native[0.142-0.00355] __________
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:77: in test_exact_boundary_through_stock_and_native
+    draft = bridge.run(request)["world"]
+            ^^^^^^^^^^^^^^^^^^^
+experiments/vitriol/bridge.py:265: in run
+    projected, admission, projection = _project(req, formal)
+                                       ^^^^^^^^^^^^^^^^^^^^^
+experiments/vitriol/bridge.py:172: in _project
+    _, (draft, _, _, bindings, _) = world._require(request["world"])
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/vitriol/world.py:514: in _require
+    raise ValueError(f"{refusal.stage}: {refusal.detail}")
+E   ValueError: admission: component input exceeds 0.025 M
+_____________ test_exact_boundary_through_stock_and_native[2-0.05] _____________
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:80: in test_exact_boundary_through_stock_and_native
+    assert projected["record"] == instrument.run(s)
+E   AssertionError: assert {'result': {'...ODELED', ...}} == {'result': {'...ODELED', ...}}
+E
+E     Omitting 2 identical items, use -vv to show
+E     Differing items:
+E     {'verification': {'boundary': 'sealed', 'concentration': 'well-mixed cell, mol/L, acetate-ideal', 'conversion': 'Instantaneous local aqueous equilibrium on the transported component totals', 'disposition': 'MODELED', ...}} != {'verification': {'boundary': 'sealed', 'concentration': 'well-mixed cell, mol/L, acetate-ideal', 'conversion': 'Instantaneous local aqueous equilibrium on the transported component totals', 'disposition': 'MODELED', ...}}
+E     Use -v to get more diff
+_________________ test_geometric_rounding_cannot_admit_excess __________________
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:93: in test_geometric_rounding_cannot_admit_excess
+    with pytest.raises(ValueError, match="0.025"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+____ test_reject_valid_sibling_even_under_equal_global_totals[False-liquid] ____
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:123: in test_reject_valid_sibling_even_under_equal_global_totals
+    with pytest.raises(ValueError, match="native child"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+____ test_reject_valid_sibling_even_under_equal_global_totals[False-world] _____
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:123: in test_reject_valid_sibling_even_under_equal_global_totals
+    with pytest.raises(ValueError, match="native child"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+_ test_reject_valid_sibling_even_under_equal_global_totals[False-dimensional-tracer] _
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:123: in test_reject_valid_sibling_even_under_equal_global_totals
+    with pytest.raises(ValueError, match="native child"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+_ test_reject_valid_sibling_even_under_equal_global_totals[False-dimensional-liquid] _
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:123: in test_reject_valid_sibling_even_under_equal_global_totals
+    with pytest.raises(ValueError, match="native child"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+____ test_reject_valid_sibling_even_under_equal_global_totals[True-liquid] _____
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:123: in test_reject_valid_sibling_even_under_equal_global_totals
+    with pytest.raises(ValueError, match="native child"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+_____ test_reject_valid_sibling_even_under_equal_global_totals[True-world] _____
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:123: in test_reject_valid_sibling_even_under_equal_global_totals
+    with pytest.raises(ValueError, match="native child"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+_ test_reject_valid_sibling_even_under_equal_global_totals[True-dimensional-tracer] _
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:123: in test_reject_valid_sibling_even_under_equal_global_totals
+    with pytest.raises(ValueError, match="native child"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+_ test_reject_valid_sibling_even_under_equal_global_totals[True-dimensional-liquid] _
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:123: in test_reject_valid_sibling_even_under_equal_global_totals
+    with pytest.raises(ValueError, match="native child"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+_ test_reject_misbound_or_damaged_child[source_sha256-ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff] _
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:149: in test_reject_misbound_or_damaged_child
+    with pytest.raises(ValueError, match="native child"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+_ test_reject_misbound_or_damaged_child[spec_sha256-0000000000000000000000000000000000000000000000000000000000000000] _
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:149: in test_reject_misbound_or_damaged_child
+    with pytest.raises(ValueError, match="native child"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+__________ test_reject_misbound_or_damaged_child[empirical-MEASURED] ___________
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:149: in test_reject_misbound_or_damaged_child
+    with pytest.raises(ValueError, match="native child"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+___________ test_reject_misbound_or_damaged_child[uncertainty-ZERO] ____________
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:149: in test_reject_misbound_or_damaged_child
+    with pytest.raises(ValueError, match="native child"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+_________ test_reject_misbound_or_damaged_child[disposition-MEASURED] __________
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:149: in test_reject_misbound_or_damaged_child
+    with pytest.raises(ValueError, match="native child"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+______________ test_reject_misbound_or_damaged_child[result-None] ______________
+experiments/sandbox_foundation/tests/test_vii_child_bindings.py:149: in test_reject_misbound_or_damaged_child
+    with pytest.raises(ValueError, match="native child"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_round_up_cannot_expand_liquid_domain[A-0-acetate-ideal]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_round_up_cannot_expand_liquid_domain[A-0-acetate-davies]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_round_up_cannot_expand_liquid_domain[B-1-acetate-ideal]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_round_up_cannot_expand_liquid_domain[B-1-acetate-davies]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_exact_boundary_through_stock_and_native[0.1-0.0025]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_exact_boundary_through_stock_and_native[0.142-0.00355]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_exact_boundary_through_stock_and_native[2-0.05]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_geometric_rounding_cannot_admit_excess
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_reject_valid_sibling_even_under_equal_global_totals[False-liquid]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_reject_valid_sibling_even_under_equal_global_totals[False-world]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_reject_valid_sibling_even_under_equal_global_totals[False-dimensional-tracer]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_reject_valid_sibling_even_under_equal_global_totals[False-dimensional-liquid]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_reject_valid_sibling_even_under_equal_global_totals[True-liquid]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_reject_valid_sibling_even_under_equal_global_totals[True-world]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_reject_valid_sibling_even_under_equal_global_totals[True-dimensional-tracer]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_reject_valid_sibling_even_under_equal_global_totals[True-dimensional-liquid]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_reject_misbound_or_damaged_child[source_sha256-ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_reject_misbound_or_damaged_child[spec_sha256-0000000000000000000000000000000000000000000000000000000000000000]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_reject_misbound_or_damaged_child[empirical-MEASURED]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_reject_misbound_or_damaged_child[uncertainty-ZERO]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_reject_misbound_or_damaged_child[disposition-MEASURED]
+FAILED experiments/sandbox_foundation/tests/test_vii_child_bindings.py::test_reject_misbound_or_damaged_child[result-None]
+22 failed in 7.82s

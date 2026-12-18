@@ -240,5 +240,4 @@ def test_rerun_gives_identical_result_serialization(res):
     b = json.dumps(H.evaluate(), indent=2, allow_nan=False)
     assert hashlib.sha256(a.encode()).hexdigest() == hashlib.sha256(b.encode()).hexdigest()
     on_disk = H.HERE / H.RESULT_NAME
-    if on_disk.exists():
-        assert on_disk.read_text() == a
+    assert on_disk.read_bytes() == a.encode()

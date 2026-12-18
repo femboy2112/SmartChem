@@ -185,6 +185,42 @@
       </div>
       <p id="scope-note"></p>
       <div id="checks"></div>
+      <section id="transfer" aria-label="Optional signed transport history" hidden>
+        <div class="row">
+          <h3>Signed transfers</h3>
+          <div class="actions">
+            <button id="transfer-check">Reconstruct transfers</button>
+            <button id="transfer-cancel" hidden>Cancel reconstruction</button>
+            <button id="transfer-download" hidden>Export history</button>
+          </div>
+        </div>
+        <p>Replay the tracer to reconstruct net amounts moved during each transport step. The solver stores no internal face integrals. A monolithic solve that includes reactions has no separate transport step.</p>
+        <div id="transfer-report" hidden>
+          <p id="transfer-position"></p>
+          <div id="transfer-step">
+            <p>Choose a face on the grid to inspect its signed amount. Positive points from tail to head. A negative value means net flow in reverse. No solid S crosses a face.</p>
+            <details>
+              <summary>All faces · Gradient reconstruction and dense estimate (mol)</summary>
+              <div class="scroll" tabindex="0">
+                <table aria-label="Signed face transfers in mol">
+                  <thead><tr><th>Tail → Head</th><th>State</th><th>Net A</th><th>Net B</th><th>Dense A</th><th>Dense B</th></tr></thead>
+                  <tbody id="transfer-faces"></tbody>
+                </table>
+              </div>
+            </details>
+            <h3>External ports · Positive into cell</h3>
+            <p id="transfer-closed">No external ports</p>
+            <div id="transfer-boundary" class="scroll" tabindex="0">
+              <table aria-label="Signed port transfers in mol">
+                <thead><tr><th>Cell</th><th>Port</th><th>Net (mol)</th><th>Dense (mol)</th></tr></thead>
+                <tbody id="transfer-ports"></tbody>
+              </table>
+            </div>
+            <p id="transfer-residual"></p>
+          </div>
+          <p>Faces use inventory changes and signed port accumulator differences. The dense comparison uses the same solver with matching subflow endpoints. These numerical checks give no error bounds or experimental evidence.</p>
+        </div>
+      </section>
       <section id="bound" aria-label="Optional tracer error check" hidden>
         <div class="row">
           <h3>Inventory error bound</h3>

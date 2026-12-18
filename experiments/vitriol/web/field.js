@@ -7,7 +7,7 @@ const $ = id => document.getElementById(id);
 const all = selector => document.querySelectorAll(selector);
 const LIMIT = 1 << 20;
 const PREFIX = 'vitriol.field.1:';
-let draft, run, baseline, bound, acidity, editing = true;
+let draft, run, baseline, bound, acidity, transfers, editing = true;
 let tool = 'inspect', index = 0, cell = 0, face, clock, job;
 const isTracer = spec => spec.model === 'tracer';
 const idOf = record => record.data.verification.record_sha256;
@@ -70,7 +70,8 @@ function controls() {
   $('run-label').textContent = !draft && !job ? 'Retry example' : 'Run draft';
   $('cancel').hidden = !job;
   for (const id of ['open', 'book', 'draft']) $(id).disabled = !!job || !draft;
-  for (const id of ['record', 'fork', 'replay', 'save', 'export', 'unpin', 'bound-check', 'bound-download', 'acidity-check', 'acidity-download']) $(id).disabled = !!job || !run;
+  for (const id of ['record', 'fork', 'replay', 'save', 'export', 'unpin', 'bound-check', 'bound-download', 'acidity-check', 'acidity-download',
+    'transfer-check', 'transfer-download']) $(id).disabled = !!job || !run;
   $('edit').inert = !!job;
   $('grid').inert = !!job;
   $('timeline').inert = !!job;
@@ -537,10 +538,18 @@ function inspect(q, value) {
     facts('face-data', 'Face ' + face.join(' → '), entries);
     if (link) {
       $('face-data').append(elem('p', 'Instantaneous flux. Positive points from tail to head.'));
+      if (transfers) {
+        const step = stepAt(f), label = elem('p');
+        label.id = 'face-step';
+        label.textContent = step ? `Reconstructed · Step ${step.step} net transfer (mol)` :
+          'No transport step ends at this stage start.';
+        $('face-data').append(label);
+        if (step) $('face-data').append(faceAmounts(faceAt(step, face).transfer_mol));
+      }
       const ref = run.data.result.ledgers[f.stage].reference_integrals;
       const total = faceAt(ref, face).transfer_mol;
       $('face-data').append(elem('p', `Unsplit reference · Full stage ${f.stage + 1} transfer (mol)`),
-        elem('code', `A ${fmt(total.A,6)} · B ${fmt(total.B,6)}`));
+        faceAmounts(total));
     }
   }
   const amounts = f ? f.amounts_mol : s.initial_mol;
@@ -707,6 +716,105 @@ $('acidity-check').onclick = async () => {
 $('acidity-cancel').onclick = () => job?.abort();
 $('acidity-download').onclick = () => download(acidity.raw, 'spatial-pH');
 
+function faceAmounts(amounts) {
+  const code = elem('code', `A ${fmt(amounts.A,6)} · B ${fmt(amounts.B,6)}`);
+  code.title = `A ${amounts.A} · B ${amounts.B}`;
+  return code;
+}
+
+// Step numbers count completed transport steps globally. A stage start
+// shares its predecessor's number and time but has new face conditions.
+const stepAt = f => f.side === 'START' ? null : transfers.data.steps[f.step-1];
+
+function attachTransfers(response) {
+  const h = response.data, v = run.data.verification;
+  const ends = frames().filter(f => f.side !== 'START');
+  if (h.schema !== 'vitriol-transfers/1' || h.status !== 'RECONSTRUCTED' ||
+      h.record_sha256 !== v.record_sha256 || h.spec_sha256 !== v.spec_sha256 ||
+      h.model_sha256 !== v.model_sha256 || h.scheme !== spec().scheme ||
+      h.steps?.length !== ends.length) {
+    throw Error('Transfer history does not match this tracer record.');
+  }
+  ends.forEach((f, i) => {
+    const step = h.steps[i];
+    if (step.stage !== f.stage || step.step !== f.step || step.faces.length !== f.faces.length ||
+        !step.faces.every((e, j) => ['tail','head','state'].every(key => e[key] === f.faces[j][key]) &&
+          ['A','B','S'].every(k => Number.isFinite(e.transfer_mol[k]) && Number.isFinite(e.dense_estimate_mol[k]))) ||
+        !step.ports.every(p => Number.isFinite(p.transfer_mol) && Number.isFinite(p.dense_estimate_mol)) ||
+        ![step.max_local_mol, step.max_cycle_mol, step.max_dense_difference_mol].every(Number.isFinite)) {
+      throw Error('Transfer history does not match the recorded steps and faces.');
+    }
+  });
+  transfers = response;
+}
+
+function transferRow(body, selected, labels, amounts) {
+  const tr = elem('tr');
+  tr.classList.toggle('selected', selected);
+  tr.append(...labels.map(text => elem('td', text)));
+  for (const value of amounts) {
+    const td = elem('td', fmt(value,7));
+    td.title = value;
+    tr.append(td);
+  }
+  const rows = $(body);
+  const labelsForPhone = rows.closest('table').tHead.rows[0].cells;
+  for (const td of tr.cells) td.dataset.label = labelsForPhone[td.cellIndex].textContent;
+  rows.append(tr);
+}
+
+function transferSample(f) {
+  $('transfer').hidden = !f || !isTracer(spec());
+  $('transfer-report').hidden = $('transfer-download').hidden = !transfers;
+  $('transfer-faces').replaceChildren();
+  $('transfer-ports').replaceChildren();
+  $('transfer-residual').textContent = '';
+  $('transfer-position').textContent = '';
+  if (!transfers) return;
+  const step = stepAt(f);
+  const where = `Stage ${f.stage+1} · Frame ${f.index} · `;
+  $('transfer-step').hidden = !step;
+  if (!step) {
+    $('transfer-position').textContent = where + 'No transport step ends at this stage start.';
+    return;
+  }
+  const scheme = [...$('scheme').options].find(o => o.value === spec().scheme).textContent;
+  $('transfer-position').textContent = where +
+    `Step ${step.step} · ${scheme} · ${fmt(step.subflow_duration_s)} s of transport`;
+  for (const e of step.faces) {
+    const {tail, head, transfer_mol: net, dense_estimate_mol: dense} = e;
+    transferRow('transfer-faces', !!face && sameFace(face, [tail,head]), [`${tail} → ${head}`, e.state],
+      [net.A, net.B, dense.A, dense.B]);
+  }
+  $('transfer-closed').hidden = !!step.ports.length;
+  $('transfer-boundary').hidden = !step.ports.length;
+  for (const p of step.ports) {
+    const mode = p.mode === 'fixed_activity' ? 'sink' : p.mode;
+    transferRow('transfer-ports', p.cell === cell, [p.cell, `${p.species} · ${mode}`],
+      [p.transfer_mol, p.dense_estimate_mol]);
+  }
+  $('transfer-residual').textContent = `Step maxima (mol) · Local imbalance ${step.max_local_mol} · ` +
+    `Cycle residual ${step.max_cycle_mol} · Dense difference ${step.max_dense_difference_mol}`;
+}
+
+$('transfer-check').onclick = async () => {
+  transfers = null;
+  draw();
+  $('transfer-cancel').hidden = false;
+  $('transfer-check').textContent = 'Reconstructing…';
+  await work('Replaying transport steps…', async () => {
+    const response = await request('transfers', run.raw);
+    job.signal.throwIfAborted();
+    attachTransfers(response);
+    draw();
+    return 'Transfers reconstructed. Choose a face and move through recorded steps.';
+  });
+  $('transfer-cancel').hidden = true;
+  $('transfer-check').textContent = 'Reconstruct transfers';
+};
+$('transfer-cancel').onclick = () => job?.abort();
+$('transfer-download').onclick = () => download(transfers.raw, 'spatial-transfers');
+
 function draw() {
   const s = spec(), f = frame(), q = quantities()[$('metric').value];
   const values = q.values(f);
@@ -724,6 +832,7 @@ function draw() {
   }
   drawGrid(q, values);
   inspect(q, values[cell]);
+  transferSample(f);
 }
 
 function audit() {
@@ -772,7 +881,7 @@ function show(asDraft) {
   pause();
   const previous = editing, metric = $('metric').value;
   editing = asDraft;
-  if (editing) { bound = null; acidity = null; }
+  if (editing) { bound = null; acidity = null; transfers = null; }
   $('draft').setAttribute('aria-pressed', editing);
   $('record').setAttribute('aria-pressed', !editing);
   $('edit').hidden = !editing;
@@ -805,6 +914,7 @@ function accept(next, position) {
   run = next;
   bound = null;
   acidity = null;
+  transfers = null;
   const rejected = baseline && !aligned(baseline);
   if (rejected) baseline = null;
   index = position ?? frames().length-1;

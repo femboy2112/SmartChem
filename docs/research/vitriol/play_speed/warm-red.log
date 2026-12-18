@@ -1,0 +1,23 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_________________________________ test_opt_in __________________________________
+
+    def test_opt_in():
+        with server.LabServer(0) as normal:
+>           assert normal.warm is None
+                   ^^^^^^^^^^^
+E           AttributeError: 'LabServer' object has no attribute 'warm'
+
+experiments/sandbox_foundation/tests/test_vii_warm_play.py:21: AttributeError
+__________________________ test_post_bytes_and_errors __________________________
+
+    def test_post_bytes_and_errors():
+>       with server.LabServer(0, warm_play=True) as lab:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: LabServer.__init__() got an unexpected keyword argument 'warm_play'
+
+experiments/sandbox_foundation/tests/test_vii_warm_play.py:43: TypeError
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vii_warm_play.py::test_opt_in
+FAILED experiments/sandbox_foundation/tests/test_vii_warm_play.py::test_post_bytes_and_errors
+2 failed in 2.28s

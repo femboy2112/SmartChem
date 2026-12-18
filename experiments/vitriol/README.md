@@ -160,3 +160,14 @@ complete series. Each numbered file opens in the browser.
 [Compatibility and migration](../../docs/research/vitriol/simulation-compatibility.md)
 describe replay after a change of source. Restart notebooks after editing
 the lab, kernel or compiler. A fresh, trusted import is required.
+
+### Faster repeat clicks on Linux
+
+For many Simple mode actions in one session, try the optional
+[Linux runner](../../docs/research/vitriol/play_speed/loopback.md).
+Start the server with `python -m experiments.vitriol serve --warm-play`.
+It keeps one extra Python process in memory after the first Playground
+action. Use ordinary `serve` on a memory-limited machine or for a
+single lookup. Keep the source checkout and dependencies unchanged
+while working. Restart after any update. Keep existing journals with
+the original checkout.

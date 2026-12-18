@@ -185,24 +185,44 @@ fieldset { padding-inline: 16px }
 #integral-values td.uncertain { color: #864615 }
 #integral-values td:nth-child(n+3) { font: 12px var(--mono) }
 #integral-key { font-size: 12px }
-#transfer-position, #face-step { color: var(--dark); font-weight: 600 }
-#transfer-step .scroll, #face-data p { margin-top: 8px }
-#transfer-step td:nth-child(n+3) { font: 12px var(--mono) }
-#transfer-step .selected { background: #e2f7f2 }
-@media(max-width: 670px) {
+#integral-selection { container: integrals / inline-size }
+@container integrals (max-width: 620px) {
   #integral-selection .pair { grid-template-columns: minmax(0, 1fr) }
   #integral-step td:nth-child(n+3) { grid-column: 1 / -1 }
-  #transfer-step table, #transfer-step tbody, #integral-step table, #integral-step tbody { display: block }
-  #transfer-step thead, #integral-step thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-  #transfer-step tbody tr, #integral-step tbody tr {
+  #integral-step table, #integral-step tbody { display: block }
+  #integral-step thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  #integral-step tbody tr {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 7px;
     padding: 9px;
   }
-  #transfer-step tr + tr, #integral-step tr + tr { border-top: 1px solid var(--border) }
-  #transfer-step td, #integral-step td { border: 0; padding: 0; white-space: normal }
-  #transfer-step td::before, #integral-step td::before {
+  #integral-step tr + tr { border-top: 1px solid var(--border) }
+  #integral-step td { border: 0; padding: 0; white-space: normal }
+  #integral-step td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font: 600 11px/1.5 system-ui, sans-serif;
+  }
+}
+
+#transfer-position, #face-step { color: var(--dark); font-weight: 600 }
+#transfer-step .scroll, #face-data p { margin-top: 8px }
+#transfer-step td:nth-child(n+3) { font: 12px var(--mono) }
+#transfer-step .selected { background: #e2f7f2 }
+@media(max-width: 670px) {
+  #transfer-step table, #transfer-step tbody { display: block }
+  #transfer-step thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  #transfer-step tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    padding: 9px;
+  }
+  #transfer-step tr + tr { border-top: 1px solid var(--border) }
+  #transfer-step td { border: 0; padding: 0; white-space: normal }
+  #transfer-step td::before {
     content: attr(data-label);
     display: block;
     color: var(--muted);

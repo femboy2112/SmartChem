@@ -20,19 +20,32 @@ ROUTE = "**/api/field-integrals"
 def scene(*, single=False):
     s = field.example()
     s.update(
-        nx=3, ny=2, scheme="monolithic", dt_s=0.25, reactive_cells=[1],
+        nx=3,
+        ny=2,
+        scheme="monolithic",
+        dt_s=0.25,
+        reactive_cells=[1],
         initial_mol={
-            "A": [0, 0.01, 0, 0, 0, 0], "B": [0.004, 0, 0, 0, 0, 0],
+            "A": [0, 0.01, 0, 0, 0, 0],
+            "B": [0.004, 0, 0, 0, 0, 0],
             "S": [0, 0, 0, 0, 0, 0.002],
         },
-        walls=[[0, 3], [1, 4], [2, 5]], valves=[[0, 1]],
-        inlet_mol_s=[0, 0, 0, 0, 0.0001, 0], outlet_L_s=[0, 0, 0.03, 0, 0, 0],
+        walls=[[0, 3], [1, 4], [2, 5]],
+        valves=[[0, 1]],
+        inlet_mol_s=[0, 0, 0, 0, 0.0001, 0],
+        outlet_L_s=[0, 0, 0.03, 0, 0, 0],
         stages=[{"steps": 1, "open": []}, {"steps": 2, "open": [[0, 1]]}],
     )
     if single:
         s.update(
-            nx=1, ny=1, initial_mol={"A": [0.002], "B": [0], "S": [0]},
-            reactive_cells=[0], walls=[], valves=[], inlet_mol_s=[0], outlet_L_s=[0],
+            nx=1,
+            ny=1,
+            initial_mol={"A": [0.002], "B": [0], "S": [0]},
+            reactive_cells=[0],
+            walls=[],
+            valves=[],
+            inlet_mol_s=[0],
+            outlet_L_s=[0],
             stages=[{"steps": 1, "open": []}],
         )
     return field.run(s)
@@ -52,14 +65,25 @@ def solve(page, record, expected):
     assert response.request.post_data_buffer == core.encode(record)
     assert response.ok, response.text()
     expect(loc("#integral-status")).to_contain_text("ENCLOSED")
+    expect(loc("#integral-download")).to_have_text("Export intervals")
     assert response.body() == download(page) == core.encode(expected)
     assert loc("#integral-receipt").text_content() == response.text()
-    print("Real solve", expected["certificate_sha256"], len(response.body()), "bytes", flush=True)
+    print(
+        "Real solve",
+        expected["certificate_sha256"],
+        len(response.body()),
+        "bytes",
+        flush=True,
+    )
 
 
 def inject(page, receipt, error):
     loc = page.locator
-    page.route(ROUTE, lambda r: r.fulfill(content_type="application/json", body=core.encode(receipt)), times=1)
+    page.route(
+        ROUTE,
+        lambda r: r.fulfill(content_type="application/json", body=core.encode(receipt)),
+        times=1,
+    )
     loc("#integral-check").click()
     expect(loc("#integral-check")).to_be_enabled()
     if error:
@@ -69,6 +93,7 @@ def inject(page, receipt, error):
     else:
         expect(loc("#integral-status")).to_contain_text("INCOMPLETE_REFERENCE")
         expect(loc("#integral-selection")).to_be_hidden()
+        expect(loc("#integral-download")).to_have_text("Export receipt")
         assert download(page) == core.encode(receipt)
     expect(loc("#integral-values tr")).to_have_count(0)
 
@@ -83,7 +108,7 @@ def controls(page, record, cert, sibling):
     expect(loc("#integral-download")).to_be_hidden()
     inject(page, integrals.certificate(sibling["spec"], sibling), "do not match")
     altered = deepcopy(cert)
-    altered["steps"][0]["cells_mol"][0]["in_A"] = [0., 1.]
+    altered["steps"][0]["cells_mol"][0]["in_A"] = [0.0, 1.0]
     inject(page, altered, "digest mismatch")
     for mutation in ("flipped", "swapped", "truncated", "half", "zero", "exit"):
         altered = deepcopy(cert)
@@ -99,7 +124,7 @@ def controls(page, record, cert, sibling):
         elif mutation == "zero":
             steps[0]["faces_mol"][0]["A"] = [-0.1, 0.1]
         else:
-            steps[1]["cells_mol"][2]["out_A"] = [0., 0.2]
+            steps[1]["cells_mol"][2]["out_A"] = [0.0, 0.2]
         del altered["certificate_sha256"]
         altered["certificate_sha256"] = core._sha(core.encode(altered))
         inject(page, altered, "Invalid step")
@@ -110,11 +135,16 @@ def controls(page, record, cert, sibling):
     assert incomplete["status"] == "INCOMPLETE_REFERENCE" and not incomplete["steps"]
     inject(page, incomplete, None)
     assert export(page) == raw
-    print("Cancellation, stale response, corrupt digest, six rehashed mutations, incomplete result passed.", flush=True)
+    print(
+        "Cancellation, stale response, corrupt digest, six rehashed mutations, incomplete result passed.",
+        flush=True,
+    )
 
 
 def row(page, n, channel, direction, expected):
-    values = page.locator("#integral-values tr").nth(n).locator("td").all_text_contents()
+    values = (
+        page.locator("#integral-values tr").nth(n).locator("td").all_text_contents()
+    )
     assert values[:2] == [channel, direction], values
     assert list(map(float, values[2:])) == expected, (values, expected)
 
@@ -126,11 +156,14 @@ def inspect(page, record, cert, width, out):
     scrub(page, 1)
     expect(loc("#integral-frame")).to_have_value("1")
     expect(loc("#integral-position")).to_contain_text("VALVE_CLOSED")
-    row(page, 0, "Net A", "Zero", [0., 0.])
+    row(page, 0, "Net A", "Zero", [0.0, 0.0])
     scrub(page, 2)
     expect(loc("#integral-position")).to_contain_text("No step ends")
     expect(loc("#integral-values tr")).to_have_count(0)
-    assert record["result"]["frames"][1]["time_s"] == record["result"]["frames"][2]["time_s"]
+    assert (
+        record["result"]["frames"][1]["time_s"]
+        == record["result"]["frames"][2]["time_s"]
+    )
     loc("#integral-frame").select_option("3")
     expect(loc("#frame")).to_have_value("3")
     expect(loc("#integral-position")).to_contain_text("VALVE_OPEN")
@@ -142,7 +175,7 @@ def inspect(page, record, cert, width, out):
     loc("#integral").screenshot(path=out / f"face-{width}.png")
     loc("#integral-target").select_option("0-3")
     expect(loc("#face-data")).to_contain_text("WALL")
-    row(page, 0, "Net A", "Zero", [0., 0.])
+    row(page, 0, "Net A", "Zero", [0.0, 0.0])
     loc("#integral-target").select_option("3-4")
     neutral = next(e for e in cert["steps"][1]["faces_mol"] if e["tail"] == 3)
     assert neutral["B"][0] < 0 < neutral["B"][1]
@@ -162,10 +195,16 @@ def inspect(page, record, cert, width, out):
         expect(loc("#inspecting")).to_have_text(f"Cell {target}")
         row(page, n, channel, direction, cells[target][key])
     check_width(page)
-    assert loc("#integral-step .scroll").evaluate("s => s.scrollWidth <= s.clientWidth"), width
+    assert loc("#integral-step .scroll").evaluate(
+        "s => s.scrollWidth <= s.clientWidth"
+    ), width
     loc("#integral").screenshot(path=out / f"cell-{width}.png")
     assert export(page) == core.encode(record)
-    print(width, "px · event sides, wall, valve, two directions, zero, unsigned and five channels passed.", flush=True)
+    print(
+        width,
+        "px · event sides, wall, valve, two directions, zero, unsigned and five channels passed.",
+        flush=True,
+    )
 
 
 def exercise(browser, url, out):
@@ -183,7 +222,9 @@ def exercise(browser, url, out):
     for width in (320, 671, 801, 880, 1000, 1101, 1390):
         page.set_viewport_size({"width": width, "height": 900})
         check_width(page, grid=False)
-        sizes = loc("#integral-step .scroll").evaluate("s => [s.scrollWidth, s.clientWidth]")
+        sizes = loc("#integral-step .scroll").evaluate(
+            "s => [s.scrollWidth, s.clientWidth]"
+        )
         print("Viewport", width, "table and available widths", sizes, flush=True)
         assert sizes[0] <= sizes[1], (width, sizes)
     loc("#transfer-check").click()
@@ -212,7 +253,11 @@ def main():
     parser.add_argument("--screenshots", type=Path)
     args = parser.parse_args()
     expect.set_options(timeout=75000)
-    with tempfile.TemporaryDirectory() as tmp, LabServer(0) as server, sync_playwright() as pw:
+    with (
+        tempfile.TemporaryDirectory() as tmp,
+        LabServer(0) as server,
+        sync_playwright() as pw,
+    ):
         out = args.screenshots or Path(tmp)
         out.mkdir(exist_ok=True, parents=True)
         Thread(target=server.serve_forever, daemon=True).start()

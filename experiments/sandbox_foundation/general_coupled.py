@@ -1510,6 +1510,9 @@ class CoupledWorld:
             notes += (note,)
 
         domain = _adm.source_domain(owned, self.temperature_K)
+        # A callback can change cached restrictions after the entry check.
+        # Never issue a certificate for a different execution basis.
+        self._verify_world_certificate()
         receipt = CoupledReceipt(
             solver_completed=solver_completed, positivity_held=positivity_held,
             conserved_components_held=conserved_components_held, feed_ledger_closed=feed_ledger_closed,

@@ -1,0 +1,13 @@
+Original 8f4829744fd1d3546e5acf660743e48c37957d83
+Current  ead2cf342c133c7586015559dbcd08ec0bc9ea17
+3.12.14 2.5.5 1.18.1 1.6.1
+3.10.22 2.2.6 1.15.3 1.6.1
+completed=0 pin=064350fa3a77de34e05a7d4cf4aeb65c05f6471dd400d97d83094e110264903d
+completed=1 pin=072356ab9ad9e3a5d9538bf849166150331e151671efd1a7ca00568cb5ffaf87
+ensemble.py: error: legacy checkpoint requires the original source and runtime
+completed=0 pin=a35e55aa63ce372b98be792b96d55ae2f884723b546003fdbb72a337720263e7
+completed=1 pin=e2b3425dadda8ff1ca3fde6ed4ad7d041d1743f4a64b70c1bdf0f02803355db2
+ensemble.py: error: checkpoint does not match plan, runtime or source
+vitriol-checkpoint/1 source 95a9197084c16e9bb5a4f2f18467c5780aa53d98bc798abc3c1369b295caf784 members ['a6d7c31cae4ea0939a7df1d581ac4d6a067616c9c4eff4fb76c3ccc62465ed94']
+vitriol-checkpoint/2 source 95a9197084c16e9bb5a4f2f18467c5780aa53d98bc798abc3c1369b295caf784 members ['a6d7c31cae4ea0939a7df1d581ac4d6a067616c9c4eff4fb76c3ccc62465ed94']
+Same scientific source. Standalone member bytes preserved across journal change.

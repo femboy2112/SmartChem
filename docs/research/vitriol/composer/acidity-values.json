@@ -1,0 +1,300 @@
+[
+  {
+    "certificate": {
+      "certificate_sha256": "4e501b846591c8195f29b1bf036662cadc650a01a868f39182a773df26876c16",
+      "conditional_basis": "reported component amounts divided by volume, exact represented values",
+      "conditional_tolerance_pH": "1/100000000",
+      "empirical": "UNVERIFIED",
+      "ionic_log_lipschitz_upper": "22/25",
+      "model": "acetate-ideal",
+      "model_sha256": "6a0c54d81df3069efe2f9933b4408c1dd81d800e3fa86bbf405e1ecad4dd27b0",
+      "propagated_basis": "unsplit finite-volume totals at exact multiples of the declared step",
+      "record_sha256": "bdcdf6f38bab760177c2281a515348e876843868f135559a5fef64f6b666ebdc",
+      "schema": "vitriol-acidity-bound/1",
+      "scope": "sampled pH at represented constants and implicit-water, local equilibrium",
+      "source_sha256": "7095263a5326bf2b1e5996654c4f75715a82c5010f41abe6f449c442a14700e5",
+      "spec_sha256": "93b1fa8a53fb82a9c7664b85f54972a472bd8a69fb9c80f38489eab13c4a670d",
+      "transport_proof_sha256": "b74c5a48ca9f5646bc63e6cb76a7ebe9239bb5dcbc8276cb3635a50227d9a96e",
+      "transport_record_sha256": "16bec72ed0db7a37f11c258b27dea8784c8828dd7b9ebbffbdef24cabb49cd04",
+      "uncertainty": "UNKNOWN"
+    },
+    "conditional": {
+      "max_error_pH": 4.342950565882536e-10,
+      "status": "ENCLOSED"
+    },
+    "propagated": {
+      "max_error_pH": 4.342946986367992e-07,
+      "status": "ENCLOSED"
+    },
+    "spec": {
+      "cell_volume_L": 1,
+      "conductance_L_s": {
+        "A": 0.25,
+        "B": 0.25
+      },
+      "dissolution_s": 0,
+      "dt_s": 0.5,
+      "forward_s": 0,
+      "initial_mol": {
+        "A": [
+          0.012,
+          0.01,
+          0,
+          0,
+          0.01,
+          0.01,
+          0,
+          0,
+          0.01,
+          0.01,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          0.005,
+          0.005,
+          0,
+          0,
+          0.005,
+          0.005,
+          0,
+          0,
+          0.005,
+          0.005
+        ],
+        "S": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "inlet_mol_s": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "model": "acetate-ideal",
+      "nx": 4,
+      "ny": 3,
+      "outlet_L_s": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reactive_cells": [],
+      "reverse_s": 0,
+      "schema": "vitriol-field/1",
+      "scheme": "strang",
+      "stages": [
+        {
+          "open": [],
+          "steps": 4
+        },
+        {
+          "open": [
+            [
+              5,
+              6
+            ]
+          ],
+          "steps": 8
+        }
+      ],
+      "temperature_K": 298.15,
+      "valves": [
+        [
+          5,
+          6
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ]
+      ]
+    }
+  },
+  {
+    "certificate": {
+      "certificate_sha256": "60915ac8c324867aa7ff4697392e1c8d427130c38013a73653bdb2d85eb54cf0",
+      "conditional_basis": "reported component amounts divided by volume, exact represented values",
+      "conditional_tolerance_pH": "1/100000000",
+      "empirical": "UNVERIFIED",
+      "ionic_log_lipschitz_upper": "22/25",
+      "model": "acetate-davies",
+      "model_sha256": "73ffe5efc54f1c85bee603930edcbf706b8910d4d1b4521b2b30091f379d3196",
+      "propagated_basis": "unsplit finite-volume totals at exact multiples of the declared step",
+      "record_sha256": "35252ef542ec112f3e413ac3124c29f1bb7902d8c2901082d75e5f7bef63af61",
+      "schema": "vitriol-acidity-bound/1",
+      "scope": "sampled pH at represented constants and implicit-water, local equilibrium",
+      "source_sha256": "7095263a5326bf2b1e5996654c4f75715a82c5010f41abe6f449c442a14700e5",
+      "spec_sha256": "e66abbb5b26d2980cc8a65a44bd6cdb6b814d5a3a4944fe5c996488f1c300510",
+      "transport_proof_sha256": "09db9e2f3f64ca25f3fc5efcce0563fe9f4c16c920a06ca6d93340a56cdf92f3",
+      "transport_record_sha256": "16bec72ed0db7a37f11c258b27dea8784c8828dd7b9ebbffbdef24cabb49cd04",
+      "uncertainty": "UNKNOWN"
+    },
+    "conditional": {
+      "max_error_pH": 4.673772567984027e-10,
+      "status": "ENCLOSED"
+    },
+    "propagated": {
+      "max_error_pH": 4.6737675911005106e-07,
+      "status": "ENCLOSED"
+    },
+    "spec": {
+      "cell_volume_L": 1,
+      "conductance_L_s": {
+        "A": 0.25,
+        "B": 0.25
+      },
+      "dissolution_s": 0,
+      "dt_s": 0.5,
+      "forward_s": 0,
+      "initial_mol": {
+        "A": [
+          0.012,
+          0.01,
+          0,
+          0,
+          0.01,
+          0.01,
+          0,
+          0,
+          0.01,
+          0.01,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          0.005,
+          0.005,
+          0,
+          0,
+          0.005,
+          0.005,
+          0,
+          0,
+          0.005,
+          0.005
+        ],
+        "S": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "inlet_mol_s": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "model": "acetate-davies",
+      "nx": 4,
+      "ny": 3,
+      "outlet_L_s": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reactive_cells": [],
+      "reverse_s": 0,
+      "schema": "vitriol-field/1",
+      "scheme": "strang",
+      "stages": [
+        {
+          "open": [],
+          "steps": 4
+        },
+        {
+          "open": [
+            [
+              5,
+              6
+            ]
+          ],
+          "steps": 8
+        }
+      ],
+      "temperature_K": 298.15,
+      "valves": [
+        [
+          5,
+          6
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ]
+      ]
+    }
+  }
+]

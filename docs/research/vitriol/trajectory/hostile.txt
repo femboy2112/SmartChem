@@ -1,0 +1,13 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_________ test_source_pin_includes_metadata_outside_chemical_identity __________
+experiments/sandbox_foundation/tests/test_vii_affine_trajectory.py:293: in test_source_pin_includes_metadata_outside_chemical_identity
+    assert not verify_trajectory((other,), initial, MONO, result)
+E   AssertionError: assert not True
+E    +  where True = verify_trajectory((Stage(world=<experiments.sandbox_foundation.general_coupled.CoupledWorld object at 0x7f1707bba990>, intervals_s=(0.5,), operator_error_per_s=0.0, source_error_atom_mol_per_s=0.0),), {'v': {Species(name='A', composition=(('X', 1),), charge=0, phase=<Phase.AQUEOUS: 'aqueous'>, data_status='NONE', substance='A'): 1.0}}, TrajectoryContract(atol_mol=1e-08, rtol=1e-07, scheme='monolithic', max_steps=32, max_terms=32, max_subdivisions=16), Trajectory(source_sha256='cf71aaa4454ce251988fc2c8df05c9d04cd335d54179062e883f169ae911887c', stage_sha256=('9f3356da7c...975040834431835176960, 8781790239116582806410721845291603868917777369849371174301577816987666084003749401985811127)),)))
+____________ test_contract_and_stage_are_rechecked_before_executing ____________
+experiments/sandbox_foundation/tests/test_vii_affine_trajectory.py:299: in test_contract_and_stage_are_rechecked_before_executing
+    with pytest.raises(ValueError, match="nonnegative"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+2 failed, 12 deselected in 0.93s

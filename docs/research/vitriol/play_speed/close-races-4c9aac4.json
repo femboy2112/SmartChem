@@ -1,0 +1,31 @@
+{
+  "checkout": "4c9aac4e58273ac0bd993900697fb9610ddc4346",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "probe_sha256": "d6b561933d45967dcda6627b3417325870f6f0443f8997625fa6c8d560521e41",
+  "source_sha256": {
+    "experiments/vitriol/server.py": "ed4981d816c05a4381ae4fe8c40e2c42d702ecd39d89825de58f13f789d99bb1",
+    "experiments/vitriol/warm_play.py": "672cbb00a5773683af2e112f291d3b10dfbeb97d38bbd02a3344acf7c1388d31",
+    "experiments/vitriol/worker.py": "1b15bbe3ddadd1a4cfb700743b7af949c2b71a678413b143b628c0c418bd0bbc"
+  },
+  "supervisor_death": {
+    "supervisor_pid": 226654,
+    "supervisor_returncode": -9,
+    "channel_eof": true,
+    "child_pid": 226655,
+    "child_exited_within_1s": false,
+    "probe_kill_needed": true,
+    "reaped_pid": 226655,
+    "child_returncode": -9,
+    "passed": false
+  },
+  "late_request": {
+    "handler_started_before_close": true,
+    "status_line_after_close": "HTTP/1.0 200 OK",
+    "dispatched_after_close": [
+      "warm"
+    ],
+    "passed": false
+  },
+  "passed": false
+}

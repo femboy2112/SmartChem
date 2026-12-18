@@ -40,7 +40,7 @@ from experiments.sandbox_foundation.unified_chemical_world import BicarbonateDis
 MOD = "experiments.sandbox_foundation.solid_equilibrium"
 # Frozen from the committed harness (result_solid_equilibrium_xxiii.json): kernel steady-state dissolved Ca, 25 C.
 FROZEN_CA_TOTAL_M = 1.2300896033886228e-4
-PHREEQC_CA_MOLAL = 1.2300690436987488e-4       # phreeqc.dat, EQUILIBRIUM_PHASES Calcite SI=0 (model-vs-model)
+FROZEN_CA_AMOUNT_MOL = 1.2300690436987488e-4   # XXIII-S4 archival amount. See test_xxv_calcite_live_phreeqc.
 
 
 # ------------------------------------------------------------------------------------------------ small fixtures
@@ -277,9 +277,11 @@ def test_calcite_steady_state_matches_frozen_harness_result(calcite_n60):
 def test_calcite_vs_phreeqc_model_vs_model_within_half_percent(calcite_n60):
     world, sp, init, traj, _ = calcite_n60
     ca = H._total_ca(traj.amounts["cell"][-1], sp)
-    rho = 0.9970574594094036                                           # PHREEQC solution density, kg/L
-    assert abs(ca / rho / PHREEQC_CA_MOLAL - 1.0) < 5e-3               # measured +0.30% (molar-vs-molal convention slack)
-    assert abs(ca / PHREEQC_CA_MOLAL - 1.0) < 1e-3                    # raw numbers: +0.002%
+    # Preserve both historical arithmetic checks. XXIII treated moles as mol/kgw and
+    # solution density as kgw/L. The designated XXV live test checks the corrected metric.
+    rho = 0.9970574594094036
+    assert abs(ca / rho / FROZEN_CA_AMOUNT_MOL - 1.0) < 5e-3
+    assert abs(ca / FROZEN_CA_AMOUNT_MOL - 1.0) < 1e-3
 
 
 def test_calcite_steady_state_is_saturation_in_activities(calcite_n60):

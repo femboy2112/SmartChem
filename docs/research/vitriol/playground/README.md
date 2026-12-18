@@ -14,6 +14,11 @@ python -m pip install -e .
 python -m experiments.vitriol serve
 ```
 
+Prefer to start halfway through? **Open file** loads any of the
+[three saved experiments](examples/README.md) in this folder.
+The [optional Linux setting](../play_speed/loopback.md) can speed up
+repeated clicks at the cost of a second process.
+
 ## Make the crystals disappear
 
 ![One glass, the contents and things to try](start.png)

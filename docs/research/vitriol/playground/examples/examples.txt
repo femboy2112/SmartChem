@@ -1,0 +1,10 @@
+glasses file sha256 b9f240b3eff7c63bd5473d7ee7e9be491a6fc0276e0444acdd1d99dff4ab3d9a pin c74615fd408709de9802a74b6616c1c2ba8850d2d733dcaacce2e58d7f0b3760
+atoms file sha256 ba28d4a92b81810778f61c6b5f95a4e7111371665ec840bfacc9605432170d96 pin 5f392f11575800ab0989205363c0a3c1181e0eec478eec54c736390154496e6f
+partners file sha256 42d43a08185467e4c640f784f6f3461fc6f02b5842083497ba24c61a776fd445 pin ab59726934569c53a138c4a6340245c610418203cea3e314e030a649d0f30841
+Chromium 156.0.8078.79
+serve glasses passed
+serve atoms passed
+serve partners passed
+serve --warm-play glasses passed
+serve --warm-play atoms passed
+serve --warm-play partners passed

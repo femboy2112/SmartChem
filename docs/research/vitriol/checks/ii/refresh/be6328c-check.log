@@ -1,0 +1,14 @@
+be6328c84c8ab1be5fe75f6d08e9ff7c4cdd9c05 1e0c9f2b019788b3f273b7bb7eddc95f1f5e9fac 32bee65ce4f4419efc55fbee17d36df80df5d4a2 1f195f485dfa8fab83a336981827fe34c3922435
+Python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+tests/test_principia_event_rank.py
+tests/test_principia_history_capsule.py
+tests/test_principia_observation.py
+tests/test_vii_event_control.py
+tests/test_vitriol_index.py
+tests/test_vitriol_marked_index.py
+tests/test_event_search_123.py
+tests/test_event_search_probe.py
+No broken requirements found.
+........................................................................ [ 96%]
+...                                                                      [100%]
+75 passed in 28.65s

@@ -21,11 +21,14 @@ The lab is an experimental source checkout. The 1.x releases exclude it.
 Main includes the browser workbench (#191) and [journal recovery](recovery/README.md)
 (#201), plus the science guards (#189 and #196) at
 1f195f485dfa8fab83a336981827fe34c3922435. See the [merge record](checks/ii/CONTINUATION.md#main-integrity-merge).
-Use the [source preview](https://github.com/femboy2112/SmartChem/tree/c08cc116722c2f9f5e5c110f5dfc9ad8e1a28671)
-for the new capabilities and [three starter files](playground/examples/README.md). Its [evidence register](checks/ii/CONTINUATION.md)
+Use the [source preview](https://github.com/femboy2112/SmartChem/tree/b32332f6b1a4e4de4b99b27a47f5af5d691456f1)
+for the [tested download](checks/ii/install/b32332f/README.md) and [three starter files](playground/examples/README.md). Its [evidence register](checks/ii/CONTINUATION.md)
 distinguishes dates, trees, controls and outstanding checks. Preserve
 [donor boundaries](provider/DONORS.md) and the [earlier checkpoint](checks/ii/first-checkpoint.json).
 The research branch must never be merged as a unit.
+The [sucrose audit](empirical/sucrose/lineage/README.md) identifies
+a calculated reference and an unverified chromatographic series.
+No measured outcome was scored.
 
 [Recent source changes](checks/ii/refresh/README.md) affect historical
 record digests. For replay keep the original checkout, environment and
@@ -49,7 +52,7 @@ the earlier interface. Measurements and release claims remain gated.
 ## Run the lab
 
 On Linux with Python 3.12 and venv, extract the
-[starter checkout](https://github.com/femboy2112/SmartChem/archive/c08cc116722c2f9f5e5c110f5dfc9ad8e1a28671.zip).
+[starter checkout](https://github.com/femboy2112/SmartChem/archive/b32332f6b1a4e4de4b99b27a47f5af5d691456f1.zip).
 Run `bash play.sh` in that trusted folder. Open
 [Simple mode](http://127.0.0.1:8765/play) and try **Warm up**,
 **Cool down**, **Take liquid** and **Switch glasses**. For molecules,

@@ -33,7 +33,7 @@ use Python 3.12. Run from the root. No network requests are made.
 ```bash
 D=docs/research/vitriol/checks/ii
 python "$D/archive_check.py" "$D"/artifacts/*.zip > replay.json
-cmp "$D/rechecked.json" replay.json
+cmp "$D/recheck-latest.json" replay.json
 ```
 
 The original workflow ZIPs are archived next to the GitHub digests.
@@ -41,3 +41,7 @@ If a generated test-merge commit is missing, first try fetching that
 exact checkout SHA from origin. The source trees have the same Git tree
 hash as the corresponding event heads. Do not relabel an event head
 as an actual tested checkout if the original object is unavailable.
+
+The [updated reconciliation](recheck-latest.json) also includes #203
+and #204. Use the current set of ZIPs for the reproduction above. The
+first result file preserves the smaller original sample.

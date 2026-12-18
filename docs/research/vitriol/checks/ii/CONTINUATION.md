@@ -92,3 +92,45 @@ The local archive used for installation had SHA-256
 `c10cfc64a1f7b7888df3422d697f0e071fe9a3d0a76cc872739e26e458274d91`.
 GitHub-generated downloads can have a different enclosing directory and
 compression. This is a source snapshot outside the release ladder.
+
+## Verified merged main and subsequent checkpoints
+
+All nine [CI jobs](main-af3590c/push-ci-50183445959-logs.json)
+completed successfully on [af3590c](main-af3590c/push-ci-50183445959-trees.txt).
+The ordinary core jobs on both Python versions each passed 8,315 and
+skipped 88. The optional PySCF smoke job passed 8,356 and skipped 51.
+Both broad sandbox jobs passed 1,598 and skipped 11 with four warnings
+each. CI also tested four wheel environments. The separate [science
+workflow](artifacts/50183468498.json) ran all 1,644 cases including
+the 79 designated cases, with no skips. Its production status reflects
+the earlier workflow time. Do not edit the historic receipt to reflect
+later CI. The [archive audit](ARCHIVE.md) tests the two different
+source identities of head and checkout against Git and the actual XML.
+
+| Preview source | Local sandbox | Overlapping designated | Scope |
+|---|---:|---:|---|
+| [da145dc](local/da145dc/science-receipt.json) | 2,136 | 88 | Transfer inspector before verifier repair |
+| [474adda](local/474adda/science-receipt.json) | 2,159 | 88 | Includes verifier repair before compiler handoff |
+
+Each of these invocations had zero skips and four warnings. The [next
+fresh installation](install/8a78a6f/commit.txt) passed [eight workflows](install/8a78a6f/browser-last.log),
+including [setting a stock in two families](install/8a78a6f/bridge_e2e.log),
+[cancellation and restart](install/8a78a6f/restart_e2e.log), [mobile transfer inspection](install/8a78a6f/transfers_e2e.log)
+and a [complete workbench repeat](install/8a78a6f/repeat-result.txt).
+The installed source is taken from an independent archive. Its [environment](install/8a78a6f/freeze.txt),
+[command transcript](install/8a78a6f/fresh4.log), hashes and screenshots
+are kept under install/8a78a6f. See the [illustrated tour](../../../../../experiments/vitriol/TOUR.md).
+
+### Draft review bases
+
+* #207 introduces numerical checks at d190e00654d9918d77e13e6b5e27268d83cf36f2
+  with [89 focused checks](certified-composition.txt). Comparison base
+  de06499e4f5c0d7639108792f365d6b18d22641b contains #204 and #200.
+* #208 isolates the composer, local browser and worker integration at
+  213ae8eebd329df2339558c791d3fdc0e50a67ac. Comparison base
+  a0417319be607ad2a764e99fa0195ec26d9d7c3b combines #207, #206, #203
+  and #199. It excludes the separate Linux journal and donor experiments.
+
+Both are review-only comparisons. Once their dependencies qualify and
+land, retarget to protected main, refresh the exact tree and repeat
+validation. Never substitute a temporary branch for a protected merge.

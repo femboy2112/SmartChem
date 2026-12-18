@@ -10,7 +10,16 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 
 from . import core, world
-from .server import LabServer
+from .server import Handler, LabServer
+
+
+class ObserveUpload(Handler):
+    """File request bodies may be absent from Chromium's request metadata."""
+
+    def _job(self, operation, data=b""):
+        if operation == "world-replay":
+            self.server.last_upload = data
+        return super()._job(operation, data)
 
 
 def width(page):
@@ -183,7 +192,7 @@ def field_case(page, out):
     return saved
 
 
-def tamper(page, saved):
+def tamper(page, saved, server):
     loc = page.locator
     for key in ("child", "evidence"):
         bad = core.decode(saved)
@@ -205,7 +214,15 @@ def tamper(page, saved):
     assert overprecise != saved
     with page.expect_response("**/api/world-replay") as response:
         upload(page, overprecise)
-    assert response.value.request.post_data_buffer == overprecise
+    meta = response.value.request.post_data_buffer
+    print(
+        "File import bytes at server / Chromium metadata",
+        len(server.last_upload),
+        len(meta) if meta is not None else "absent",
+        flush=True,
+    )
+    assert response.value.status == 422
+    assert server.last_upload == overprecise
     expect(loc("#failure")).to_contain_text("precision")
     upload(page, b'{"world":null,"world":null}')
     expect(loc("#failure")).to_contain_text("duplicate")
@@ -257,11 +274,11 @@ def field_transfer(browser, url, saved, errors, out):
     page.close()
 
 
-def exercise(browser, url, out):
+def exercise(browser, url, out, server):
     errors = []
     page = visit(browser, url, 1390, errors)
     saved = field_case(page, out)
-    tamper(page, saved)
+    tamper(page, saved, server)
     field_transfer(browser, url, saved, errors, out)
     loc = page.locator
     loc("#family").select_option("calcite")
@@ -290,11 +307,12 @@ def main():
     ):
         out = args.screenshots or Path(tmp)
         out.mkdir(parents=True, exist_ok=True)
+        server.RequestHandlerClass = ObserveUpload
         Thread(target=server.serve_forever, daemon=True).start()
         browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
         print("Chromium", browser.version, flush=True)
         try:
-            exercise(browser, f"http://127.0.0.1:{server.server_port}", out)
+            exercise(browser, f"http://127.0.0.1:{server.server_port}", out, server)
             print("Composer browser controls passed.")
         finally:
             browser.close()

@@ -1,0 +1,9 @@
+127.0.0.1 - - [17/Dec/2026 23:56:55] "GET /field HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:56:55] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:56:55] "GET /field.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:56:55] "GET /field.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:56:55] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:56:56] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:56:57] "GET /api/field-example HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:57:00] "POST /api/field-run HTTP/1.1" 200 -
+typed 0.0100000000000000001 cell Cell 1 · A · aqueous 0.01 mol

@@ -14,6 +14,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from . import worker
 from .core import LIMIT
 
 WEB = Path(__file__).parent / "web"
@@ -78,7 +79,8 @@ def _supervise(cmd, stream, env, deadline, cancelled):
 class LabServer(ThreadingHTTPServer):
     """Cap live socket handlers as well as expensive child processes."""
 
-    def __init__(self, port):
+    def __init__(self, port, *, local_declarations=True):
+        self.local_declarations = local_declarations
         self.slots = threading.BoundedSemaphore(8)
         self.jobs = threading.BoundedSemaphore(1)
         super().__init__(("127.0.0.1", port), Handler)
@@ -142,6 +144,14 @@ class Handler(BaseHTTPRequestHandler):
         if not self.server.jobs.acquire(timeout=0.5):
             return self._error(429, "A computation is already in progress.")
         try:
+            if (
+                self.server.local_declarations
+                and not data
+                and operation in worker.DECLARATIONS
+            ):
+                # No submitted data and no cache. Keep the regular slot so a burst
+                # cannot overlap interactive jobs. All POST routes stay supervised.
+                return self._reply(200, worker.declaration(operation))
             self._reply(200, execute(operation, data, cancelled=self._gone))
         except (InterruptedError, ConnectionError):
             return

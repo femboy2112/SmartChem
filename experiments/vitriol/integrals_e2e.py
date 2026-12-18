@@ -180,6 +180,12 @@ def exercise(browser, url, out):
     controls(page, record, cert, single)
     solve(page, record, cert)
     inspect(page, record, cert, 1390, out)
+    for width in (320, 671, 801, 880, 1000, 1101, 1390):
+        page.set_viewport_size({"width": width, "height": 900})
+        check_width(page, grid=False)
+        sizes = loc("#integral-step .scroll").evaluate("s => [s.scrollWidth, s.clientWidth]")
+        print("Viewport", width, "table and available widths", sizes, flush=True)
+        assert sizes[0] <= sizes[1], (width, sizes)
     loc("#transfer-check").click()
     expect(loc("#failure")).to_contain_text("no separate native subflow")
     expect(loc("#transfer-report")).to_be_hidden()

@@ -96,3 +96,21 @@ python -m pytest -q experiments/sandbox_foundation/tests/test_{xxv_science_statu
 The new 23 controls raise the sandbox floor by 23. These consistency
 tests do not execute a live reference, so the designated floor is unchanged.
 The original archived XML used by challenge.py belongs to #196.
+
+## Independent arithmetic check of the archived S6B factorial
+
+Run `python docs/research/vitriol/hostile-integrity/arithmetic.py` at #196
+and compare stdout with `arithmetic.json`. The script reads the pinned S6B
+cell decimals exactly as rational numbers. Each dimension maps each adjacent
+absent/present pair to their sum and present-minus-absent difference. By
+distributivity, each differenced dimension contributes its signed contrast
+and each summed dimension marginalizes that factor. After three passes the
+first coefficient is the grand sum and each other coefficient is a contrast.
+Divide by eight for the mean or four for an effect, per §6.
+
+Across 17 fields, all 255 stored scalar summaries agreed within the audit's
+absolute 1e-12 threshold. The largest discrepancy was 2.68272e-15 in the
+dilute BC pH contrast. All 98 pH classifications agreed. An in-memory
+1e-7 change to a single O2 cell exceeded the threshold. This retrospective
+summary check addresses the arithmetic of the archived bytes only. It
+provides no independent measurement or solver accuracy bound.

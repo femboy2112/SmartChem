@@ -1,0 +1,10 @@
+{
+  "scalars": 255,
+  "pH_classes": 98,
+  "maximum_error": "16767/6250000000000000000",
+  "at": "dilute/pH/contrasts/BC",
+  "limit": "1/1000000000000",
+  "within_limit": true,
+  "sha256": "a1aa9ff3ce2def99a95ac0dc00923688c80d8f02af6db1c2c4e18ffe8d83b47e",
+  "changed_cell_detected": true
+}

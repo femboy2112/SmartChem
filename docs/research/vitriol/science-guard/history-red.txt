@@ -1,0 +1,211 @@
+....................FFFFF.FFFFFFFFFFFFFFFFFF..................           [100%]
+=================================== FAILURES ===================================
+_______ test_committed_registry_cannot_discard_a_failed_holdout[delete] ________
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:404: in test_committed_registry_cannot_discard_a_failed_holdout
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_committed_registry_cannot0/repo/holdouts/REGISTRY.json', 'n_entries'...f7e861e9bd8566bb37a36b8594ea6ec7c3a74f5393cc1', 'run_commit_resolved': '9c10f7b29fcffe32fd832cc55f070b9268fb00bb', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+_______ test_committed_registry_cannot_discard_a_failed_holdout[demote] ________
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:404: in test_committed_registry_cannot_discard_a_failed_holdout
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_committed_registry_cannot1/repo/holdouts/REGISTRY.json', 'n_entries'...8647fdafbaae0ab9d375835b10e65e816802bc34ca75c', 'run_commit_resolved': '243337d2b3490997b1eb022f773a7de9623c0b6e', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+_______ test_committed_registry_cannot_discard_a_failed_holdout[pending] _______
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:404: in test_committed_registry_cannot_discard_a_failed_holdout
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_committed_registry_cannot2/repo/holdouts/REGISTRY.json', 'n_entries'...c2821273f49d1aa48afef0df9b5489883242e208e36fb', 'run_commit_resolved': '329aabb1051b70be452f9d033b081aa619cdaac1', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+_____ test_committed_registry_cannot_discard_a_failed_holdout[unreported] ______
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:404: in test_committed_registry_cannot_discard_a_failed_holdout
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_committed_registry_cannot3/repo/holdouts/REGISTRY.json', 'n_entries'...0dac3efff0308027650adc2a1df36855155bf1324ca62', 'run_commit_resolved': 'bac04de61153bafed018572948b797f28fb7f907', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+_______ test_deleting_unreported_evidence_cannot_restore_pending_status ________
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:414: in test_deleting_unreported_evidence_cannot_restore_pending_status
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_deleting_unreported_evide0/repo/holdouts/REGISTRY.json', 'n_entries'...8c12070316d6749644c492f12528945fc8e2552b47ab9', 'run_commit_resolved': '4d0055161abacb1e59338745bf03f27a0e2feaaa', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+____________ test_first_parent_cannot_hide_a_merged_negative_study _____________
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:442: in test_first_parent_cannot_hide_a_merged_negative_study
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_first_parent_cannot_hide_0/repo/holdouts/REGISTRY.json', 'n_entries'...4242ab3d1fe6dcf7a5f64d012a37c5f28fa27521ebfac', 'run_commit_resolved': '03edd87efd1543e4e442fb0968b80a7a6403782f', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+___________ test_rehashed_rewrite_of_a_committed_failure_is_refused ____________
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:455: in test_rehashed_rewrite_of_a_committed_failure_is_refused
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_rehashed_rewrite_of_a_com0/repo/holdouts/REGISTRY.json', 'n_entries'...6d24f308a47c3cbd5f057f05997631353c17cbbcf0adf', 'run_commit_resolved': 'f928939ba9e815f7f9a97765122234458f0dc1b8', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+_______ test_control_fields_must_be_explicit_nonblank_strings[kind-None] _______
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:476: in test_control_fields_must_be_explicit_nonblank_strings
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_control_fields_must_be_ex0/repo/holdouts/REGISTRY.json', 'n_entries'...63d82ddcb1ee5e4479b4e3f19fcfdff1354049da0ec9a', 'run_commit_resolved': 'e7ad02c35b6376e4c9dac82ae3366e67bf4bd028', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+________ test_control_fields_must_be_explicit_nonblank_strings[kind-0] _________
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:476: in test_control_fields_must_be_explicit_nonblank_strings
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_control_fields_must_be_ex1/repo/holdouts/REGISTRY.json', 'n_entries'...c43f83c6b28b5e7cf2d4b10f4b13bfddfc5838a8f4456', 'run_commit_resolved': '20715628d5344068b65e286f5a3ec85d46ea9173', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+_______ test_control_fields_must_be_explicit_nonblank_strings[kind-True] _______
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:476: in test_control_fields_must_be_explicit_nonblank_strings
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_control_fields_must_be_ex2/repo/holdouts/REGISTRY.json', 'n_entries'...c1288f7226a84b6408c4d95e9f4899f93fb9c850cdf65', 'run_commit_resolved': 'ccccd0114d3bfc4480616a70bbae8ddfc264cf85', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+______ test_control_fields_must_be_explicit_nonblank_strings[kind-value3] ______
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:476: in test_control_fields_must_be_explicit_nonblank_strings
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_control_fields_must_be_ex3/repo/holdouts/REGISTRY.json', 'n_entries'...248302bc3d4c3f2560f7369be314d335aeaf3dcf58792', 'run_commit_resolved': '199df76e7a8126d110400e8b4727caf407f7a1f7', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+________ test_control_fields_must_be_explicit_nonblank_strings[kind- ] _________
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:476: in test_control_fields_must_be_explicit_nonblank_strings
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_control_fields_must_be_ex4/repo/holdouts/REGISTRY.json', 'n_entries'...0d9455e42f8d885f7e684a405a071181767f0b83076c5', 'run_commit_resolved': '8dda842ba1599aa7a6a2784dc8467996bcdf6cc0', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+_____ test_control_fields_must_be_explicit_nonblank_strings[kind-omitted] ______
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:476: in test_control_fields_must_be_explicit_nonblank_strings
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_control_fields_must_be_ex5/repo/holdouts/REGISTRY.json', 'n_entries'...7d2d649cf4020aac117ad44be9dae9565668e64bf92f4', 'run_commit_resolved': 'c48d7a1e79587e98c088ac271024975e5c292b3b', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+______ test_control_fields_must_be_explicit_nonblank_strings[expected- ] _______
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:476: in test_control_fields_must_be_explicit_nonblank_strings
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_control_fields_must_be_ex6/repo/holdouts/REGISTRY.json', 'n_entries'...67230f6cb39332654197e8b0dad44b8274b21e336af47', 'run_commit_resolved': 'ed3b5d2c97ce381d2133e37af0e4c22ef1cb0c3e', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+________ test_control_fields_must_be_explicit_nonblank_strings[name- ] _________
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:476: in test_control_fields_must_be_explicit_nonblank_strings
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_control_fields_must_be_ex7/repo/holdouts/REGISTRY.json', 'n_entries'...9c99bd3bd6e584c8aa666cf9366e2615d230edc6e20df', 'run_commit_resolved': '2e5f09e3f501c0ad97629f462f6aee7df86d012c', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+________ test_original_receipt_must_report_the_pinned_inputs[value-999] ________
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:490: in test_original_receipt_must_report_the_pinned_inputs
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_original_receipt_must_rep0/repo/holdouts/REGISTRY.json', 'n_entries'...5d3e2a3f80d5cc99260a514a0083deca43ad60c921d3f', 'run_commit_resolved': '40e8555d06ac3f3ac832a68a44e02f9ddc39f46b', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+_______ test_original_receipt_must_report_the_pinned_inputs[value-True] ________
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:490: in test_original_receipt_must_report_the_pinned_inputs
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_original_receipt_must_rep1/repo/holdouts/REGISTRY.json', 'n_entries'...0757d37c6344708870cd2f3d70801e0a6f909452f8ff6', 'run_commit_resolved': '1ec1e6425d673d9fd7ece2d68e7f1a3014ec9e71', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+______ test_original_receipt_must_report_the_pinned_inputs[u_2sigma-0.9] _______
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:490: in test_original_receipt_must_report_the_pinned_inputs
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_original_receipt_must_rep2/repo/holdouts/REGISTRY.json', 'n_entries'...af14d9e98032bcca88e228a320ca615963ca146476a6c', 'run_commit_resolved': 'b3a04ef897ee9a423dc32ef28aee1810f6759efb', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+_ test_original_receipt_must_report_the_pinned_inputs[runner_path-another.py] __
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:490: in test_original_receipt_must_report_the_pinned_inputs
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_original_receipt_must_rep3/repo/holdouts/REGISTRY.json', 'n_entries'...1000d93926ac843d02272c1ab230072ffe44b2191d007', 'run_commit_resolved': '5a1fa31604940bf0a19e4b13b699748266b50397', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+___ test_publication_must_include_the_preregistered_source_bytes[data.json] ____
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:499: in test_publication_must_include_the_preregistered_source_bytes
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_publication_must_include_0/repo/holdouts/REGISTRY.json', 'n_entries'...8883ab2be5081b4b625bfa77fdc470d5c114af472b1e1', 'run_commit_resolved': '505e404d314b9e8ee66f18b527caef221e2ecce3', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+___ test_publication_must_include_the_preregistered_source_bytes[runner.py] ____
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:499: in test_publication_must_include_the_preregistered_source_bytes
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_publication_must_include_1/repo/holdouts/REGISTRY.json', 'n_entries'...fe09528c99b2fd2690fe5110fb6bd44441455c864f7bf', 'run_commit_resolved': '2d760e877105b50cf35856f3c805c49da724674e', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+_ test_publication_must_include_the_preregistered_source_bytes[rules/h1.json] __
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:499: in test_publication_must_include_the_preregistered_source_bytes
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_publication_must_include_2/repo/holdouts/REGISTRY.json', 'n_entries'...fe09528c99b2fd2690fe5110fb6bd44441455c864f7bf', 'run_commit_resolved': '51d0851111468d23cc2f573921a6b27b859cddf8', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+________ test_missing_history_is_never_evidence_of_no_previous_failure _________
+experiments/sandbox_foundation/tests/test_xxv_science_status.py:518: in test_missing_history_is_never_evidence_of_no_previous_failure
+    assert lane["status"] == sr.INVALID_REGISTRY, lane
+E   AssertionError: {'registry': '/tmp/pytest-of-agent/pytest-22/test_missing_history_is_never_0/repo/holdouts/REGISTRY.json', 'n_entries'...c7b300ba2b394d4ccb94870a4a6e99e9800ddf73005c8', 'run_commit_resolved': '5c42ecb69b283586a79448b253ebcbd38332ff94', ...}
+E   assert 'PASS' == 'INVALID_REGISTRY'
+E
+E     - INVALID_REGISTRY
+E     + PASS
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_committed_registry_cannot_discard_a_failed_holdout[delete]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_committed_registry_cannot_discard_a_failed_holdout[demote]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_committed_registry_cannot_discard_a_failed_holdout[pending]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_committed_registry_cannot_discard_a_failed_holdout[unreported]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_deleting_unreported_evidence_cannot_restore_pending_status
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_first_parent_cannot_hide_a_merged_negative_study
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_rehashed_rewrite_of_a_committed_failure_is_refused
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_control_fields_must_be_explicit_nonblank_strings[kind-None]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_control_fields_must_be_explicit_nonblank_strings[kind-0]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_control_fields_must_be_explicit_nonblank_strings[kind-True]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_control_fields_must_be_explicit_nonblank_strings[kind-value3]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_control_fields_must_be_explicit_nonblank_strings[kind- ]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_control_fields_must_be_explicit_nonblank_strings[kind-omitted]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_control_fields_must_be_explicit_nonblank_strings[expected- ]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_control_fields_must_be_explicit_nonblank_strings[name- ]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_original_receipt_must_report_the_pinned_inputs[value-999]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_original_receipt_must_report_the_pinned_inputs[value-True]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_original_receipt_must_report_the_pinned_inputs[u_2sigma-0.9]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_original_receipt_must_report_the_pinned_inputs[runner_path-another.py]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_publication_must_include_the_preregistered_source_bytes[data.json]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_publication_must_include_the_preregistered_source_bytes[runner.py]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_publication_must_include_the_preregistered_source_bytes[rules/h1.json]
+FAILED experiments/sandbox_foundation/tests/test_xxv_science_status.py::test_missing_history_is_never_evidence_of_no_previous_failure
+23 failed, 39 passed in 33.12s

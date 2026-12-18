@@ -63,3 +63,5 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -m pytest -q -s -p no:cacheprovider experiments/sandbox_foundation/tests/test_vii_bridge.py
 PYTHONPATH=. python docs/research/vitriol/bridge/reference.py
 ```
+
+The [stock admission controls](../child-bindings/stock-guard/README.md) cover declaration substitution and projection damage in the two world admissions.

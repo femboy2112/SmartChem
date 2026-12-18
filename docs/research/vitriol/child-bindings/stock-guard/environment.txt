@@ -1,0 +1,12 @@
+129d89e99c80f91ffc6e79df15f9d951d6484b64 df2ebb82c9cc742b75830674d4c7be319595eff2 9b3f229bd71a947881544f57ef4d0421927d7b2d
+Python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+numpy 2.5.5
+scipy 1.18.1
+pytest 9.2.0
+rdkit 2026.9.3
+ruff 0.17.7
+314450f614c6bd798e14153f1a32870890592fb1949dc601e1ace523dfeea353  experiments/vitriol/bridge.py
+285ef10e35c312d593d0c451d3e4aae8c7c677a4b44290962385343fdadc0886  experiments/vitriol/world.py
+4a58b4c76cce182a6c72242d426e8f139ba4f7e340e5e48f973647c928db48f0  experiments/sandbox_foundation/tests/test_vii_stock_guard.py
+0db30d144f8187ecbb75bfb34e22e0b7381535b72f89ba16ff1597344113cebe  docs/research/vitriol/child-bindings/stock-guard/probe.py
+b1a077b5b3f33c9db862842ed7ca220f430a2b993ef6b3e49bfb2e2d762dfbdb  docs/research/vitriol/bridge/reference.py

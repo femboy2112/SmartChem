@@ -1,0 +1,13 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_live_phreeqc_reproduces_the_frozen_reference _______________
+experiments/sandbox_foundation/tests/test_xxv_calcite_live_phreeqc.py:82: in test_live_phreeqc_reproduces_the_frozen_reference
+    assert ref["Ca_total_molal"] == pytest.approx(molality, rel=1e-10, abs=0)
+E   assert 0.00012300690436987488 == 0.00012300708...6826 ± 1.2e-14
+E     
+E     comparison failed
+E     Obtained: 0.00012300690436987488
+E     Expected: 0.00012300708953416826 ± 1.2e-14
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_xxv_calcite_live_phreeqc.py::test_live_phreeqc_reproduces_the_frozen_reference
+1 failed in 1.42s

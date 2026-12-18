@@ -10,7 +10,7 @@ from pathlib import Path
 from experiments import vitriol_marked as marked
 from experiments import vitriol_provider as addition
 
-from . import bridge, core, world
+from . import bridge, core, formula_card, world
 
 SCHEMA = "vitriol-discover/1"
 MAX_QUERY = 96
@@ -61,6 +61,7 @@ def _source():
                 core._sha(Path(__file__).read_bytes()),
                 bridge._IMPORTED,
                 addition._PIN,
+                formula_card.source(),
             ]
         )
     )
@@ -298,6 +299,22 @@ def run(spec):
         "message": _message(query, matches, hit, paths),
         "scope": _SCOPE,
     }
+    # Only a composition, never a new catalog identity or an edge. In
+    # particular the listed SMILES O is water, but formula:O is oxygen.
+    token = query.strip()
+    kind, separator, formula = token.partition(":")
+    composition = None
+    if separator and kind.casefold() == "formula":
+        composition = formula_card.read(formula.strip())
+    elif not separator and (not matches or hit == "FORMULA"):
+        composition = formula_card.read(token)
+    if composition is not None:
+        result["composition"] = composition
+        if not matches:
+            result["message"] = (
+                "Read as a formula only. The same counts can describe different "
+                "structures. I have no checked reaction or mixture for this entry."
+            )
     checks = {
         "source_sha256": _IMPORTED,
         "spec_sha256": core._sha(core.encode(req)),

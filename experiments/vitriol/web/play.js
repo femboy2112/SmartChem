@@ -344,6 +344,23 @@ function showLookup(record, selectedPlan=null, preferred=null) {
   $('choices').replaceChildren(...(known?[]:matches.map(chip)));
   $('mol-detail').textContent='';
   $('links').replaceChildren();
+  const formula = result.composition;
+  $('composition').hidden = !formula;
+  $('composition').replaceChildren();
+  if (formula) {
+    if (!known) {
+      $('material').textContent = formula.formula;
+      $('match').textContent = 'Composition only';
+    }
+    for (const [symbol,n] of Object.entries(formula.atoms)) {
+      const tile = text('div');
+      tile.append(text('strong',n+' × '+symbol),text('div',formula.names[symbol]));
+      $('composition').append(tile);
+    }
+    const mass = formula.molar_mass_g_mol;
+    $('composition').append(text('p',mass===null?'No standard mass available for all elements.':
+      'Approximate molar mass: '+mass+' g/mol, using standard atomic weights.'));
+  }
   $('path-data').textContent=JSON.stringify(selectedPlan?.data || record.data,null,2);
   $('routes').hidden=!known || !result.paths.length;
   if (known) {

@@ -151,3 +151,18 @@ wheel and sdist with Python 3.10, 3.11, 3.12 and 3.13. All eight matched
 the source implementation digest. Two builds at this same head matched
 [byte for byte](build/8a78a6f/sha256). The archives exercise packaging
 on the existing version only. No candidate tag or package was published.
+
+### Third integrated composition
+
+The exact [8a78a6f science run](local/8a78a6f/science-8a78a6f.log) passed
+2,197 sandbox tests, including 88 designated reference tests. Each
+invocation reported four warnings and zero skips. These tests include
+the corrected verifier and the molecular stock handoff. The
+[four lanes](local/8a78a6f/science-receipt.json) keep the measured
+status UNVERIFIED and the local production lane NOT_EVALUATED.
+For an independent recount use the science and sandbox JUnit files in
+the same directory, with the manifest and expected hashes at 8a78a6f.
+
+The successful [earlier #196 CI job set](pr196/pull_request-ci-50183627959-logs.json)
+targeted 9cc85c2. The [earlier #189 jobs](pr189/pull_request-ci-50183625547-logs.json)
+targeted 8539869. They cannot discharge a5e771a or 1b8b9d1.

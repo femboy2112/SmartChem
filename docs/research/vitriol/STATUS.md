@@ -19,14 +19,15 @@ The lab is an experimental source checkout. The 1.x releases exclude it.
 [Older VITRIOL I queue](checks/queue/RESUME.md)
 
 Main includes the browser workbench (#191) and [journal recovery](recovery/README.md)
-(#201) at db64c038d0ce705f4f36d0aa2bd28f1e88380ff2. See the [merge record](checks/ii/CONTINUATION.md#recovery-merge-and-guard-refresh).
-Use the [source preview](https://github.com/femboy2112/SmartChem/tree/1eaf2a41c524b81d8e6e5caa5e7ada656055d7c4)
+(#201), plus the science guards (#189 and #196) at
+1f195f485dfa8fab83a336981827fe34c3922435. See the [merge record](checks/ii/CONTINUATION.md#main-integrity-merge).
+Use the [source preview](https://github.com/femboy2112/SmartChem/tree/c08cc116722c2f9f5e5c110f5dfc9ad8e1a28671)
 for the new capabilities and [three starter files](playground/examples/README.md). Its [evidence register](checks/ii/CONTINUATION.md)
 distinguishes dates, trees, controls and outstanding checks. Preserve
 [donor boundaries](provider/DONORS.md) and the [earlier checkpoint](checks/ii/first-checkpoint.json).
 The research branch must never be merged as a unit.
 
-[Recent source changes](checks/ii/metrology/README.md) affect historical
+[Recent source changes](checks/ii/refresh/README.md) affect historical
 record digests. For replay keep the original checkout, environment and
 trusted pins. For a new execution, independently review the imported
 declaration, validate it again and preserve the new record separately.
@@ -46,6 +47,13 @@ the earlier interface. Measurements and release claims remain gated.
 | Evidence integrity | [False passes and repairs](hostile-integrity/README.md) and [input challenges](hostile/SCOPE.md), [child receipt substitution](child-bindings/README.md) and [the corrected reference units](metrology/README.md). #189 and #196 need fresh checks on the repaired commits. |
 
 ## Run the lab
+
+On Linux with Python 3.12 and venv, extract the
+[starter checkout](https://github.com/femboy2112/SmartChem/archive/c08cc116722c2f9f5e5c110f5dfc9ad8e1a28671.zip).
+Run `bash play.sh` in that trusted folder. Open
+[Simple mode](http://127.0.0.1:8765/play) and try **Warm up**,
+**Cool down**, **Take liquid** and **Switch glasses**. For molecules,
+[inspect the whole step](playground/equations/README.md).
 
 [Get the research preview](https://github.com/femboy2112/SmartChem/tree/vitriol/research-preview)
 and follow the [lab guide](../../../experiments/vitriol/README.md). A source
@@ -177,11 +185,14 @@ validation unverified.
 
 ## Pending convergence
 
-- Review #189 and the combined #196 on db64c03. Older green jobs are superseded.
-  Check protected CI, test-merge trees, freshness and main again before merging.
+- Check both [CI](https://github.com/femboy2112/SmartChem/actions/runs/50235402362)
+  and [science](https://github.com/femboy2112/SmartChem/actions/runs/50235417258)
+  at 1f195f4. Keep #166 open pending post-merge verification.
 - #197 and #188 share a tested kernel. #188 includes #197. Keep the joint
-  [comparison](checks/ii/compare.txt) and repeat after the base changes.
-- Refresh #193, #190 and #198 when preceding work lands. Use #192 for
+  [comparison](checks/ii/refresh/README.md) and repeat after the base changes.
+  Review the [pH standard](metrology/scales/README.md), [index and authority checks](index-guard/README.md)
+  and [stock projection controls](child-bindings/stock-guard/README.md).
+- Recheck each branch against the current protected base. Use #192 for
   the consolidated ledger. Confirm every required job before integration.
 - Preserve #116 and the 115-difference historical record. No 2.0 release,
   3.0 designation or public package compatibility guarantee follows here.

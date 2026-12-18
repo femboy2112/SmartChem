@@ -500,3 +500,44 @@ PY="$(command -v python)" bash scripts/run_suite.sh tests/test_event_search_123.
 Keep direct search as default. The [experiment](../../cache/README.md)
 retains slower cases. Refresh #190 against current main and repeat both
 hosted workflows before any main integration.
+
+## Main integrity merge
+
+GitHub recorded #196 at [1f195f4](pr196/merged.txt), whose ordered
+parents and tree match the [production checkout](pr196/pull_request-ci-50201415056-trees.txt)
+and [science checkout](pr196/pull_request-science-50201415007-trees.txt).
+This includes #189 by ancestry. The API records c7fb9f3 for the latter.
+Both candidates were mergeable and clean over db64c03 immediately
+before the single merge. All seven protected contexts and both
+additional sandbox lanes passed on each.
+
+| PR | Production workflow | Science workflow | Direct branch reproduction |
+|---|---|---|---|
+| #189 | [nine jobs](pr189/pull_request-ci-50201415042-logs.json) | [1,748 including 79](artifacts/50201414998.json) | [d23f2d7](artifacts/50201411466.json) |
+| #196 | [nine jobs](pr196/pull_request-ci-50201415056-logs.json) | [1,757 including 88](artifacts/50201415007.json) | [c7fb9f3](artifacts/50201407591.json) |
+
+CI sandbox lanes passed 1,702 and 1,711 respectively, each with 11
+skips. The separate science lanes had zero skips. [Clean merged installation,
+journal recovery and two Chromium runs](install/1f195f4/README.md)
+include the unexplained first shell status and successful direct rerun.
+Check [main CI](https://github.com/femboy2112/SmartChem/actions/runs/50235402362)
+and [main science](https://github.com/femboy2112/SmartChem/actions/runs/50235417258)
+on the actual merged SHA. Both were queued at the checkpoint.
+Do not close #166 on candidate results alone.
+
+## Corrections on the remaining branches
+
+The [new controls](refresh/README.md) cover units, stale state, authority,
+cross-revision comparisons and the full-equation display. The nine jobs
+on [older #197](pr197/pull_request-ci-50205113908-trees.txt) and
+[older #206](pr206/pull_request-ci-50203520286-trees.txt) passed despite
+the [pH scale mismatch](../../metrology/scales/README.md) and
+[stock substitution](../../child-bindings/stock-guard/README.md).
+Only rechecked current candidates qualify for integration. #188 now
+carries the [execution controls](../../index-guard/README.md) and #197.
+#200 carries that combination. #210 and #211 contain both directions
+of the full-equation correction and a [first-run shortcut](../../playground/launch/README.md).
+The original charter and launcher in 233b0b4 are unchanged from
+15729f34f3dcf14b93f4f31ea1ca541a284b3b89, including Markdown hard breaks.
+No application code from the combined preview was merged into main in
+this step.

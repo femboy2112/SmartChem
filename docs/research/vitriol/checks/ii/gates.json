@@ -1,29 +1,29 @@
 {
   "schema": "vitriol-acceptance/1",
-  "main": "db64c038d0ce705f4f36d0aa2bd28f1e88380ff2",
-  "preview": "d2c13533b979eb1127de2e36455e18ab99a0969d",
+  "main": "1f195f485dfa8fab83a336981827fe34c3922435",
+  "preview": "d0a0e17b0eff771e01e302ebe68bb6e1e11fc083",
   "pr_heads": {
-    "188": "7b99b0b057b817a66d6346e67206aac09f8ba783",
+    "188": "27a5ada67fad2dcd820e0ae5fbbddacd9a6a636d",
     "189": "d23f2d70f8220cf8d715d8698ced9cff6b6bdc17",
     "190": "32bee65ce4f4419efc55fbee17d36df80df5d4a2",
     "191": "8f4829744fd1d3546e5acf660743e48c37957d83",
     "193": "b07cf722a9e42197eb7ed5ad1c3b311249e27d87",
     "196": "c7fb9f3c5f61e1c4cdfdbd15c73d602fc0b168a1",
-    "197": "c966e56b5089f4a9814004dfc2d1c6ec055ba128",
-    "198": "dc4e886107612079f63e946b350e1d193763a4b3",
+    "197": "ae9179da245385c17a87a91dbea0ceb64e76efa8",
+    "198": "233b0b431b7df82924ed38e4091d58e83378371d",
     "199": "a08e891bf512e2401e575a8b515f9adb810d82f6",
-    "200": "47a8153ef01dde76613cc0e2446a7f00ec3368dc",
+    "200": "e2a60b515c545d40ee15126cef66d2f0d26c9c32",
     "201": "98cae87926b316b381795a5dfa603dce842f6711",
     "202": "0a78ccb5e4babc3622ae3a6cfe603d5ce4fafcd7",
     "203": "e3c3e7c0f4c8951fb37fa081e2410238230d85fb",
     "204": "ab240845a9713f788d70273c03bedc91cfb76750",
     "205": "66db09cf617a6526e5e2eca43720b81eba4dcbf8",
-    "206": "88ab02f6756de9ab91bedc06da871156943f752c",
+    "206": "976e443fc284bccef3061055debeb976c53006ec",
     "207": "d190e00654d9918d77e13e6b5e27268d83cf36f2",
     "208": "672e526fa5c6c5d5863ef50ad3744aafbb586b77",
     "209": "8b34d6775701678b38feddb182bb69e99f0c52f2",
-    "210": "68aeb4697db568dd34ea204b42cbfc2cda24e308",
-    "211": "8a016743a094649982a9ed7684d491d032b72377"
+    "210": "3e0c6a9b7183cbf86e956bf09bc17e6385968327",
+    "211": "dadd264710e212eaf0381170d3c2840c2dd1821a"
   },
   "release": "1.6.1",
   "alpha": "BLOCKED",
@@ -59,7 +59,7 @@
     },
     "BAL": {
       "status": "PARTIAL",
-      "next_check": "#188, #191. Separate ledgered species, inferred solvent, charge approximations, projection and numerical corrections."
+      "next_check": "Extend stale-index and numerical admission controls after #188. Test open boundary extrapolations and unresolved coarse counterflows separately."
     },
     "EMP": {
       "status": "UNVERIFIED",
@@ -67,7 +67,7 @@
     },
     "EVID": {
       "status": "PARTIAL",
-      "next_check": "#189 and #196 repaired twelve false passes and a local Git replacement. Bind live reports to independently verified artifact provenance and recompute verdicts."
+      "next_check": "Merged #189 and #196. Audit the post-merge workflows on 1f195f4 before closing #166. Require post-refresh checks on #188, #197 and #206 for inventory and plan safeguards."
     },
     "WORK": {
       "status": "PARTIAL",
@@ -125,7 +125,7 @@
     }
   },
   "candidate": null,
-  "preview_tree": "6ab50e4544745fb1c6fcaf65da85c1ae1734d30f",
+  "preview_tree": "c13b8eeaa3ace47460fd3b89720764178b3082e8",
   "next_milestone": "2.0-alpha",
   "ladder": {
     "2.0-alpha": "BLOCKED",
@@ -138,9 +138,11 @@
   "uploader_note": "Ledger updates change the head of #192. Inspect its current GitHub head independently.",
   "merged": {
     "191": "af3590cf013ec903324f9d5c9a84cf851390fae4",
-    "201": "db64c038d0ce705f4f36d0aa2bd28f1e88380ff2"
+    "201": "db64c038d0ce705f4f36d0aa2bd28f1e88380ff2",
+    "196": "1f195f485dfa8fab83a336981827fe34c3922435",
+    "189": "c7fb9f3c5f61e1c4cdfdbd15c73d602fc0b168a1"
   },
-  "starter_checkout": "1eaf2a41c524b81d8e6e5caa5e7ada656055d7c4",
+  "starter_checkout": "c08cc116722c2f9f5e5c110f5dfc9ad8e1a28671",
   "stack_merges": {
     "203": {
       "base_pr": 202,
@@ -156,5 +158,11 @@
       "tree": "42a918d83950b29557c6e18d4550d492938d26a2",
       "on_main": false
     }
+  },
+  "merged_note": "GitHub records #189 at the cumulative #196 head. Both entered main at 1f195f4.",
+  "main_runs": {
+    "ci": 50235402362,
+    "science": 50235417258,
+    "status": "PENDING"
   }
 }

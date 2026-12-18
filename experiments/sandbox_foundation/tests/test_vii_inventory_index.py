@@ -2,7 +2,11 @@
 
 import pytest
 
-from experiments.sandbox_foundation.general_coupled import Compartment, CoupledError, CoupledWorld
+from experiments.sandbox_foundation.general_coupled import (
+    Compartment,
+    CoupledError,
+    CoupledWorld,
+)
 from experiments.sandbox_foundation.general_kernel import (
     ChemicalSystem,
     KernelError,

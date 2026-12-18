@@ -784,6 +784,21 @@ def _kernel_rate_law_descriptor(rl) -> tuple:
     return (UNVERIFIABLE_AUTHORITY, type(rl).__qualname__)
 
 
+def _matches_index(index, columns) -> bool:
+    """Check the complete inventory lookup, including inert and unreferenced slots.
+
+    A boolean key into a NumPy vector is a mask even though False compares equal to 0.
+    Only the plain dictionaries of integer positions built at construction can be used.
+    """
+    if type(index) is not dict or len(index) != len(columns):
+        return False
+    for position, key in enumerate(columns):
+        stored = index.get(key)
+        if type(stored) is not int or stored != position:
+            return False
+    return True
+
+
 class ChemicalSystem:
     """The general carrier: an ordered species list + declared reactions + a reactor volume, with the stoichiometric
     matrix N and the element-charge conservation matrix E built and the conservation law E N = 0 PROVEN (EXACTLY, in
@@ -921,6 +936,8 @@ class ChemicalSystem:
         without a new conservation proof is a forged signature on someone else's operative note."""
         try:
             current = self._compute_certificate()
+            if not _matches_index(self._index, self.species):
+                raise StaleCertificateError("species index disagrees with the declared inventory columns")
             n_live = self._rederive_N_int()
             # The hash binds the species and E. Check the cached names
             # independently so every E row keeps its declared meaning.
@@ -949,6 +966,7 @@ class ChemicalSystem:
 
     def component_amounts(self, amounts: dict) -> dict:
         """E n: the conserved element + charge totals of an inventory dict."""
+        self._verify_certificate()
         for sp in amounts:
             if sp not in self._index:
                 raise KernelError(f"component_amounts references unknown species {getattr(sp, 'name', sp)!r}")

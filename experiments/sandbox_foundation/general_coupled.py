@@ -82,6 +82,7 @@ from experiments.sandbox_foundation.general_kernel import (
     StaleCertificateError,
     AUDITED_BUILTIN,
     CALLER_ATTESTED_EXTENSION,
+    _matches_index,
     rate_law_attestation,
     rate_law_authority,
 )
@@ -739,9 +740,10 @@ class CoupledWorld:
         # The digest binds declarations. Rebuild the derived slot and component
         # caches before trusting the scale and membership of each material check.
         slots = [(c.name, sp) for c in self.compartments for sp in c.system.species]
-        if (self.n_slots != len(slots) or self._slots != slots
-                or self._slot != {key: i for i, key in enumerate(slots)}
-                or self._comp != {c.name: c for c in self.compartments}):
+        if (type(self.n_slots) is not int or self.n_slots != len(slots)
+                or type(self._slots) is not list or self._slots != slots
+                or not _matches_index(self._slot, slots)
+                or type(self._comp) is not dict or self._comp != {c.name: c for c in self.compartments}):
             raise StaleCertificateError("coupled slot map disagrees with the declared compartments")
         labels, reservoir, conserved, matrix = _component_basis(self.compartments, slots)
         if (self.component_labels != labels or self.reservoir_components != reservoir
@@ -776,6 +778,7 @@ class CoupledWorld:
 
     def global_components(self, state) -> dict:
         """E n over the WHOLE world (every compartment): the global element + charge totals."""
+        self._verify_world_certificate()
         y = state if isinstance(state, np.ndarray) else self._pack(state)
         totals = self._Eg @ y
         return {self.component_labels[i]: float(totals[i]) for i in range(len(totals))}
@@ -1569,6 +1572,7 @@ def splitting_convergence(world: CoupledWorld, initial: dict, *, duration: float
     least-squares fitted order (slope of log(error) vs log(dt)).  This is an HONEST measurement -- the fitted order is
     whatever the numbers say; a scheme whose operators happen to commute would show ~0 error and the experiment would
     be vacuous, so the caller should confirm the Lie error is both nonzero and larger than Strang at equal dt."""
+    world._verify_world_certificate()
     if world._has_equilibrium:
         raise CoupledError("splitting_convergence needs a monolithic reference, which is undefined with a fast-"
                            "equilibrium projection; run it on the pure-kinetic (reaction+transport) world")

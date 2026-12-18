@@ -1,0 +1,48 @@
+.FFF.................                                                    [100%]
+=================================== FAILURES ===================================
+_____ test_exact_suffix_only_execution_including_switch_observations[lie] ______
+experiments/sandbox_foundation/tests/test_vii_field_restart.py:74: in test_exact_suffix_only_execution_including_switch_observations
+    progress = restart.advance(spec, stages=2)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/vitriol/field_restart.py:275: in advance
+    run = _integrate(s, compiled, run, completed + 1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/vitriol/field_restart.py:195: in _integrate
+    return grid.run_reactive_grid(
+experiments/sandbox_foundation/reactive_grid_xxv.py:611: in run_reactive_grid
+    traj = world.integrate(state, duration=float(seg.duration_s), n_steps=n, scheme=scheme, rtol=rtol, atol=atol,
+experiments/sandbox_foundation/tests/test_vii_field_restart.py:65: in count_solve
+    calls.append(kwargs["dt"])
+                 ^^^^^^^^^^^^
+E   KeyError: 'dt'
+____ test_exact_suffix_only_execution_including_switch_observations[strang] ____
+experiments/sandbox_foundation/tests/test_vii_field_restart.py:74: in test_exact_suffix_only_execution_including_switch_observations
+    progress = restart.advance(spec, stages=2)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/vitriol/field_restart.py:275: in advance
+    run = _integrate(s, compiled, run, completed + 1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/vitriol/field_restart.py:195: in _integrate
+    return grid.run_reactive_grid(
+experiments/sandbox_foundation/reactive_grid_xxv.py:611: in run_reactive_grid
+    traj = world.integrate(state, duration=float(seg.duration_s), n_steps=n, scheme=scheme, rtol=rtol, atol=atol,
+experiments/sandbox_foundation/tests/test_vii_field_restart.py:65: in count_solve
+    calls.append(kwargs["dt"])
+                 ^^^^^^^^^^^^
+E   KeyError: 'dt'
+__ test_exact_suffix_only_execution_including_switch_observations[monolithic] __
+experiments/sandbox_foundation/tests/test_vii_field_restart.py:74: in test_exact_suffix_only_execution_including_switch_observations
+    progress = restart.advance(spec, stages=2)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/vitriol/field_restart.py:275: in advance
+    run = _integrate(s, compiled, run, completed + 1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/vitriol/field_restart.py:195: in _integrate
+    return grid.run_reactive_grid(
+experiments/sandbox_foundation/reactive_grid_xxv.py:611: in run_reactive_grid
+    traj = world.integrate(state, duration=float(seg.duration_s), n_steps=n, scheme=scheme, rtol=rtol, atol=atol,
+experiments/sandbox_foundation/tests/test_vii_field_restart.py:65: in count_solve
+    calls.append(kwargs["dt"])
+                 ^^^^^^^^^^^^
+E   KeyError: 'dt'
+3 failed, 18 passed in 24.27s

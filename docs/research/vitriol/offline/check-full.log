@@ -1,0 +1,36 @@
+98b837f21f04d176a1c6d8f461872473c2294233
+704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507  locked/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218  locked/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Expected only the two pinned regular wheel files.
+Looking in links: /workspace/vii/offline/check/bad
+Processing ./bad/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r /workspace/SmartChem/docs/research/vitriol/offline/runtime.txt (line 2))
+Processing ./bad/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r /workspace/SmartChem/docs/research/vitriol/offline/runtime.txt (line 3))
+ERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE. If you have updated the package versions, please update the hashes. Otherwise, examine the package contents carefully; someone may have tampered with them.
+    scipy==1.18.1 from file:///workspace/vii/offline/check/bad/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r /workspace/SmartChem/docs/research/vitriol/offline/runtime.txt (line 3)):
+        Expected sha256 f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218
+             Got        2ee78d94329bb76a33e60b7d61d02b13fa332d174b261e3d8800d97ecbeae815
+
+Looking in links: /workspace/vii/offline/check/locked
+Processing ./locked/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r /workspace/SmartChem/docs/research/vitriol/offline/runtime.txt (line 2))
+Processing ./locked/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r /workspace/SmartChem/docs/research/vitriol/offline/runtime.txt (line 3))
+Installing collected packages: scipy, numpy
+Successfully installed numpy-2.5.5 scipy-1.18.1
+No broken requirements found.
+mkdir: cannot create directory ‘fresh’: File exists
+Python 3.12.14
+numpy==2.5.5
+scipy==1.18.1
+e675d2bff3715e36759c901c7733fa9115871d33d4c4a39952b1927c18ad1de3  /workspace/vii/offline/check/second-channel.json
+0840bd0c879e280322c891293af99ee4a0cdcd7cd034b1fd4869ecc3aa153b73  /workspace/vii/offline/check/second.json
+0840bd0c879e280322c891293af99ee4a0cdcd7cd034b1fd4869ecc3aa153b73  /workspace/vii/fresh-870a44f/exchange.json
+e675d2bff3715e36759c901c7733fa9115871d33d4c4a39952b1927c18ad1de3  /workspace/vii/fresh-870a44f/channel-integrals.json
+127.0.0.1 - - [18/Dec/2026 01:51:15] "GET /create HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:51:16] "GET /api/world-catalog HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:51:23] "POST /api/run HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:51:23] "POST /api/run HTTP/1.1" 403 -
+127.0.0.1 - - [18/Dec/2026 01:51:23] "POST /api/run HTTP/1.1" 415 -
+/create 200 5880 943e5efa277f6fc1e8481d3c69c484cc07a613db9ab63672ed0ddaa785158c43
+/api/world-catalog 200 5683 dcb9d051f4249000dd3f6e79f12fbc9c0047a4bb175c3356462c784eb906834c
+/api/run 200 53202 a65a6d511ad390268698d6dc43f866c00249256aeac6fbaac0bd9228fe007931
+/api/run 403 45 0fa9551fe32a5235ecd9ef0b32103e4915f404bb97e2bd588dfd8ff48e0fa9c4
+/api/run 415 27 8fe61eacf18f23540a154f065110d6c6cf7e09b5517bbe24b83348bdd0d55231

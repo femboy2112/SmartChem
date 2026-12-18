@@ -1,0 +1,17 @@
+Host session interrupted after install. Restarting replay and all dependent checks.
+Python 3.12.14
+numpy==2.5.5
+scipy==1.18.1
+e675d2bff3715e36759c901c7733fa9115871d33d4c4a39952b1927c18ad1de3  /workspace/vii/offline/second-channel.json
+0840bd0c879e280322c891293af99ee4a0cdcd7cd034b1fd4869ecc3aa153b73  /workspace/vii/offline/second.json
+0840bd0c879e280322c891293af99ee4a0cdcd7cd034b1fd4869ecc3aa153b73  /workspace/vii/fresh-870a44f/exchange.json
+e675d2bff3715e36759c901c7733fa9115871d33d4c4a39952b1927c18ad1de3  /workspace/vii/fresh-870a44f/channel-integrals.json
+127.0.0.1 - - [18/Dec/2026 01:48:53] "GET /create HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:48:53] "GET /api/world-catalog HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:48:53] "POST /api/run HTTP/1.1" 415 -
+/create 200 5880 943e5efa277f6fc1e8481d3c69c484cc07a613db9ab63672ed0ddaa785158c43
+/api/world-catalog 200 5683 dcb9d051f4249000dd3f6e79f12fbc9c0047a4bb175c3356462c784eb906834c
+/api/run 415 27 8fe61eacf18f23540a154f065110d6c6cf7e09b5517bbe24b83348bdd0d55231
+Traceback (most recent call last):
+  File "<stdin>", line 29, in <module>
+AssertionError

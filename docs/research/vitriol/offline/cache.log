@@ -1,0 +1,9 @@
+Collecting numpy==2.5.5 (from -r /workspace/SmartChem/docs/research/vitriol/offline/runtime.txt (line 2))
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 51.4 MB/s eta 0:00:00
+Collecting scipy==1.18.1 (from -r /workspace/SmartChem/docs/research/vitriol/offline/runtime.txt (line 3))
+  Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 29.8 MB/s eta 0:00:00
+Saved /workspace/vii/offline/locked/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Saved /workspace/vii/offline/locked/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Successfully downloaded numpy scipy

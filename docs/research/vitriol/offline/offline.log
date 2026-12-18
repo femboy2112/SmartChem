@@ -1,0 +1,22 @@
+87401fb20267c6c1c0035e67c8f1274863d32442
+704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507  locked/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218  locked/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Expected only the two pinned regular wheel files.
+Looking in links: /workspace/vii/offline/bad
+Processing ./bad/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r /workspace/SmartChem/docs/research/vitriol/offline/runtime.txt (line 2))
+Processing ./bad/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r /workspace/SmartChem/docs/research/vitriol/offline/runtime.txt (line 3))
+ERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE. If you have updated the package versions, please update the hashes. Otherwise, examine the package contents carefully; someone may have tampered with them.
+    scipy==1.18.1 from file:///workspace/vii/offline/bad/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r /workspace/SmartChem/docs/research/vitriol/offline/runtime.txt (line 3)):
+        Expected sha256 f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218
+             Got        2ee78d94329bb76a33e60b7d61d02b13fa332d174b261e3d8800d97ecbeae815
+
+Looking in links: /workspace/vii/offline/locked
+Processing ./locked/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r /workspace/SmartChem/docs/research/vitriol/offline/runtime.txt (line 2))
+Processing ./locked/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r /workspace/SmartChem/docs/research/vitriol/offline/runtime.txt (line 3))
+Installing collected packages: scipy, numpy
+Successfully installed numpy-2.5.5 scipy-1.18.1
+No broken requirements found.
+mkdir: cannot create directory ‘fresh’: File exists
+Python 3.12.14
+numpy==2.5.5
+scipy==1.18.1

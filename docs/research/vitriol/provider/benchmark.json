@@ -1,0 +1,447 @@
+{
+  "cases": {
+    "empty": {
+      "samples": [
+        {
+          "attempts": 12,
+          "cache": {},
+          "canonical_work": 2836,
+          "cpu_us": [
+            26279,
+            24278,
+            24168,
+            23457,
+            25206,
+            19672,
+            24466,
+            25556,
+            22717,
+            23518
+          ],
+          "indexed": false,
+          "isolated_python_bytes_retained_peak": [
+            64,
+            2408
+          ],
+          "isolated_search_us": 108,
+          "peak_rss_kib": 18944,
+          "persistent_cache_bytes": 0,
+          "route_count": 1,
+          "status": "EXHAUSTED",
+          "wall_us": [
+            63232,
+            68870,
+            48331,
+            59885,
+            49176,
+            55778,
+            51459,
+            65856,
+            38356,
+            23655
+          ],
+          "warm_median_us": 51459,
+          "warm_p95_us": 68870,
+          "warm_provider_setup_us": 22358,
+          "wire_sha256": "0138e0c3521bdebe9360c5a8b4346063e39aa17c978f1767a0bedcc6cbbde82b"
+        },
+        {
+          "attempts": 12,
+          "cache": {
+            "currsize": 12,
+            "hits": 0,
+            "maxsize": 1024,
+            "misses": 12
+          },
+          "canonical_work": 2836,
+          "cpu_us": [
+            23758,
+            23359,
+            23064,
+            21452,
+            23004,
+            23385,
+            24019,
+            22800,
+            23157,
+            22724
+          ],
+          "indexed": true,
+          "isolated_python_bytes_retained_peak": [
+            1304,
+            3592
+          ],
+          "isolated_search_us": 126,
+          "peak_rss_kib": 18944,
+          "persistent_cache_bytes": 0,
+          "route_count": 1,
+          "status": "EXHAUSTED",
+          "wall_us": [
+            41264,
+            23463,
+            23067,
+            21448,
+            23152,
+            23380,
+            24015,
+            44371,
+            23153,
+            23019
+          ],
+          "warm_median_us": 23153,
+          "warm_p95_us": 44371,
+          "warm_provider_setup_us": 43466,
+          "wire_sha256": "0138e0c3521bdebe9360c5a8b4346063e39aa17c978f1767a0bedcc6cbbde82b"
+        }
+      ],
+      "spec": {
+        "depth": 5,
+        "final": {},
+        "initial": {},
+        "operation": "search",
+        "schema": "vitriol-formal/1",
+        "work": 4096
+      }
+    },
+    "mixed": {
+      "samples": [
+        {
+          "attempts": 4096,
+          "cache": {},
+          "canonical_work": 2836,
+          "cpu_us": [
+            83616,
+            103041,
+            89890,
+            89422,
+            82075,
+            88869,
+            82251,
+            80094,
+            83258,
+            86522
+          ],
+          "indexed": false,
+          "isolated_python_bytes_retained_peak": [
+            104168,
+            1424040
+          ],
+          "isolated_search_us": 175648,
+          "peak_rss_kib": 18944,
+          "persistent_cache_bytes": 0,
+          "route_count": 5,
+          "status": "INCOMPLETE",
+          "wall_us": [
+            219727,
+            254182,
+            225007,
+            218459,
+            205885,
+            217294,
+            181699,
+            175636,
+            209377,
+            205734
+          ],
+          "warm_median_us": 209377,
+          "warm_p95_us": 254182,
+          "warm_provider_setup_us": 25358,
+          "wire_sha256": "1949333e71017d8ba6ee13a347bd4c54830dbfd499b52642afbae217fdafd678"
+        },
+        {
+          "attempts": 4096,
+          "cache": {
+            "currsize": 1024,
+            "hits": 1788,
+            "maxsize": 1024,
+            "misses": 2308
+          },
+          "canonical_work": 2836,
+          "cpu_us": [
+            93268,
+            92685,
+            96255,
+            220953,
+            98813,
+            104258,
+            103373,
+            135758,
+            109361,
+            99248
+          ],
+          "indexed": true,
+          "isolated_python_bytes_retained_peak": [
+            538832,
+            1137256
+          ],
+          "isolated_search_us": 94261,
+          "peak_rss_kib": 18944,
+          "persistent_cache_bytes": 0,
+          "route_count": 5,
+          "status": "INCOMPLETE",
+          "wall_us": [
+            114711,
+            119353,
+            139269,
+            306472,
+            151725,
+            177672,
+            133107,
+            175289,
+            153847,
+            117176
+          ],
+          "warm_median_us": 151725,
+          "warm_p95_us": 306472,
+          "warm_provider_setup_us": 22091,
+          "wire_sha256": "1949333e71017d8ba6ee13a347bd4c54830dbfd499b52642afbae217fdafd678"
+        }
+      ],
+      "spec": {
+        "depth": 5,
+        "final": {
+          "A/fumarate": 2,
+          "A/water": 2,
+          "A/water18": 2,
+          "B/fumarate": 2,
+          "B/water": 2,
+          "B/water18": 2
+        },
+        "initial": {
+          "A/fumarate": 2,
+          "A/water": 2,
+          "A/water18": 2,
+          "B/fumarate": 2,
+          "B/water": 2,
+          "B/water18": 2
+        },
+        "operation": "search",
+        "schema": "vitriol-formal/1",
+        "work": 4096
+      }
+    },
+    "repeated": {
+      "samples": [
+        {
+          "attempts": 300,
+          "cache": {},
+          "canonical_work": 2836,
+          "cpu_us": [
+            30649,
+            29140,
+            28194,
+            27660,
+            27682,
+            27364,
+            26390,
+            44321,
+            26683,
+            30256
+          ],
+          "indexed": false,
+          "isolated_python_bytes_retained_peak": [
+            64,
+            3536
+          ],
+          "isolated_search_us": 2619,
+          "peak_rss_kib": 18944,
+          "persistent_cache_bytes": 0,
+          "route_count": 9,
+          "status": "EXHAUSTED",
+          "wall_us": [
+            63807,
+            76961,
+            78647,
+            70850,
+            56459,
+            76090,
+            66611,
+            104457,
+            50980,
+            80419
+          ],
+          "warm_median_us": 76090,
+          "warm_p95_us": 104457,
+          "warm_provider_setup_us": 71473,
+          "wire_sha256": "029f1cca3a31eb594e6bc206b71cc2219cdb7cd6e94d87f4a8460de0e1191a72"
+        },
+        {
+          "attempts": 300,
+          "cache": {
+            "currsize": 60,
+            "hits": 240,
+            "maxsize": 1024,
+            "misses": 60
+          },
+          "canonical_work": 2836,
+          "cpu_us": [
+            19475,
+            15751,
+            18592,
+            15897,
+            17287,
+            15915,
+            15088,
+            17658,
+            18257,
+            18907
+          ],
+          "indexed": true,
+          "isolated_python_bytes_retained_peak": [
+            5624,
+            8160
+          ],
+          "isolated_search_us": 708,
+          "peak_rss_kib": 18944,
+          "persistent_cache_bytes": 0,
+          "route_count": 9,
+          "status": "EXHAUSTED",
+          "wall_us": [
+            34822,
+            28452,
+            37253,
+            53398,
+            33325,
+            49375,
+            31155,
+            37139,
+            55287,
+            34911
+          ],
+          "warm_median_us": 37139,
+          "warm_p95_us": 55287,
+          "warm_provider_setup_us": 44682,
+          "wire_sha256": "029f1cca3a31eb594e6bc206b71cc2219cdb7cd6e94d87f4a8460de0e1191a72"
+        }
+      ],
+      "spec": {
+        "depth": 5,
+        "final": {
+          "A/water": 2,
+          "B/water": 2
+        },
+        "initial": {
+          "A/water": 2,
+          "B/water": 2
+        },
+        "operation": "search",
+        "schema": "vitriol-formal/1",
+        "work": 4096
+      }
+    },
+    "tiny": {
+      "samples": [
+        {
+          "attempts": 12,
+          "cache": {},
+          "canonical_work": 2836,
+          "cpu_us": [
+            24610,
+            23424,
+            25491,
+            21884,
+            21804,
+            21106,
+            24115,
+            22411,
+            24368,
+            21961
+          ],
+          "indexed": false,
+          "isolated_python_bytes_retained_peak": [
+            64,
+            2432
+          ],
+          "isolated_search_us": 286,
+          "peak_rss_kib": 18944,
+          "persistent_cache_bytes": 0,
+          "route_count": 1,
+          "status": "EXHAUSTED",
+          "wall_us": [
+            24601,
+            27464,
+            49569,
+            27332,
+            26821,
+            41275,
+            27057,
+            51933,
+            28762,
+            25949
+          ],
+          "warm_median_us": 27464,
+          "warm_p95_us": 51933,
+          "warm_provider_setup_us": 48335,
+          "wire_sha256": "435b7bd93df0ffd4048abce66d1879bf568af37d1e76d922d223f89dbd9ab04d"
+        },
+        {
+          "attempts": 12,
+          "cache": {
+            "currsize": 12,
+            "hits": 0,
+            "maxsize": 1024,
+            "misses": 12
+          },
+          "canonical_work": 2836,
+          "cpu_us": [
+            31134,
+            26810,
+            25231,
+            22290,
+            35740,
+            33675,
+            42634,
+            37392,
+            26363,
+            25595
+          ],
+          "indexed": true,
+          "isolated_python_bytes_retained_peak": [
+            1304,
+            3616
+          ],
+          "isolated_search_us": 147,
+          "peak_rss_kib": 18944,
+          "persistent_cache_bytes": 0,
+          "route_count": 1,
+          "status": "EXHAUSTED",
+          "wall_us": [
+            55499,
+            54792,
+            62785,
+            42278,
+            85638,
+            94254,
+            100193,
+            152600,
+            89864,
+            49539
+          ],
+          "warm_median_us": 85638,
+          "warm_p95_us": 152600,
+          "warm_provider_setup_us": 35148,
+          "wire_sha256": "435b7bd93df0ffd4048abce66d1879bf568af37d1e76d922d223f89dbd9ab04d"
+        }
+      ],
+      "spec": {
+        "depth": 1,
+        "final": {
+          "A/fumarate": 1,
+          "A/water": 1
+        },
+        "initial": {
+          "A/fumarate": 1,
+          "A/water": 1
+        },
+        "operation": "search",
+        "schema": "vitriol-formal/1",
+        "work": 4096
+      }
+    }
+  },
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "python": "3.12.14",
+  "source": "0fed761c31cb213f5d35705d951cad3812f972c6362282865a7b0fa63fabf547",
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "threads": 1
+}

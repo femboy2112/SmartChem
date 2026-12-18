@@ -1,0 +1,241 @@
+{
+  "charter": "68d35dc0f7a13a70a46516d94a8260123aa41f17",
+  "definitions": {
+    "experiments/principia_event_cache.py": {
+      "candidate": null,
+      "top_level": 5
+    },
+    "experiments/principia_history.py": {
+      "absent": [],
+      "candidate": "187",
+      "changed": [],
+      "file": "experiments/principia_history.py",
+      "top_level": 2
+    },
+    "experiments/principia_observer.py": {
+      "absent": [],
+      "candidate": "190",
+      "changed": [
+        "run_probe"
+      ],
+      "file": "experiments/principia_observer.py",
+      "top_level": 1
+    },
+    "experiments/principia_reach_xxvi.py": {
+      "absent": [],
+      "candidate": "187",
+      "changed": [],
+      "file": "experiments/principia_reach_xxvi.py",
+      "top_level": 5
+    },
+    "experiments/sandbox_foundation/green_coupled.py": {
+      "absent": [],
+      "candidate": "188",
+      "changed": [
+        "_RecordingWorld",
+        "_coordinates",
+        "record_coupled_ledger",
+        "verify_coupled_ledger"
+      ],
+      "file": "experiments/sandbox_foundation/green_coupled.py",
+      "top_level": 16
+    },
+    "experiments/sandbox_foundation/green_residual.py": {
+      "absent": [],
+      "candidate": "188",
+      "changed": [],
+      "file": "experiments/sandbox_foundation/green_residual.py",
+      "top_level": 13
+    },
+    "experiments/sandbox_foundation/principia_green_probe.py": {
+      "absent": [],
+      "candidate": "188",
+      "changed": [],
+      "file": "experiments/sandbox_foundation/principia_green_probe.py",
+      "top_level": 2
+    },
+    "experiments/sandbox_foundation/tests/test_principia_green.py": {
+      "absent": [],
+      "candidate": "188",
+      "changed": [],
+      "file": "experiments/sandbox_foundation/tests/test_principia_green.py",
+      "top_level": 12
+    },
+    "smartchem/experiment/event_cache.py": {
+      "candidate": null,
+      "top_level": 2
+    },
+    "smartchem/experiment/event_rank.py": {
+      "absent": [],
+      "candidate": "190",
+      "changed": [],
+      "file": "experiments/principia/event_rank.py",
+      "top_level": 3
+    },
+    "smartchem/experiment/event_search.py": {
+      "absent": [],
+      "candidate": "187",
+      "changed": [
+        "search_event_routes"
+      ],
+      "file": "smartchem/experiment/event_search.py",
+      "top_level": 8
+    },
+    "smartchem/experiment/reaction_type_oracle.py": {
+      "absent": [],
+      "candidate": "187",
+      "changed": [
+        "_condensation_rederives",
+        "_imine_condensation",
+        "_intramolecular_lactonization",
+        "_oxoacid_ester",
+        "_oxoacid_ester_loci",
+        "_valence_upper_bound_sane"
+      ],
+      "file": "smartchem/experiment/reaction_type_oracle.py",
+      "top_level": 62
+    },
+    "smartchem/research/__init__.py": {
+      "absent": [],
+      "candidate": "187",
+      "changed": [],
+      "file": "experiments/principia/__init__.py",
+      "top_level": 0
+    },
+    "smartchem/research/carrier.py": {
+      "absent": [],
+      "candidate": "187",
+      "changed": [
+        "MaterialLot",
+        "_research_bonds",
+        "_stereo_resolution",
+        "check_graph_transport",
+        "project_legacy"
+      ],
+      "file": "experiments/principia/carrier.py",
+      "top_level": 22
+    },
+    "smartchem/research/history.py": {
+      "absent": [],
+      "candidate": "187",
+      "changed": [
+        "_canonical_multiset",
+        "modeled_step_event"
+      ],
+      "file": "experiments/principia/history.py",
+      "top_level": 25
+    },
+    "smartchem/research/history_capsule.py": {
+      "absent": [],
+      "candidate": "190",
+      "changed": [
+        "HistoryCapsule",
+        "pack_lifts",
+        "unpack_lifts"
+      ],
+      "file": "experiments/principia/history_capsule.py",
+      "top_level": 8
+    },
+    "smartchem/research/history_interface.py": {
+      "absent": [],
+      "candidate": "187",
+      "changed": [],
+      "file": "experiments/principia/history_interface.py",
+      "top_level": 2
+    },
+    "smartchem/research/inventory_quotient.py": {
+      "absent": [],
+      "candidate": "190",
+      "changed": [],
+      "file": "experiments/principia/inventory_quotient.py",
+      "top_level": 1
+    },
+    "smartchem/research/observer.py": {
+      "absent": [],
+      "candidate": "190",
+      "changed": [
+        "Observer"
+      ],
+      "file": "experiments/principia/observer.py",
+      "top_level": 8
+    },
+    "smartchem/research/quotient.py": {
+      "absent": [],
+      "candidate": "190",
+      "changed": [],
+      "file": "experiments/principia/quotient.py",
+      "top_level": 14
+    },
+    "smartchem/verification.py": {
+      "absent": [],
+      "candidate": "187",
+      "changed": [
+        "EnumerationCache"
+      ],
+      "file": "smartchem/verification.py",
+      "top_level": 39
+    },
+    "tests/test_principia_carrier.py": {
+      "absent": [],
+      "candidate": "187",
+      "changed": [],
+      "file": "tests/test_principia_carrier.py",
+      "top_level": 11
+    },
+    "tests/test_principia_event_cache.py": {
+      "candidate": null,
+      "top_level": 6
+    },
+    "tests/test_principia_event_rank.py": {
+      "absent": [],
+      "candidate": "190",
+      "changed": [],
+      "file": "tests/test_principia_event_rank.py",
+      "top_level": 4
+    },
+    "tests/test_principia_history.py": {
+      "absent": [],
+      "candidate": "187",
+      "changed": [],
+      "file": "tests/test_principia_history.py",
+      "top_level": 10
+    },
+    "tests/test_principia_history_capsule.py": {
+      "absent": [],
+      "candidate": "190",
+      "changed": [
+        "test_capsule_replay_refuses_mutated_stock_mark_root_order_and_cycle",
+        "test_literal_suffix_sharing_preserves_order_and_duplicate_witnesses"
+      ],
+      "file": "tests/test_principia_history_capsule.py",
+      "top_level": 3
+    },
+    "tests/test_principia_history_interface.py": {
+      "absent": [],
+      "candidate": "187",
+      "changed": [],
+      "file": "tests/test_principia_history_interface.py",
+      "top_level": 4
+    },
+    "tests/test_principia_observation.py": {
+      "absent": [],
+      "candidate": "190",
+      "changed": [],
+      "file": "tests/test_principia_observation.py",
+      "top_level": 10
+    },
+    "tests/test_principia_reach_xxvi.py": {
+      "absent": [],
+      "candidate": "187",
+      "changed": [],
+      "file": "tests/test_principia_reach_xxvi.py",
+      "top_level": 6
+    }
+  },
+  "donor": "a3cdb09b9f83c7cf1529879c00e2a466428a2030",
+  "refs": {
+    "187": "f7b264a5ae30d5595d3f9f2f91961368dcb2a54e",
+    "188": "196f9bbddc705418de44e55d4f57291b501e47fa",
+    "190": "ef00f43e03b213bf1a5f33b248667a45da0a82b7"
+  }
+}

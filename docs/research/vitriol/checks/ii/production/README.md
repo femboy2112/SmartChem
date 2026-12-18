@@ -101,3 +101,19 @@ in the remaining 16 batches from the beginning of that batch. Never
 use the incomplete log to assign an outcome. The extension to
 resume_pack.py also reproduced both previous core-only ZIPs byte for
 byte. No completed optional verdict is implied by the resumption.
+
+### Completed optional rerun
+
+The [optional archive](final-qc.zip) covers all 43 batches using
+the complete prefix and the new suffix. The [recount](comparison.json)
+covers 8,516 collected cases in 370 modules, 8,466 passes and 50
+skips. No module-level collection skip occurred in this environment.
+The basis lookup emitted a PySCF warning about basis-set-exchange.
+A successful one-atom HF smoke check cannot establish energy accuracy.
+
+On the eleven-item test split, CCSD(T)/cc-pVTZ answered eight cases
+and declined three. Its conditional MAE was 0.3997 eV. The legacy
+heuristic answered six and declined five, conditional MAE 3.4950 eV.
+The subsets differ. Neither earns an accuracy tier. See runner.log
+inside the ZIP for the captured output, warning and coverage.
+This run is on 28db337 and is separate from the two core-only runs.

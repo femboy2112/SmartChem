@@ -28,3 +28,10 @@ incorrect specification pins and damaged results. A new self-hash
 must not confer source or scope authority. Preserve the existing
 world guard. These are trusted software fault tests. They do not assume
 that a hostile Python interpreter can be made trustworthy.
+
+## Local scope of #204
+
+The original [unsuccessful run](first.txt) and [corrected injection](red.txt)
+include the downstream stock bridge. The standalone world compiler has no
+stock bridge, so its corresponding three endpoint checks exercise the
+world declaration directly. See the stock PR for the additional route.

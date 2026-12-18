@@ -1,0 +1,16 @@
+
+==================================== ERRORS ====================================
+___ ERROR collecting experiments/sandbox_foundation/tests/test_vii_sugar.py ____
+ImportError while importing test module '/workspace/vii/sweet/experiments/sandbox_foundation/tests/test_vii_sugar.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/sandbox_foundation/tests/test_vii_sugar.py:10: in <module>
+    from experiments.vitriol import core, sugar, world
+E   ImportError: cannot import name 'sugar' from 'experiments.vitriol' (/workspace/vii/sweet/experiments/vitriol/__init__.py)
+=========================== short test summary info ============================
+ERROR experiments/sandbox_foundation/tests/test_vii_sugar.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 2.55s

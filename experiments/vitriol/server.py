@@ -20,6 +20,9 @@ from .core import LIMIT, decode
 
 WEB = Path(__file__).parent / "web"
 ASSETS = {
+    "/play": ("play.html", "text/html"),
+    "/play.css": ("play.css", "text/css"),
+    "/play.js": ("play.js", "text/javascript"),
     "/restart.js": ("restart.js", "text/javascript"),
     "/heat": ("heat.html", "text/html"),
     "/heat.js": ("heat.js", "text/javascript"),
@@ -200,6 +203,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/graph",
             "/api/thermal-example",
             "/api/world-catalog",
+            "/api/play-catalog",
             "/api/field-example",
             "/api/field-aqueous",
         ):
@@ -212,6 +216,12 @@ class Handler(BaseHTTPRequestHandler):
         if self.path not in (
             "/api/run",
             "/api/replay",
+            "/api/plan-run",
+            "/api/plan-replay",
+            "/api/sugar-run",
+            "/api/sugar-replay",
+            "/api/discover-run",
+            "/api/discover-replay",
             "/api/formal-run",
             "/api/formal-replay",
             "/api/thermal-run",

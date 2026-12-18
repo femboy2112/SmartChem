@@ -224,6 +224,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/field-run",
             "/api/field-advance",
             "/api/field-verify",
+            "/api/field-transfers",
             "/api/field-bound",
             "/api/field-replay",
         ):

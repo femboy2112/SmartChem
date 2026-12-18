@@ -2,6 +2,7 @@
 
 import os
 import signal
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -33,7 +34,7 @@ def launch(tree, browser, offline):
         expect(page.locator("#heat")).to_be_enabled(timeout=60000)
         page.locator("#heat").click()
         expect(page.locator("#heat")).to_be_enabled(timeout=60000)
-        expect(page.locator("#temperature")).to_have_value("50")
+        expect(page.locator("#heat")).to_have_text("Cool down", timeout=60000)
         page.locator("#find-tab").click()
         expect(page.locator("#random")).to_be_visible()
     finally:
@@ -52,7 +53,7 @@ def main():
         subprocess.run(["git", "archive", "-o", archive, "HEAD"], cwd=root, check=True)
         with ZipFile(archive) as source:
             source.extractall(tree)
-        browser = pw.chromium.launch()
+        browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
         print(sys.version, browser.version, flush=True)
         launch(tree, browser, False)
         launch(tree, browser, True)

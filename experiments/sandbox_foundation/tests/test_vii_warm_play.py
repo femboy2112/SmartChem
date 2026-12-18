@@ -1,4 +1,5 @@
 """Independent comparisons at the browser's raw-byte boundary."""
+
 import json
 import os
 import sys
@@ -25,7 +26,8 @@ def test_opt_in():
 
 def path():
     return {
-        "schema": "vitriol-discover-plan/1", "direction": "from",
+        "schema": "vitriol-discover-plan/1",
+        "direction": "from",
         "start": "acetic_acid",
         "steps": [{"path": "vitriol-bridge/1/transfer", "next": "hydronium"}],
     }
@@ -33,8 +35,12 @@ def path():
 
 def send(port, operation, raw):
     with closing(HTTPConnection("127.0.0.1", port, timeout=90)) as conn:
-        conn.request("POST", "/api/" + operation, raw,
-                     {"Content-Type": "application/json", "X-Vitriol": "1"})
+        conn.request(
+            "POST",
+            "/api/" + operation,
+            raw,
+            {"Content-Type": "application/json", "X-Vitriol": "1"},
+        )
         reply = conn.getresponse()
         return reply.status, reply.read()
 
@@ -68,6 +74,56 @@ def test_post_bytes_and_errors():
             assert send(lab.server_port, "sugar-run", b"x" * (core.LIMIT + 1))[0] == 413
             assert send(lab.server_port, "sugar-shell", b"{}")[0] == 404
             assert lab.warm.completed == 12
+        finally:
+            lab.shutdown()
+            thread.join()
+
+
+def test_deadline_cancellation_reap_and_reuse():
+    from time import monotonic
+
+    with server.LabServer(0, warm_play=True) as lab:
+        quick = lab.warm
+        data = core.encode(sugar.example())
+
+        def ask(cancel=lambda: False, budget=60):
+            return quick.run(
+                "sugar-run", data, monotonic() + budget, cancel, core.LIMIT
+            )
+
+        expected = (0, core.encode(sugar.run(sugar.example())))
+        assert ask() == expected
+        job = quick.process
+        with pytest.raises(InterruptedError):
+            ask(lambda: True)
+        assert job.returncode is not None and quick.process is None
+        assert ask() == expected
+        job = quick.process
+        with pytest.raises(TimeoutError):
+            ask(budget=-1)
+        assert job.returncode is not None and quick.process is None
+        assert ask() == expected
+        job = quick.process
+    assert job.returncode is not None
+
+
+def test_crash_disables_warm_path_and_preserves_next_http_request():
+    with server.LabServer(0, warm_play=True) as lab:
+        thread = Thread(target=lab.serve_forever, daemon=True)
+        thread.start()
+        try:
+
+            def ask():
+                return send(lab.server_port, "sugar-run", core.encode(sugar.example()))
+
+            expected = (200, core.encode(sugar.run(sugar.example())))
+            assert ask() == expected
+            lab.warm.process.kill()
+            lab.warm.process.wait(5)
+            assert ask()[0] == 503
+            assert lab.warm.disabled
+            assert ask() == expected
+            assert lab.warm.completed == 1
         finally:
             lab.shutdown()
             thread.join()

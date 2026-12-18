@@ -16,8 +16,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from . import worker
-from .warm_play import ACTIONS, WarmPlay
 from .core import LIMIT, decode
+from .warm_play import ACTIONS, WarmPlay
 
 WEB = Path(__file__).parent / "web"
 ASSETS = {
@@ -90,6 +90,7 @@ class LabServer(ThreadingHTTPServer):
     """Cap live socket handlers as well as expensive child processes."""
 
     def __init__(self, port, *, local_declarations=True, warm_play=False):
+        self.closing = threading.Event()
         self.warm = WarmPlay() if warm_play else None
         self.local_declarations = local_declarations
         self.slots = threading.BoundedSemaphore(8)
@@ -100,6 +101,7 @@ class LabServer(ThreadingHTTPServer):
         super().__init__(("127.0.0.1", port), Handler)
 
     def server_close(self):
+        self.closing.set()
         super().server_close()
         if self.warm is not None:
             with self.jobs:
@@ -155,7 +157,7 @@ class Handler(BaseHTTPRequestHandler):
         )
 
     def _gone(self):
-        return bool(
+        return self.server.closing.is_set() or bool(
             select.select([self.connection], [], [], 0)[0]
             and not self.connection.recv(1, socket.MSG_PEEK)
         )
@@ -164,6 +166,8 @@ class Handler(BaseHTTPRequestHandler):
         if not self.server.jobs.acquire(timeout=0.5):
             return self._error(429, "A computation is already in progress.")
         try:
+            if self.server.closing.is_set():
+                return self._error(503, "Server shutting down.")
             if (
                 self.server.local_declarations
                 and not data

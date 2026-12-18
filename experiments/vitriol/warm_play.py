@@ -4,6 +4,7 @@ The HTTP server sends an allowlisted operation and two anonymous files.
 Only the limited child reads submitted bytes. EOF on the private control
 channel cancels the child and ends the import process.
 """
+
 import hashlib
 import os
 import select
@@ -24,6 +25,7 @@ ACTIONS = frozenset(
 
 class WarmPlay:
     """Owned by the server's single computation slot."""
+
     def __init__(self):
         if sys.platform != "linux" or not hasattr(os, "pidfd_open"):
             raise ValueError("warm play requires Linux pidfds. Use ordinary serve.")
@@ -36,11 +38,22 @@ class WarmPlay:
         self.channel = local
         with remote:
             self.process = subprocess.Popen(
-                [sys.executable, "-m", "experiments.vitriol.warm_play", str(remote.fileno())],
-                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                pass_fds=(remote.fileno(),), start_new_session=True,
-                env=dict(os.environ, OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
-                         OMP_NUM_THREADS="1"),
+                [
+                    sys.executable,
+                    "-m",
+                    "experiments.vitriol.warm_play",
+                    str(remote.fileno()),
+                ],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                pass_fds=(remote.fileno(),),
+                start_new_session=True,
+                env=dict(
+                    os.environ,
+                    OPENBLAS_NUM_THREADS="1",
+                    MKL_NUM_THREADS="1",
+                    OMP_NUM_THREADS="1",
+                ),
             )
 
     def close(self):
@@ -65,11 +78,16 @@ class WarmPlay:
         try:
             if self.process is None:
                 self._start()
-            with tempfile.TemporaryFile() as request, tempfile.TemporaryFile() as result:
+            with (
+                tempfile.TemporaryFile() as request,
+                tempfile.TemporaryFile() as result,
+            ):
                 request.write(raw)
                 request.seek(0)
                 label = operation.encode("ascii")
-                if socket.send_fds(self.channel, [label], [request.fileno(), result.fileno()]) != len(label):
+                if socket.send_fds(
+                    self.channel, [label], [request.fileno(), result.fileno()]
+                ) != len(label):
                     raise RuntimeError("incomplete warm request")
                 while True:
                     if cancelled():
@@ -81,7 +99,9 @@ class WarmPlay:
                         break
                 reply = self.channel.recv(2)
                 if reply not in (b"\x00", b"\x02"):
-                    raise RuntimeError("warm worker failed. Retry on the direct worker.")
+                    raise RuntimeError(
+                        "warm worker failed. Retry on the direct worker."
+                    )
                 result.seek(0)
                 answer = result.read(limit + 1)
                 if not answer or len(answer) > limit:
@@ -94,7 +114,9 @@ class WarmPlay:
         except (OSError, RuntimeError) as exc:
             self.close()
             self.disabled = True
-            raise RuntimeError("warm worker unavailable. Retry on the direct worker.") from exc
+            raise RuntimeError(
+                "warm worker unavailable. Retry on the direct worker."
+            ) from exc
 
 
 def _sources():
@@ -112,10 +134,18 @@ def _one(channel, operation, files):
 
     if len(os.listdir("/proc/self/task")) != 1:
         raise RuntimeError("warm worker cannot fork a multithreaded process")
+    import ctypes
+
+    # Parent death during registration is covered by the post-prctl PID check.
+    # If Linux cannot install the death signal, do not start reading input.
+    prctl = ctypes.CDLL(None).prctl
+    parent = os.getpid()
     pid = os.fork()
     if not pid:
         code = 1
         try:
+            if prctl(1, signal.SIGKILL, 0, 0, 0) != 0 or os.getppid() != parent:
+                os._exit(1)
             channel.close()
             os.dup2(files[0], 0)
             os.dup2(files[1], 1)
@@ -149,22 +179,34 @@ def _one(channel, operation, files):
 def _serve(channel):
     # No HTTP socket, application threads, user data or numerical work here.
     from . import worker
+
     worker.limit_resources(cpu=False)
     from . import core, field, instrument, world  # noqa: F401
 
     pins = _sources()
     while True:
-        label, files, flags, _ = socket.recv_fds(channel, 32, 2)
+        try:
+            label, files, flags, _ = socket.recv_fds(channel, 32, 2)
+        except ConnectionResetError:
+            return
         try:
             if not label:
                 return
             operation = label.decode("ascii")
-            if (len(files) != 2 or flags or operation not in ACTIONS or _sources() != pins):
+            if (
+                len(files) != 2
+                or flags
+                or operation not in ACTIONS
+                or _sources() != pins
+            ):
                 return
             code = _one(channel, operation, files)
             if code not in (0, 2) or _sources() != pins:
                 return
-            channel.sendall(bytes([code]))
+            try:
+                channel.sendall(bytes([code]))
+            except (BrokenPipeError, ConnectionResetError):
+                return
         finally:
             for fd in files:
                 os.close(fd)

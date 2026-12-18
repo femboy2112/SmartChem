@@ -160,3 +160,58 @@ def test_forged_or_truncated_history_and_changed_record():
     record["verification"]["record_sha256"] = core._sha(core.encode(record))
     with pytest.raises(ValueError):
         transfers.history(s, record)
+
+
+def test_nonbinary_clock_multiport_external_rounding():
+    s = _reaction("strang")
+    s.update(inlet_mol_s=[1e-4, 3e-4], outlet_L_s=[0.125, 0.03125], dt_s=0.1,
+             stages=[{"steps": 3, "open": [[0, 1]]}])
+    record = field.run(s)
+    result = transfers.history(s, record)
+    cumulative = [0.] * 4
+    for step in result["steps"]:
+        assert len(step["ports"]) == 4
+        assert step["subflow_duration_s"] == (3 * 0.1) / 3
+        for j, port in enumerate(step["ports"]):
+            assert cumulative[j].hex() == port["start_mol"].hex()
+            cumulative[j] = port["end_mol"]
+        for i in range(2):
+            external = sum(F(p["transfer_mol"]) for p in step["ports"] if p["cell"] == i)
+            deficit = (F(step["before_transport_mol"]["A"][i]) + external
+                       - F(step["after_transport_mol"]["A"][i]))
+            q = F(step["faces"][0]["transfer_mol"]["A"])
+            assert abs(deficit - (q if i == 0 else -q)) <= F(step["max_local_mol"])
+    external = 0.
+    for value in cumulative:
+        external += value
+    assert external.hex() == record["result"]["ledgers"][0]["external_mol"].hex()
+
+
+def test_dense_replay_must_match_native_endpoint_bit_for_bit(monkeypatch):
+    spec = _pair()
+    record = field.run(spec)
+    solve = transfers.solve_ivp
+
+    def changed(*args, **kwargs):
+        sol = solve(*args, **kwargs)
+        sol.y[0, -1] = math.nextafter(float(sol.y[0, -1]), math.inf)
+        return sol
+
+    monkeypatch.setattr(transfers, "solve_ivp", changed)
+    with pytest.raises(ValueError, match="changed the native subflow endpoint"):
+        transfers.history(spec, record)
+
+
+def test_sample_mutation_does_not_hide_under_numerical_tolerance(monkeypatch):
+    spec = _pair()
+    record = field.run(spec)
+    step = transfers._Witness._step
+
+    def changed(*args, **kwargs):
+        y, acc, derived = step(*args, **kwargs)
+        y[0] = math.nextafter(float(y[0]), math.inf)
+        return y, acc, derived
+
+    monkeypatch.setattr(transfers._Witness, "_step", changed)
+    with pytest.raises(ValueError, match="changed a native sample"):
+        transfers.history(spec, record)

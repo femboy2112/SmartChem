@@ -2,7 +2,33 @@
 
 This **VITRIOL research preview** uses the merged 1.6.1 compiler. The lab runs from source and stays separate from the release archives. Review individual changes through the [execution ledger](docs/research/vitriol/STATUS.md). The badges below refer to the repository and its published releases.
 
-From this checkout with CPython 3.12, run the following commands.
+### Start in Simple mode
+
+On Linux with Python 3.12 and venv, open a terminal in the extracted
+SmartChem folder. From a trusted copy run
+
+```bash
+bash play.sh
+```
+
+The first start installs dependencies in a private environment. Open
+[Simple mode](http://127.0.0.1:8765/play) and leave the terminal running.
+Press **Ctrl+C** in the terminal to stop.
+
+* **Where did the sugar go?** Try **Warm up**, **Cool down**, **Take liquid**
+  and **Switch glasses**. Add water to the crystals or mix both portions
+  back together. [Try a saved experiment](docs/research/vitriol/playground/examples/README.md).
+* **What could this molecule be part of?** Choose **Explore paths** and
+  **Surprise me**, or enter a name or formula. Follow the products or
+  look for the required inputs. [Inspect every partner and atom](docs/research/vitriol/playground/README.md).
+  A formal drawing gives no synthesis conditions. Unknown formulas may
+  have atom counts without an identified structure.
+* **Want more control?** Choose **Full lab**. The new tab lets you edit
+  model inputs while keeping your glass and path open.
+
+### Manual setup and full lab
+
+To set up your own environment, use CPython 3.12 from the source root.
 
 ```bash
 python -m venv .venv

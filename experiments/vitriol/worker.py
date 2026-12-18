@@ -63,6 +63,7 @@ def _progress(operation, raw, pin):
 
 
 DECLARATIONS = (
+    "play-catalog",
     "demos",
     "world-catalog",
     "field-example",
@@ -75,7 +76,13 @@ def declaration(operation):
     """Read only shipped inputs. Never execute a plan or accept user data here."""
     from . import core, field, instrument, thermal, world
 
+    def play_catalog():
+        from . import discover, sugar
+
+        return {"paths": discover.catalog(), "sugar": sugar.catalog()}
+
     readers = {
+        "play-catalog": play_catalog,
         "demos": core.demos,
         "world-catalog": world.catalog,
         "field-example": field.example,
@@ -122,6 +129,22 @@ def main():
             sys.stdin.buffer.read(core.LIMIT + 1),
             sys.argv[2] if len(sys.argv) == 3 else None,
         )
+    elif operation in (
+        "discover-run", "discover-replay", "sugar-run", "sugar-replay", "plan-run", "plan-replay"
+    ):
+        if operation.startswith("plan-"):
+            from . import discover_plan as module
+        elif operation.startswith("sugar-"):
+            from . import sugar as module
+        else:
+            from . import discover as module
+        obj = world.decode(sys.stdin.buffer.read(core.LIMIT + 1))
+        if operation.endswith("-replay"):
+            result = module.replay(
+                obj, expected_sha256=sys.argv[2] if len(sys.argv) == 3 else None
+            )
+        else:
+            result = module.run(obj)
     elif operation.startswith("bridge-"):
         from . import bridge
 

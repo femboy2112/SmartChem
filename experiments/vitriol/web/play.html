@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playground · SmartChem</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.ico">
+  <link rel="stylesheet" href="/play.css">
+  <script defer src="/play.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a href="/" class="brand"><img alt="" src="/favicon.ico" width="31" height="35">SmartChem</a>
+    <span class="mode">Simple mode</span>
+    <a href="/" class="full" target="_blank" rel="noopener">Full lab</a>
+  </div></header>
+  <main class="wrap">
+    <noscript>Enable JavaScript to use the local Playground.</noscript>
+    <section class="intro">
+      <div><p class="eyebrow">Playground</p><h1>What if I…</h1></div>
+      <div class="switch" aria-label="Choose a view">
+        <button id="mix-tab" aria-pressed="true">Try a mixture</button>
+        <button id="find-tab" aria-pressed="false">Explore paths</button>
+      </div>
+    </section>
+    <div role="status" id="status" hidden><span id="message"></span><button id="cancel">Cancel</button></div>
+    <section id="mixture" aria-label="Sugar and water">
+      <div class="layout">
+        <article class="card bench">
+          <div class="head"><h2>Sugar &amp; water</h2><span class="badge">Model</span></div>
+          <p class="hint" id="hint">Can you make the crystals disappear and bring them back?</p>
+          <div id="glasses" aria-live="polite"></div>
+          <div id="change"></div>
+          <div class="compare" id="difference" hidden></div>
+          <div class="row controls">
+            <button id="undo">← Undo</button><button id="redo">Redo →</button>
+            <button id="pin">Keep for comparison</button>
+          </div>
+        </article>
+        <aside class="card actions" aria-label="Things to try">
+          <h2>Try something</h2>
+          <label for="temperature">Change the temperature</label>
+          <div class="row">
+            <select id="temperature"></select><button id="heat" class="primary">Warm up</button>
+          </div>
+          <p class="small">What would settle out after enough time? This model skips the wait.</p>
+          <label for="grams">Add to this glass</label>
+          <div class="row add">
+            <input type="number" id="grams" min="1" max="100" step="1" value="10" aria-label="Grams to add">
+            <span>g</span><button id="water">+ Water</button><button id="sugar">+ Sugar</button>
+          </div>
+          <h3>Separate or mix</h3>
+          <div id="split" class="row">
+            <button id="liquid">Take liquid</button>
+            <button id="crystals">Take crystals</button>
+          </div>
+          <div id="pair" class="row" hidden>
+            <button id="swap">Switch glasses</button>
+            <button id="join">Mix back</button>
+          </div>
+          <p id="reason" class="small"></p>
+          <details id="new"><summary>Change starting amounts</summary>
+            <div class="row masses">
+              <label>Water (g)<input id="start-water" type="number" min="0" max="500" value="50"></label>
+              <label>Sugar (g)<input id="start-sugar" type="number" min="0" max="500" value="120"></label>
+            </div>
+            <button id="restart">Start again at 20 °C</button>
+          </details>
+        </aside>
+      </div>
+      <section class="card history">
+        <div class="head"><h2>My experiment</h2><span id="count"></span></div>
+        <p class="small">Pick an earlier step and try something else. Your original stays available below.</p>
+        <ol id="steps"></ol>
+        <div id="branches"></div>
+      </section>
+      <details class="card proof">
+        <summary>How is this calculated?</summary>
+        <p>Warm water can hold more dissolved sugar. At each temperature we look up how much sucrose fits in the water, then count any extra sugar as crystals. Both portions are kept when you separate them.</p>
+        <p id="source"></p>
+        <p>Pure sugar and water only. The picture is a sketch, not a volume scale. No evaporation, reaction rate, heating time or delayed crystallization is modeled. Measurement uncertainty is unknown. The results have no independent experimental validation.</p>
+        <p id="balance"></p>
+        <details><summary>Exact record &amp; source pins</summary><pre id="record"></pre></details>
+      </details>
+    </section>
+
+    <section id="explore" hidden aria-label="Molecular paths">
+      <section class="card search">
+        <h2>Start with a chemical</h2>
+        <p>Pick something you know or meet a new molecule.</p>
+        <form id="lookup">
+          <label for="query">Name, formula or a listed SMILES</label>
+          <div class="row">
+            <input type="search" id="query" maxlength="96" placeholder="Try water, malate or acetic acid" list="names" required>
+            <datalist id="names"></datalist>
+            <button class="primary">Find</button>
+            <button type="button" id="random">Surprise me</button>
+          </div>
+        </form>
+        <div class="chips" id="suggest"></div>
+        <details><summary>Everything I can look up</summary><div id="library" class="chips"></div></details>
+      </section>
+      <article class="card" id="identity" hidden>
+        <p class="eyebrow" id="match"></p>
+        <h2 id="material"></h2>
+        <p id="explain"></p>
+        <div id="choices" class="chips"></div>
+        <div id="mol-detail"></div>
+        <div id="links"></div>
+      </article>
+      <section class="card" id="joint" hidden></section>
+      <article id="routes" class="card" hidden>
+        <div class="head"><h2>Follow a path</h2><span class="badge">Formal only</span></div>
+        <p>You need every ingredient shown before the arrow. A balanced drawing alone can’t predict what will happen in a glass.</p>
+        <div class="row" id="directions">
+          <button id="into">What leads to it?</button><button id="from">What can it lead to?</button>
+        </div>
+        <div id="equations"></div>
+      </article>
+      <section id="trail" class="card" hidden>
+        <h2>My trail</h2><p class="small">Revisit any molecule. The trail remembers what you looked at, without assuming you made any products.</p>
+        <div id="visits" class="chips"></div>
+      </section>
+      <details id="molecule-proof" class="proof card" hidden>
+        <summary>See the atom maps &amp; source pins</summary><pre id="path-data"></pre>
+      </details>
+    </section>
+    <section class="archive">
+      <div><strong>Keep a copy</strong><p class="small">Save the current experiment or lookup. Opening a file checks it again.</p></div>
+      <div class="row"><button id="save">Save file</button><button id="open">Open file</button></div>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+    </section>
+    <footer>Local research preview · Simulated results only · No equipment connection</footer>
+  </main>
+</body>
+</html>

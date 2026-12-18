@@ -297,3 +297,31 @@ def test_exact_alias_is_a_formula(text, matches):
         assert result["matches"] == matches
         assert result["match_by"] == "FORMULA"
     assert not query("name:" + text)["result"]["matches"]
+
+
+@pytest.mark.parametrize(("typed", "plain"), [
+    ("CH₃COOH", "CH3COOH"),
+    ("CH₃COO⁻", "CH3COO-"),
+    ("H₂¹⁸O", "H2¹⁸O"),
+    ("HCO₃^−", "HCO3^-"),
+    ("C₄H₂O₄²⁻", "C4H2O4²⁻"),
+    ("C₄H₄O₅²⁻", "C4H4O5²⁻"),
+])
+def test_subscripted_alias_keeps_all_paths_and_ambiguity(typed, plain):
+    reference = query(plain)["result"]
+    assert reference["match_by"] == "FORMULA"
+    for prefix in ("", "formula:"):
+        record = query(prefix + typed)
+        assert record["spec"]["query"] == prefix + typed
+        assert record["result"] == reference
+    for prefix in ("name:", "smiles:"):
+        assert query(prefix + typed)["result"]["matches"] == []
+
+
+@pytest.mark.parametrize("typed", ["CH₃CoOH", "CH₃CoO⁻", "H₂¹⁸o", "H₂18O"])
+def test_typography_cannot_replace_an_element_or_isotope(typed):
+    for prefix in ("", "formula:"):
+        result = query(prefix + typed)["result"]
+        assert result["matches"] == result["paths"] == []
+        if typed == "CH₃CoOH":
+            assert result["composition"]["atoms"] == {"C": 1, "Co": 1, "H": 4, "O": 1}

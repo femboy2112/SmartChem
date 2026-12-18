@@ -136,6 +136,12 @@ def discovery(page, out):
     expect(page.locator("#composition")).to_contain_text("cobalt")
     expect(page.locator("#routes")).to_be_hidden()
     assert core.decode(download(page))["result"]["matches"] == []
+    lookup(page, "CH₃COOH")
+    expect(page.locator("#material")).to_have_text("Acetic acid")
+    expect(page.locator("#routes")).to_be_visible()
+    lookup(page, "CH₃CoOH")
+    expect(page.locator("#composition")).to_contain_text("cobalt")
+    expect(page.locator("#routes")).to_be_hidden()
     lookup(page, "C6H12O6")
     expect(page.locator("#composition")).to_contain_text("180.156 g/mol")
     expect(page.locator("#routes")).to_be_hidden()
@@ -162,11 +168,39 @@ def discovery(page, out):
     print("Unknown, ambiguous, random, exact formula, controlled structure and both directions passed.")
 
 
+def partners(page, out):
+    """An incident product need not receive any atoms from the clicked input."""
+    from . import discover_plan
+
+    for start, follow in (("water", "lactate"), ("¹³C-lactate", "water")):
+        lookup(page, start)
+        invoke(page, f'[data-follow="{follow}"]')
+        plan = discover_plan.replay(core.decode(download(page)))
+        proof = plan["result"]["paths"][0]["proof"]
+        # Acid atoms occupy 0..11 and water occupies 12..14.
+        # Lactate occupies 0..10. All three water atoms land in hydronium.
+        assert proof["atom_map"][12:] == [11, 12, 13]
+        joint = page.locator("#joint")
+        print("One-step path", joint.inner_text())
+        assert "Water → ¹³C-lactate" not in joint.inner_text().splitlines()
+        expect(joint.locator("ol li")).to_have_text(
+            ["¹³C-lactic acid + Water → ¹³C-lactate + Hydronium"]
+        )
+        layout(page, (320, 390, 1120))
+    joint.screenshot(path=out / "partners.png")
+    print("Water and lactate share a step without atom transfer in this map.")
+
+
 def chain(page, out):
     from . import discover_plan
 
     invoke(page, '[data-follow="hydronium"]')
     invoke(page, '[data-follow="carbonic"]')
+    equations = [
+        "Acetic acid + Water → Acetate + Hydronium",
+        "Hydronium + Bicarbonate → Water + Carbonic acid",
+    ]
+    expect(page.locator("#joint ol li")).to_have_text(equations)
     expect(page.locator("#joint")).to_contain_text("Bicarbonate")
     data = download(page)
     plan = discover_plan.replay(core.decode(data))
@@ -178,10 +212,12 @@ def chain(page, out):
     expect(page.locator("#material")).to_have_text("Hydronium")
     opened(page, data)
     assert data == download(page)
+    expect(page.locator("#joint ol li")).to_have_text(equations)
     lookup(page, "carbonic acid")
     invoke(page, "#into")
     invoke(page, '[data-follow="hydronium"]')
     invoke(page, '[data-follow="acetic_acid"]')
+    expect(page.locator("#joint ol li")).to_have_text(equations)
     backward = discover_plan.replay(core.decode(download(page)))
     assert backward["result"]["required"] == plan["result"]["required"]
     assert backward["result"]["final"] == plan["result"]["final"]
@@ -214,6 +250,7 @@ def main():
             discovery(page, out)
             if not args.one_step:
                 chain(page, out)
+                partners(page, out)
             invoke(page, "#mix-tab")
             expect_crystals(page, 9.025)
             assert not errors, errors

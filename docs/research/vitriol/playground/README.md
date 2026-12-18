@@ -4,8 +4,19 @@ Open **Simple mode** in the workbench or go straight to
 [the Playground](http://127.0.0.1:8765/play). **Full lab** opens a
 separate tab, so you can go deeper without losing the glass on this page.
 
-From a trusted checkout of the research preview, use Python 3.12 from
-the source root.
+On Linux with Python 3.12 and venv installed, open a terminal in the
+extracted SmartChem folder. From a trusted copy run
+
+```bash
+bash play.sh
+```
+
+Click the **Simple mode** link printed in the terminal. Leave the terminal
+open while you play and press **Ctrl+C** to stop. The first start installs
+dependencies in a private folder and may need a download. Later starts
+reuse it. [Launch checks](launch/README.md) cover both starts.
+
+For manual setup from the source root, use Python 3.12.
 
 ```bash
 python3.12 -m venv .venv
@@ -66,7 +77,11 @@ entry from the same collection. Try these questions.
   conditions in the full lab. No hypothetical product becomes stock
   or supplies a physical rate.
 
-![A two-link path with its joint starting and ending inventories](chain.png)
+![Two complete formal steps with starting and ending inventories](equations/chain.png)
+
+Try **Water** and choose **¹³C-lactate**. The water takes a proton
+and becomes hydronium in this drawing. [See the full equation](equations/README.md)
+to find where the atoms of lactate come from.
 
 The [material collection and path checks](../discover/README.md)
 verify a chosen sequence of at most eight links. This checks atom

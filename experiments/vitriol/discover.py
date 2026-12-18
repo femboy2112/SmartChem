@@ -129,14 +129,20 @@ def _lookup(query, cards):
         return [], "NONE"
     matches = []
     hit = "NONE"
+    # Fold subscripts and signs on both sides. Preserve element case and
+    # superscript isotope digits, including when an alias mixes the two.
+    formula = text.translate(_DIGITS)
     for row in cards:
         # SMILES, unlike names, are case sensitive. Never lower-case SMILES,
         # drop a stereochemical mark or erase an isotope to force a match.
         if kind in ("", "smiles") and text == row["smiles"]:
             hit = "SMILES"
         elif kind in ("", "formula") and (
-            text.translate(_DIGITS) == row["formula"]
-            or text in _FORMULA_ALIASES.get(row["id"], ())
+            formula == row["formula"]
+            or any(
+                formula == spelling.translate(_DIGITS)
+                for spelling in _FORMULA_ALIASES.get(row["id"], ())
+            )
         ):
             hit = "FORMULA"
         elif kind in ("", "name") and text.casefold() in {

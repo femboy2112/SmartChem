@@ -1,0 +1,18 @@
++ python -m experiments.vitriol world-catalog
++ python -m experiments.vitriol world-example acetate
++ python -
++ python -m experiments.vitriol world-check trial.json
+{"decisions":[{"detail":"Bounded world and amount units","stage":"schema","status":"PASS"},{"detail":"Registered inputs and locations. Formula matches do not imply structure.","stage":"identity","status":"PASS"},{"detail":"Sealed, isothermal solution. A = total acetate, B = total inorganic carbon and equimolar Na+. Equal bulk exchange, instantaneous local equilibrium, implicit water. No gas, solid or thermal transport.","stage":"admission","status":"PASS"}],"status":"ADMITTED","target_schema":"vitriol-field/1"}
++ python -m experiments.vitriol world-run trial.json
+++ python -c 'import json; print(json.load(open("record.json"))["verification"]["record_sha256"])'
++ pin=6a2d240735d4d28921646da75c9d4dab0a10b6928348d7cd8bedd3d135121c5d
++ python -m experiments.vitriol world-replay record.json --pin 6a2d240735d4d28921646da75c9d4dab0a10b6928348d7cd8bedd3d135121c5d
++ cmp record.json replay.json
++ python -m experiments.vitriol world-open record.json --pin 6a2d240735d4d28921646da75c9d4dab0a10b6928348d7cd8bedd3d135121c5d
++ sha256sum base.json catalog.json native.json record.json replay.json trial.json
+ab5c8c06009bd41553fbf6ea9feb425cfe75c7ba561986d797e158be7d7500b2  base.json
+3ca9e91cc1e93826833b1520c1b00d73915a24ff703bd6c84f1a3fdfbca37fc6  catalog.json
+6d6715cdf35ccb5fb4c955fefd9116b02c82b505bdb6a88e6c0f11f950fae0e4  native.json
+fdaac409ebe05a7b4a890e2cfb88be4a1c8f6198a55c26e6e941cfb28ca45e8b  record.json
+fdaac409ebe05a7b4a890e2cfb88be4a1c8f6198a55c26e6e941cfb28ca45e8b  replay.json
+47706850976369f77d66ebbaba3ba1bc8996b845ab2357fd4bd4928f4d90e298  trial.json

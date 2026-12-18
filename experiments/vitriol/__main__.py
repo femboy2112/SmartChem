@@ -18,10 +18,32 @@ def main():
     commands.add_parser(
         "demo", help="print a single experiment specification"
     ).add_argument("index", type=int, choices=range(1, len(core.demos()) + 1))
-    for command in ("run", "replay"):
+    commands.add_parser(
+        "field-example", help="print a switched reaction and transport scene"
+    )
+    commands.add_parser("field-aqueous", help="print a closed bulk mixing scene")
+    commands.add_parser(
+        "world-catalog", help="list registered model families and material bindings"
+    )
+    commands.add_parser("world-example", help="new editable world").add_argument(
+        "family", choices=("calcite", "exchange", "tracer", "acetate")
+    )
+    commands.add_parser("thermal-example", help="a standalone heat diffusion control")
+    for command in (
+        "thermal-run",
+        "thermal-replay",
+        "world-run",
+        "world-check",
+        "world-open",
+        "world-replay",
+        "run",
+        "replay",
+        "field-run",
+        "field-replay",
+    ):
         sub = commands.add_parser(command)
         sub.add_argument("path", help="JSON file or - for stdin")
-        if command == "replay":
+        if command.endswith(("replay", "open")):
             sub.add_argument("--pin", help="externally retained record SHA-256")
     args = parser.parse_args()
     try:
@@ -29,7 +51,11 @@ def main():
             if not 0 <= args.port <= 65535:
                 parser.error("invalid port")
             return serve(args.port)
-        if args.operation == "demo":
+        if args.operation == "world-example":
+            from . import world
+
+            data = core.encode(world.example(args.family))
+        elif args.operation == "demo":
             data = core.encode(core.demos()[args.index - 1]["spec"])
         else:
             raw = b""

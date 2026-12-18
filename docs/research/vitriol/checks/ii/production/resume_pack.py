@@ -11,20 +11,21 @@ import recount
 
 
 def pack(target: Path, base: Path, version: str):
-    name = "prod8-" + version
+    name = "final-qc" if version == "qc" else "prod8-" + version
     partial = base / (name + "-results")
     suffix = base / (name + "-resumed")
     initial = base / (name + ".log")
     rerun = base / ("resume-" + version + ".log")
     prefix = len(list(partial.glob("batch_*.xml")))
-    if (prefix != {"310": 27, "312": 35}[version]
+    if (prefix != {"310": 27, "312": 35, "qc": 27}[version]
             or len(list(suffix.glob("batch_*.xml"))) + prefix != 43
             or "SUITE GREEN" not in rerun.read_text()
             or "chemical accuracy threshold" not in rerun.read_text()):
         raise ValueError("incomplete suffix or unexpected interruption")
     identity = base / (name + "-inventory.json")
     head = json.loads(identity.read_bytes())["head"]
-    if initial.read_text().splitlines()[2] != head or rerun.read_text().splitlines()[0] != head:
+    line = 0 if version == "qc" else 2
+    if initial.read_text().splitlines()[line] != head or rerun.read_text().splitlines()[0] != head:
         raise ValueError("execution traces disagree with the inventory revision")
     with TemporaryDirectory() as temp:
         root = Path(temp)
@@ -53,6 +54,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("out", type=Path)
     parser.add_argument("base", type=Path)
-    parser.add_argument("version", choices=["310", "312"])
+    parser.add_argument("version", choices=["310", "312", "qc"])
     args = parser.parse_args()
     pack(args.out, args.base, args.version)

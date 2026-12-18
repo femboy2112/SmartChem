@@ -90,3 +90,14 @@ entire suite on any versioned candidate before release.
 ```bash
 git diff --exit-code 8a78a6f d2c1353 -- smartchem tests pyproject.toml scripts .github
 ```
+
+## PySCF continuation
+
+The [optional run](prod-final.sh) uses the qc argument at
+28db337c6dc2339c7ad98e84df6d8919b156ac42, with a real one-atom
+wavefunction smoke check. An interruption left 27 complete XML files
+and a partial batch 28. [Resume](resume-qc.sh) reruns all 154 files
+in the remaining 16 batches from the beginning of that batch. Never
+use the incomplete log to assign an outcome. The extension to
+resume_pack.py also reproduced both previous core-only ZIPs byte for
+byte. No completed optional verdict is implied by the resumption.

@@ -190,3 +190,21 @@ on d23f2d7. The [#196 composition](integrity-db64.txt) ran 104 on c7fb9f3.
 These overlap. The new base changes no scientific verifier code.
 Preview merge 14d5590858a8c45c05428e219b03e32a0be33256 records the
 same ancestry with exactly the existing preview tree, checked by Git.
+
+## Post-merge recovery check
+
+[Local science](local/db64c03/science-db64c03.log) on the exact merged
+db64c038d0ce705f4f36d0aa2bd28f1e88380ff2 passed 1,697 sandbox cases,
+including 79 selected reference cases. Both sets had four warnings,
+zero skips. [Fresh source, journal and Chromium](install/db64c03/README.md)
+reproduced a resumed series, imported records and opposite-screen tests.
+The initial attempt from outside the source root failed as expected for
+the experimental modules. No separate experiment distribution exists.
+The hosted main jobs were still queued at this local checkpoint.
+
+The earlier [branch #189](artifacts/50191245563.json) and
+[PR #196](artifacts/50191252848.json) runs concern the pre-refresh trees.
+[PR #207 science](artifacts/50193983945.json) on the
+[matching tree](pr207/pull_request-science-50193983945-trees.txt) passed
+1,972 sandbox cases including 79 designated tests. No metrology,
+nested binding or integral follow-ups are covered by that older run.

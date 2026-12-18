@@ -461,3 +461,10 @@ runs against main are pending and must be checked again on the final
 current base. [Playground science](artifacts/50210616675.json)
 now covers the corrected 68aeb46 tree, with 2,367 cases including
 79 designated checks and all 18 additional alias tests.
+
+The [#211 hosted science run](artifacts/50213296857.json) passed
+2,372 cases including 79 designated tests, zero skips. Its
+[test merge](pr211/pull_request-science-50213296857-trees.txt)
+is identical by tree to the selective 8a01674. The optional runner
+still requires the separate production checks. Do not apply this count
+to the larger combined research branch.

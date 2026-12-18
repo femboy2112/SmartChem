@@ -26,5 +26,9 @@ def test_committed_result_records_the_attribution():
 def test_live_reproduction_when_phreeqc_is_available():
     pytest.importorskip("phreeqpython")
     res = P.run()
+    # main() writes sorted keys with a final LF. Require the full wire,
+    # including the database hash and every output of the MacInnes control.
+    expected = (P.HERE / "result_pitzer_anomaly_xxiv.json").read_bytes()
+    assert (json.dumps(res, indent=1, sort_keys=True, allow_nan=False) + "\n").encode() == expected
     assert res["P0_reproduces_xxiii_exactly"] is True
     assert res["cells"]["P1_beta2_NaHCO3_zeroed"]["C2_residual"] == pytest.approx(0.0051433, abs=1e-6)

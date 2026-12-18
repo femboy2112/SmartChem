@@ -1,0 +1,19 @@
+ca5c2faa4545fea75b1222c7fca35bfec89f0926
+def64dd88a86fa253d1330d3a9dbb8a089fd41f035c8a5456b9a0c6b14c79589  experiments/vitriol/instrument.py
+b3ad6fd1cdea71e19031a782ed2463ea950f2e5b3a63bb80f1ef26a0daefa918  experiments/vitriol/geometry.py
+1d5f8a36979169969cce2a146ba5700c00fbb1933644955e282693c0cc7bbac4  experiments/vitriol/world.py
+958be23566b19d0f4a6e81a4e617fc4e28651ba2d6bd08d87e4338a4f788e368  experiments/sandbox_foundation/tests/test_vii_child_bindings.py
+ruff 0.17.7
+All checks passed!
+4 files already formatted
+OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+Python 3.12.14
+pytest 9.2.0
+........................................................................ [ 36%]
+........................................................................ [ 72%]
+........................................................                 [100%]
+200 passed in 200.82s (0:03:20)
+Python 3.10.22
+pytest 9.2.0
+......................                                                   [100%]
+22 passed in 17.20s

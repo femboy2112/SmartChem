@@ -1,0 +1,12 @@
+8a78a6f17ca88c3fc910fd90f050d5804c9c2424
+world admission {'stage': 'admission', 'status': 'REFUSED', 'detail': 'exact component concentration exceeds 0.025 M'}
+direct field MODELED pH lanes ENCLOSED ENCLOSED
+geometry reported initial A[0] 0.02 requested 0.01 same faulty replay True
+liquid reported initial A[0] 0.0 requested 0.01 same faulty replay True
+world reported initial A[0] 0.0 requested 0.01 same faulty replay True
+ef2d33c347c1b26db295551c5899c95438ac8a7a
+world admission {'stage': 'admission', 'status': 'REFUSED', 'detail': 'component input exceeds 0.025 M'}
+direct field refused component input exceeds 0.025 M
+geometry refused native child differs from the requested experiment
+liquid refused native child differs from the requested experiment
+world refused solve refused: native child differs from the requested experiment

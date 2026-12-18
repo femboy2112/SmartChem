@@ -154,3 +154,21 @@ def test_liquid_reports_its_own_law(model):
     assert model in v["concentration"]
     assert "equilibrium" in v["conversion"]
     assert b"first-order" not in core.encode(v)
+
+
+def test_numerical_receipt_bound_to_raw_tracer():
+    from experiments.vitriol import field, field_bound, server
+
+    spec = pair("tracer")
+    rec = field.run(spec)
+    pin = rec["verification"]["record_sha256"]
+    data = core.encode(rec)
+    receipt = core.decode(server.execute("field-bound", data, pin=pin))
+    assert receipt["status"] == "ENCLOSED"
+    assert receipt["record_sha256"] == pin
+    assert field_bound.verify_certificate(spec, rec, receipt)
+    with pytest.raises(ValueError, match="pin"):
+        server.execute("field-bound", data, pin="0" * 64)
+    rec["result"]["frames"][0]["amounts_mol"]["A"][0] = 0
+    with pytest.raises(ValueError):
+        server.execute("field-bound", core.encode(rec))

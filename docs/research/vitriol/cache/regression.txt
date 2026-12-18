@@ -1,0 +1,20 @@
+f8abb18398d0be5553476ddcda51a32d0b0ba408
+Python 3.12.14
+ruff 0.17.7
+All checks passed!
+2b2cfd68526c78dc0f94759d2deb1920e46719fb473d8a471633c81dc8b2a5a0  docs/research/vitriol/cache/overflow.json
+OOM-safe suite runner
+  interpreter : /workspace/venv/bin/python
+  files       : 4 (0 heavy solo, 4 chunked @ 10)
+  logs + xml  : /workspace/vii/receipts/provider/cache-suite
+
+[batch   1] test_event_search_123.py +3 more         ok    32 passed in 16.24s
+
+=== aggregate (from junit xml) ===
+  collected : 32
+  passed    : 32
+  failed    : 0
+  errors    : 0
+  skipped   : 0
+
+SUITE GREEN. logs in /workspace/vii/receipts/provider/cache-suite

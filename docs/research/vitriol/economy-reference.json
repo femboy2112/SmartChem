@@ -1,0 +1,16 @@
+{
+  "ambiguous_snapshots": 1373,
+  "corpus_sha256": "6ad1aae233c079fe5ff9ff8d169aad46417ac1867e89c2689c54df265a8a39ed",
+  "disagreements": 0,
+  "machines": 1260,
+  "python": "3.12.14",
+  "scope": "synthetic fixed-snapshot tasks and finite per-request observation trees",
+  "seed": 706013,
+  "snapshots": 1750,
+  "source_sha256": {
+    "principia/observer.py": "b8624fe8f26f2242bcd2de6520a4249730d63a6bde89236cf57271503c4cda4a",
+    "principia/quotient.py": "50a9938b6cba9a0b32b4097cd5e78cffb00b292a93dee0584f0aa58cbac2b6c6",
+    "vitriol_observation_reference.py": "a642d0f2b0387765812f009b4ea1c96dc5d9c98efd502a075c3e677420f35f60"
+  },
+  "state_pairs": 10080
+}

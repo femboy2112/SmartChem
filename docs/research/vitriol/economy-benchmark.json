@@ -1,0 +1,390 @@
+{
+  "cgroup": {
+    "cpu.max": "400000 100000",
+    "memory.max": "17179869184"
+  },
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "python": "3.12.14",
+  "results": [
+    {
+      "cancel_ns": 135030,
+      "case": "sparse",
+      "cold": {
+        "median_ns": 166936802,
+        "p95_ns": 195086994,
+        "raw_ns": [
+          98993972,
+          96796408,
+          172060830,
+          107431649,
+          195086994,
+          185926891,
+          161994910,
+          185734040,
+          166936802
+        ]
+      },
+      "evidence": {
+        "checkpoint_digest": "913d42bb9d2c80224bf5508ba0b2d2768799c7b75dc94d95ae6320e3a430161f",
+        "checkpoint_work": 44286,
+        "contract": "f4ab4f6b5d2f0e6324c3d4d1c32cb0373dc98dd72790ce06185bbc4ce7a1321a",
+        "emitted": 1,
+        "page_digest": "c4447f80ba64aef9b3ba8798f704a5eed690a9848d3d597cf6567285c805dcdf",
+        "status": "EXHAUSTED",
+        "work": 88573
+      },
+      "indexed": false,
+      "peak_rss_KiB": 13696,
+      "resume_ns": 89266171,
+      "retained_spans": 0,
+      "warm": {
+        "median_ns": 96034459,
+        "p95_ns": 98526403,
+        "raw_ns": [
+          95541917,
+          95319467,
+          98526403,
+          75673239,
+          96073316,
+          93834505,
+          96034459,
+          97728781,
+          97843805
+        ]
+      }
+    },
+    {
+      "cancel_ns": 53326,
+      "case": "sparse",
+      "cold": {
+        "median_ns": 267989,
+        "p95_ns": 455805,
+        "raw_ns": [
+          455805,
+          373132,
+          267989,
+          290947,
+          253200,
+          244975,
+          242151,
+          275003,
+          247415
+        ]
+      },
+      "evidence": {
+        "checkpoint_digest": "913d42bb9d2c80224bf5508ba0b2d2768799c7b75dc94d95ae6320e3a430161f",
+        "checkpoint_work": 44286,
+        "contract": "f4ab4f6b5d2f0e6324c3d4d1c32cb0373dc98dd72790ce06185bbc4ce7a1321a",
+        "emitted": 1,
+        "page_digest": "c4447f80ba64aef9b3ba8798f704a5eed690a9848d3d597cf6567285c805dcdf",
+        "status": "EXHAUSTED",
+        "work": 88573
+      },
+      "indexed": true,
+      "peak_rss_KiB": 13696,
+      "resume_ns": 70978,
+      "retained_spans": 21,
+      "warm": {
+        "median_ns": 27508,
+        "p95_ns": 101914,
+        "raw_ns": [
+          32296,
+          27860,
+          27508,
+          26772,
+          101914,
+          28487,
+          26508,
+          27186,
+          26323
+        ]
+      }
+    },
+    {
+      "cancel_ns": 144461,
+      "case": "null",
+      "cold": {
+        "median_ns": 93952731,
+        "p95_ns": 97853686,
+        "raw_ns": [
+          96518871,
+          95260664,
+          93656412,
+          96067963,
+          93952731,
+          91237685,
+          93262301,
+          93714384,
+          97853686
+        ]
+      },
+      "evidence": {
+        "checkpoint_digest": "ff3669e6589d18799885957b63bd7960245d640eb8a03029fae92026858dba10",
+        "checkpoint_work": 44286,
+        "contract": "b7b9cc52bedda01a37d48927433352a820dcf47c74c27582a6f713b9915f4c66",
+        "emitted": 0,
+        "page_digest": "611c05929c220f7285ee5ae9549e185f10336de404f023ae5cc65fceb24d896f",
+        "status": "EXHAUSTED",
+        "work": 88573
+      },
+      "indexed": false,
+      "peak_rss_KiB": 13696,
+      "resume_ns": 91213426,
+      "retained_spans": 0,
+      "warm": {
+        "median_ns": 95391372,
+        "p95_ns": 104757816,
+        "raw_ns": [
+          84178913,
+          99917480,
+          98588081,
+          93599949,
+          75179995,
+          95391372,
+          88622983,
+          99215413,
+          104757816
+        ]
+      }
+    },
+    {
+      "cancel_ns": 478969,
+      "case": "null",
+      "cold": {
+        "median_ns": 253588,
+        "p95_ns": 378143,
+        "raw_ns": [
+          365872,
+          242565,
+          364370,
+          220890,
+          214331,
+          260425,
+          253588,
+          378143,
+          232916
+        ]
+      },
+      "evidence": {
+        "checkpoint_digest": "ff3669e6589d18799885957b63bd7960245d640eb8a03029fae92026858dba10",
+        "checkpoint_work": 44286,
+        "contract": "b7b9cc52bedda01a37d48927433352a820dcf47c74c27582a6f713b9915f4c66",
+        "emitted": 0,
+        "page_digest": "611c05929c220f7285ee5ae9549e185f10336de404f023ae5cc65fceb24d896f",
+        "status": "EXHAUSTED",
+        "work": 88573
+      },
+      "indexed": true,
+      "peak_rss_KiB": 13696,
+      "resume_ns": 146029,
+      "retained_spans": 21,
+      "warm": {
+        "median_ns": 2566,
+        "p95_ns": 9369,
+        "raw_ns": [
+          3427,
+          3374,
+          5982,
+          9369,
+          2566,
+          2471,
+          2318,
+          2288,
+          2419
+        ]
+      }
+    },
+    {
+      "cancel_ns": 85859,
+      "case": "duplicates",
+      "cold": {
+        "median_ns": 655878,
+        "p95_ns": 18357145,
+        "raw_ns": [
+          18357145,
+          775185,
+          551422,
+          748033,
+          669743,
+          655878,
+          594763,
+          493141,
+          582895
+        ]
+      },
+      "evidence": {
+        "checkpoint_digest": "4ec2bff35a5acf108da230ed0aba040705ca2356f955d97a75a1696d7a1707b0",
+        "checkpoint_work": 182,
+        "contract": "32c28eb439311d87de78637ff1025b4fa9ac7bc0a32b574d7de3dbfbd2d3ccd3",
+        "emitted": 243,
+        "page_digest": "0b6c28894c7106827cb612b1f69bd07248b1f326e20450983e85fc73202985bb",
+        "status": "EXHAUSTED",
+        "work": 364
+      },
+      "indexed": false,
+      "peak_rss_KiB": 17652,
+      "resume_ns": 315883,
+      "retained_spans": 0,
+      "warm": {
+        "median_ns": 286164,
+        "p95_ns": 1185932,
+        "raw_ns": [
+          266486,
+          484425,
+          280494,
+          1185932,
+          304984,
+          285421,
+          286164,
+          309154,
+          271096
+        ]
+      }
+    },
+    {
+      "cancel_ns": 89271,
+      "case": "duplicates",
+      "cold": {
+        "median_ns": 631209,
+        "p95_ns": 794449,
+        "raw_ns": [
+          794449,
+          629630,
+          607519,
+          731409,
+          610170,
+          583667,
+          631209,
+          706163,
+          719858
+        ]
+      },
+      "evidence": {
+        "checkpoint_digest": "4ec2bff35a5acf108da230ed0aba040705ca2356f955d97a75a1696d7a1707b0",
+        "checkpoint_work": 182,
+        "contract": "32c28eb439311d87de78637ff1025b4fa9ac7bc0a32b574d7de3dbfbd2d3ccd3",
+        "emitted": 243,
+        "page_digest": "0b6c28894c7106827cb612b1f69bd07248b1f326e20450983e85fc73202985bb",
+        "status": "EXHAUSTED",
+        "work": 364
+      },
+      "indexed": true,
+      "peak_rss_KiB": 17652,
+      "resume_ns": 215305,
+      "retained_spans": 6,
+      "warm": {
+        "median_ns": 362464,
+        "p95_ns": 1334012,
+        "raw_ns": [
+          1334012,
+          362464,
+          501468,
+          308907,
+          304449,
+          330937,
+          372436,
+          340292,
+          863531
+        ]
+      }
+    },
+    {
+      "cancel_ns": 52765,
+      "case": "tiny",
+      "cold": {
+        "median_ns": 199122,
+        "p95_ns": 364545,
+        "raw_ns": [
+          364545,
+          199122,
+          187031,
+          176301,
+          173438,
+          289032,
+          340309,
+          185937,
+          269327
+        ]
+      },
+      "evidence": {
+        "checkpoint_digest": "5002c120ae642aa6bc5d888906e9a18e712e6b8ba4d2b83a0ec1a24e7ce0194e",
+        "checkpoint_work": 2,
+        "contract": "9cd7c56ff53e31a0add1cf22dc1b91d75ed94b990ddbac34caf25e902a1a558a",
+        "emitted": 0,
+        "page_digest": "69e1f5d5bb9c464d66d8f26469d4cd134c7a207844f0502fb9f94a12d0b6fbf7",
+        "status": "WORK_LIMIT",
+        "work": 4
+      },
+      "indexed": false,
+      "peak_rss_KiB": 13696,
+      "resume_ns": 48115,
+      "retained_spans": 0,
+      "warm": {
+        "median_ns": 5883,
+        "p95_ns": 10116,
+        "raw_ns": [
+          6703,
+          6642,
+          6683,
+          5525,
+          5883,
+          5809,
+          10116,
+          5675,
+          5426
+        ]
+      }
+    },
+    {
+      "cancel_ns": 64118,
+      "case": "tiny",
+      "cold": {
+        "median_ns": 248917,
+        "p95_ns": 394356,
+        "raw_ns": [
+          390460,
+          248917,
+          394356,
+          355511,
+          219063,
+          365079,
+          221575,
+          214950,
+          214330
+        ]
+      },
+      "evidence": {
+        "checkpoint_digest": "5002c120ae642aa6bc5d888906e9a18e712e6b8ba4d2b83a0ec1a24e7ce0194e",
+        "checkpoint_work": 2,
+        "contract": "9cd7c56ff53e31a0add1cf22dc1b91d75ed94b990ddbac34caf25e902a1a558a",
+        "emitted": 0,
+        "page_digest": "69e1f5d5bb9c464d66d8f26469d4cd134c7a207844f0502fb9f94a12d0b6fbf7",
+        "status": "WORK_LIMIT",
+        "work": 4
+      },
+      "indexed": true,
+      "peak_rss_KiB": 13696,
+      "resume_ns": 125457,
+      "retained_spans": 21,
+      "warm": {
+        "median_ns": 3527,
+        "p95_ns": 6576,
+        "raw_ns": [
+          4751,
+          4409,
+          6576,
+          5453,
+          3527,
+          3432,
+          3324,
+          3476,
+          3432
+        ]
+      }
+    }
+  ],
+  "samples": 9,
+  "schema": "smartchem.research.finite-index-benchmark.v1",
+  "source": "97461bd53a22c209b5a6754fc66c734eef20e66f",
+  "system": "Linux"
+}

@@ -1,0 +1,109 @@
+{
+  "samples": [
+    {
+      "checked": {
+        "result_digest": "b4868c0d05b72c35223422cead45e9bd447fa13fe3206655281b6e9f63ba24ee",
+        "routes": 0,
+        "status": "INCOMPLETE",
+        "work": 2
+      },
+      "first_ns": 24983956,
+      "mode": "direct",
+      "peak_rss_KiB": 17404,
+      "repeated": {
+        "median_ns": 21901195,
+        "p95_ns": 23100517,
+        "raw_ns": [
+          21195386,
+          21693961,
+          22739171,
+          22338830,
+          20719758,
+          23100517,
+          23087175,
+          21901195,
+          20780096
+        ]
+      }
+    },
+    {
+      "checked": {
+        "result_digest": "b4868c0d05b72c35223422cead45e9bd447fa13fe3206655281b6e9f63ba24ee",
+        "routes": 0,
+        "status": "INCOMPLETE",
+        "work": 2
+      },
+      "first_ns": 16407656,
+      "mode": "indexed",
+      "peak_rss_KiB": 17280,
+      "repeated": {
+        "median_ns": 13658540,
+        "p95_ns": 15249805,
+        "raw_ns": [
+          12473951,
+          12949847,
+          14537849,
+          13658540,
+          13798677,
+          12352961,
+          13134011,
+          13928161,
+          15249805
+        ]
+      }
+    },
+    {
+      "checked": {
+        "result_digest": "2d3e08c99037ec93946f49940fdf7122da4af03ca2a7b66629a088031c8690a7",
+        "routes": 463,
+        "status": "EXHAUSTED",
+        "work": 9840
+      },
+      "first_ns": 164593345,
+      "mode": "direct",
+      "peak_rss_KiB": 21632,
+      "repeated": {
+        "median_ns": 169499318,
+        "p95_ns": 194552365,
+        "raw_ns": [
+          169148189,
+          172543883,
+          162839659,
+          169499318,
+          162925191,
+          194552365,
+          173353158,
+          161167387,
+          170383127
+        ]
+      }
+    },
+    {
+      "checked": {
+        "result_digest": "2d3e08c99037ec93946f49940fdf7122da4af03ca2a7b66629a088031c8690a7",
+        "routes": 463,
+        "status": "EXHAUSTED",
+        "work": 9840
+      },
+      "first_ns": 33199215,
+      "mode": "indexed",
+      "peak_rss_KiB": 17660,
+      "repeated": {
+        "median_ns": 30914678,
+        "p95_ns": 34433026,
+        "raw_ns": [
+          32656992,
+          34433026,
+          30914678,
+          30305773,
+          29939463,
+          33260994,
+          31036078,
+          30750426,
+          30756321
+        ]
+      }
+    }
+  ],
+  "source": "6a216dc67b6d465d6d06b64e616e95beb7a4214a"
+}

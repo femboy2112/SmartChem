@@ -1,5 +1,8 @@
 # Closed calcite metrology correction for #165 and #197
 
+See the [subsequent pH correction](scales/README.md) for the current live report.
+The files and hashes below describe c966e56b5089f4a9814004dfc2d1c6ec055ba128.
+
 A one-kilogram initial water charge hid an amount-versus-molality error.
 With phreeqpython 1.6.2, `Solution.total("Ca", "mol")` returned the **amount**
 of dissolved calcium. The archived XXIII-S4 result reported this under

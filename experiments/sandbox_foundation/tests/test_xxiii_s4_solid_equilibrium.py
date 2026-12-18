@@ -2,8 +2,8 @@
 
 PREDECLARED: PASS = (1) every operative parameter is bound by the descriptor, so a post-construction mutation is a
 StaleCertificateError in a CoupledWorld; (2) both laws run as AUDITED_BUILTIN via the CLOSED pin table; (3) the law
-REFUSES (OutOfDomainError) above its declared ionic-strength domain -- the nahcolite holdout, where Davies mispredicts
-the solubility by ~1.7x, is stopped by the guard instead of integrating silently; (4) calcite reproduces the frozen
+REFUSES (OutOfDomainError) above its declared ionic-strength domain -- the nahcolite holdout, where the Davies solve
+leaves the domain, is stopped by the guard instead of integrating silently; (4) calcite reproduces the frozen
 harness result and PHREEQC (model-vs-model) to the stated tolerance; (5) conservation is re-derived here, not read from
 the receipt; (6) the existing BicarbonateDissolutionRate is byte-untouched.
 """
@@ -255,11 +255,16 @@ def test_nahcolite_holdout_world_fails_closed_not_silently():
     assert S.value / tr.amounts["cell"][-1][na] > 1.5
 
 
-def test_nahcolite_davies_vs_measured_disagreement_numbers():
+def test_nahcolite_molality_has_no_ratio_to_a_molar_proxy():
     h = H.nahcolite_holdout()
     assert h["wateq4f_log_k"] == -0.548
     assert h["davies_saturation_molality_pure_water"] == pytest.approx(0.70865, rel=1e-4)
-    assert 1.65 < h["disagreement_factor_measured_over_davies"] < 1.75
+    assert "disagreement_factor_measured_over_davies" not in h
+    assert "disagreement_factor_range_over_measured_unc" not in h
+    assert h["bulk_proxy_M"] == 1.2 and h["bulk_proxy_spread_M"] == 0.15
+    counter = h["unguarded_counterfactual_I_max_5"]
+    assert counter["bulk_proxy_M_over_steady_Na_M"] == pytest.approx(1.2 / counter["steady_Na_M"])
+    assert 1.65 < counter["bulk_proxy_M_over_steady_Na_M"] < 1.75
     assert h["guarded_run"]["refused"] is True and h["guarded_run"]["verdict"] == OUT_OF_DOMAIN
 
 

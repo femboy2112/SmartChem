@@ -259,5 +259,47 @@
     <button id="sample-aqueous">Acetate mixing</button>
   </div>
 </dialog>
+<template id="restart-template">
+  <fieldset class="view" id="restart-group">
+  <details id="restart">
+    <summary>Stage checkpoints · Tracer</summary>
+    <p id="restart-help">Run one stage at a time. A pause stores work separately from the last complete result.</p>
+    <div class="actions">
+      <button id="restart-start">Run first stage</button>
+      <button id="restart-recover" hidden>Verify tab copy</button>
+    </div>
+    <section class="view" id="restart-paused" hidden aria-label="Paused tracer experiment">
+      <div class="row">
+        <h3 id="restart-state"></h3>
+        <progress id="restart-progress" aria-label="Completed stages"></progress>
+      </div>
+      <p id="restart-description"></p>
+      <div class="actions">
+        <button id="restart-resume" class="primary">Resume one stage</button>
+        <button id="restart-download">Download pause</button>
+        <button id="restart-load">Load paused inputs</button>
+      </div>
+      <p>Resume requires matching inputs. Loading the paused inputs replaces your draft.</p>
+      <details>
+        <summary>Checkpoint &amp; inputs</summary>
+        <p>Checkpoint SHA-256</p>
+        <code id="restart-pin"></code>
+        <pre id="restart-spec"></pre>
+      </details>
+    </section>
+    <p id="restart-info" role="status"></p>
+    <div class="actions">
+      <button id="restart-clear" hidden>Discard pause</button>
+      <button id="restart-import">Verify pause file</button>
+      <input id="restart-file" type="file" accept="application/json,.json" hidden>
+    </div>
+    <label>Expected checkpoint SHA-256 (optional)
+      <input id="restart-expected" type="text" autocomplete="off" spellcheck="false">
+    </label>
+    <p>Verification recomputes the saved stages. A verified file replaces the current pause. Keep a separate pin to detect replacement.</p>
+  </details>
+  </fieldset>
+</template>
+<script src="/restart.js" defer></script>
 </body>
 </html>

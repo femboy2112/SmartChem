@@ -429,3 +429,35 @@ still lacking the 18 formula discriminators. Require 68aeb46 for the
 updated PR. The nine [checks for #207](pr207/pull_request-ci-50193983910-trees.txt)
 agree with its science merge tree. The branch is a draft based on
 a proof composition, and requires a new comparison on integration.
+
+## Spatial integration on the development branch
+
+#203 merged into #202 as [0a78ccb](pr203/merged.txt). This is a
+development integration. The main branch has a separate qualification
+path. Its [CI](pr203/pull_request-ci-50189715184-trees.txt) and
+[science](pr203/pull_request-science-50189715226-trees.txt) test
+checkout 166f43be2b947973fd6b2f5342cfc78960da31d7 and the actual merge
+have the same ordered parents and tree. All nine CI jobs and the separate
+science job passed. The two CI sandbox lanes each included 11 skips.
+[The science artifact](artifacts/50189715226.json) accounts for the
+reference cases separately. [155 post-merge controls](post-203.log)
+retested split histories and stage checkpoint replay on the merged tree.
+
+```bash
+python -m pytest -rs -q experiments/sandbox_foundation/tests/test_{vii_field,vii_field_cycles,vii_field_restart,vii_transfers,xxv_reactive_grid}.py
+git diff --exit-code e3c3e7c 0a78ccb
+git diff --exit-code 0340dcc^ 0340dcc
+```
+
+#204 needs a new comparison against this base. The earlier #204 result
+on 47da18f cannot cover the added history code. Check #206 against its
+specific #204 base before changing that base. The preview incorporates
+the #203 ancestry in 0340dcc without changing the executable tree.
+
+[Post-merge local science](local/0a78ccb/science-0a78ccb.log)
+on 0a78ccb completed 1,784 sandbox cases, including 79 designated
+checks, with four warnings and no skips. The separate new PR #202
+runs against main are pending and must be checked again on the final
+current base. [Playground science](artifacts/50210616675.json)
+now covers the corrected 68aeb46 tree, with 2,367 cases including
+79 designated checks and all 18 additional alias tests.

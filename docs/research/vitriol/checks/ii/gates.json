@@ -14,7 +14,7 @@
     "199": "a08e891bf512e2401e575a8b515f9adb810d82f6",
     "200": "47a8153ef01dde76613cc0e2446a7f00ec3368dc",
     "201": "98cae87926b316b381795a5dfa603dce842f6711",
-    "202": "47da18f6bdb84b6942ab9297e3a91d55cb52dc03",
+    "202": "0a78ccb5e4babc3622ae3a6cfe603d5ce4fafcd7",
     "203": "e3c3e7c0f4c8951fb37fa081e2410238230d85fb",
     "204": "ab240845a9713f788d70273c03bedc91cfb76750",
     "205": "66db09cf617a6526e5e2eca43720b81eba4dcbf8",
@@ -140,5 +140,14 @@
     "191": "af3590cf013ec903324f9d5c9a84cf851390fae4",
     "201": "db64c038d0ce705f4f36d0aa2bd28f1e88380ff2"
   },
-  "starter_checkout": "1eaf2a41c524b81d8e6e5caa5e7ada656055d7c4"
+  "starter_checkout": "1eaf2a41c524b81d8e6e5caa5e7ada656055d7c4",
+  "stack_merges": {
+    "203": {
+      "base_pr": 202,
+      "base": "47da18f6bdb84b6942ab9297e3a91d55cb52dc03",
+      "commit": "0a78ccb5e4babc3622ae3a6cfe603d5ce4fafcd7",
+      "tree": "f6ee26da3c27c219bf13d1666b34e62fed33688d",
+      "on_main": false
+    }
+  }
 }

@@ -162,7 +162,8 @@ fieldset { padding-inline: 16px }
   .cell small { left: 4px }
   #history svg { margin: auto }
 }
-#bound { padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px }
+#transfer, #bound { padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px }
+#transfer > * + *, #transfer-report > * + *, #transfer-step > * + *,
 #bound > * + *, #bound-report > * + * { margin-top: 8px }
 #bound-status, #sample-bound { color: var(--dark); font-weight: 580; overflow-wrap: anywhere }
 #bound-status.caution { color: #864615 }
@@ -175,3 +176,8 @@ fieldset { padding-inline: 16px }
 @media(max-width: 670px) {
   #acidity-values { grid-template-columns: minmax(0, 1fr) }
 }
+
+#transfer-position, #face-step { color: var(--dark); font-weight: 600 }
+#transfer-step .scroll, #face-data p { margin-top: 8px }
+#transfer-step td:nth-child(n+3) { font: 12px var(--mono) }
+#transfer-step .selected { background: #e2f7f2 }

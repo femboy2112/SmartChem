@@ -1,0 +1,149 @@
+{
+  "scope_pin": "936897dd5378219397c8f670a380b1675a5deb06",
+  "reference_pin": "831c659c2375d8f4a8e3e163ff2f5548e9e20d72",
+  "scope_sha256": "36d9c25b0bd69a1a3230f6a9db808bc6e294dd6a9e28ea7478fa76315625adf4",
+  "reference_sha256": "20d57d7de95cafb28f275060ec5bd711b648ec06d586ed8c41a3a85334a6beef",
+  "baseline": "82db0560d9f48d2f94193011a4ea4b3a4122eeee",
+  "counterexamples": {
+    "pin": "c066bc1ab6e908eb76f0782bf3420c9d9788deba",
+    "command": "python -m pytest -p no:cacheprovider -q --tb=short experiments/sandbox_foundation/tests/test_air_saturation.py -k 'ambiguous_cli or implementation_change'",
+    "python": "3.12.14",
+    "raw_summary": [
+      "FAILED experiments/sandbox_foundation/tests/test_air_saturation.py::test_reject_ambiguous_cli_quantities[--t 1.15 11.7 --pressure-atm 0.5 1.062]",
+      "FAILED experiments/sandbox_foundation/tests/test_air_saturation.py::test_reject_ambiguous_cli_quantities[--temperature-C 1.15 11.7 --p 0.5 1.062]",
+      "FAILED experiments/sandbox_foundation/tests/test_air_saturation.py::test_reject_ambiguous_cli_quantities[--temperature-C 273.15 300 --temperature-C 1.15 11.7 --pressure-atm 0.5 1.062]",
+      "FAILED experiments/sandbox_foundation/tests/test_air_saturation.py::test_reject_ambiguous_cli_quantities[--temperature-C 1.15 11.7 --pressure-atm 760 760 --pressure-atm 0.5 1.062]",
+      "FAILED experiments/sandbox_foundation/tests/test_air_saturation.py::test_implementation_change_cannot_restamp_a_loaded_solver",
+      "5 failed, 29 deselected in 0.60s"
+    ]
+  },
+  "solver_and_checker_pin": "3fb413a0843bc9602de32e31e718f02d010a4c9a",
+  "tests_sha256": {
+    "experiments/sandbox_foundation/tests/test_air_saturation.py": "82f2a9a350d29f8c0caf6ca150f8ee8ac2337bab3c615643c7fcf258d5a23c2d",
+    "experiments/sandbox_foundation/tests/test_xxv_gas_boundary.py": "c398126668b2e5477119289a59f8dcf2009ad556042586f5116cb23d757cc0ee",
+    "experiments/sandbox_foundation/tests/test_xxv_temperature_law.py": "62cc371930842ada99300a217e9ce78e86768f421ffc7281e838f15a637318b6"
+  },
+  "regression_command": "python -m pytest -p no:cacheprovider -q -rs --junit-xml=/workspace/scratch/o2law/repair/tests$ver.xml experiments/sandbox_foundation/tests/test_air_saturation.py experiments/sandbox_foundation/tests/test_xxv_gas_boundary.py experiments/sandbox_foundation/tests/test_xxv_temperature_law.py",
+  "checker_command": "python -m docs.research.vitriol.air.rational_check",
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "runs": {
+    "310": {
+      "checker": {
+        "barometric_pressure_atm": [
+          "0.5",
+          "0.764",
+          "1.0",
+          "1.062",
+          "1.1"
+        ],
+        "checker_sha256": "10f1cc0924cef628cc2cf8d958f78f46fb09a2b5117097a9fee39fbda3c99f2f",
+        "example_sha256": "4de71f48b1094c611cdef936d1a44cc877e779866a7962a654aac72f0cc07e4d",
+        "points": 30,
+        "records_ndjson_sha256": "68061a4113647a9737305f28e70ae70164f384e7dfe889cfeb5b80417ced25a2",
+        "rectangles": 315,
+        "replay": "all rectangles matched across Decimal contexts, stored example also matched",
+        "runtime": {
+          "decimal": "1.70",
+          "implementation": "CPython",
+          "libmpdec": "4.0.0",
+          "machine": "x86_64",
+          "python": "3.10.22",
+          "system": "Linux"
+        },
+        "scope": "synthetic grid only, exact rational Taylor comparison for the same correlation",
+        "source": {
+          "coordinate": "Attachment A2 eq. 1 and A4 eqs. 7-11 at S=0",
+          "document_sha256": "3e1c50979cbaadbf88bf832e7a3e14e30b883a438f0e6f50082fec01254eec12",
+          "implementation_sha256": "c0f8f43acaebd88c8ccc9581a133cf80ffec732d38c277050193af27d04f0ba5",
+          "url": "https://water.usgs.gov/admin/memo/QW/qw11.03.pdf"
+        },
+        "temperature_C": [
+          "0",
+          "1.15",
+          "11.7",
+          "23.25",
+          "39.9",
+          "40"
+        ],
+        "verification": "every enclosure contains both rational corner bounds with <1e-36 mg/L excess per side"
+      },
+      "regression": {
+        "tests": 68,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "raw": [
+          "....................................................................     [100%]",
+          "68 passed in 7.75s"
+        ],
+        "packages": {
+          "numpy": "2.2.6",
+          "scipy": "1.15.3",
+          "pytest": "9.2.0",
+          "hypothesis": "6.168.5"
+        }
+      }
+    },
+    "312": {
+      "checker": {
+        "barometric_pressure_atm": [
+          "0.5",
+          "0.764",
+          "1.0",
+          "1.062",
+          "1.1"
+        ],
+        "checker_sha256": "10f1cc0924cef628cc2cf8d958f78f46fb09a2b5117097a9fee39fbda3c99f2f",
+        "example_sha256": "4de71f48b1094c611cdef936d1a44cc877e779866a7962a654aac72f0cc07e4d",
+        "points": 30,
+        "records_ndjson_sha256": "68061a4113647a9737305f28e70ae70164f384e7dfe889cfeb5b80417ced25a2",
+        "rectangles": 315,
+        "replay": "all rectangles matched across Decimal contexts, stored example also matched",
+        "runtime": {
+          "decimal": "1.70",
+          "implementation": "CPython",
+          "libmpdec": "4.0.0",
+          "machine": "x86_64",
+          "python": "3.12.14",
+          "system": "Linux"
+        },
+        "scope": "synthetic grid only, exact rational Taylor comparison for the same correlation",
+        "source": {
+          "coordinate": "Attachment A2 eq. 1 and A4 eqs. 7-11 at S=0",
+          "document_sha256": "3e1c50979cbaadbf88bf832e7a3e14e30b883a438f0e6f50082fec01254eec12",
+          "implementation_sha256": "c0f8f43acaebd88c8ccc9581a133cf80ffec732d38c277050193af27d04f0ba5",
+          "url": "https://water.usgs.gov/admin/memo/QW/qw11.03.pdf"
+        },
+        "temperature_C": [
+          "0",
+          "1.15",
+          "11.7",
+          "23.25",
+          "39.9",
+          "40"
+        ],
+        "verification": "every enclosure contains both rational corner bounds with <1e-36 mg/L excess per side"
+      },
+      "regression": {
+        "tests": 68,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "raw": [
+          "....................................................................     [100%]",
+          "68 passed in 4.32s"
+        ],
+        "packages": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1",
+          "pytest": "9.2.0",
+          "hypothesis": "6.177.1"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "helm.pdf": {
+    "url": "https://repository.oceanbestpractices.org/server9/api/core/bitstreams/10b91be1-cd27-4009-854d-c4b84816ec20/content",
+    "sha256": "817e9d3b3d03e9798651860f91d2f370969f8b7a11e4083fbade33fa1a39a09a"
+  },
+  "bok.pdf": {
+    "url": "https://www.frontiersin.org/articles/10.3389/fnuen.2023.1158109/pdf",
+    "sha256": "08d341b5a4bb046e10a9a3a353cc2c2c913474c47b48eb2ff97bedf0c19a2e0a"
+  },
+  "bok-correction.pdf": {
+    "url": "https://www.frontiersin.org/articles/10.3389/fnuen.2023.1292254/pdf?isPublishedV2=False",
+    "sha256": "c2ee8ce2a432033ee9eb600b56e1391d4608a1a1d4be6627616c77b654ef583f"
+  },
+  "bok.docx": {
+    "url": "https://ndownloader.figshare.com/files/42706381",
+    "sha256": "897d833a3350611f82b4965db47d8228a40a4a99685f4cbed62e7fbf8ebacb6a"
+  },
+  "iapws.pdf": {
+    "url": "https://iapws.org/technical-guidance/release/HenGuide.download",
+    "sha256": "1e258e8d68e02ec7fb207f99c8e344ee41c13b28302165b262853096eead42b5"
+  },
+  "hahn.pdf": {
+    "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2025.1589920/pdf",
+    "sha256": "ddb0688ef306fc1a7060d02725e064b112ce542718d599d865adc1262224b2a9"
+  },
+  "hahn-supp.pdf": {
+    "url": "https://ndownloader.figshare.com/files/56721848",
+    "sha256": "50f542da1398189dcd902054afd76faf32a0357ccadfd6c5014af32050164f89"
+  },
+  "hahn.zip": {
+    "url": "https://download.pangaea.de/dataset/978166/files/HydroFlasho2_calibration_pressure_dependence.zip",
+    "sha256": "ba0b64452a7f78150f7ded24a6e46438228ee23732a452431aed4ba8af5232a6"
+  }
+}

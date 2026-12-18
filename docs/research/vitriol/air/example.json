@@ -1,0 +1,31 @@
+{
+  "disposition": "MODELED",
+  "empirical": "UNVERIFIED",
+  "input": {
+    "barometric_pressure_atm": [
+      "0.5",
+      "1.062"
+    ],
+    "gas": "ordinary_air_water_vapor_saturated",
+    "medium": "pure_water",
+    "salinity_ppt": "0",
+    "schema": "air-saturation/1",
+    "temperature_C": [
+      "1.15",
+      "11.7"
+    ]
+  },
+  "oxygen_mg_L": [
+    "5.353048091692072191136025815474144717",
+    "15.039996037696112274231000149484810319"
+  ],
+  "parameter_uncertainty": "UNKNOWN",
+  "schema": "air-saturation-result/1",
+  "scope": "Input box and arithmetic only. Decimal places are guard digits, not physical precision.",
+  "source": {
+    "coordinate": "Attachment A2 eq. 1 and A4 eqs. 7-11 at S=0",
+    "document_sha256": "3e1c50979cbaadbf88bf832e7a3e14e30b883a438f0e6f50082fec01254eec12",
+    "implementation_sha256": "c0f8f43acaebd88c8ccc9581a133cf80ffec732d38c277050193af27d04f0ba5",
+    "url": "https://water.usgs.gov/admin/memo/QW/qw11.03.pdf"
+  }
+}

@@ -43,7 +43,9 @@ def _inject(monkeypatch, stage, fault):
 @pytest.mark.parametrize("stage", [1, 2])
 @pytest.mark.parametrize("fault", ["swap", "mutate", "late"])
 @pytest.mark.parametrize("operation", ["set_acid_stock", "infer_rates"])
-def test_original_and_edited_admission_bind_every_row(monkeypatch, stage, fault, operation):
+def test_original_and_edited_admission_bind_every_row(
+    monkeypatch, stage, fault, operation
+):
     request = dict(_request(), operation=operation)
     before = core.encode(request)
     _inject(monkeypatch, stage, fault)
@@ -58,7 +60,9 @@ def test_direct_world_rejects_sibling_before_solve(monkeypatch, action, fault):
     s = _request()["world"]
     before = core.encode(s)
     _inject(monkeypatch, 1, fault)
-    monkeypatch.setattr(world.instrument, "_child", lambda *_: pytest.fail("started solve"))
+    monkeypatch.setattr(
+        world.instrument, "_child", lambda *_: pytest.fail("started solve")
+    )
     with pytest.raises(ValueError, match="world admission"):
         action(s)
     assert core.encode(s) == before

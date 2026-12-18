@@ -1,0 +1,145 @@
+FFFFFFFFFFFFFFFFFFFFF.                                                   [100%]
+=================================== FAILURES ===================================
+___ test_original_and_edited_admission_bind_every_row[set_acid_stock-swap-1] ___
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:50: in test_original_and_edited_admission_bind_every_row
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+___ test_original_and_edited_admission_bind_every_row[set_acid_stock-swap-2] ___
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:50: in test_original_and_edited_admission_bind_every_row
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+__ test_original_and_edited_admission_bind_every_row[set_acid_stock-mutate-1] __
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:50: in test_original_and_edited_admission_bind_every_row
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+__ test_original_and_edited_admission_bind_every_row[set_acid_stock-mutate-2] __
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:50: in test_original_and_edited_admission_bind_every_row
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+___ test_original_and_edited_admission_bind_every_row[set_acid_stock-late-1] ___
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:50: in test_original_and_edited_admission_bind_every_row
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+___ test_original_and_edited_admission_bind_every_row[set_acid_stock-late-2] ___
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:50: in test_original_and_edited_admission_bind_every_row
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+____ test_original_and_edited_admission_bind_every_row[infer_rates-swap-1] _____
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:50: in test_original_and_edited_admission_bind_every_row
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+____ test_original_and_edited_admission_bind_every_row[infer_rates-swap-2] _____
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:50: in test_original_and_edited_admission_bind_every_row
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+___ test_original_and_edited_admission_bind_every_row[infer_rates-mutate-1] ____
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:50: in test_original_and_edited_admission_bind_every_row
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+___ test_original_and_edited_admission_bind_every_row[infer_rates-mutate-2] ____
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:50: in test_original_and_edited_admission_bind_every_row
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+____ test_original_and_edited_admission_bind_every_row[infer_rates-late-1] _____
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:50: in test_original_and_edited_admission_bind_every_row
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+____ test_original_and_edited_admission_bind_every_row[infer_rates-late-2] _____
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:50: in test_original_and_edited_admission_bind_every_row
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+______ test_direct_world_rejects_sibling_before_solve[swap-compile_spec] _______
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:62: in test_direct_world_rejects_sibling_before_solve
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+___________ test_direct_world_rejects_sibling_before_solve[swap-run] ___________
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:63: in test_direct_world_rejects_sibling_before_solve
+    action(s)
+experiments/vitriol/world.py:529: in run
+    child = instrument._child(native, instrument.run)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:61: in <lambda>
+    monkeypatch.setattr(world.instrument, "_child", lambda *_: pytest.fail("started solve"))
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: started solve
+_____ test_direct_world_rejects_sibling_before_solve[mutate-compile_spec] ______
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:62: in test_direct_world_rejects_sibling_before_solve
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+__________ test_direct_world_rejects_sibling_before_solve[mutate-run] __________
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:63: in test_direct_world_rejects_sibling_before_solve
+    action(s)
+experiments/vitriol/world.py:529: in run
+    child = instrument._child(native, instrument.run)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:61: in <lambda>
+    monkeypatch.setattr(world.instrument, "_child", lambda *_: pytest.fail("started solve"))
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: started solve
+______ test_direct_world_rejects_sibling_before_solve[late-compile_spec] _______
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:62: in test_direct_world_rejects_sibling_before_solve
+    with pytest.raises(ValueError, match="world admission"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+___________ test_direct_world_rejects_sibling_before_solve[late-run] ___________
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:63: in test_direct_world_rejects_sibling_before_solve
+    action(s)
+experiments/vitriol/world.py:529: in run
+    child = instrument._child(native, instrument.run)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:61: in <lambda>
+    monkeypatch.setattr(world.instrument, "_child", lambda *_: pytest.fail("started solve"))
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: started solve
+___________ test_original_request_precedes_every_delegation[formal] ____________
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:87: in test_original_request_precedes_every_delegation
+    with pytest.raises(ValueError, match="bridge request"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+____________ test_original_request_precedes_every_delegation[dose] _____________
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:87: in test_original_request_precedes_every_delegation
+    with pytest.raises(ValueError, match="bridge request"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+__________ test_original_request_precedes_every_delegation[wire_type] __________
+experiments/sandbox_foundation/tests/test_vii_stock_guard.py:87: in test_original_request_precedes_every_delegation
+    with pytest.raises(ValueError, match="bridge request"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+=========================== short test summary info ============================
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_original_and_edited_admission_bind_every_row[set_acid_stock-swap-1]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_original_and_edited_admission_bind_every_row[set_acid_stock-swap-2]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_original_and_edited_admission_bind_every_row[set_acid_stock-mutate-1]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_original_and_edited_admission_bind_every_row[set_acid_stock-mutate-2]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_original_and_edited_admission_bind_every_row[set_acid_stock-late-1]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_original_and_edited_admission_bind_every_row[set_acid_stock-late-2]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_original_and_edited_admission_bind_every_row[infer_rates-swap-1]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_original_and_edited_admission_bind_every_row[infer_rates-swap-2]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_original_and_edited_admission_bind_every_row[infer_rates-mutate-1]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_original_and_edited_admission_bind_every_row[infer_rates-mutate-2]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_original_and_edited_admission_bind_every_row[infer_rates-late-1]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_original_and_edited_admission_bind_every_row[infer_rates-late-2]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_direct_world_rejects_sibling_before_solve[swap-compile_spec]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_direct_world_rejects_sibling_before_solve[swap-run]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_direct_world_rejects_sibling_before_solve[mutate-compile_spec]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_direct_world_rejects_sibling_before_solve[mutate-run]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_direct_world_rejects_sibling_before_solve[late-compile_spec]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_direct_world_rejects_sibling_before_solve[late-run]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_original_request_precedes_every_delegation[formal]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_original_request_precedes_every_delegation[dose]
+FAILED experiments/sandbox_foundation/tests/test_vii_stock_guard.py::test_original_request_precedes_every_delegation[wire_type]
+21 failed, 1 passed in 3.85s

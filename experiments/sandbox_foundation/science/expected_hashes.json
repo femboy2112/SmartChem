@@ -1,6 +1,6 @@
 {
   "schema": "smartchem-science-hashes/1",
-  "note": "OPERATION XXV-2 (#166). Pins checked by experiments/sandbox_foundation/science/verify_hashes.py before AND after the science tests. 'vendored' = every committed .dat under benchmarks/*/db (the bytes the harnesses read; each harness also pins its own subset in code). 'installed_phreeqpython' = the database files inside the pip-installed phreeqpython 1.6.2 wheel (the wheel itself is hash-locked by requirements-science.txt). 'installed_equals_vendored' records which installed files are byte-identical to a vendored copy.",
+  "note": "OPERATION XXV-2 (#166). Pins checked by experiments/sandbox_foundation/science/verify_hashes.py before AND after the science tests. 'vendored' = every committed .dat under benchmarks/*/db (the bytes the harnesses read). 'installed_phreeqpython' = the database files inside the pip-installed phreeqpython 1.6.2 wheel (the wheel itself is hash-locked by requirements-science.txt). 'installed_equals_vendored' records which installed files are byte-identical to a vendored copy. Vendored pins also cover the original XXI and XXII preregistrations, the three result JSON files, and the associated benchmark lineage notes at 14dfec86. The designated tests check the XXIV source note separately.",
   "vendored": {
     "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.dat": "4a48bf5c357b3da3084606a5e322426c3ab1e969dd1c86f9c62a3a7995836ca3",
     "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.fac_---.dat": "37030159157d390b2a26b7d1bb71f8ac8a6b73c9f3a80a96d1d642978a59b54a",
@@ -14,7 +14,15 @@
     "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/db/minteq.v4.nopairs.dat": "6ada9d3f17bd1a101b446ed5eb67cb520bd923e842f3b0547a5261f3493a3082",
     "experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/db/pitzer.dat": "eb5051704fad461c4e5325721afc7b9025fad7c2906f72ed48ae182aa2c1a5c9",
     "experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/phreeqc.dat": "6bb5ebc1d0ecca0e921c13a2241d05d3a3333b142d1d740b2ed03a786442bdf5",
-    "experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/wateq4f_PWN.dat": "1c4de8335cd87b4227ffe562a838c485669801273a8e43d4724b834d51aa61f4"
+    "experiments/sandbox_foundation/benchmarks/solid_equilibrium_xxiii/db/wateq4f_PWN.dat": "1c4de8335cd87b4227ffe562a838c485669801273a8e43d4724b834d51aa61f4",
+    "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/result_s6_na_pair_ablation.json": "de182993dfc9555e87a3026053c46610248a6f21bd2d69ab545627805624a39a",
+    "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/PREREGISTRATION.md": "beaf1819c560c072bd6482f45d82ae8b46df2c6c933c0e1fb610fee99566525d",
+    "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/S6_NA_PAIR_ABLATION_NOTES.md": "7fafa86f108e7fd5ff2b4dbf69de5346abdfc6f3e077b5a15a9ad0150490c90d",
+    "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/result_s6b_factorial.json": "a1aa9ff3ce2def99a95ac0dc00923688c80d8f02af6db1c2c4e18ffe8d83b47e",
+    "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/PREREGISTRATION_FACTORIAL.md": "f176bfb750d3190fc740a2ebb1b84889c7053b4a139e39f96a09ea74da3f4d54",
+    "experiments/sandbox_foundation/benchmarks/carbonate_na_pair_s6/S6B_FACTORIAL_VERDICT.md": "57fcfa6ebe805df02176763dee2ee9af7509d45fb2f3399611750e1a99f30ae0",
+    "experiments/sandbox_foundation/benchmarks/pitzer_anomaly_xxiv/result_pitzer_anomaly_xxiv.json": "b82ecbc9aaa461cbcc2c227339bdafefcca83c2740e45a0217ba81b2c1277e82",
+    "experiments/sandbox_foundation/benchmarks/measured_buffers_xxiii/CONVENTION_BRIDGE_VERDICT.md": "d647f4bbea03082c874b72374fd470ae4f2b04bcc39e38888c9e5048a92cf397"
   },
   "installed_phreeqpython": {
     "distribution": "phreeqpython",

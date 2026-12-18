@@ -1,0 +1,24 @@
+{
+  "control": {
+    "world": "55fbd5aba416945b79314c5c849cbf1bc5fa36753debea53fa9f478569b9e2b9",
+    "source": "e4abb3410a8ba1c70c9173cc92c941842e0da01db35d13380dc495eb65cad4ca",
+    "endpoint_mol": [
+      "0x1.bec8484854a53p-1",
+      "0x1.de9cf6b97d93fp-4",
+      "0x1.15906381eea1ap-3"
+    ],
+    "ledger_repr_sha256": "a48222cf08f135827e1286ef6d601d3df87cbc8a23ddc7eba0338f8ddaa91bdd"
+  },
+  "extra_100_mol": {
+    "error": "StaleCertificateError",
+    "message": "species index disagrees with the declared inventory columns"
+  },
+  "erased_restriction": {
+    "error": "StaleCertificateError",
+    "message": "cached authority restrictions disagree with the world descriptors"
+  },
+  "oversized": {
+    "error": "ExecutionBasisError",
+    "message": "this model carries a coefficient with |coeff| > 2**53: the symbolic conservation certificate holds, but the float64 execution basis cannot represent it exactly, so the integrated trajectory would diverge from the certified model. Refusing float execution (XVIII-2)."
+  }
+}

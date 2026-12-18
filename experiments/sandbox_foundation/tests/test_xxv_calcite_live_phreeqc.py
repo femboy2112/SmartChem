@@ -65,8 +65,8 @@ SELECTED_OUTPUT 1
  -totals Ca
  -saturation_indices Calcite
 USER_PUNCH 1
- -headings mass_kgw volume_L
- 10 PUNCH TOT("water"), SOLN_VOL
+ -headings mass_kgw volume_L aH_m
+ 10 PUNCH TOT("water"), SOLN_VOL, ACT("H+")
 END
 """)
     rows = pp.ip.get_selected_output_array()
@@ -84,6 +84,7 @@ def test_live_phreeqc_reproduces_the_frozen_reference(ref):
     assert h.RESULT != archived
     for water in (1, 2):
         deck = _selected(water)
+        assert -math.log10(deck["aH_m"]) == pytest.approx(ref["pH"], abs=1e-9)
         assert abs(deck["si_Calcite"]) < 1e-9
         ca = deck["Ca(mol/kgw)"]
         kgw, volume = deck["mass_kgw"], deck["volume_L"]
@@ -96,9 +97,19 @@ def test_live_phreeqc_reproduces_the_frozen_reference(ref):
     assert "Ca_total_molar_via_density" not in ref
     # A matching synthetic molar state must give zero residuals in the new XXIII output.
     # In particular, using solution density instead of kg water per litre would fail.
-    same = {"Ca_total_M": ca * kgw / volume, "pH_activity": ref["pH"],
+    # Transport the *activity* independently before taking the logarithm.
+    same = {"Ca_total_M": ca * kgw / volume, "pH_activity": -math.log10(deck["aH_m"] * 0.997047),
             "I_M": ref["I_molal"] * kgw / volume}
-    assert max(map(abs, h._agreement(same, ref).values())) < 1e-8
+    residuals = h._agreement(same, ref)
+    assert max(map(abs, residuals.values())) < 1e-8
+    assert set(residuals) == {"Ca_total_rel_diff", "I_rel_diff", "pH_molal_standard_diff"}
+    # Copying a molal pH into a molar report fabricates agreement.
+    raw = h._agreement(dict(same, pH_activity=ref["pH"]), ref)
+    assert raw["pH_molal_standard_diff"] == pytest.approx(-0.00128436891046846, abs=1e-13)
+    # A made-up final water/volume ratio affects ionic strength, never the pH scale.
+    altered = h._agreement(same, dict(ref, kgw_per_L=ref["kgw_per_L"] / 2))
+    assert altered["pH_molal_standard_diff"] == residuals["pH_molal_standard_diff"]
+    assert altered["I_rel_diff"] == pytest.approx(1.0, abs=3e-8)
 
 
 def test_molar_basis_agrees_with_live_phreeqc_model_vs_model(ref):

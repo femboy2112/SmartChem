@@ -36,12 +36,12 @@ from experiments.sandbox_foundation.solid_equilibrium import (
     ActivitySolubilityRate,
     OutOfDomainError,
 )
-from experiments.sandbox_foundation.standard_state import ActivityBasis
+from experiments.sandbox_foundation.standard_state import ActivityBasis, C_STANDARD, M_STANDARD, RHO_W_25C_KG_PER_L
 
 HERE = Path(__file__).resolve().parent
 SANDBOX = HERE.parent.parent
 # The frozen XXIII-S4 JSON used an amount under a molality label. Never overwrite that historical record.
-RESULT = HERE / "result_solid_equilibrium_xxiii_live.json"
+RESULT = HERE / "result_solid_equilibrium_xxiii_live_v3.json"
 MINTEQ = SANDBOX / "benchmarks" / "carbonate_na_pair_s6" / "db" / "minteq.v4.dat"
 # The two PHREEQC databases this harness reads constants from are VENDORED verbatim under db/ (provenance + licence in
 # db/README.md) and SHA-pinned.  They used to be read out of the INSTALLED phreeqpython package under sys.prefix, which
@@ -305,10 +305,10 @@ def nahcolite_holdout() -> dict:
     m_sat = brentq(lambda m: m * _davies_gamma(m, DAVIES_A_25C.value) - target, 1e-6, 5.0, xtol=1e-14)
     S = NAHCO3_SOLUBILITY_25C
     out = {"wateq4f_log_k": log_k, "target_m_gamma": target, "davies_saturation_molality_pure_water": m_sat,
-           "davies_I_at_saturation": m_sat, "measured_bulk_solubility_M": S.value, "measured_uncertainty_M": S.uncertainty,
-           "measured_source": S.source, "disagreement_factor_measured_over_davies": S.value / m_sat,
-           "disagreement_factor_range_over_measured_unc": [(S.value - S.uncertainty) / m_sat, (S.value + S.uncertainty) / m_sat],
-           "note": "molality (Davies solve) vs molarity (repo solubility) differ by a few % at ~1 M; far smaller than the factor"}
+           "davies_I_at_saturation": m_sat, "bulk_proxy_M": S.value, "bulk_proxy_spread_M": S.uncertainty,
+           "bulk_proxy_source": S.source,
+           "note": "No kg water per litre for this proxy. Its molarity cannot be compared by ratio to "
+                   "the molality root. Spread reflects different sources and temperatures."}
     # the guarded kernel REFUSES on approach; the same world with a hand-raised domain runs and mispredicts silently
     world, init, _ = _nahcolite_world(0.1)
     try:
@@ -321,23 +321,28 @@ def nahcolite_holdout() -> dict:
     tr = wide.integrate(init2, duration=200000.0, n_steps=20, rtol=1e-10, atol=1e-14)
     fin = tr.amounts["cell"][-1]
     na = [s for s in fin if s.name == "Na+"][0]
-    out["unguarded_counterfactual_I_max_5"] = {"steady_Na_M": fin[na], "vs_measured_S": S.value, "factor_vs_measured": S.value / fin[na],
+    out["unguarded_counterfactual_I_max_5"] = {"steady_Na_M": fin[na], "bulk_proxy_M_over_steady_Na_M": S.value / fin[na],
                                                "label": "COUNTERFACTUAL ONLY -- shows what a hand-raised domain would silently predict; not a result"}
     return out
 
 
 # --------------------------------------------------------------------------------------------- main
 def _agreement(kernel: dict, ref: dict) -> dict:
-    """Compare like units using PHREEQC's final volume and solvent mass."""
+    """Report pH on the molal standard and Ca and I in mol/L at 25 °C.
+
+    The activity standard uses pure water. The concentration conversion uses
+    the actual final water mass per litre. See standard_state and open_calcite_xxv.
+    """
+    ph_m = kernel["pH_activity"] + math.log10(RHO_W_25C_KG_PER_L * M_STANDARD / C_STANDARD)
     return {
         "Ca_total_rel_diff": kernel["Ca_total_M"] / ref["Ca_total_molar"] - 1.0,
-        "pH_diff": kernel["pH_activity"] - ref["pH"],
+        "pH_molal_standard_diff": ph_m - ref["pH"],
         "I_rel_diff": kernel["I_M"] / (ref["I_molal"] * ref["kgw_per_L"]) - 1.0,
     }
 
 
 def main() -> dict:
-    res = {"schema": "solid-equilibrium-xxiii/2", "T_K": T_K,
+    res = {"schema": "solid-equilibrium-xxiii/3", "T_K": T_K,
            "label": "Kernel vs PHREEQC, overlapping databases, model comparison only"}
     ref = phreeqc_reference()
     res["phreeqc"] = ref
@@ -360,6 +365,7 @@ def main() -> dict:
     # steady-state witness
     ca = [_total_ca(st, sp) for st in traj.amounts["cell"]]
     res["scale_note"] = ("Ca and ionic strength comparisons use PHREEQC final volume and solvent mass. "
+                         "pH differences use the molal standard after transporting kernel activity at 25 C. "
                          "The separate XXV dilute benchmark uses the pure solvent density. "
                          "This XXIII harness retains legacy molal K on molar activities.")
     res["steady_state"] = {"Ca_last_step": ca[-1], "rel_change_last_step": (ca[-1] - ca[-2]) / ca[-1], "duration_s": DURATION_S}
@@ -394,7 +400,7 @@ def main() -> dict:
                            "max_abs_net_charge_mol": max(abs(c) for c in fin_charge),
                            "ionic_strength_in_domain": res["kernel_nominal"]["I_M"] <= 0.1}
     # (d)
-    res["nahcolite_holdout"] = nahcolite_holdout()
+    res["nahcolite_domain_challenge"] = nahcolite_holdout()
     RESULT.write_text(json.dumps(res, indent=2, default=str))
     return res
 
@@ -402,4 +408,4 @@ def main() -> dict:
 if __name__ == "__main__":
     r = main()
     print(json.dumps({k: r[k] for k in ("agreement_nominal", "agreement_phreeqc_effective", "steady_state", "phase_charge")}, indent=2))
-    print(json.dumps(r["nahcolite_holdout"], indent=2, default=str))
+    print(json.dumps(r["nahcolite_domain_challenge"], indent=2, default=str))

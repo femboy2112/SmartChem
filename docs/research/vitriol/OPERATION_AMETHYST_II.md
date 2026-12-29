@@ -1,5 +1,11 @@
 # OPERATION AMETHYST II — independent scientific graphics keep-alive
 
+## R1 — 2026-12-29 completed Multiverse reconciliation
+
+This status supersedes the historical R0 baseline below; secondary scope and authority remain unchanged. [#214](https://github.com/femboy2112/SmartChem/pull/214) advanced to `0d8becc81adae2277faa33d4efeab7b5810a498e` on #213 with the same LibGibson #489 pin. The prior 80×24 clipping was fixed using compact terminal density and a shorter provenance layout. Reported actual PTY runs at 80×24, 118×32 and 72×40 gave identical selected-observation receipts; at 80×24 all six pin values and Close were visible and Enter closed the modal. Retain the earlier failed probe and new pass as regression evidence. Native binary SHA-256 `21a42388887c5037d264ae0c9f0825f4cec9fbb0890137ffff58505e22f03a31`. Updated [integration decision](https://github.com/femboy2112/SmartChem/blob/0d8becc81adae2277faa33d4efeab7b5810a498e/experiments/multiverse_instrument/native/INTEGRATION.md).
+
+Do not redo compact clipping unless a fresh regression reproduces it. S-AII0 remains open: the exact new head's `experiments/multiverse_instrument/README.md` still contains both literal stray plus tokens in the thermal replay and export commands (direct file inspection). Repair those narrowly and exercise the reproducibility commands where authorized/available. S-AII1 remains an independent synthetic scientific regression witness, not a demand to change its pin or science. Wheel scrolling, platform accessibility, live worker recovery and performance remain unqualified. This reconciliation checks source and reported evidence, not an independent new PTY/GUI run. No main merge/release, or science changes.
+
 **R0 public companion / 2026-12-28. Secondary, non-blocking.** [Upstream product-driven Gibson World plan](https://github.com/femboy2112/libgibson/blob/9fc85ff64ed1aae574a36424bcb84d75888e52ce/docs/design/OPERATION_AMETHYST_II.md) and [Multiverse S0/S1 #212](https://github.com/femboy2112/SmartChem/pull/212). SmartChem already supplies an independent native visualization forcing consumer; keep browser/CLI and science authoritative, no new stable dependency, no wholesale UI migration or scientific change for this round. Public synthetic references only; no private consumer context.
 
 ## Exact baseline

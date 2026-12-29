@@ -7,7 +7,7 @@ use gibson_world_desktop::gibson::input::{Event, KeyCode};
 use gibson_world_desktop::gibson::raster::RgbaRaster;
 use gibson_world_desktop::gibson::ui::{
     button, column, heading, label, modal, panel, pixel_image, row, screen, skins, status, text,
-    App, AppEvent, Control, Element, MotionPreference,
+    App, AppEvent, Control, Density, Element, MotionPreference, Skin,
 };
 use gibson_world_desktop::DesktopWorld;
 use graphics::{temperature_grid, temperature_range, transfer_history};
@@ -311,7 +311,10 @@ impl DesktopWorld for Instrument {
 
 fn terminal(instrument: Instrument) -> std::io::Result<Instrument> {
     App::fullscreen()
-        .skin(skins::SWISS_SIGNAL)
+        .skin(Skin {
+            density: Density::Compact,
+            ..skins::SWISS_SIGNAL
+        })
         .motion(MotionPreference::None)
         .run(
             instrument,

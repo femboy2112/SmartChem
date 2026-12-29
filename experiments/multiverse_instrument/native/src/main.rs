@@ -196,11 +196,13 @@ impl Instrument {
             ("Artifact SHA-256", &source.artifact_sha256),
         ];
         modal("Synthetic worker provenance")
+            .gap(0)
             .key("source-inspector/overlay")
             .on_dismiss(Action::CloseProvenance)
             .children(fields.map(|(name, value)| {
                 let (first, rest) = value.split_at(value.len().min(32));
                 column()
+                    .gap(0)
                     .child(label(name))
                     .child(label(first))
                     .child(label(rest))

@@ -6,8 +6,8 @@ mod record;
 use gibson_world_desktop::gibson::input::{Event, KeyCode};
 use gibson_world_desktop::gibson::raster::RgbaRaster;
 use gibson_world_desktop::gibson::ui::{
-    button, code, column, heading, label, modal, panel, pixel_image, row, screen, skins, status,
-    text, App, AppEvent, Control, Element, MotionPreference,
+    button, column, heading, label, modal, panel, pixel_image, row, screen, skins, status, text,
+    App, AppEvent, Control, Element, MotionPreference,
 };
 use gibson_world_desktop::DesktopWorld;
 use graphics::{temperature_grid, temperature_range, transfer_history};
@@ -202,8 +202,8 @@ impl Instrument {
                 let (first, rest) = value.split_at(value.len().min(32));
                 column()
                     .child(label(name))
-                    .child(code(first))
-                    .child(code(rest))
+                    .child(label(first))
+                    .child(label(rest))
             }))
             .child(
                 button("Close")

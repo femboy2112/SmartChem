@@ -18,7 +18,7 @@ pub fn temperature_range(record: &Record) -> (f64, f64) {
 }
 
 pub fn temperature_grid(sample: &Sample, (low, high): (f64, f64)) -> RgbaRaster {
-    const TILE: u16 = 30;
+    const TILE: u16 = 60;
     let mut raster = RgbaRaster::new(COLUMNS as u16 * TILE, ROWS as u16 * TILE);
     raster.pixels_mut().fill(BACKGROUND);
     for (cell, kelvin) in sample.temperature_k.iter().enumerate() {

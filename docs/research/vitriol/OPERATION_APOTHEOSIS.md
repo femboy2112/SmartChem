@@ -1,0 +1,19 @@
+# OPERATION APOTHEOSIS — independent scientific graphics witness
+
+**R0 · 2026-12-29 · secondary, non-blocking, public work order.** Continue the optional graphical S1 witness only when a genuine supplier styling/layout/scroll/editor/lifecycle change needs independent qualification. Science and browser/CLI workflows remain authoritative and independently usable. No private consumer context in this public repository.
+
+## Recover and preserve
+
+Planning main `1f195f485dfa8fab83a336981827fe34c3922435`. Read CONTRIBUTING, COMPATIBILITY, #212/#215, #208 worker `672e526fa5c6c5d5863ef50ad3744aafbb586b77`, #213 projection `364a917e58f5c41c001c253958c8cd053c3dc197`, #214 `0d8becc81adae2277faa33d4efeab7b5810a498e` on LibGibson #489 `7396971dbe20b9532a9cec92c837a99d64136053`. #216 `8f546ebcc8b0cf09b967588bcd36abff02908449` changes two reproduction command lines only. Both malformed plus-token commands originally failed; fixed worker replay and export were reported byte-identical. An independent current-head source/fixture check and rerun of all 6 adapter tests matched projection SHA-256 `f6e9a45997f4761c4413d62d4796ace171367d6e4d2b5ced6664f45dd05c6820`; no new PDE worker or X11 reproduction in this planning audit. Do not redo the #216 docs repair or prior 80×24 PTY compact fix unless a fresh regression demonstrates need.
+
+## S-A0 — preserve scientific correctness
+
+Retain one read-only controller and independent source projection; no solver, parser, evidence, cache, compiler, verdict/schema or scientific model changes. Preserve exact quantities/units, negative transfer, interval energy J vs instantaneous power W, END vs START, provenance, stage/order, uncertainty and unknown/unavailable/absent vs actual zero. Original external record pin is a source integrity constraint, not an authentication/physical truth proof. Use hostile sign/unit/evidence/identity/pin controls; don't mutate fixture or relabel science merely to make a pretty screenshot. No new chemistry.
+
+## S-A1 — optional independent forcing witness
+
+If an upstream change actually affects native visual hierarchy, style role/state, typography, layout, viewport scroll, modal/focus, input, resize or wake, exercise appropriate minimized public synthetic facts first; use actual pointer/keyboard selection, proof of same selected typed receipt across reorder, wide/portrait/minimum and narrow/regrow, no clipping of required facts, correct visible provenance and Close, modal underlay/stale-control refusal. Reproduce actual 80×24/118×32/72×40 PTY when affected, independent browser projection and deterministic offscreen, real X11 separately. Communicate missed samples, unavailable or uncertain fields honestly. Optimize only after bounded measured baseline; ensure default Python/terminal excludes native stack.
+
+If integration tests justify advancing supplier, propose separate opt-in draft with one Git source identity and locked exact pin; establish old/new side-by-side source and facts, default dependency/compatibility proof and rollback. Otherwise preserve #489 and report unchanged regression witness; do not introduce a forced pin migration, mandatory Rust GUI, new production install or native workbench rewrite. Keep #216, #214 and #213 independently reviewable. Wheel/accessibility/live worker recovery/performance remain separate gates; don't claim these closed from prior captures. Use OOM-safe scoped suites and supported Python 3.10–3.13 per CONTRIBUTING, one authorized build lease, exact evidence and synthetic-only public artifacts. GO for regression witness; no main merge, release, hosted CI dispatch or effect expansion under this plan.
+
+Companion upstream work order: [LibGibson #495](https://github.com/femboy2112/libgibson/pull/495), exact docs commit `0270c711848a4c7b2e3c33a059cf3344b8fffc98`. Read its public-safe generic work order; implementation is separate.

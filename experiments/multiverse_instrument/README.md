@@ -54,3 +54,36 @@ python3 -B -m experiments.multiverse_instrument.export "$fixture/thermal-referen
 cmp "$projected" "$fixture/instrument.json"
 python3 -B -m unittest discover -s experiments/multiverse_instrument/tests -v
 ```
+
+## Desktop, terminal and offscreen projections
+
+The standalone Rust executable uses one application controller and semantic
+tree. Its Linux X11 window and CPU offscreen renderer use the same exact
+[LibGibson candidate](https://github.com/femboy2112/libgibson/commit/7396971dbe20b9532a9cec92c837a99d64136053).
+The ordinary terminal projection builds with the window features disabled.
+Enable software rendering by itself for windowless PPM output. The core
+Python install has no Rust or window-system requirement.
+
+```sh
+manifest=experiments/multiverse_instrument/native/Cargo.toml
+cargo test --locked --manifest-path "$manifest" --no-default-features
+cargo test --locked --manifest-path "$manifest" --features x11
+cargo run --locked --manifest-path "$manifest" -- --terminal
+cargo run --locked --manifest-path "$manifest" --features x11 -- --native
+cargo run --locked --manifest-path "$manifest" --features software -- --offscreen wide.ppm wide
+cargo run --locked --manifest-path "$manifest" --features software -- --offscreen narrow.ppm narrow
+```
+
+Use Previous and Next to step through recorded samples. The cell buttons show
+the selected temperature as text. Select a valve or bath to see its recorded
+signed transfer and power. Zoom to Sample centers a five-sample view on the
+selected observation when possible and retains the same vertical scale as the
+full trace. Open Provenance to inspect the worker revision and scientific
+receipt. Tab and Enter operate the same read-only controls as pointer clicks.
+
+The fixture includes its pinned synthetic record in the binary. An optional
+external executable consuming a versioned artifact is the candidate for
+dynamic SmartChem integration. The process boundary keeps Python workflow
+ownership and supplier versioning independent. The next integration gate is
+to validate bounded worker artifacts and explicit stale-source, refused,
+cancelled and restarted states across that process boundary.

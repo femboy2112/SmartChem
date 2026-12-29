@@ -91,7 +91,7 @@ impl Instrument {
                 self.sample + 1,
                 SAMPLES,
                 sample.time_s,
-                sample.stage,
+                sample.stage + 1,
                 sample.side
             )))
             .child(
@@ -168,7 +168,7 @@ impl Instrument {
             .child(label(power))
             .child(pixel_image(Arc::clone(&self.history.0), (37, 4)))
             .child(text(format!(
-                "±{:.2} J · Samples {}–{}",
+                "Scale ±{:.2} J · Samples {}–{}",
                 self.history.1,
                 window.start + 1,
                 window.end

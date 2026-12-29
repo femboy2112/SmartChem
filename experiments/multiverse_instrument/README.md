@@ -7,10 +7,10 @@ provenance. The fixture projects three worker channels into a versioned bounded
 record for external presentation. It leaves the browser workbench and the
 SmartChem 1.x compiler and wire contract independent of Gibson World.
 
-The grid has six cells and ten samples. Stage 0 heats cell 2 through bath E
-with valve 1 → 4 shut. At 1 s stage 1 opens the valve and introduces a
-cooling bath on cell 3 at W. The end and start at the switch are separate
-observations with identical time and temperature. Positive face transfer flows
+The grid has six cells and ten samples. The first stage heats cell 2 through
+bath E with valve 1 → 4 shut. At 1 s the second stage opens the valve and
+introduces a cooling bath on cell 3 at W. The end and start at the switch are
+separate observations with identical time and temperature. Positive face transfer flows
 from cell 1 to cell 4. Positive bath transfer enters the named cell. A
 transfer in J covers the preceding interval. Power in W is instantaneous.
 The start of a stage has no preceding interval, so its transfer is absent.

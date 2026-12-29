@@ -35,7 +35,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_TH
 python3 -B -m experiments.vitriol thermal-example > "$run_dir/input.json"
 cmp "$run_dir/input.json" "$SMARTCHEM_INSTRUMENT_ROOT/fixtures/thermal-reference.input.json"
 python3 -B -m experiments.vitriol thermal-run "$run_dir/input.json" > "$run_dir/record.json"
-python3 -B -m experiments.vitriol thermal-replay "$run_dir/record.json" --pin "$record_pin" +  > "$run_dir/replayed.json"
+python3 -B -m experiments.vitriol thermal-replay "$run_dir/record.json" --pin "$record_pin" > "$run_dir/replayed.json"
 cmp "$run_dir/record.json" "$run_dir/replayed.json"
 cmp "$run_dir/replayed.json" "$SMARTCHEM_INSTRUMENT_ROOT/fixtures/thermal-reference.json"
 ```
@@ -50,7 +50,7 @@ fixture=experiments/multiverse_instrument/fixtures
 (cd "$fixture" && sha256sum -c thermal-reference.sha256)
 read -r artifact_pin _ < "$fixture/thermal-reference.sha256"
 projected=$(mktemp)
-python3 -B -m experiments.multiverse_instrument.export "$fixture/thermal-reference.json" +  --sha256 "$artifact_pin" > "$projected"
+python3 -B -m experiments.multiverse_instrument.export "$fixture/thermal-reference.json" --sha256 "$artifact_pin" > "$projected"
 cmp "$projected" "$fixture/instrument.json"
 python3 -B -m unittest discover -s experiments/multiverse_instrument/tests -v
 ```

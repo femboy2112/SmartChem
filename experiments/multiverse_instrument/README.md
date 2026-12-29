@@ -81,9 +81,6 @@ selected observation when possible and retains the same vertical scale as the
 full trace. Open Provenance to inspect the worker revision and scientific
 receipt. Tab and Enter operate the same read-only controls as pointer clicks.
 
-The fixture includes its pinned synthetic record in the binary. An optional
-external executable consuming a versioned artifact is the candidate for
-dynamic SmartChem integration. The process boundary keeps Python workflow
-ownership and supplier versioning independent. The next integration gate is
-to validate bounded worker artifacts and explicit stale-source, refused,
-cancelled and restarted states across that process boundary.
+The fixture includes its pinned synthetic record in the binary. The
+[integration decision](native/INTEGRATION.md) describes the optional process
+boundary for future live artifacts.

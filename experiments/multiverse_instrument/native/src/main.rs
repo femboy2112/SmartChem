@@ -200,12 +200,14 @@ impl Instrument {
             .key("source-inspector/overlay")
             .on_dismiss(Action::CloseProvenance)
             .children(fields.map(|(name, value)| {
-                let (first, rest) = value.split_at(value.len().min(32));
-                column()
-                    .gap(0)
-                    .child(label(name))
-                    .child(label(first))
-                    .child(label(rest))
+                let (first, rest) =
+                    value.split_at(if value.len() <= 40 { value.len() } else { 32 });
+                let body = column().gap(0).child(label(name)).child(label(first));
+                if rest.is_empty() {
+                    body
+                } else {
+                    body.child(label(rest))
+                }
             }))
             .child(
                 button("Close")

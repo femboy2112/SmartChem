@@ -1,0 +1,349 @@
+{
+  "schema": "smartchem-multiverse-thermal/1",
+  "provenance": {
+    "source_revision": "672e526fa5c6c5d5863ef50ad3744aafbb586b77",
+    "artifact_sha256": "a790a501a242af907d205cfc92c8000d335bf5bdd03dd49bbe31b1320cf64e95",
+    "source_sha256": "c0b6ac2218bae404295c74a437713f45bf07c16d18ade6f78ec3e3da5f0d5c85",
+    "spec_sha256": "0d1787fb5985141ef47df0d9c2c2227fef4a27f14c5a34ec8ec611292bc57fc3",
+    "model_sha256": "5a6f1e263db4ee9ac718d5f5a5866acd724275fc3517213462c0b27b7883f65f",
+    "record_sha256": "76e6b8d4e403a4542bd35643a97fcfd2976b9f393a6853aea3e9bf4df5445536"
+  },
+  "evidence": {
+    "disposition": "MODELED",
+    "parameters": "SYNTHETIC",
+    "empirical": "UNVERIFIED",
+    "uncertainty": "UNKNOWN"
+  },
+  "units": {
+    "temperature": "K",
+    "time": "s",
+    "energy": "J",
+    "power": "W"
+  },
+  "grid": {
+    "columns": 3,
+    "rows": 2
+  },
+  "frames": [
+    {
+      "index": 0,
+      "stage": 0,
+      "side": "START",
+      "time_s": 0.0,
+      "interval_s": 0.0,
+      "temperature_K": [
+        307.15,
+        297.15,
+        282.15,
+        288.15,
+        300.15,
+        303.15
+      ],
+      "readings": {
+        "face-1-4": {
+          "state": "VALVE_CLOSED",
+          "transfer_J": null,
+          "power_W": 0.0
+        },
+        "bath-2-E": {
+          "state": "ACTIVE",
+          "transfer_J": null,
+          "power_W": 18.0
+        },
+        "bath-3-W": {
+          "state": "INACTIVE",
+          "transfer_J": null,
+          "power_W": null
+        }
+      }
+    },
+    {
+      "index": 1,
+      "stage": 0,
+      "side": "SAMPLE",
+      "time_s": 0.25,
+      "interval_s": 0.25,
+      "temperature_K": [
+        306.5436002054498,
+        296.7008382142129,
+        284.6788510057374,
+        289.1348734506574,
+        299.86375369199465,
+        302.41346862718615
+      ],
+      "readings": {
+        "face-1-4": {
+          "state": "VALVE_CLOSED",
+          "transfer_J": 0.0,
+          "power_W": 0.0
+        },
+        "bath-2-E": {
+          "state": "ACTIVE",
+          "transfer_J": 4.3061555857152864,
+          "power_W": 16.482689396557564
+        },
+        "bath-3-W": {
+          "state": "INACTIVE",
+          "transfer_J": null,
+          "power_W": null
+        }
+      }
+    },
+    {
+      "index": 2,
+      "stage": 0,
+      "side": "SAMPLE",
+      "time_s": 0.5,
+      "interval_s": 0.25,
+      "temperature_K": [
+        305.9878445865536,
+        296.3440400901609,
+        286.89533136666273,
+        290.0287239659158,
+        299.60439103535424,
+        301.7919866563286
+      ],
+      "readings": {
+        "face-1-4": {
+          "state": "VALVE_CLOSED",
+          "transfer_J": 0.0,
+          "power_W": 0.0
+        },
+        "bath-2-E": {
+          "state": "ACTIVE",
+          "transfer_J": 3.9507975172127248,
+          "power_W": 15.152801180002347
+        },
+        "bath-3-W": {
+          "state": "INACTIVE",
+          "transfer_J": null,
+          "power_W": null
+        }
+      }
+    },
+    {
+      "index": 3,
+      "stage": 0,
+      "side": "SAMPLE",
+      "time_s": 0.75,
+      "interval_s": 0.25,
+      "temperature_K": [
+        305.4782272143985,
+        296.06701916090793,
+        288.8398956964293,
+        290.8398300315894,
+        299.3708232294884,
+        301.26958572778204
+      ],
+      "readings": {
+        "face-1-4": {
+          "state": "VALVE_CLOSED",
+          "transfer_J": 0.0,
+          "power_W": 0.0
+        },
+        "bath-2-E": {
+          "state": "ACTIVE",
+          "transfer_J": 3.6391900788589258,
+          "power_W": 13.986062582142393
+        },
+        "bath-3-W": {
+          "state": "INACTIVE",
+          "transfer_J": null,
+          "power_W": null
+        }
+      }
+    },
+    {
+      "index": 4,
+      "stage": 0,
+      "side": "END",
+      "time_s": 1.0,
+      "interval_s": 0.25,
+      "temperature_K": [
+        305.01064942385136,
+        295.8588386237273,
+        290.54770875439783,
+        291.5757599088934,
+        299.1618088781451,
+        300.83250585039065
+      ],
+      "readings": {
+        "face-1-4": {
+          "state": "VALVE_CLOSED",
+          "transfer_J": 0.0,
+          "power_W": 0.0
+        },
+        "bath-2-E": {
+          "state": "ACTIVE",
+          "transfer_J": 3.3656711364306204,
+          "power_W": 12.961374747361287
+        },
+        "bath-3-W": {
+          "state": "INACTIVE",
+          "transfer_J": null,
+          "power_W": null
+        }
+      }
+    },
+    {
+      "index": 5,
+      "stage": 1,
+      "side": "START",
+      "time_s": 1.0,
+      "interval_s": 0.0,
+      "temperature_K": [
+        305.01064942385136,
+        295.8588386237273,
+        290.54770875439783,
+        291.5757599088934,
+        299.1618088781451,
+        300.83250585039065
+      ],
+      "readings": {
+        "face-1-4": {
+          "state": "VALVE_OPEN",
+          "transfer_J": null,
+          "power_W": -1.3211881017671159
+        },
+        "bath-2-E": {
+          "state": "INACTIVE",
+          "transfer_J": null,
+          "power_W": null
+        },
+        "bath-3-W": {
+          "state": "ACTIVE",
+          "transfer_J": null,
+          "power_W": -5.7128799544467235
+        }
+      }
+    },
+    {
+      "index": 6,
+      "stage": 1,
+      "side": "SAMPLE",
+      "time_s": 1.25,
+      "interval_s": 0.25,
+      "temperature_K": [
+        304.57364032772114,
+        295.7974013399896,
+        291.04327538742507,
+        291.7767400055922,
+        298.8654917651919,
+        300.45030177175596
+      ],
+      "readings": {
+        "face-1-4": {
+          "state": "VALVE_OPEN",
+          "transfer_J": -0.3184630021550255,
+          "power_W": -1.2272361700809071
+        },
+        "bath-2-E": {
+          "state": "INACTIVE",
+          "transfer_J": null,
+          "power_W": null
+        },
+        "bath-3-W": {
+          "state": "ACTIVE",
+          "transfer_J": -1.44126252518941,
+          "power_W": -5.81337000279613
+        }
+      }
+    },
+    {
+      "index": 7,
+      "stage": 1,
+      "side": "SAMPLE",
+      "time_s": 1.5,
+      "interval_s": 0.25,
+      "temperature_K": [
+        304.1568195171503,
+        295.745935568497,
+        291.49324969746897,
+        291.93458321746743,
+        298.58963077115106,
+        300.09875642307105
+      ],
+      "readings": {
+        "face-1-4": {
+          "state": "VALVE_OPEN",
+          "transfer_J": -0.29550446769370287,
+          "power_W": -1.1374780810616238
+        },
+        "bath-2-E": {
+          "state": "INACTIVE",
+          "transfer_J": null,
+          "power_W": null
+        },
+        "bath-3-W": {
+          "state": "ACTIVE",
+          "transfer_J": -1.4636262086104446,
+          "power_W": -5.89229160873372
+        }
+      }
+    },
+    {
+      "index": 8,
+      "stage": 1,
+      "side": "SAMPLE",
+      "time_s": 1.75,
+      "interval_s": 0.25,
+      "temperature_K": [
+        303.75820606853625,
+        295.70302365266207,
+        291.9018131444448,
+        292.05493711818724,
+        298.33222440811346,
+        299.7751179667074
+      ],
+      "readings": {
+        "face-1-4": {
+          "state": "VALVE_OPEN",
+          "transfer_J": -0.27356451756242317,
+          "power_W": -1.0516803021805585
+        },
+        "bath-2-E": {
+          "state": "INACTIVE",
+          "transfer_J": null,
+          "power_W": null
+        },
+        "bath-3-W": {
+          "state": "ACTIVE",
+          "transfer_J": -1.4809585084636983,
+          "power_W": -5.95246855909364
+        }
+      }
+    },
+    {
+      "index": 9,
+      "stage": 1,
+      "side": "END",
+      "time_s": 2.0,
+      "interval_s": 0.25,
+      "temperature_K": [
+        303.376057397091,
+        295.66740695340457,
+        292.27274975108026,
+        292.1427513668848,
+        298.0915036619475,
+        299.4768796279015
+      ],
+      "readings": {
+        "face-1-4": {
+          "state": "VALVE_OPEN",
+          "transfer_J": -0.25258858251940924,
+          "power_W": -0.969638683417188
+        },
+        "bath-2-E": {
+          "state": "INACTIVE",
+          "transfer_J": null,
+          "power_W": null
+        },
+        "bath-3-W": {
+          "state": "ACTIVE",
+          "transfer_J": -1.4939208010247222,
+          "power_W": -5.9963756834424
+        }
+      }
+    }
+  ]
+}
